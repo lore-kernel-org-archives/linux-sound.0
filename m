@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797792686;
-	b=m9LEMXfELXQJ+fZe3IykdZ4Law5o4AASJuBie8tR1Eh4NDZwP6ykoXDRA+E1Pa81PZNb
-	 3JSjnQC9QFKEvRrLoNhHVYd6bDiV6+kd2Jy1d/PBBlwp/tBAIcHJfLQ+crNbdb/qauX8v
-	 1tjMxSx2LhMg6LGK4ch9CU6lgLWXpvVky+WQ5XLzooQZlkleCRgFSRONm8RFPZhGtze8y
-	 hii0Izz7sPY6FSX03p7SaGWfhmFkeiCQbP8y3IbiY9/Tpk9TSdwzfQgh9vLbb+xpYMiMc
-	 3fH6vVD3O5245pTst7k90XpcQ70bXGtEOZZj02HvlhhzkdrtzkeRnid7ZzSbFPv0jLw==
+	t=1797793296;
+	b=CaMQyAG6323NUzxij7u5hYynkxNEQsQhbawm1XX9DWqnDoUySXLf6nV75CHTba+Tzv5/
+	 NVax+FxqDz6ea2+tOe2W+4BDJR0xiT0tqgsZ/OYl0fOGzVH+ETeNP6sUcnvgFBOrN9eVI
+	 Wm9jQRrVv83Nwb3Jo6S5GT0xWSq/RmdOTturN7N7gxgKp6ajT1v/YU7LPW6bfD5jq3zTR
+	 ZZV66/QrHMg7XG5bkXbFM3+OJ6eDdyz3TWRvjoDgpwOBV1HdOdgdIXq1OobxPiH5gGtDg
+	 M4abBuzb1jfLZ+ex45y64F5vQdiXXIC3zf+Vi7IcblvHope2tdk47+hlx4RWkNt6ZSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797792686;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cdRjuQoK860GEkmQFid52L7FWdN5HeDJizkvhwr5n1s=;
-	b=KcYZV4tMQG6kt5O8TaiJsOk1z2pjzqpSxYSN0iW5lXmmgcHeZsp23BeRl6Nx4RAVzt7d
-	 nk7Mi7/38jqkjh8xN20y7Wd5GxQlztnqI2QGLxV/Sq69w3PaBfPc+NL1GGFhQRKGlMLlU
-	 ci7GUy2VdUnhZyXdKXVdD5zA2US+1DMC/O9c7/3RpYaZK9WR8n85Mzireco/iqzRbHxo+
-	 eXaGHUHkLu1L6AhOn8ralEJ/hFIeoCgtq/zUuYhRHilLRGdPBtXkZlnnjEenxdkYc7JBp
-	 2iQazeeE1n3rvjYCvMJkqdJuew2Kh1Jg88ffyS9xDf7gJ9K6cH1t4HU2GzqCrJ7UHAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793296;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zdxY3xZEqU0JOJx5NQkQncxaBkHS6JT05FWd918hhu8=;
+	b=CgtWW9sdoULjHNIQLHQblXpgx9uPBuquY2Hf0yPhlIdF9nIv5Fi9o9KKHjw5nC+w5nM5
+	 z3r8QjqR9LjeUqeIS+nqj/GCBDVn5BO+sQc1KLB82C3DMarMl+81IxxczUT9YOUqiH2vj
+	 9+oBkBlEc96ds03PDNUKGvhtBEHx5KlY2knVSMMlp3AGCBaBGH/C0ZqpiyPFftiK9kREm
+	 bZjdumj+8KOLb9w4nwAAnIBy0ixbAkP6Kd4BUbDTbTB17wLKNdvVhlVP2J3bzUwy7YzYX
+	 KAIO2pVzR6NwRjc73fGMclj/OsCDHdAKd7mnjfpn14H5Si5tjPgGMUuJ4zKPAsxTuyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="sfx/jd6v";
-	arc=none smtp.remote-ip=79.135.106.99
-Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGiKqLdT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FA3606A31A;
-	Sun, 20 Dec 2026 18:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3FA3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCDD606A336;
+	Sun, 20 Dec 2026 19:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=sfx/jd6v
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797792683; x=1798051883;
-	bh=cdRjuQoK860GEkmQFid52L7FWdN5HeDJizkvhwr5n1s=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=sfx/jd6vAwDvsKNVtGqas21LMk4R0qlqer8o2Lo1ioQhOPPenH1JCHztjTf5ZMy3q
-	 UJt7YowLhLC98Hmq5krxp2wkcVprEBX93ciRdJi5MIk4YHMZtB9tDoWtm4RHV69dDf
-	 gH9lEGEXaYQiDwK8Tm0HFzew6+p5fWqsdI5SCTOv0VMRCttMhI9axYaH+sWXsB+fV/
-	 VYzPufh5dHMXDo2U/sxIUSSn7cjPCH7yRAkLvZ0zbB/UqVVwJEvO/bWdJVSt08ylqk
-	 ze9PsCbNeE2N1s54w4JrHuVaGhT06PO06WM1DHTuI22XcFwpP82PYZjOk4ssTEB8rx
-	 Rqh2uwJdA2VHQ==
-Date: Sun, 20 Dec 2026 18:51:13 +0000
-To: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-From: Gary Dotzler <geldot@protonmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, Jani Nikula <jani.nikula@linux.intel.com>, =?utf-8?Q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>, Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, =?utf-8?Q?Tom=C3=A1=C5=A1_Hnyk?= <tomashnyk@gmail.com>, Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio endpoints
-Message-ID: <-c80uTEawK6UzQyBhCMaPWKy10DWqdVcEueF6rcf0GRAIBq4ZkewWBX7Fl1-oYXJQrfm3iIqYDz4mS5eQVSs3tNTxa7-8gPvurmpBI5Ql_U=@protonmail.com>
-In-Reply-To: <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
-References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com> <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
-Feedback-ID: 219410145:user:proton
-X-Pm-Message-ID: 81b63b7af2e7c5c5c5f911b19a09acf58f92a30f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGiKqLdT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566741F000DA;
+	Sun, 20 Dec 2026 19:01:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797793296;
+	bh=zdxY3xZEqU0JOJx5NQkQncxaBkHS6JT05FWd918hhu8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RGiKqLdTyZPbG1bditnMDyfHgzHATGezqzPH6F6cz4Rvj/NgvVkAg/iNqHSwd4xje
+	 M57MGoKDL91Orimua22hJS+T3XGrU6e3i36ThvbkNuKZN/fOe9hnR+pTrEgDTrAOvU
+	 2LiK7kMy98lrhngrnAPdbPxteorv0t+pwdgUnRA43BTV5lyPoS+HGAzfOdOXB+cwMP
+	 3RzTS5aKfzSen3ZSA9ZPVyZLA2BDQiZhih9/UKBIzyl8L4+y4TEGVI0aBBg9RGC07N
+	 tEJ787SWeyo6Xl99HrJgfjuPskstYRig1zLEARbIn9qkBct/9cBEApD5I0AHn50Qq8
+	 4leHDGA7cJBWw==
+Date: Sun, 20 Dec 2026 20:01:33 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Jaroslav Kysela <perex@perex.cz>, 
+	Srinivasa Rao <srivasam@codeaurora.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Banajit Goswami <quic_bgoswami@quicinc.com>, Srinivas Kandagatla <srini@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Sashiko <sashiko-bot@kernel.org>, 
+	Venkata Prasad Potturu <quic_potturu@quicinc.com>, devicetree@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, V Sujith Kumar Reddy <vsujithk@codeaurora.org>, 
+	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	Kenneth Westfield <quic_kwestfie@quicinc.com>, Takashi Iwai <tiwai@suse.com>, Mark Brown <broonie@kernel.org>, 
+	Srinivasa Rao Mandadapu <quic_srivasam@quicinc.com>
+Subject: Re: [PATCH v2 06/15] ASoC: dt-bindings: qcom,lpass-tx-macro: restore
+ the sc7280 clocks constraint
+Message-ID: <20261220-fluorescent-smart-elephant-e8adba@quoll>
+References: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
+ <20261217-topic-sm8650-lpass-cpu-fixes-v2-6-e7923adc2ccc@linaro.org>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,86 +67,32 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-On Thursday, 17 December 2026 at 16:03, Kai Vehmanen <kai.vehmanen@linux.in=
-tel.com> wrote:
->=20
-> > Pipewire added support for "Port_ID" in merge request:
-> > https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
->=20
-> a friendly ping on this series. Patches 1-2 have reviews from=20
-> sound and xe/i915 maintainers. No comments from other GPU drivers.
->=20
-> Is the common bit ok for drm-misc?
->=20
-> To clarify the merge path: would drm-misc maintainers be okay with acking=
-=20
-> patch 1 so the whole series can go through drm-intel-next (or should I=20
-> split patch 1 out for drm-misc-next)?
->=20
-
-Hi Kai,
-
-I've been running your patchset successfully on a Minisforum AI X1 Pro (Ryz=
-en AI 9 HX 370, Radeon 890M) under Fedora 45.
-
-This is a single-iGPU multiseat multiuser setup. Users in other rooms now e=
-ach have their HDMI and DP audio routed to their respective seats via their=
- display cables, which allowed us to decommission ageing workstations with =
-a cheap mini PC (in conjunction with the DRM lease device-node RFC series).
-
-Please feel free to fold this into your series. Codex/GPT-6.3-Astra helped =
-with the initial patch.
+Content-Disposition: inline
+In-Reply-To: <20261217-topic-sm8650-lpass-cpu-fixes-v2-6-e7923adc2ccc@linaro.org>
 
 
--- >8 --
-From: Gary Dotzler <geldot@protonmail.com>
-Subject: [PATCH] drm/amd/display: Populate ELD Port_ID for HDA
+On Thu, 17 Dec 2026 10:21:30 +0100, Neil Armstrong wrote:
+> The top-level clocks minItems was lowered to 2 for the ADSP bypass
+> platforms, but the qcom,sc7280-lpass-tx-macro branch has no clocks
+> constraint and inherits the relaxed top-level one, while it requires at
+> least the mclk, npl and fsgen clocks.
+> 
+> Restore the previous 3 to 5 clocks constraint for sc7280.
+> 
+> Fixes: b0f98a56506f ("ASoC: dt-bindings: qcom,lpass-*-macro: document less clock when ADSP is not used")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/r/sashiko-outbox-250176@kernel.org
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> ---
+>  Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
 
-Populate ELD Port_ID to allow userspace to associate audio endpoints
-with their DRM connectors. Handle partial reads without modifying the
-cached ELD.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Signed-off-by: Gary Dotzler <geldot@protonmail.com>
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c | 14 ++++++++++++-=
--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+Best regards,
+Krzysztof
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c b/driv=
-ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
-index 199f339839b2..c495b8182c49 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_audio.c
-@@ -47,7 +47,7 @@ static int amdgpu_dm_audio_component_get_eld(struct devic=
-e *kdev, int port,
- =09struct drm_connector *connector;
- =09struct drm_connector_list_iter conn_iter;
- =09struct amdgpu_dm_connector *aconnector;
--=09int ret =3D 0;
-+=09int len, ret =3D 0;
-=20
- =09*enabled =3D false;
-=20
-@@ -66,7 +66,17 @@ static int amdgpu_dm_audio_component_get_eld(struct devi=
-ce *kdev, int port,
- =09=09*enabled =3D true;
- =09=09mutex_lock(&connector->eld_mutex);
- =09=09ret =3D drm_eld_size(connector->eld);
--=09=09memcpy(buf, connector->eld, min(max_bytes, ret));
-+=09=09len =3D min(max_bytes, ret);
-+=09=09memcpy(buf, connector->eld, len);
-+=09=09if (ret >=3D DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN &&
-+=09=09    len > DRM_ELD_PORT_ID) {
-+=09=09=09u8 eld[DRM_ELD_PORT_ID + DRM_ELD_PORT_ID_LEN];
-+
-+=09=09=09/* A short read may end in the middle of Port_ID. */
-+=09=09=09drm_eld_set_port_id(eld, connector);
-+=09=09=09memcpy(buf + DRM_ELD_PORT_ID, eld + DRM_ELD_PORT_ID,
-+=09=09=09       min(len - DRM_ELD_PORT_ID, DRM_ELD_PORT_ID_LEN));
-+=09=09}
- =09=09mutex_unlock(&connector->eld_mutex);
-=20
- =09=09break;
+
+
 
