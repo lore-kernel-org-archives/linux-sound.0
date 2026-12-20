@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758603;
-	b=WHrPpYP3ls6+TQW8Z8GOMu9GpZlXawyMQW9sdyK7Fyj3eE3ckuwA6EaU7qbdlsEa7PFb
-	 deEfM/VjddL9I/FcAHn7dLXfklCS4GlBrGITtVqbo33k2NmwV7U9Qqv+BUFCqFIiMxgXo
-	 RO8Iv2sCffGzUMcg21NAstSa0krBn/rPqBdivMEjSNBT/AdzHmc7ac3z3GddIUAVRwPOq
-	 3UTVeiSK7jmYFmLXKrQ64mlar2N7XNdQBbuRPJW4DharNPs3rvVkAHCCws2/OWspxJ/7g
-	 BiSC+5gY8Vol49lv7IfY2zn8FJ77vEidFc4MrzhT1oNItbZ8dZXB/jV1G6NAg+OeRHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758603;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0InlZA/xApDHZ8Vp04+wmfej86xkmB9wRiqXiQwG+vM=;
-	b=O0z16Fwt2/Ls+BQFBr5R/RITPDtuFsnC4fwhRwtXuk2MC/lJmPVSk1u/S3pMGfjiJzaQ
-	 COQYIknC6UZkgc0zi6dtEAJm0X2ssDNUKNXd+JyZg8hkfChEbP+g4rI7mMD4ZYl1r5m3B
-	 AiFWTFRga6ZhFaGs7yyy30yRS0yn2VAHm6JgIBeyxndQWb06dygQHDA/8SLLRRkQ7+fga
-	 n/L3HDLHtWzih7zZ5MarVL0aAeb74ruidit0xTYQjD2BocM6q143yJmURr0cw22eKWSAp
-	 igep/9Uj/nOxFOJPN0QBKWj5o3Pm0/9rGOXGk1JQt5S92Ly0YxoexN0VWC/GgMo3NCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ei9Gbco1;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797760906;
+	b=ku5j5DhHkVQxHy6mSfFS9TqM2/T4bz4k+Ahvh941nLCMO+Gr2YziJtIVc7GKfZypg3FL
+	 ZE4Wz8jVgZco++tCs35V0TIXg/4mvuchf1ouL29gA0oJW+FVFQDQdBMuUB+sUb4i6hw9G
+	 5vRCBNr6VTu3QBNOCpwlfwmKMgOGj8oL1S1/Zk+1NZvt8Pdp+vwdDAs27oKebQsILsZWh
+	 b9Ahq01xhFKPPSr/9vAUGV2Mike03qmGj+MTOmFSpEki3ftdnFjQvM/ZUGeL2Sx9uknR1
+	 LiH0c/30C3fl41/n5kQ8QmQZCqdtpyPm1MbdS9W5VwLuwQeEDT6vGTSe8F6wU1jAOeg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760906;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MdGsqgIhCPh1Kc0+5aNbdc6Omt2B4SM+gWEDuSe7nbE=;
+	b=2ynTE/GzA6o+nIe66EcQCP/X5Ea535t9TlXezhLAfdtavOUjGNEvkjn3VSM8fPmAZVbW
+	 YI8YhEUMDXmFj8699qJVG6fnNDBnpSkRq+gjzmr0w99OjQcIbv8rVPJQuQR8eanj0eHJE
+	 wK+TvCdcVC1AGoAPC2Fmdp7I9gezMuetHuiTnG6jski2NAEZNl1pLqJ/00ZAieKzfvFoK
+	 JUFEJaAuHEqpKed7AuLMTxDi2F93TAzn65loajfstc+qbA4ke8MZNgYHs+SVoS6r5IcvU
+	 Otlc7XZX5cjJf4OYMOm6EbO0NJJA5pWN+Hy3+aT7pcHdvA0OKiskGd7X0XoF6CeGzwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2aZWzQE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8B3606A31A;
-	Sun, 20 Dec 2026 09:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0333A606A6B4;
+	Sun, 20 Dec 2026 10:01:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ei9Gbco1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B13051F000D9;
-	Sun, 20 Dec 2026 09:23:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2aZWzQE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797760905;
+	b=1hW3uM02OUbmR3fB7m/L4dwmUcf0bwqjcOhS1UdJKB7CQL44YKjawPUjjbqLfhuuxMYr
+	 UOwFwG9OOKWPQMo/TBwOHetTm+BHi6KXIfWbYcaUNbbyyOfpVIXCHc/h5Ozssj+onIPst
+	 r9Vzrjbf/OfBrbAXWE+WvqNUqTzdT/fWYe67tQIAmdMHMCgDD08jz9F/QJCl6xJI2BVCO
+	 euMRmBTvwFhDIyCXFZ9fFNwsHA+S+D3Hcvb2oVGnZtSjl2J8ChNxDZoPqvWI292X/U3Bp
+	 IZN1muDETvGPDz/FC5DlAExP1/+M5IROSKHw6ePoKEy2wwAafpOUGc6FwRH82m84rbA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797760905;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MdGsqgIhCPh1Kc0+5aNbdc6Omt2B4SM+gWEDuSe7nbE=;
+	b=1q9Sj124kZaWUhxNdg2lh+SmLs0KtP95l/Nlj7ie5uIBhmTb7WRXrZFlr9zNk5y4t3Ya
+	 oaG7CB3CUFrpjOrxWaW/DetzNzH+6AaFotacLv/kxIT41iX277KSt+8I/VJCHY+FtLSOi
+	 SMJS0GQChy++RRn4djE64g4rpONe/K/SzAlHdf9x6itEL11+tPugEUdOdhgZCixBoSoa2
+	 47FKGEGBWubi1uuxdi+ymwt/4YgGXNRKyCpxOJb+PY4rgeYxAIyX/SXPTD5KbrQ5AzYla
+	 1X04IrtTnjGY7VeAndKLtqxF8E6ZatZD2g9PzFD/xw5IW6EWgzfrZWHnpoMJD86Pa2g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2E38A1F00ACA;
+	Sun, 20 Dec 2026 10:01:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797758602;
-	bh=0InlZA/xApDHZ8Vp04+wmfej86xkmB9wRiqXiQwG+vM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ei9Gbco1Nu7YbFUzLcDDbLJEkFkO1BgmbSor4lK3MK3jtKHTQ5UOYaIAyL16y15Uc
-	 AOt206+kcHkUoFFDTpZpe2/yzAPZUWWlvi2oHoJsxXucOy1ZETtCEt2D46iCYMDHUs
-	 ff/7xeozeXBaMJVaEKuAC7O+C4mD3BuPxVy6gxJSFCKXsDcoEqOlokL5ygnT/LFwx0
-	 XdUtQUm9SamdmWzGXSEH/MkEOkL8ySKbBT+pYj69roex5CBEPni+SYK8ICcE1voUWy
-	 xVjVi+hYyxv9HkyUH259IOtFY0g4IapOB4e01MLFL3jfsl+RR4dHCb0kT71xP4I5Ig
-	 vMdnYnijIH5tg==
-Message-ID: <sashiko-outbox-280220@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ASoC: codecs: Add Maxim MAX98505 speaker amplifier
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220-asoc-max98505-v1-2-8ca5333fc93a@gmail.com>
-References: <20261220-asoc-max98505-v1-0-8ca5333fc93a@gmail.com>
- <20261220-asoc-max98505-v1-2-8ca5333fc93a@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797760905;
+	bh=MdGsqgIhCPh1Kc0+5aNbdc6Omt2B4SM+gWEDuSe7nbE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=j2aZWzQEi8fwey9FhT+gXSKVUqoFgHsnhfoVn7CS2ZeaCdBUOkEsgUtXHslEibOBp
+	 n2xEyB6zhFydyEXhSIe3zBzNWMF30UvEvcrgiHREj7kfwNONVewQGvrYyAZ9Kf1D3s
+	 6WKe84BaXXpRUtefrMoFoiceSxIxRSIGPwrY7/Y7ubbhA18v0GXYT7sOtsuYIXKZE8
+	 wlBlXKt44ULHVRJ3/GTxiHUCCqrcUcbVT03MgDPOOwl2IUV+e335pmNsQ8sb28hULf
+	 m9I8F30XkNBCsEE6X76ocCQWb+AiguClyW8OPOSdtcMF2G/CQJgqQT/bWtc6O/66UT
+	 Y6wcCg3qSsowQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A9A6C55C47;
+	Sun, 20 Dec 2026 10:01:44 +0000 (UTC)
+From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 19:01:45 +0900
+Subject: [PATCH v2] ASoC: simple-card: Remove additional devices on driver
+ unbind
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,148 +83,102 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 09:23:22 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-simple-card-aux-remove-v2-1-ab937099b31a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQqDMBBFryJZd4qJJUpXvYe4iOOoU4yRRINFv
+ HvVHqDLB++/v4lAnimIZ7IJT5EDu/EAdUsE9mbsCLg5WKhUaalkAYHtNBCg8Q2YZQVP1kWCVmd
+ aN1hkuURxjCdPLa9XuKx+HJb6TTiftdPoOczOf67nKE/v70mUIEE/aqwpp5S0fnXW8HBHZ0W17
+ /sXsldqaM4AAAA=
+X-Change-ID: 20261218-simple-card-aux-remove-f6366dc8371c
+To: Mark Brown <broonie@kernel.org>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org, 
+ Minase Ray <nemu1.2500.o.o@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797760904; l=2944;
+ i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
+ bh=a39MGP3XXXB/NqhGXsB+J+QlCs2FQ+p7J6BCsyEMai8=;
+ b=pvwQ3+I4VKWtBX6ka2KwsDjgmNLeynog437GruVW0mmVVVteVmI8gFyTdnkqSmOuuqK/gM8un
+ eLdjp2tM/UiAll8MLPZ0OzcfIXsKnxpkdgJ9aQpqhgQjdQ24GnNeL7+
+X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
+ pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
+X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
+ auth_id=1884
+X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+Reply-To: nemu1.2500.o.o@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] ASoC: max98505: positional initializer in max98505_i2c_id table
-- [Low] ASoC: max98505: mixing guard(mutex) and goto rollback in
-  max98505_amp_event()
-- [Low] ASoC: max98505: max98505_dai_set_sysclk() rejects freq 0 with
-  -EINVAL
-- [Low] ASoC: max98505: 64-bit truncation before range check in
-  max98505_spk_vol_put()
---
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-commit b7b46187daa89a8c9765519b910254235398b992
-Author: Jiang Tianyou <jiangtianyou189@gmail.com>
+The additional devices are created from the additional-devs subnode,
+with the card as their parent. of_platform_depopulate() only removes the
+children if the parent's own node is marked as a populated bus. Here the
+subnode is marked instead, so the call does nothing and the devices stay
+registered after the card driver is unbound.
 
-ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
+Remove the children directly, and then clear the mark of the subnode as
+of_platform_depopulate() would. Otherwise a node that an overlay adds
+under the subnode while the card is unbound still gets a device, which
+has no parent and is not removed by a later unbind.
 
-This commit adds an ASoC codec driver for the Maxim MAX98505 Class-D
-speaker amplifier over I2C, supporting I2S playback as a clock consumer,
-speaker volume control, and DAPM power management.
+Do not backport this without commit 42d99857d6f0 ("ASoC: core: Move all
+users to deferrable card binding"). Before it, the card probe can return
+-EPROBE_DEFER after it has created the devices, and would then remove
+and create them again on every retry.
 
-> diff --git a/sound/soc/codecs/max98505.c b/sound/soc/codecs/max98505.c
-> new file mode 100644
-> index 0000000000000..08947baec4e0b
-> --- /dev/null
-> +++ b/sound/soc/codecs/max98505.c
+Found by code inspection.
 
-[ ... ]
+Tested in User Mode Linux with the audio-iio-aux driver and an emulated
+I/O channel: its device is now removed on unbind and created again on
+bind, and a node added under the subnode while the card is unbound no
+longer gets a device. Not tested on hardware.
 
-> +static int max98505_spk_vol_put(struct snd_kcontrol *kcontrol,
-> +				struct snd_ctl_elem_value *ucontrol)
-> +{
-> +	struct snd_soc_component *comp =3D snd_kcontrol_chip(kcontrol);
-> +	struct max98505_priv *max98505 =3D snd_soc_component_get_drvdata(comp);
-> +	unsigned int sel =3D ucontrol->value.integer.value[0];
-> +	int ret;
-> +
-> +	if (sel > 31)
-> +		return -EINVAL;
+Fixes: 6d8ad35d119c ("ASoC: simple-card: Handle additional devices")
+Cc: stable@vger.kernel.org # 7.2.x
+Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+---
+Changes in v2:
+- Also clear OF_POPULATED_BUS of the additional-devs subnode after
+  removing the devices, as of_platform_depopulate() does for its own
+  node. Otherwise a node that an overlay adds under the subnode while the
+  card is unbound still gets a device without a parent (Sashiko).
+- Link to v1: https://patch.msgid.link/20261218-simple-card-aux-remove-v1-1-64bcbe7e0e66@gmail.com
+---
+ sound/soc/generic/simple-card.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-[Severity: Low]
-Can truncating ucontrol->value.integer.value[0] to unsigned int let
-out-of-range 64-bit values bypass the bounds check?
+diff --git a/sound/soc/generic/simple-card.c b/sound/soc/generic/simple-card.c
+index a033ab6e2..555d66203 100644
+--- a/sound/soc/generic/simple-card.c
++++ b/sound/soc/generic/simple-card.c
+@@ -495,8 +495,17 @@ static int simple_for_each_link(struct simple_util_priv *priv,
+ static void simple_depopulate_aux(void *data)
+ {
+ 	struct simple_util_priv *priv = data;
++	struct device *dev = simple_priv_to_dev(priv);
++	struct device_node *node __free(device_node) =
++		of_get_child_by_name(dev->of_node, PREFIX "additional-devs");
+ 
+-	of_platform_depopulate(simple_priv_to_dev(priv));
++	/*
++	 * The devices were created from the additional-devs subnode, so
++	 * of_platform_depopulate() would not find them.
++	 */
++	device_for_each_child_reverse(dev, NULL, of_platform_device_destroy);
++	if (node)
++		of_node_clear_flag(node, OF_POPULATED_BUS);
+ }
+ 
+ static int simple_populate_aux(struct simple_util_priv *priv)
 
-With the default CONFIG_SND_CTL_INPUT_VALIDATION=3Dn, snd_ctl_elem_write()
-passes the raw signed long straight to kctl->put().  On 64-bit kernels,
-values whose lower 32 bits fall in 0..31 wrap into range and update
-max98505->volume instead of returning -EINVAL.
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261218-simple-card-aux-remove-f6366dc8371c
 
-Validating the value as a signed long against 0..31 before narrowing
-avoids this.
+Best regards,
+--  
+Minase Ray <nemu1.2500.o.o@gmail.com>
 
-[ ... ]
 
-> +static int max98505_amp_event(struct snd_soc_dapm_widget *w,
-> +			      struct snd_kcontrol *kcontrol, int event)
-> +{
-> +	struct snd_soc_component *comp =3D snd_soc_dapm_to_component(w->dapm);
-> +	struct max98505_priv *max98505 =3D snd_soc_component_get_drvdata(comp);
-> +	unsigned int mask =3D MAX98505_BST_EN_MASK | MAX98505_SPK_EN_MASK;
-> +	int ret;
-> +
-> +	guard(mutex)(&max98505->lock);
-> +	if (event =3D=3D SND_SOC_DAPM_PRE_PMD)
-> +		return max98505_amp_disable(max98505);
-> +
-> +	ret =3D regmap_update_bits(max98505->regmap, MAX98505_R02D_GAIN,
-> +				 MAX98505_SPK_GAIN_MASK, max98505->volume);
-> +	if (ret)
-> +		goto rollback;
-> +
-> +	ret =3D regmap_update_bits(max98505->regmap, MAX98505_R036_BLOCK_ENABLE,
-> +				 mask, mask);
-> +	if (ret)
-> +		goto rollback;
-> +
-> +	ret =3D regmap_write(max98505->regmap, MAX98505_R038_GLOBAL_ENABLE,
-> +			   MAX98505_EN_MASK);
-> +	if (ret)
-> +		goto rollback;
-> +
-> +	max98505->active =3D true;
-> +	return 0;
-> +
-> +rollback:
-> +	if (max98505_amp_disable(max98505))
-> +		dev_err(max98505->dev, "Failed to shut down amplifier\n");
-> +	return ret;
-> +}
-
-[Severity: Low]
-This isn't a bug, but max98505_amp_event() mixes guard(mutex) with
-goto-based error unwinding in the same function.  Factoring the power-up
-sequence into a helper or using explicit mutex_lock() and mutex_unlock()
-avoids mixing cleanup styles.
-
-[ ... ]
-
-> +static int max98505_dai_set_sysclk(struct snd_soc_dai *dai, int clk_id,
-> +				   unsigned int freq, int dir)
-> +{
-> +	struct max98505_priv *max98505 =3D
-> +		snd_soc_component_get_drvdata(dai->component);
-> +
-> +	if (dir !=3D SND_SOC_CLOCK_IN || clk_id)
-> +		return -EINVAL;
-> +
-> +	switch (freq) {
-> +	case 6000000:
-> +	case 11289600:
-> +	case 12000000:
-> +	case 12288000:
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	max98505->sysclk =3D freq;
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should max98505_dai_set_sysclk() accept freq =3D=3D 0 as a no-op instead of
-returning -EINVAL?
-
-Machine drivers such as simple_util_shutdown() call
-snd_soc_dai_set_sysclk(codec_dai, 0, 0, ...) on stream shutdown to reset
-the clock.  Returning -EINVAL causes snd_soc_dai_set_sysclk() ->
-snd_soc_ret() to log a spurious dev_err() on every stream close.
-
-[ ... ]
-
-> +static const struct i2c_device_id max98505_i2c_id[] =3D {
-> +	{ "max98505" },
-> +	{ }
-> +};
-
-[Severity: Low]
-This isn't a bug, but new struct i2c_device_id entries should use named
-initializers ({ .name =3D "max98505" }).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-asoc-max98=
-505-v1-0-8ca5333fc93a@gmail.com?part=3D2
