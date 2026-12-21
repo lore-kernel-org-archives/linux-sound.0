@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797815619;
-	b=5G+r3MEWV/IWdqX1gxDNu9hIGvt3bdUjY76HStMhPasag3XktiE9jTeW6TgvUqfu+XcD
-	 b8aWO78XuBz6LW1HJoZgdrxiUF24mcW7saUBEQx6ktaPTUxCqa0yOZq6NNi1k9qGyo1fB
-	 +LsacDijZYq1xn3QU2CDdnHq/U6AK/8DE3X0ZEhKArO41KnBz94NNJQI5HODd81pjco0Z
-	 6HgQWslgVCi/TwAClW/jxMQ7LzuS6FVTgN9mTxNcuoKQT0XFnAkA2knTaLdVoNBU2mIWU
-	 OxHTb3JjIRidpxGD2yZMmzR4D5JTjes/TL5Ps0cpAfKy2VpzuLtAJfCUF9up2pKTqKQ==
+	t=1797815614;
+	b=DCiuoHGLuZ/Lj1WeFSyxkX+Te8lw+xPsHPK4twDjMgo9gf1uokMkEl33iqmK6p9q0dUz
+	 SB0I0LAoanb/ourYhABFxmqBKWUWdHyxXspzA5jzRMzRhYqfgz9DaV3m84Qf/zuKjFSnK
+	 aW9XQHyS+2HtLbopGj5Q2vmiozA8r0iJ0Z1tBxg2Az9rQ83Eri2xKJSTS+Fwfy1uXqm4N
+	 6NsIqUgtNwzuTCY7t8+niEzdYhnOgAihnSnMR8a9VddCLH52JU6izrCV5CbM6jphUh37p
+	 7B920Nel6jJWGjiPRpH8IF3vs0HuToTVxE39ma3GmJJfcyusipFhD7XhrKVEWj8e6oA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815619;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rg9y3AhAsylqDMaws3wDiR5iyQVGaR2Hich9u+MVD9g=;
-	b=SHpGHGaP/dkxhkcJFoCpb+bdLuMefN4s/PsIqEYXaicL3t2UQF/KU9827rj8mEZKxoUM
-	 FgekMrRU8JcAhICJcNq71+eig4Ig/j7bBgFKbinSmaqIR6y3nzV36FUsP9Eb3BU/blIxe
-	 GY032r82QDevlZDsfWbjh0D/GAAw5CysmvMv+/wu4nKlxy0BqirS+g+olWS85Z5pbTZJq
-	 7sNoEIgNQYX9AMSkBkui9DMYvVPobZ3xbZwN9rzPpeVv99vTkJuym7p5Hmcuqwdc5kZDa
-	 lJ0dMMlaPuq28bIgX2m9r8cSrdmrfgQZpdP3UaShXuC27yqyBbG4PRxHJBqlO0h3ukA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797815614;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=b9Z7xF0Ls1bOmjz7BiIEXdXWc4BjlUUUCs+cluitZ8E=;
+	b=NxsU1aljI4heXbArJCBI4AOFzE60RbnGz9w1oAeXkqbRCjEB7ohWgMUO7C707TDZggTt
+	 A230nJ8KVPNl3FhG+kboVAdXN5iZEpur695Cak/KKOKs/LROoL3hyhwvNHd2LO5aNcURQ
+	 0FC+WKrOGSI/K4r+kB+5hUrPhegJEMZ096feDJc/xCj+FPAZ1YvovWGdhTAuZMNnoU2ZW
+	 AbOjrW2VIri5yBGwhYrZWqaWol0PVKcIHfHquYPJGtAr7wqWfM26GoT8z1YmFgQ1kbtx1
+	 RsOff5ivmFv4EoYdtodFE6QLKJPICXLwPfEFQd9lCzwbpdVbfBev9Ym0k5HVx3UypCg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ijK+6sH+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfJbAGaW;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D81A606A6BA;
-	Mon, 21 Dec 2026 01:13:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B61606A33C;
+	Mon, 21 Dec 2026 01:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ijK+6sH+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfJbAGaW
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797815619;
-	b=2Jd3NMXbuvFqAlDLdKYoIOue3M36hAsmaZticziq8Gono1MQJ7hp6kh44jekIztGsNjp
-	 Yk1DF9rCFApgF1w+mqdG1i1d/p+7GNp7wuPrMGle4fLP1nVkZaCFPM5CuhoUuhCRqxkx8
-	 nUnJ8Rfe5KrYlogQmZWMwPCkjxeCBdZhUUOyfCtOkdayP5IiOHtUF2qzq84kqANvOQQNh
-	 7QRzpXg8nEyQprPDXhnxBc2zXG4KUayIKH8m7TImP1vCKfHynzYlE3BjHi5DmupOxahxP
-	 ShVN2LZWf+YvpQzEcaw1+nmmoHneZWnA0UFtSaC0Tu149ZzRiAsXiz16YW6aXuWZGDw==
+	t=1797815614;
+	b=OxMiCF7zOpju38wJBWbkk22mnuCOqGwz3XHYL7CbemnM0bhwQGsjBf60dkNzomEqsAoH
+	 ZXZR1r+6nHO48xE9gDvufXU0nUnt/KG1ZfktQNlJyK50nb6aoozMMtlLDi3hs6M6voEzz
+	 ZuS16ijK2+g/BkT+4uUfXN1AkUj1mDuT//1rqcBYr57QHTOszGJTs2hvKNP/CvuGqU8Sy
+	 m6FtvY67DC4ZV/we4PykfnlrIh+u18eEIxUeUzqR9kTCyWSQwZ7YJP6hBGW5Jo56uLUEK
+	 ZWts89gMd6RG6RlU8VS9mWykweMqTkQrUonGIyQag+rS8NucM55th4aKArSfLlFstdA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797815619;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rg9y3AhAsylqDMaws3wDiR5iyQVGaR2Hich9u+MVD9g=;
-	b=NajuqKe4E+UWyK/XZMlwgP9EPPcjURiCKvBGVKdP4T0xQ6Ws9K/EnkxGoN7F4hikZhOk
-	 L3IXcz9Yjxa4d8SlraVxe5dFq222Zex2ERCmRkyIVBpfJXN2uPwUbEYyYA2V2bg/bM9N8
-	 Ca0LhENqRVS2RlAPCVBbvJUF8bSIBAT7FazcfcAYWOp3ffq6B5J7seCDwbLoUuV94n94Q
-	 cbUMTvkqAcJI1P6ERwBFhK/CBAdnecuc1FerrZMI/wxQJx7Z0fj2tOn9RyktQ2PqbH0cW
-	 +OHJ9vMj0zW5uZ87tOaJnnWFtHEyonFRDZYERJeECi8tlZkU1QCzlSqQsw9whoakkVw==
+	c=relaxed/relaxed; t=1797815614;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=b9Z7xF0Ls1bOmjz7BiIEXdXWc4BjlUUUCs+cluitZ8E=;
+	b=jj35lfPA9Q72IVxc86shwAAgBK/EJCwp5I+oOtGTR7PSJqQInBhXZjdf343pgk27kyhx
+	 oIo92zzbOslxzQHxTyB/vh/OJ9TMD8XP6ex4hKIRJHatZC+jHcHi5/MFR51wEEyh+xkkU
+	 Bls/ewi2VWmaAjrdPHJkqI6M1nk6AHXl0SKf3f5cyLuTnZOYbFUmE5HWubS2nFZ/ZM9VU
+	 2VTHWDj/vEQeuIzKHzL1ZYkUxZ+tJW4N37I8TQ47L32jECZzQX4234fPorL+/FNEsTZiI
+	 VUZjXTruQ/klfgD3YKfESIizCfYzY/nSoidU24w6qBjoxN+hoHIpFX4L9hSIZBm2qQQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3DE451F000DB;
-	Mon, 21 Dec 2026 01:13:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 888551F000D9;
+	Mon, 21 Dec 2026 01:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797815619;
-	bh=rg9y3AhAsylqDMaws3wDiR5iyQVGaR2Hich9u+MVD9g=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ijK+6sH+36iiAa36VxA6pgDj83FXzQjkrvPJHbZ6OsdUJMcU+ZxVNuKjjIIEnI/4c
-	 RuBvDCh0VM/ozfaI49gYFVTdfS8GXipvgzyfMQvRqL8L5t28EmvO8B6VSPOIEaMS6B
-	 qYb4flhWWU/EJiwE4WiDCV3WIbnkKSfTjSH1898y7NEbWqfXvynUYh/iVs09RQqDl+
-	 obHrQLP/zAA0ZQ1rFV6oNCSrJ2j2oY+oiqGBndUcm/notByBoLpOSC6h22WuviOTk9
-	 MgR3IdAZLvu9dFBN8C7w9i89EibChIXA0MkXCpkYTRwlKA7M7rB8sbhfzKxAGfwXUj
-	 0hQaYgPi70/ug==
+	s=k20260515; t=1797815614;
+	bh=b9Z7xF0Ls1bOmjz7BiIEXdXWc4BjlUUUCs+cluitZ8E=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=YfJbAGaWyGR4OUil2VWUl6gVVOWPkACgVk/Z9docV+hTZS8arapisAkoBxpfN6Atc
+	 SPzm0O/Eh1zxsUd5vI5lWoSRFMHgf0e9Hic3Tej0cYk6NgabzwafRNUHB8/anaKVQu
+	 rjjkImrHKHeU9hOW8ikQAwGorP/CgebfPatWdNRnmllbsIiLC0h3aTNhp4qG2hR/gn
+	 J/G3TX7yabFUzLiThBjDbsqdCWlO/mfSSNNHNyFgd+5PAUb6c1ev0iOcFX+9f15OEZ
+	 ngCHD4pXJ3GT9FlmhgAUpRsk7eMSiykIB9tAhXTC9tk8jiwMjE1lVJnu+W+QORyb3u
+	 DESpag6gspRPQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C1DE455EB9;
-	Mon, 21 Dec 2026 01:13:35 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DE09B55E80;
+	Mon, 21 Dec 2026 01:13:32 +0000 (UTC)
 From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 10:13:33 +0900
-Subject: [PATCH v36 12/16] ALSA: virtio: retain control payloads until
- completion
+Subject: [PATCH v36 00/16] ALSA: virtio: preserve PCM progress and recover
+ from late replies
+Date: Mon, 21 Dec 2026 10:13:21 +0900
+Message-Id: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,9 +85,13 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-fix-virtio-snd-recovery-final-v36-12-7d78a4654466@gmail.com>
-References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
-In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5XOwW4CIRQF0F8xrIsBHswMrvofTRfAvHFoFBoYi
+ cbMvwt2URMXtst3czncK8mYPGay21xJwuKzj6Ee0L1tiJtN2CP1Yw2IYKLjnAOd/JkWnxYfaQ4
+ jTehiwXSpeTAHKhk3crBKQT+QanwnrA/uH3x8/tz5ZL/QLQ1tDWsyUptMcHOLcjxVdYqJBjwvr
+ TD7vMR0uU8sIJr01zW1ThmVqJXuNQIX7n1/NP6wdfFI2pwC8D8PqsfBaJBmVOjwyZO/nmD9S09
+ Wb+DaKgvMCqWfPPXgcfHSU9VjfOo4OuZGOz5667reACqGX6/wAQAA
+X-Change-ID: 20261113-fix-virtio-snd-recovery-final-401a48b55378
 To: Takashi Iwai <tiwai@suse.com>
 Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
  perex@perex.cz, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, 
@@ -94,708 +99,107 @@ Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
  linux-doc@vger.kernel.org, linux-sound@vger.kernel.org, 
  virtualization@lists.linux.dev, Joonho Lee <mynameisjune111@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797815610; l=21887;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797815610; l=4611;
  i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=G8F5ySqnwBSM+VNXgcCpHn4bLD55qGt2uwM+poz5t34=;
- b=6qtT3TI2o3FsMK4CMwb5BB3z7b8tq8qRwRK1eZNkaz7Me3pSxI3nkUOyAU8tsuF3MDnDEzPPA
- 6HCLEEhQDx9D+pwNfplXu/wVGO9hbu4IBW5IzSVAGvyb8lcRJQFHIfa
+ bh=bbeqxDrO52CBrdtO15wvIqQe5+hya3siZcvwD6oJcs8=;
+ b=F7HNqccj9sh0z5i6ZzdP3i4YbCoKrURPE2AAY91HsMYQeUtwUJV8Dj5KUg3O3LiHkphKnLZq3
+ AVcsBN/kf5hDR7fcAdq8nGf2hpBUu0lHy5+1NB7I+pEFyN/lT0u/dsd
 X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
  pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
 X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
  auth_id=1508
 X-Original-From: Joonho Lee <mynameisjune111@gmail.com>
 Reply-To: mynameisjune111@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Joonho Lee <mynameisjune111@gmail.com>
+Hi Takashi and all,
 
-A waiter can time out while the device still owns the descriptor. Keep
-request and response storage in the control message and copy results
-back after successful completion. Update mixer and PCM callers
-together.
+This revision uses the existing IOCTL1_RESET operation and takes the
+proc software parameter snapshot under the stream lock. Thanks for
+suggesting both changes.
 
-OpenAI Codex assisted with the implementation and commit message.
+Patches 1-6 cover PCM core changes. Patch 7 adds a virtqueue mapping
+option for drivers that initialize device-writable buffers. Patches
+8-13 address ACK failures, queue lifetime and timeout handling. Patch
+14 ties PCM recovery to the lifetime of each request. Patch 15 isolates
+the capture pause workaround and patch 16 documents the settings.
 
-Fixes: 9d45e514da88 ("ALSA: virtio: handling control messages")
-Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
+Compared with v35, RX copies now run outside the queue and stream
+locks. A stream that runs out of descriptors keeps its place in the
+refill queue. Playback RESET can still return -EBUSY while the device
+owns requests. The driver waits for late replies within a bounded
+window. A device that never replies still needs a rebind.
+
+On Apple VZ, STOP followed by START could leave capture running without
+returning buffers. Detected guests now release on pause and prepare on
+resume. The status layout is a separate option.
+
+I built each step on arm64 and tested with QEMU under KASAN and
+lockdep. With a stale waiter on an empty RX queue, v35 submitted no
+requests. This version submitted 16 and both readers finished. I also
+forced the second playback START to fail during linked drain. The first
+stream stopped and a second drain on the same handles succeeded after
+prepare.
+
+On Apple VZ I tested a USB microphone at 48 kHz with packed capture
+status enabled. Both read and mmap capture resumed after pause and
+worked after reopening. The status setting must match the backend when
+it returns a short buffer. I tested the NOMMU code path on arm64 and
+forced SWIOTLB with split and packed rings. I haven't tested native
+NOMMU or non-coherent hardware.
+
+Sashiko flagged several of the v35 issues. I used OpenAI Codex to
+review those reports, revise the PCM and virtqueue code, run regression
+tests and draft the series. The linked failure and stale waiter tests
+used instrumented kernels. I did not reproduce every timing report on
+hardware.
+
+Thanks, Joonho
+
 ---
- sound/virtio/virtio_ctl_msg.c | 275 ++++++++++++++++++++++++++++++++----------
- sound/virtio/virtio_ctl_msg.h |  24 ++--
- sound/virtio/virtio_kctl.c    | 109 +++++++++--------
- sound/virtio/virtio_pcm_msg.c |   2 +-
- 4 files changed, 287 insertions(+), 123 deletions(-)
+Joonho Lee (16):
+      ALSA: pcm: snapshot software parameters under the stream lock
+      ALSA: pcm: preserve pending sync_stop requests during cleanup
+      ALSA: pcm: report partial progress without ticking the timer
+      ALSA: pcm: let IOCTL1_RESET finish the pointer rebase
+      ALSA: pcm: handle a rejected playback START during drain
+      ALSA: pcm: allow indirect playback to reuse a pointer snapshot
+      virtio_ring: allow bidirectional DMA for writable buffers
+      ALSA: virtio: propagate playback submission failures through ACK
+      ALSA: virtio: recover PCM state after a failed start
+      ALSA: virtio: retain queued messages through device reset
+      ALSA: virtio: validate PCM transfer bounds and retain MMU pages
+      ALSA: virtio: retain control payloads until completion
+      ALSA: virtio: keep control timeouts finite
+      ALSA: virtio: serialize PCM recovery and account for returned audio
+      ALSA: virtio: reprepare capture on resume for Apple VZ
+      docs: describe virtio-sound capture and reset policies
 
-diff --git a/sound/virtio/virtio_ctl_msg.c b/sound/virtio/virtio_ctl_msg.c
-index 6093298cdf5ac1e54709a6c1fd00b2772a7a5d63..07df43f923f55f7c371827e00aec44dac6db65de 100644
---- a/sound/virtio/virtio_ctl_msg.c
-+++ b/sound/virtio/virtio_ctl_msg.c
-@@ -3,7 +3,10 @@
-  * virtio-snd: Virtio sound device
-  * Copyright (C) 2021 OpenSynergy GmbH
-  */
-+#include <linux/dma-mapping.h>
-+#include <linux/limits.h>
- #include <linux/moduleparam.h>
-+#include <linux/overflow.h>
- #include <linux/virtio_config.h>
- 
- #include "virtio_card.h"
-@@ -11,7 +14,12 @@
- /**
-  * struct virtio_snd_msg - Control message.
-  * @sg_request: Scattergather list containing a device request (header).
-+ * @sg_request_data: Scattergather list containing request data.
-  * @sg_response: Scattergather list containing a device response (status).
-+ * @sg_response_data: Scattergather list containing response data.
-+ * @dma_buffer: Message-owned storage for all DMA-visible SG regions.
-+ * @request_data_size: Size of the request data buffer.
-+ * @response_data_size: Size of the response data buffer.
-  * @list: Pending message list entry.
-  * @notify: Request completed notification.
-  * @ref_count: Reference count used to manage a message lifetime.
-@@ -19,7 +27,12 @@
-  */
- struct virtio_snd_msg {
- 	struct scatterlist sg_request;
-+	struct scatterlist sg_request_data;
- 	struct scatterlist sg_response;
-+	struct scatterlist sg_response_data;
-+	void *dma_buffer;
-+	size_t request_data_size;
-+	size_t response_data_size;
- 	struct list_head list;
- 	struct completion notify;
- 	refcount_t ref_count;
-@@ -47,8 +60,10 @@ void virtsnd_ctl_msg_ref(struct virtio_snd_msg *msg)
-  */
- void virtsnd_ctl_msg_unref(struct virtio_snd_msg *msg)
- {
--	if (refcount_dec_and_test(&msg->ref_count))
-+	if (refcount_dec_and_test(&msg->ref_count)) {
-+		kfree(msg->dma_buffer);
- 		kfree(msg);
-+	}
- }
- 
- /**
-@@ -73,10 +88,71 @@ void *virtsnd_ctl_msg_response(struct virtio_snd_msg *msg)
- 	return sg_virt(&msg->sg_response);
- }
- 
-+/**
-+ * virtsnd_ctl_msg_request_data() - Get the request data buffer.
-+ * @msg: Control message.
-+ *
-+ * Context: Any context.
-+ */
-+void *virtsnd_ctl_msg_request_data(struct virtio_snd_msg *msg)
-+{
-+	return msg->request_data_size ? sg_virt(&msg->sg_request_data) : NULL;
-+}
-+
-+/**
-+ * virtsnd_ctl_msg_response_data() - Get the response data buffer.
-+ * @msg: Control message.
-+ *
-+ * Context: Any context.
-+ */
-+void *virtsnd_ctl_msg_response_data(struct virtio_snd_msg *msg)
-+{
-+	return msg->response_data_size ? sg_virt(&msg->sg_response_data) : NULL;
-+}
-+
-+/**
-+ * virtsnd_ctl_msg_sg_init() - Place one DMA region on cacheline boundaries.
-+ * @sg: Scattergather entry for the region.
-+ * @cursor: Current location in the message-owned DMA buffer.
-+ * @size: Region length.
-+ * @alignment: Alignment for DMA cachelines and typed CPU accesses.
-+ *
-+ * Context: Any context during message allocation.
-+ * Return: 0 on success, -EOVERFLOW if the address cannot be represented.
-+ */
-+static int virtsnd_ctl_msg_sg_init(struct scatterlist *sg, u8 **cursor,
-+				   size_t size, size_t alignment)
-+{
-+	uintptr_t address = (uintptr_t)*cursor;
-+	uintptr_t end;
-+	size_t padding;
-+
-+	padding = address % alignment;
-+	if (padding &&
-+	    check_add_overflow(address, (uintptr_t)(alignment - padding),
-+			       &address))
-+		return -EOVERFLOW;
-+
-+	if (check_add_overflow(address, (uintptr_t)size, &end))
-+		return -EOVERFLOW;
-+
-+	padding = end % alignment;
-+	if (padding &&
-+	    check_add_overflow(end, (uintptr_t)(alignment - padding), &end))
-+		return -EOVERFLOW;
-+
-+	sg_init_one(sg, (void *)address, (unsigned int)size);
-+	*cursor = (u8 *)end;
-+
-+	return 0;
-+}
-+
- /**
-  * virtsnd_ctl_msg_alloc() - Allocate and initialize a control message.
-  * @request_size: Size of request header.
-  * @response_size: Size of response header.
-+ * @request_data_size: Size of request data buffer.
-+ * @response_data_size: Size of response data buffer.
-  * @gfp: Kernel flags for memory allocation.
-  *
-  * The message will be automatically freed when the ref_count value is 0.
-@@ -85,20 +161,85 @@ void *virtsnd_ctl_msg_response(struct virtio_snd_msg *msg)
-  * Return: Allocated message on success, NULL on failure.
-  */
- struct virtio_snd_msg *virtsnd_ctl_msg_alloc(size_t request_size,
--					     size_t response_size, gfp_t gfp)
-+					     size_t response_size,
-+					     size_t request_data_size,
-+					     size_t response_data_size,
-+					     gfp_t gfp)
- {
- 	struct virtio_snd_msg *msg;
-+	struct scatterlist *sgs[4];
-+	size_t sizes[4] = {
-+		request_size,
-+		response_size,
-+		request_data_size,
-+		response_data_size,
-+	};
-+	size_t alignment;
-+	size_t dma_buffer_size;
-+	size_t aligned_size;
-+	size_t padding;
-+	u8 *data;
-+	unsigned int i;
-+	int cache_alignment;
-+	int rc;
- 
--	if (!request_size || !response_size)
-+	if (!request_size || !response_size || request_size > UINT_MAX ||
-+	    response_size > UINT_MAX || request_data_size > UINT_MAX ||
-+	    response_data_size > UINT_MAX)
- 		return NULL;
-+	cache_alignment = dma_get_cache_alignment();
-+	if (cache_alignment <= 0)
-+		return NULL;
-+	/* DMA coherence does not remove the CPU's type alignment requirement. */
-+	alignment = max_t(size_t, cache_alignment,
-+			  __alignof__(struct virtio_snd_ctl_value));
-+
-+	/* Reserve prefix alignment slack before the first DMA region. */
-+	dma_buffer_size = alignment - 1;
-+	for (i = 0; i < ARRAY_SIZE(sizes); ++i) {
-+		if (!sizes[i])
-+			continue;
-+
-+		padding = sizes[i] % alignment;
-+		aligned_size = sizes[i];
-+		if (padding &&
-+		    check_add_overflow(aligned_size, alignment - padding,
-+				       &aligned_size))
-+			return NULL;
-+
-+		if (check_add_overflow(dma_buffer_size, aligned_size,
-+				       &dma_buffer_size))
-+			return NULL;
-+	}
- 
--	msg = kzalloc(sizeof(*msg) + request_size + response_size, gfp);
-+	msg = kzalloc(sizeof(*msg), gfp);
- 	if (!msg)
- 		return NULL;
- 
--	sg_init_one(&msg->sg_request, (u8 *)msg + sizeof(*msg), request_size);
--	sg_init_one(&msg->sg_response, (u8 *)msg + sizeof(*msg) + request_size,
--		    response_size);
-+	msg->dma_buffer = kzalloc(dma_buffer_size, gfp);
-+	if (!msg->dma_buffer) {
-+		kfree(msg);
-+		return NULL;
-+	}
-+	data = msg->dma_buffer;
-+	sgs[0] = &msg->sg_request;
-+	sgs[1] = &msg->sg_response;
-+	sgs[2] = &msg->sg_request_data;
-+	sgs[3] = &msg->sg_response_data;
-+	for (i = 0; i < ARRAY_SIZE(sizes); ++i) {
-+		if (!sizes[i])
-+			continue;
-+
-+		rc = virtsnd_ctl_msg_sg_init(sgs[i], &data, sizes[i], alignment);
-+		if (rc) {
-+			kfree(msg->dma_buffer);
-+			kfree(msg);
-+			return NULL;
-+		}
-+	}
-+
-+	msg->request_data_size = request_data_size;
-+	msg->response_data_size = response_data_size;
- 
- 	INIT_LIST_HEAD(&msg->list);
- 	init_completion(&msg->notify);
-@@ -112,17 +253,15 @@ struct virtio_snd_msg *virtsnd_ctl_msg_alloc(size_t request_size,
-  * virtsnd_ctl_msg_send() - Send a control message.
-  * @snd: VirtIO sound device.
-  * @msg: Control message.
-- * @out_sgs: Additional sg-list to attach to the request header (may be NULL).
-- * @in_sgs: Additional sg-list to attach to the response header (may be NULL).
-  * @nowait: Flag indicating whether to wait for completion.
-  *
-  * Context: Any context. Takes and releases the control queue spinlock.
-  *          May sleep if @nowait is false.
-+ *          Consumes the caller's reference on every return path.
-  * Return: 0 on success, -errno on failure.
-  */
- int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
--			 struct scatterlist *out_sgs,
--			 struct scatterlist *in_sgs, bool nowait)
-+			 bool nowait)
- {
- 	struct virtio_device *vdev = snd->vdev;
- 	struct virtio_snd_queue *queue = virtsnd_control_queue(snd);
-@@ -133,6 +272,7 @@ int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
- 	unsigned int nins = 0;
- 	struct scatterlist *psgs[4];
- 	bool notify = false;
-+	unsigned long flags;
- 	int rc;
- 
- 	virtsnd_ctl_msg_ref(msg);
-@@ -142,27 +282,27 @@ int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
- 	response->code = cpu_to_le32(VIRTIO_SND_S_IO_ERR);
- 
- 	psgs[nouts++] = &msg->sg_request;
--	if (out_sgs)
--		psgs[nouts++] = out_sgs;
-+	if (msg->request_data_size)
-+		psgs[nouts++] = &msg->sg_request_data;
- 
- 	psgs[nouts + nins++] = &msg->sg_response;
--	if (in_sgs)
--		psgs[nouts + nins++] = in_sgs;
--
--	scoped_guard(spinlock_irqsave, &queue->lock) {
--		if (snd->ctl_msgs_blocked)
--			rc = -ENODEV;
--		else
--			rc = virtqueue_add_sgs(queue->vqueue, psgs, nouts, nins,
--					       msg, GFP_ATOMIC);
--		if (!rc) {
--			notify = virtqueue_kick_prepare(queue->vqueue);
-+	if (msg->response_data_size)
-+		psgs[nouts + nins++] = &msg->sg_response_data;
- 
--			list_add_tail(&msg->list, &snd->ctl_msgs);
--			if (notify)
--				virtqueue_notify(queue->vqueue);
--		}
-+	spin_lock_irqsave(&queue->lock, flags);
-+	if (snd->ctl_msgs_blocked)
-+		rc = -ENODEV;
-+	else
-+		rc = virtqueue_add_sgs(queue->vqueue, psgs, nouts, nins, msg,
-+				       GFP_ATOMIC);
-+	if (!rc) {
-+		notify = virtqueue_kick_prepare(queue->vqueue);
-+
-+		list_add_tail(&msg->list, &snd->ctl_msgs);
-+		if (notify)
-+			virtqueue_notify(queue->vqueue);
- 	}
-+	spin_unlock_irqrestore(&queue->lock, flags);
- 
- 	if (rc) {
- 		dev_err(&vdev->dev, "failed to send control message (0x%08x)\n",
-@@ -173,46 +313,36 @@ int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
- 		 * called, it is necessary to decrement the reference count.
- 		 */
- 		virtsnd_ctl_msg_unref(msg);
--
--		goto on_exit;
--	}
--
--	if (nowait)
--		goto on_exit;
--
--	rc = wait_for_completion_interruptible_timeout(&msg->notify, js);
--	if (rc <= 0) {
-+	} else if (!nowait) {
-+		rc = wait_for_completion_interruptible_timeout(&msg->notify, js);
- 		if (!rc) {
- 			dev_err(&vdev->dev,
- 				"control message (0x%08x) timeout\n",
- 				le32_to_cpu(request->code));
- 			rc = -ETIMEDOUT;
-+		} else if (rc > 0) {
-+			if (READ_ONCE(msg->cancelled)) {
-+				rc = -ENODEV;
-+			} else {
-+				switch (le32_to_cpu(response->code)) {
-+				case VIRTIO_SND_S_OK:
-+					rc = 0;
-+					break;
-+				case VIRTIO_SND_S_NOT_SUPP:
-+					rc = -EOPNOTSUPP;
-+					break;
-+				case VIRTIO_SND_S_IO_ERR:
-+					rc = -EIO;
-+					break;
-+				default:
-+					rc = -EINVAL;
-+					break;
-+				}
-+			}
- 		}
--
--		goto on_exit;
--	}
--
--	if (READ_ONCE(msg->cancelled)) {
--		rc = -ENODEV;
--		goto on_exit;
--	}
--
--	switch (le32_to_cpu(response->code)) {
--	case VIRTIO_SND_S_OK:
--		rc = 0;
--		break;
--	case VIRTIO_SND_S_NOT_SUPP:
--		rc = -EOPNOTSUPP;
--		break;
--	case VIRTIO_SND_S_IO_ERR:
--		rc = -EIO;
--		break;
--	default:
--		rc = -EINVAL;
--		break;
- 	}
- 
--on_exit:
-+	/* Drop the reference consumed by this send attempt. */
- 	virtsnd_ctl_msg_unref(msg);
- 
- 	return rc;
-@@ -308,10 +438,23 @@ int virtsnd_ctl_query_info(struct virtio_snd *snd, int command, int start_id,
- {
- 	struct virtio_snd_msg *msg;
- 	struct virtio_snd_query_info *query;
--	struct scatterlist sg;
-+	size_t info_size;
-+	int rc;
-+
-+	if (count < 0)
-+		return -EINVAL;
-+
-+	if (size > UINT_MAX ||
-+	    check_mul_overflow((size_t)count, size, &info_size) ||
-+	    info_size > UINT_MAX)
-+		return -EOVERFLOW;
-+
-+	if (info_size && !info)
-+		return -EINVAL;
- 
- 	msg = virtsnd_ctl_msg_alloc(sizeof(*query),
--				    sizeof(struct virtio_snd_hdr), GFP_KERNEL);
-+				    sizeof(struct virtio_snd_hdr), 0, info_size,
-+				    GFP_KERNEL);
- 	if (!msg)
- 		return -ENOMEM;
- 
-@@ -321,9 +464,13 @@ int virtsnd_ctl_query_info(struct virtio_snd *snd, int command, int start_id,
- 	query->count = cpu_to_le32(count);
- 	query->size = cpu_to_le32(size);
- 
--	sg_init_one(&sg, info, count * size);
-+	virtsnd_ctl_msg_ref(msg);
-+	rc = virtsnd_ctl_msg_send(snd, msg, false);
-+	if (!rc && info_size)
-+		memcpy(info, virtsnd_ctl_msg_response_data(msg), info_size);
-+	virtsnd_ctl_msg_unref(msg);
- 
--	return virtsnd_ctl_msg_send(snd, msg, NULL, &sg, false);
-+	return rc;
- }
- 
- /**
-diff --git a/sound/virtio/virtio_ctl_msg.h b/sound/virtio/virtio_ctl_msg.h
-index d917435409d096447f6dc35254b98f152e0e7dec..f867b9b9233d45d7cd4dfa318fb2227e3678eae1 100644
---- a/sound/virtio/virtio_ctl_msg.h
-+++ b/sound/virtio/virtio_ctl_msg.h
-@@ -21,20 +21,28 @@ void *virtsnd_ctl_msg_request(struct virtio_snd_msg *msg);
- void *virtsnd_ctl_msg_response(struct virtio_snd_msg *msg);
- 
- struct virtio_snd_msg *virtsnd_ctl_msg_alloc(size_t request_size,
--					     size_t response_size, gfp_t gfp);
-+					     size_t response_size,
-+					     size_t request_data_size,
-+					     size_t response_data_size,
-+					     gfp_t gfp);
-+
-+void *virtsnd_ctl_msg_request_data(struct virtio_snd_msg *msg);
-+
-+void *virtsnd_ctl_msg_response_data(struct virtio_snd_msg *msg);
- 
- int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
--			 struct scatterlist *out_sgs,
--			 struct scatterlist *in_sgs, bool nowait);
-+			 bool nowait);
- 
- /**
-  * virtsnd_ctl_msg_send_sync() - Simplified sending of synchronous message.
-  * @snd: VirtIO sound device.
-  * @msg: Control message.
-  *
-- * After returning from this function, the message will be deleted. If message
-- * content is still needed, the caller must additionally to
-- * virtsnd_ctl_msg_ref/unref() it.
-+ * This function consumes the caller's message reference on return. A message
-+ * accepted by the control queue keeps its queue reference until completion or
-+ * post-reset cleanup, including when this function returns on timeout or
-+ * interruption. Callers that read the response after success must retain an
-+ * additional reference through that access.
-  *
-  * The msg_timeout_ms module parameter defines the message completion timeout.
-  * If the message is not completed within this time, the function will return an
-@@ -49,7 +57,7 @@ int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
- static inline int virtsnd_ctl_msg_send_sync(struct virtio_snd *snd,
- 					    struct virtio_snd_msg *msg)
- {
--	return virtsnd_ctl_msg_send(snd, msg, NULL, NULL, false);
-+	return virtsnd_ctl_msg_send(snd, msg, false);
- }
- 
- /**
-@@ -63,7 +71,7 @@ static inline int virtsnd_ctl_msg_send_sync(struct virtio_snd *snd,
- static inline int virtsnd_ctl_msg_send_async(struct virtio_snd *snd,
- 					     struct virtio_snd_msg *msg)
- {
--	return virtsnd_ctl_msg_send(snd, msg, NULL, NULL, true);
-+	return virtsnd_ctl_msg_send(snd, msg, true);
- }
- 
- void virtsnd_ctl_msg_cancel_all(struct virtio_snd *snd);
-diff --git a/sound/virtio/virtio_kctl.c b/sound/virtio/virtio_kctl.c
-index ed8031b91eab32997889a17fb230ca556206ae60..2c355e7022a0016ad12eb269e2a27e194b6fee89 100644
---- a/sound/virtio/virtio_kctl.c
-+++ b/sound/virtio/virtio_kctl.c
-@@ -3,8 +3,10 @@
-  * virtio-snd: Virtio sound device
-  * Copyright (C) 2022 OpenSynergy GmbH
-  */
--#include <sound/control.h>
-+#include <linux/limits.h>
-+#include <linux/overflow.h>
- #include <linux/virtio_config.h>
-+#include <sound/control.h>
- 
- #include "virtio_card.h"
- 
-@@ -157,14 +159,16 @@ static int virtsnd_kctl_get(struct snd_kcontrol *kcontrol,
- 	struct virtio_snd_ctl_hdr *hdr;
- 	struct virtio_snd_ctl_value *kvalue;
- 	size_t request_size = sizeof(*hdr);
--	size_t response_size = sizeof(struct virtio_snd_hdr) + sizeof(*kvalue);
-+	size_t response_size = sizeof(struct virtio_snd_hdr);
- 	unsigned int i;
- 	int rc;
- 
--	msg = virtsnd_ctl_msg_alloc(request_size, response_size, GFP_KERNEL);
-+	msg = virtsnd_ctl_msg_alloc(request_size, response_size, 0,
-+				    sizeof(*kvalue), GFP_KERNEL);
- 	if (!msg)
- 		return -ENOMEM;
- 
-+	/* Response lifetime through ALSA value copyout. */
- 	virtsnd_ctl_msg_ref(msg);
- 
- 	hdr = virtsnd_ctl_msg_request(msg);
-@@ -175,8 +179,7 @@ static int virtsnd_kctl_get(struct snd_kcontrol *kcontrol,
- 	if (rc)
- 		goto on_failure;
- 
--	kvalue = (void *)((u8 *)virtsnd_ctl_msg_response(msg) +
--			  sizeof(struct virtio_snd_hdr));
-+	kvalue = virtsnd_ctl_msg_response_data(msg);
- 
- 	switch (type) {
- 	case VIRTIO_SND_CTL_TYPE_BOOLEAN:
-@@ -233,7 +236,8 @@ static int virtsnd_kctl_put(struct snd_kcontrol *kcontrol,
- 	size_t response_size = sizeof(struct virtio_snd_hdr);
- 	unsigned int i;
- 
--	msg = virtsnd_ctl_msg_alloc(request_size, response_size, GFP_KERNEL);
-+	msg = virtsnd_ctl_msg_alloc(request_size, response_size, 0, 0,
-+				    GFP_KERNEL);
- 	if (!msg)
- 		return -ENOMEM;
- 
-@@ -288,23 +292,28 @@ static int virtsnd_kctl_tlv_op(struct snd_kcontrol *kcontrol, int op_flag,
- 	struct virtio_snd *snd = snd_kcontrol_chip(kcontrol);
- 	struct virtio_snd_msg *msg;
- 	struct virtio_snd_ctl_hdr *hdr;
--	unsigned int *tlv;
--	struct scatterlist sg;
-+	size_t request_data_size = 0;
-+	size_t response_data_size = 0;
- 	int rc;
- 
-+	switch (op_flag) {
-+	case SNDRV_CTL_TLV_OP_READ:
-+		response_data_size = size;
-+		break;
-+	case SNDRV_CTL_TLV_OP_WRITE:
-+	case SNDRV_CTL_TLV_OP_CMD:
-+		request_data_size = size;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
- 	msg = virtsnd_ctl_msg_alloc(sizeof(*hdr), sizeof(struct virtio_snd_hdr),
-+				    request_data_size, response_data_size,
- 				    GFP_KERNEL);
- 	if (!msg)
- 		return -ENOMEM;
- 
--	tlv = kzalloc(size, GFP_KERNEL);
--	if (!tlv) {
--		rc = -ENOMEM;
--		goto on_msg_unref;
--	}
--
--	sg_init_one(&sg, tlv, size);
--
- 	hdr = virtsnd_ctl_msg_request(msg);
- 	hdr->control_id = cpu_to_le32(kcontrol->private_value);
- 
-@@ -312,13 +321,16 @@ static int virtsnd_kctl_tlv_op(struct snd_kcontrol *kcontrol, int op_flag,
- 	case SNDRV_CTL_TLV_OP_READ:
- 		hdr->hdr.code = cpu_to_le32(VIRTIO_SND_R_CTL_TLV_READ);
- 
--		rc = virtsnd_ctl_msg_send(snd, msg, NULL, &sg, false);
--		if (!rc) {
--			if (copy_to_user(utlv, tlv, size))
--				rc = -EFAULT;
--		}
-+		/* Response lifetime through user copyout. */
-+		virtsnd_ctl_msg_ref(msg);
-+		rc = virtsnd_ctl_msg_send(snd, msg, false);
-+		if (!rc && size &&
-+		    copy_to_user(utlv, virtsnd_ctl_msg_response_data(msg),
-+				 size))
-+			rc = -EFAULT;
-+		virtsnd_ctl_msg_unref(msg);
- 
--		break;
-+		return rc;
- 	case SNDRV_CTL_TLV_OP_WRITE:
- 	case SNDRV_CTL_TLV_OP_CMD:
- 		if (op_flag == SNDRV_CTL_TLV_OP_WRITE)
-@@ -327,28 +339,16 @@ static int virtsnd_kctl_tlv_op(struct snd_kcontrol *kcontrol, int op_flag,
- 			hdr->hdr.code =
- 				cpu_to_le32(VIRTIO_SND_R_CTL_TLV_COMMAND);
- 
--		if (copy_from_user(tlv, utlv, size)) {
--			rc = -EFAULT;
--			goto on_msg_unref;
--		} else {
--			rc = virtsnd_ctl_msg_send(snd, msg, &sg, NULL, false);
-+		if (size && copy_from_user(virtsnd_ctl_msg_request_data(msg), utlv,
-+					   size)) {
-+			virtsnd_ctl_msg_unref(msg);
-+			return -EFAULT;
- 		}
- 
--		break;
--	default:
--		rc = -EINVAL;
--		/* We never get here - we listed all values for op_flag */
--		WARN_ON(1);
--		goto on_msg_unref;
-+		return virtsnd_ctl_msg_send(snd, msg, false);
- 	}
--	kfree(tlv);
--	return rc;
--
--on_msg_unref:
--	virtsnd_ctl_msg_unref(msg);
--	kfree(tlv);
- 
--	return rc;
-+	return -EINVAL;
- }
- 
- /**
-@@ -369,26 +369,35 @@ static int virtsnd_kctl_get_enum_items(struct virtio_snd *snd, unsigned int cid)
- 	struct virtio_snd_msg *msg;
- 	struct virtio_snd_ctl_hdr *hdr;
- 	unsigned int n = le32_to_cpu(kinfo->value.enumerated.items);
--	struct scatterlist sg;
-+	size_t items_size;
-+	int rc;
- 
--	msg = virtsnd_ctl_msg_alloc(sizeof(*hdr),
--				    sizeof(struct virtio_snd_hdr), GFP_KERNEL);
--	if (!msg)
--		return -ENOMEM;
-+	if (check_mul_overflow((size_t)n, sizeof(*kctl->items), &items_size) ||
-+	    items_size > UINT_MAX)
-+		return -EOVERFLOW;
- 
- 	kctl->items = devm_kzalloc_objs(&vdev->dev, *kctl->items, n);
--	if (!kctl->items) {
--		virtsnd_ctl_msg_unref(msg);
-+	if (!kctl->items)
- 		return -ENOMEM;
--	}
- 
--	sg_init_one(&sg, kctl->items, n * sizeof(*kctl->items));
-+	msg = virtsnd_ctl_msg_alloc(sizeof(*hdr),
-+				    sizeof(struct virtio_snd_hdr), 0, items_size,
-+				    GFP_KERNEL);
-+	if (!msg)
-+		return -ENOMEM;
- 
- 	hdr = virtsnd_ctl_msg_request(msg);
- 	hdr->hdr.code = cpu_to_le32(VIRTIO_SND_R_CTL_ENUM_ITEMS);
- 	hdr->control_id = cpu_to_le32(cid);
- 
--	return virtsnd_ctl_msg_send(snd, msg, NULL, &sg, false);
-+	/* Item-buffer lifetime through the control-list copyout. */
-+	virtsnd_ctl_msg_ref(msg);
-+	rc = virtsnd_ctl_msg_send(snd, msg, false);
-+	if (!rc && items_size)
-+		memcpy(kctl->items, virtsnd_ctl_msg_response_data(msg), items_size);
-+	virtsnd_ctl_msg_unref(msg);
-+
-+	return rc;
- }
- 
- /**
-diff --git a/sound/virtio/virtio_pcm_msg.c b/sound/virtio/virtio_pcm_msg.c
-index d3a4005051a659efbe8ab6bcbbf5294829973c93..a3d9ee9e0230acb450c2faa6e5a57e340e0091ed 100644
---- a/sound/virtio/virtio_pcm_msg.c
-+++ b/sound/virtio/virtio_pcm_msg.c
-@@ -620,7 +620,7 @@ virtsnd_pcm_ctl_msg_alloc(struct virtio_pcm_substream *vss,
- 		break;
- 	}
- 
--	msg = virtsnd_ctl_msg_alloc(request_size, response_size, gfp);
-+	msg = virtsnd_ctl_msg_alloc(request_size, response_size, 0, 0, gfp);
- 	if (msg) {
- 		struct virtio_snd_pcm_hdr *hdr = virtsnd_ctl_msg_request(msg);
- 
+ Documentation/admin-guide/kernel-parameters.txt |   14 +
+ Documentation/sound/alsa-configuration.rst      |   48 +
+ drivers/virtio/virtio_ring.c                    |   34 +-
+ include/linux/virtio.h                          |    2 +
+ include/sound/pcm-indirect.h                    |   24 +-
+ include/sound/pcm.h                             |   27 +-
+ sound/core/oss/pcm_oss.c                        |    2 +-
+ sound/core/pcm.c                                |   34 +-
+ sound/core/pcm_lib.c                            |   78 +-
+ sound/core/pcm_native.c                         |  109 +-
+ sound/virtio/virtio_card.c                      |  179 +-
+ sound/virtio/virtio_card.h                      |   26 +
+ sound/virtio/virtio_ctl_msg.c                   |  461 ++++-
+ sound/virtio/virtio_ctl_msg.h                   |   41 +-
+ sound/virtio/virtio_kctl.c                      |  109 +-
+ sound/virtio/virtio_pcm.c                       |  147 +-
+ sound/virtio/virtio_pcm.h                       |  210 +-
+ sound/virtio/virtio_pcm_msg.c                   | 1026 +++++++++-
+ sound/virtio/virtio_pcm_ops.c                   | 2314 +++++++++++++++++++++--
+ 19 files changed, 4497 insertions(+), 388 deletions(-)
+---
+base-commit: efcfa2959d6236d42e12f37349d456c92d97c15e
+change-id: 20261113-fix-virtio-snd-recovery-final-401a48b55378
 
--- 
-Git-157)
+Best regards,
+--  
+Joonho Lee <mynameisjune111@gmail.com>
 
 
