@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797855154;
-	b=LX2okFDdn/C2+hDIRagSsydbeBsHYAQ2kTcC+8qobTUY1GIA9yQy+X+kNpD22JGKJABp
-	 HahaLS8O8Q7aZzhlay7n5N2ysTy4fbPrALwvWEuh8ppuuYcCuWb/QsphTRL9ojL2cb6vv
-	 Me//Tw7Oa6hn7DVUssghsMMlWscs9A8sD/Ra5UMd2wg4AmzHMVFAXInDnrPthp89/YE6n
-	 S1yS0tWfArdlh8IGtDH5kq5W6Z9BiLDVKrA9lOtkaMqAqPrtrHxdX5lU2m26wJF2bWFUD
-	 oMxawet3mAy+wWoB6d6AgjB2s4CaFYcIo2Z6h/ny3Zt0FCqQE9AQiTlo2ehe8dPbVMA==
+	t=1797855893;
+	b=yMBjdu0bYkJA3vlcnt2d3lTgjU68qBKCdxVbr9K2H3GdnE1LPBD9Q72ZE3JxmjGo6d0x
+	 wfgqkGQriGu6SNjXHQgT4q2x8HkxFy8K8ciEo8LgcI9gIZsUcE0znTTRBoLEFhdcLEiLm
+	 CMiJvd2U1LBcRdupiFAY8GBXfkAGDX9iJaZOnC4219nNXPFYxzLzZBlHUVi6AZ1v2YDT9
+	 neGVYaVVei+hdkhGg/J2D7PeuxyY5E3UYXlM0ZeA39/bVRl1JT3+8UFO3AF5bWUA3/pok
+	 mpXJvbpbGa5SHRO8wrpAm2Zof5t+RX7UTz+3v0CPRYr8tmisIcM1NE60vlpGRUPopMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855154;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gRrps71jtIDEutdC3R3Y/CMVEQ+mo8o3iphGres2wZ0=;
-	b=H5X/zrqmjOen1aXEnoMGJqDUnxmXSfEOBdREQz3Km4MZQMlXeksAuavOvzmcDQy9HK+t
-	 y1m3b0yg/DLWNKitog9qDElZvOluBbAJ6abj3A5Eo3hOYO077I327kRlzbtPS1UT1IFPd
-	 uJkle58LC3TkLqqQcRtrau8yYsgyaoRJwYokwNK1wELjiSIWZUmvTwfp4UN4WdMhTK1Bh
-	 Z2BJCFK9GbzHzfDzUrzydeTiLAbOGqhzCjfwJsaZb34eQnFN0sE+IIHMWsISenworgLMu
-	 43QWCoNorMFs6tmK6MF26i8DKA5l2RHUElVWjAQooQiCd2phJd/6EGp65rVkzxWnUGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855893;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LkQ+xP3lm8wp/sQ+NpD5u1BIYRVTJOslJXcmJ6YQxlQ=;
+	b=VWZ/s6vtbr0954QspzoTw8Okpc5Dj8VxWXImu5pUl9Zx+OhFNoTXZ7gWHGMGAF0aM92u
+	 MCkDMluFgmMiBdXhESyq3Iyf1iBY43Wk3C1HkzlnCT6LQ86RNvtW8UDVw/1Yll/oy5sTq
+	 jgiOyScSV82DtddC39cYpThIuP0Z7H6Bt8VNVCAegkOXiMnj6/OzvBoxAUp7g68+yCVBg
+	 Wo9lbrrvjkavji7iGL97/8tvf3ogqC+I/Yn8E5+2d87VyKZSRc856zAt6lZlH/UvaSd4n
+	 w5qXlDtofNnwaLN2JlVJpUO8IprraLaR7hb0sH2qwN4F6HiPfQI7BHcN4DoiLgT7kPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=awinic.com;
-	spf=pass smtp.mailfrom=awinic.com;
-	dkim=pass header.d=awinic.com header.i=@awinic.com header.a=rsa-sha256 header.s=default header.b=ANA+6wgB;
-	arc=none smtp.remote-ip=115.124.28.197
-Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FruvBnPI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70216606A33C
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 12:12:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70216606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=awinic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=awinic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDA1606A31A
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 12:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=awinic.com header.i=@awinic.com header.a=rsa-sha256 header.s=default header.b=ANA+6wgB
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=awinic.com; s=default;
-	t=1797855149; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=gRrps71jtIDEutdC3R3Y/CMVEQ+mo8o3iphGres2wZ0=;
-	b=ANA+6wgBQfF5dKUpL++mktypMf+7NhZuUtmfMi8jSJntj7XFXBLvIo3XGdZR7SbN0sFMJwpN9C9Tma4irD8zmJFCVLzv9KljjFfNm+Eo2gVS4Mx9aVDr2UeJcBkbxhJDOsByKDzknupnzDhk/7ofYXC9DperPNVB1aVMyiT1apH/nkT2xAklrET7HV6Byt08Coc2+4HVEBoBfVYzNdpfJfzUHn8pL358O0fZjzz7Tc2rTFuF75XQmXTjM3pTkFEZttJAv0gGi9VzYHDUhrCk/0R//JcVsbTriRjkf4v3j5EWpW3OVW1CfecVbBKZt1kAUKh8po/ejXfSa9/WGldDZQ==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07666024|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.044392-0.000335978-0.955272;FP=1003564780903471064|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=guanlan@awinic.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kSxG27q_1797855124;
-Received: from ChromeBook..(mailfrom:guanlan@awinic.com fp:SMTPD_---.kSxG27q_1797855124 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 20:12:28 +0800
-From: guanlan@awinic.com
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Marco Giunta <marco_giunta@outlook.it>,
-	linux-sound@vger.kernel.org (open list:SOUND)
-Cc: Tao Xiao <guanlan@awinic.com>
-Subject: [PATCH v3] ALSA: hda/realtek: enable AW88399 on Lenovo Hudson
-Date: Mon, 21 Dec 2026 20:12:00 +0800
-Message-Id: <20261221121201.732704-1-guanlan@awinic.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261218104736.725011-1-guanlan@awinic.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FruvBnPI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDD481F000D9;
+	Mon, 21 Dec 2026 12:24:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797855892;
+	bh=LkQ+xP3lm8wp/sQ+NpD5u1BIYRVTJOslJXcmJ6YQxlQ=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=FruvBnPIdN8/2wlELW71kuU45Y/AlTNovz4LrKW92kWwS5C9PMZqpXiLCs0WGeMnC
+	 +aPViTjXX7pvdDDGWz4QG39vdfmSvnG4FhqHTRVEEMGYlIXvWUoLmrMovtNxC2GQ2P
+	 isGtCJ6Koz6MpFHrJpDhLe2pZpr1uj+PL/XOoBw3vHBJS9k5G9GDU4+fvkjuOE1uBh
+	 /YYc86jE8vXRYwP64G8r7GuS1tDOKaa6s7dvZ1CUIjQH28QKeYarybhFHpz73jfTfS
+	 JHIsTNXUghq56cjq2/EPqkFVlLlkCjtKUFwe4oX+NGibjt4stSNXFaThIqpItHPRVw
+	 5/VuTsl5MCPcw==
+Message-ID: <sashiko-outbox-281603@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] ALSA: hda/realtek: enable AW88399 on Lenovo Hudson
+Reply-To: sashiko-reviews@lists.linux.dev
+To: guanlan@awinic.com, =?utf-8?b?b3BlbiBsaXN0OlNPVU5E?= <linux-sound@vger.kernel.org>
+In-Reply-To: <20261221121201.732704-1-guanlan@awinic.com>
 References: <20261218104736.725011-1-guanlan@awinic.com>
+ <20261221121201.732704-1-guanlan@awinic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,59 +59,53 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 12:24:52 +0000
 
-From: Tao Xiao <guanlan@awinic.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: hda/aw88399: unverified ACPI SSID 17AA380A vs 17AA3814
+--
 
-Lenovo Hudson uses two AW88399 smart amplifiers in HDA side-codec
-mode. Add a quirk for codec subsystem ID 0x17aa:0x380a so that the
-ALC287_FIXUP_LENOVO_LEGION_AW88399 fixup is applied and the speaker
-amplifiers are instantiated, and add the matching "17AA380A" entry
-to aw88399_prop_model_table so the channels are swapped to match
-the board wiring.
+commit 4c26faf3a0f6be8addb22625b415d4edd937c01a
+Author: Tao Xiao <guanlan@awinic.com>
 
-Signed-off-by: Tao Xiao <guanlan@awinic.com>
----
-Changes in v3:
-- Drop the 'Match on the codec subsystem ID only' paragraph from the
-  commit message (Marco Giunta).
-- Place the '17AA380A' entry at its sorted position in
-  aw88399_prop_model_table (Marco Giunta).
-- Move the test note below the --- line (Marco Giunta).
+ALSA: hda/realtek: enable AW88399 on Lenovo Hudson
 
-Tested on the machine: both amplifiers are instantiated and
-speaker playback works.
+This commit adds an HDA codec quirk for Lenovo Hudson (0x17aa:0x380a) to
+instantiate the AW88399 side-codec amplifiers and adds a "17AA380A" entry
+to aw88399_prop_model_table to swap the left and right channels.
 
- sound/hda/codecs/realtek/alc269.c          | 1 +
- sound/hda/codecs/side-codecs/aw88399_hda.c | 1 +
- 2 files changed, 2 insertions(+)
+> diff --git a/sound/hda/codecs/side-codecs/aw88399_hda.c b/sound/hda/codec=
+s/side-codecs/aw88399_hda.c
+> index 81ee8a3987fd6..283dd43b043ed 100644
+> --- a/sound/hda/codecs/side-codecs/aw88399_hda.c
+> +++ b/sound/hda/codecs/side-codecs/aw88399_hda.c
+> @@ -168,6 +168,7 @@ struct aw88399_prop_model {
+>  };
+> =20
+>  static const struct aw88399_prop_model aw88399_prop_model_table[] =3D {
+> +	{ "17AA380A", aw88399_swap_channels },
+>  	{ "17AA3906", aw88399_swap_channels },
+>  	{ "17AA3907", aw88399_swap_channels },
+>  	{ "17AA3927", aw88399_swap_channels },
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 2cc76b251dea..b734bc7dfb98 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8585,6 +8585,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x17aa, 0x3801, "Lenovo Yoga9 14IAP7", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
- 	HDA_CODEC_QUIRK(0x17aa, 0x3802, "DuetITL 2021", ALC287_FIXUP_YOGA7_14ITL_SPEAKERS),
- 	SND_PCI_QUIRK(0x17aa, 0x3802, "Lenovo Yoga Pro 9 14IRP8", ALC287_FIXUP_TAS2781_I2C),
-+	HDA_CODEC_QUIRK(0x17aa, 0x380a, "Lenovo Hudson", ALC287_FIXUP_LENOVO_LEGION_AW88399),
- 	SND_PCI_QUIRK(0x17aa, 0x380b, "Lenovo Yoga Slim 9 14ILL10", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
- 	/* Yoga Pro 9 16IMH9 and Legion 7 16ITHG6 share PCI SSID 17aa:3811
- 	 * with Legion S7 15IMH05; use codec SSID to distinguish them
-diff --git a/sound/hda/codecs/side-codecs/aw88399_hda.c b/sound/hda/codecs/side-codecs/aw88399_hda.c
-index 81ee8a3987fd..283dd43b043e 100644
---- a/sound/hda/codecs/side-codecs/aw88399_hda.c
-+++ b/sound/hda/codecs/side-codecs/aw88399_hda.c
-@@ -168,6 +168,7 @@ struct aw88399_prop_model {
- };
- 
- static const struct aw88399_prop_model aw88399_prop_model_table[] = {
-+	{ "17AA380A", aw88399_swap_channels },
- 	{ "17AA3906", aw88399_swap_channels },
- 	{ "17AA3907", aw88399_swap_channels },
- 	{ "17AA3927", aw88399_swap_channels },
+[Severity: Medium]
+As reported by Marco Giunta on v2 [1], is 17AA380A or 17AA3814 (from v1)
+the actual ACPI _SUB on Lenovo Hudson?
 
-base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
--- 
-2.34.1
+aw88399_hda_acpi_probe() matches aw88399_prop_model_table against the
+ACPI _SUB string from acpi_get_subsystem_id(), not the HDA codec
+subsystem ID.  If _SUB is 17AA3814, aw88399_hda_acpi_probe() silently
+returns 0 without calling aw88399_swap_channels().
 
+Both amplifiers still bind and play audio on a mismatch, so basic
+playback testing will not catch it and left/right channels stay swapped.
+Checking the "AW88399 Bound - SSID" or "Applying properties for SSID"
+dmesg line would confirm which value belongs here.
+
+[1] https://lore.kernel.org/r/SN6PR19MB2303EE3A5B75724735DEFF05FC5C2@SN6PR1=
+9MB2303.namprd19.prod.outlook.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221121201.7327=
+04-1-guanlan@awinic.com?part=3D1
