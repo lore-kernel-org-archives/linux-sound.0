@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813865;
-	b=McXb4LmQI1QDSa4u4ciB4y5AyqSVJ0iufyM4rv0rTTVfmFNw5SSgRIx4oufx8oufwZl5
-	 M+TaY+7IPDmdaoZ0gKxClH2ywkAKS8NXfyjhyYOVugTmQqTLX3lH2g1SO+q5fxEkOoytw
-	 pNWvh8FTp5e+q54RmmCXR5K1WUg0QlvHnHlBpHWb+W/Bn14MgHXHH3mkD3BA8No6C2AXr
-	 MKjHYOFTdcBEV3Jly9kjsvWAqZatr9tMKUSmBrFu79x8OX3wn62byde5bZovrUBzHboNM
-	 RbSUQEz3PHdQIcrRdDUbIE7w7rAK7GbzsxtukPyLCncoILX1I5Xoehf6oW6Hu0of9TQ==
+	t=1797813906;
+	b=ImnQUWjo59vcP/8JN2jToZrBfiU8nU167ndQx/PUvMzt4MkXi4x6Isj2J4EsVkBoM+mZ
+	 hR6TwnX6ol4rTTTKDH0uCKSf1+CbwHOjauBb+Z5+fCDsE5zF3YJmry+0QXxkbPYFNIfIW
+	 YKGaWtbjSvWzDaokAyAUdrft0PdaNL5GJ7zH9JuEGbR1VQrCOxSX3aNkpxAEiXELg6YDI
+	 sdTcSUYsgPxYoJw8wJv4i/khNOJ3U8gne/Vok2Dv65Hifd/4Qp95HOGtKgqEP5sxRT0W2
+	 ADfqKw0tpRk+/A6Wfn9FEx3VFdtPEcWHH+yTwcbtotQjOYIDFiSNrthGyheNfiG/4Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813906;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KOjoaA4sNgsLoP/yMd+XDkJ6KMNp3oir3NpOx2qQd9Q=;
-	b=2/D78yAqkbppOPy63RIyZfh6smdc9SaAAOZxobx84tLpx4HFxt3914t4MuI5RPun+Nej
-	 qjUE9wLt2lzO9vjKg6/LrsDdi04BWcFt5UCgec8rt/5KmwIQIK+XTBXgqrbTE4B8Aeodh
-	 J+p29XqPoh1UZPLvF5cFLJ9MyFh4A49vKn1jTv5OG8+HYSKnbJb139cax0HnOJanTtnZU
-	 /l03xANOzfC3f9epp6q9riT/gb4LSAIPPXIj/Ot7AbC2hKITGsZUSCYce5aTK28I89GhL
-	 /kopXixBi/K3bhGjr9PO6mbB8PG63ti1V9Ss5kNfPLpCtNpkCO676yoRN7bJO7hqltA==
+	bh=TdSJj2AG17zHMjjWSq00cFEDy0F3wDGZt5jAe5U/yYk=;
+	b=j09Sp45Tc1VF6Utxl+ZFEb9SyeO3ZsOtwWckzbxNIGx3E2W3MEQkcOWi3aSD8cDYJ8/O
+	 +EEyC9r2ujQUI9zRVPqpa0NpNrIItiovm+uTSTpIWnt2AaAxaGMYwYigfE8f+mF0WBi0M
+	 g5Irq1fFzo40RAXcTtIMS21YB7a3F4b576d4788Hm5it0HI/b5dbluoJCn8TEbXshpTIs
+	 DBrZmYS4d/EypA3qqQUWU0cP9VyWigT9tbmIXCTtjhaXh++H4BgLLrP2C2xR9o42LSOeu
+	 j0ek9nJa6/18qYf/ubztC+yhbn2WhY9iij7TbpzkpN1L2BNSg6A/uv+JjEkByfqMHaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B64dTTBw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipJYV3iu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F87606A31A
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 00:44:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF7A606A31A
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 00:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B64dTTBw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D7981F000E4;
-	Mon, 21 Dec 2026 00:44:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipJYV3iu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126391F000D9;
+	Mon, 21 Dec 2026 00:45:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797813865;
-	bh=KOjoaA4sNgsLoP/yMd+XDkJ6KMNp3oir3NpOx2qQd9Q=;
+	s=k20260515; t=1797813906;
+	bh=TdSJj2AG17zHMjjWSq00cFEDy0F3wDGZt5jAe5U/yYk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B64dTTBwd28TwulZaeWbUiJVP3QSCxqoi/IqnyXaQL687jg5EGAjxqAfUA6GcPqRn
-	 KVMrqomBu6Sw8vUHu95rFPvqo39fLAFeuinNwi1WwMR5NSTJPUptxHh+I8+7lN4IjV
-	 6tuYEXCUNgb8uKvCX+9BiYiReyhrEjBkVCG/K0RAHa/g6bTK/aeYQABsQ1xB2TW9as
-	 A3wr6lBiiw0mLOZgOejTj4IGX+nXAQREDhrLAA9ZN0KOIxIGyd0I7Ej+prJvzYy5S9
-	 hpPZ/QPJy9VRXNymPo1m2qqnHH5VQv6Www1mEwtZp6pEV0O5WuFlmpkWcyEu7LtI3s
-	 UDkklE7CSXaPw==
-Message-ID: <sashiko-outbox-280770@kernel.org>
+	b=ipJYV3iu6F1lOx+lxla1oEqGJxv8cmgPzQulEkipM8dkyM6RWEBsL/iHaPV9G92GW
+	 IqUTwlxvKmKvQMmdMpCOdi4VfSjGIqRTq255Mdt7zHJofUp1EyeC4R4bi082kPGkmk
+	 /F1SjBVz+G8qS6fhSPvPhYeV1u6XF4XilDq6FTE0zDaSjA+NoYgQpj2c/zpqu9pUT/
+	 XPqNNE2Fhf0jvRP2B5u+5e4uOJlVE9cES9uxEJOBP19yxE3X6m33JGWZSGSklBmuG6
+	 5pQfV9gxyeAM9zIvH0Xn5FYDf4BCx4ajlJq3YtjhBTXsUXWelptIZ43NVW3nCUsej1
+	 Y1/orf3F6sj4A==
+Message-ID: <sashiko-outbox-280771@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 09/26] ASoC: soc-card: add
- snd_soc_card_to_dapm_stats()
+Subject: Re: [PATCH v2 10/26] ASoC: soc-card: add
+ snd_soc_card_{set_}{xxx_name}()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <87mrpzbhex.wl-kuninori.morimoto.gx@renesas.com>
+In-Reply-To: <87ld5jbhet.wl-kuninori.morimoto.gx@renesas.com>
 References: <87zetzbhgf.wl-kuninori.morimoto.gx@renesas.com>
- <87mrpzbhex.wl-kuninori.morimoto.gx@renesas.com>
+ <87ld5jbhet.wl-kuninori.morimoto.gx@renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,66 +61,74 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 00:44:25 +0000
+Date: Mon, 21 Dec 2026 00:45:05 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ASoC: soc-card: unexported snd_soc_card_to_dapm_stats() in
-  public header
+- [Low] ASoC: soc-card: raw topology_shortname accessors leak internal
+  cache
 --
 
-commit 0037ea1f532c6db534f5afed5acd98e11e6e7ae1
+commit 4f661d099947d410f2a6a74463a2caf6fce795a5
 Author: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-ASoC: soc-card: add snd_soc_card_to_dapm_stats()
+ASoC: soc-card: add snd_soc_card_{set_}{xxx_name}()
 
-This commit adds the snd_soc_card_to_dapm_stats() accessor to retrieve
-card->dapm_stats in preparation for encapsulating struct snd_soc_card.
+This commit makes struct snd_soc_card's topology_shortname const and adds
+exported getter and setter helpers for name, long_name, components, and
+topology_shortname.
 
-> diff --git a/include/sound/soc-card.h b/include/sound/soc-card.h
-> index 8b564bb9d75fb..e2033a36b597b 100644
-> --- a/include/sound/soc-card.h
-> +++ b/include/sound/soc-card.h
-> @@ -96,6 +96,7 @@ struct snd_card *snd_soc_card_to_snd_card(struct snd_so=
-c_card *card);
-> =20
->  int snd_soc_card_is_instantiated(struct snd_soc_card *card);
->  struct snd_soc_dapm_context *snd_soc_card_to_dapm(struct snd_soc_card *c=
-ard);
-> +struct snd_soc_dapm_stats *snd_soc_card_to_dapm_stats(struct snd_soc_car=
-d *card);
->  void *snd_soc_card_to_priv(struct snd_soc_card *card);
->  void snd_soc_card_set_priv(struct snd_soc_card *card, void *data);
->  struct snd_soc_pcm_runtime *snd_soc_card_to_rtd(struct snd_soc_card *car=
-d,
 > diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
-> index 247d21ab53d31..88267ed689a3d 100644
+> index 88267ed689a3d..d94dcffa07f0a 100644
 > --- a/sound/soc/soc-card.c
 > +++ b/sound/soc/soc-card.c
-> @@ -33,6 +33,11 @@ struct snd_soc_dapm_context *snd_soc_card_to_dapm(stru=
-ct snd_soc_card *card)
+> @@ -50,6 +50,31 @@ void *snd_soc_card_to_priv(struct snd_soc_card *card)
 >  }
->  EXPORT_SYMBOL_GPL(snd_soc_card_to_dapm);
+>  EXPORT_SYMBOL_GPL(snd_soc_card_to_priv);
 > =20
-> +struct snd_soc_dapm_stats *snd_soc_card_to_dapm_stats(struct snd_soc_car=
-d *card)
-> +{
-> +	return &card->dapm_stats;
-> +}
+> +#define SND_SOC_CARD_NAME(name)					\
+> +const char *snd_soc_card_##name(struct snd_soc_card *card)	\
+> +{								\
+> +	return card->name;					\
+> +}								\
+> +EXPORT_SYMBOL_GPL(snd_soc_card_##name);				\
+> +								\
+> +void snd_soc_card_set_##name(struct snd_soc_card *card,		\
+> +			     const char *name)			\
+> +{								\
+> +	card->name =3D name;					\
+> +}								\
+> +EXPORT_SYMBOL_GPL(snd_soc_card_set_##name);
 > +
->  void snd_soc_card_set_priv(struct snd_soc_card *card, void *data)
->  {
->  	card->priv =3D data;
+> +/*
+> + * snd_soc_card_name(),			snd_soc_card_set_name()
+> + * snd_soc_card_long_name(),		snd_soc_card_set_long_name()
+> + * snd_soc_card_components(),		snd_soc_card_set_components()
+> + * snd_soc_card_topology_shortname(),	snd_soc_card_set_topology_shortnam=
+e()
+> + */
+> +SND_SOC_CARD_NAME(name)
+> +SND_SOC_CARD_NAME(long_name)
+> +SND_SOC_CARD_NAME(components)
+> +SND_SOC_CARD_NAME(topology_shortname)
 
 [Severity: Low]
-Should snd_soc_card_to_dapm_stats() be exported with EXPORT_SYMBOL_GPL(),
-or declared in sound/soc/soc-internal.h instead?
+Should snd_soc_card_topology_shortname() and
+snd_soc_card_set_topology_shortname() be exported?
 
-Because it is exposed in include/sound/soc-card.h without an export, any
-modular caller outside snd-soc-core with CONFIG_SND_SOC=3Dm fails at modpost
-with an undefined symbol.  If it is core-internal only, its prototype
-belongs in sound/soc/soc-internal.h like snd_soc_card_to_debugfs_root().
+card->topology_shortname is an internal cache allocated with devm_kasprintf=
+()
+by snd_soc_card_set_topology_name().  Nothing outside sound/soc/soc-card.c
+reads it, so the exported getter has no callers.
+
+The only external user in sound/soc/mediatek/common/mtk-soundcard-driver.c
+just clears it to NULL to avoid leaving a freed devm pointer on static cards
+across failed or deferred probes.
+
+Rather than exposing raw accessors for a lifetime-sensitive cache without
+ownership rules, could soc-card.c manage its lifetime inside
+snd_soc_card_set_topology_name() or provide a targeted reset helper?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87zetzbhgf.wl-kunin=
-ori.morimoto.gx@renesas.com?part=3D9
+ori.morimoto.gx@renesas.com?part=3D10
