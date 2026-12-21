@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816877;
-	b=EQJ9lF2Zrmru+eWtY1ZnMLDP2cPI+E/3DGepI2+03p2+2iTKlgeJSTyQ9mH91116wvJW
-	 aoBztTcrBnr9lA8FZdgskdJTTAyjL603W1cePo94dCEfbueN6HUcQJuRtmfTTlpnV5ciO
-	 St6nerEjBMluOTXYWbrJJmG9wmPTegH2H26w+z3DxWug8cf/OEB6C9QPxNht3WRPAg/PE
-	 OJZZCtQuxIa214/T0HVznP4R3opeyE4sQNzcWJ6UQKEwBKj8+97yNXqWBpl4s7Rsd3G5Y
-	 o+7YetBjWnicb6EUOQ/Wr2y582OV3CwbOK05g7ZJwf0zl9lLoLrKP0d0NyyZffJhjIg==
+	t=1797817017;
+	b=d4iqfMaviDk7nLqgf9KBtOJC37+MljeshtW5zPspkVnQDOW/EwhJtB6+Ki1/uWiNZNFh
+	 IrjMFoH36K1S50fbFO692VCNBsBaXq5MJ1aAiw6KvZqZ4IT1MblTqh1w/Zio6INhGM1eI
+	 /Y2bGLzLrOLXoa2f1Ybkkvq5akZQV27Sfmpt+i9kckAX5IWBnn7b1+gfkr40Tnjt4pQyY
+	 7l7EPwEEJxpdl0M4WYjMDOBJduahKbi72OPBE2oii/7mjZnEDWCyVVkfOayKpLrt6LAZT
+	 kZ0CLHz5CmDbCwdRofMMp8K89MT9ssFm12aZLvyeF1xbF9N0oH0EtCcVQTfOWJlHcxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797817017;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8zJgb4brlSokIa6Rj0VHVPHi9MKpmSe/+ln3bdJwo/M=;
-	b=um+ttlV2bmtkAxQ9XBmTUDJCVHthkh68iQUbqsKgvjfpeRl70vAcJVRKIsqkfH06nzx0
-	 AU1UseCU5S94/KHSiwqPMhIuQKqCZeDdwGSO6IzjZ+9e8IYNY/x/cPPDsWUCu/5Ii4496
-	 K6nbWqgk4hJ/ezBnMakVtcvdbJJsO8et7EkYkNppa0Hp1MXmTvNzNkV2qaxrlecFi3pP5
-	 boMS1tbWNhDYcHCiTTMvKlp6cZDZnZ5ayon3iY9bmgtFuhc5sd3Mc3tk/of+kqODjLipR
-	 fLFiTCuC2R481ActNDzlG0Juqfu7kJ6n6tHuM9DefH//Q/lT7w/jkxVszjc8efmYXoQ==
+	bh=ltIdL3ZYCt9L9JTK8ZjqT6nT2GcVDC03i5ZePshsfzA=;
+	b=EqYgb/7UQ2Pm6mkkMAnQZPa+AdnYC7nkJKGdA6hppr0kpl8Yn5VY0cZpNYGbtwD1IgPE
+	 Cr0IYKNqsns4iPcCidI17c9ParGr8qe4MA+ScQJWcc//kKBAO7k/HKF3Mshhm0WHQ241t
+	 WBithSvtmVaVkulIusLUhjlbvcCWXEgJepWv2sYAMQSxKPFg/B1HMd+Nl9qEELwEwjkHV
+	 6jmefa4pHRpNKSppj3MRPTPVEF0u6xylBwd36vkZAao3yKDt3x5WIN5RB5dnT/D074sk/
+	 U80zhbSVKETuAuscSQ0qEXfB+/hkGymMAQWveL808c6NBlpG7VNBPlIErvSzwzYJ+vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZhXP3uC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR6UNq1E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61774606A31A
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AD0606A31A
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZhXP3uC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274071F000D9;
-	Mon, 21 Dec 2026 01:34:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR6UNq1E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6EC91F000D9;
+	Mon, 21 Dec 2026 01:36:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797816877;
-	bh=8zJgb4brlSokIa6Rj0VHVPHi9MKpmSe/+ln3bdJwo/M=;
+	s=k20260515; t=1797817016;
+	bh=ltIdL3ZYCt9L9JTK8ZjqT6nT2GcVDC03i5ZePshsfzA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oZhXP3uC5Wk6oFifuj3KNqGkwjHnpd/7C7tRbq840qYFoDnglI5SqsXcKRPgg4Xmk
-	 VOMNz6NXOMNRRaGMEp2TkXMy4VNxKwFSQQZlyFFzPLvNdXNr7tNOGGrR8rXTsJJi/L
-	 gD+R4Xckek35r294psZ+V/yp3aP+zysszEFc4/Op4k3tSoHSswl/gV4v11ayWat8Ey
-	 6sRLcNoV46zVmkMjwNKDC7Pxcnbj4/YbAIcdIJITPYRZp8+nfRRqJtJNcSSj1hp7Xg
-	 ZIyxH/Q03YmnEJt2lMtzVaMwctOve0MO8MdmbjwOONFnH/6lihJBd8IiYaSzVbqyv3
-	 QF7o2Ok+w2BkA==
-Message-ID: <sashiko-outbox-280824@kernel.org>
+	b=WR6UNq1EGxYxKNSnaeVmty7pe2lm7UpARkjLEg9Hm7zznqCErfbYlbHNJBRWyXQJ1
+	 tXr5e7cefWe5qCcUcQ7/paMTR2cpQ/UWn1dmiMj8wwvDTK5xQ8l/+uS2XCn1stp873
+	 ElxvfSJurMDFnmGnTFWZXjI6QZm3ZZgx9AQNM9Y9OTs3cF5SniIzO7PVrCyh7Vha09
+	 ztCAlq5a5pWdkWc1EEV7iQZRSeDIMOWVLLgjfw8VNnr38Ue4lI1dDLoCSdyoCneGVl
+	 OeXLSKdsfVjbeWxx03tOul/IMD/hik2VLLFTTqhvuz4jOchcrrRZlpZNrfSnnTtglC
+	 42tTq8hXOlFBg==
+Message-ID: <sashiko-outbox-280831@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: pcxhr: Don't lose the resync request from the
- hard IRQ
+Subject: Re: [PATCH 2/3] ALSA: hda: Protect the codec connection-list cache
+ with a mutex
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yifei Gao" <gyf161023@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261221011756.18685-1-gyf161023@gmail.com>
-References: <20261221011756.18685-1-gyf161023@gmail.com>
+In-Reply-To: <20261221011723.18120-3-gyf161023@gmail.com>
+References: <20261221011723.18120-1-gyf161023@gmail.com>
+ <20261221011723.18120-3-gyf161023@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,87 +61,128 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 01:34:36 +0000
+Date: Mon, 21 Dec 2026 01:36:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ALSA: pcxhr: incomplete lockless conversion of
-  mgr->dsp_time_last
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: hda: snd_hda_get_conn_list() hits snd_BUG_ON(added) on
+  concurrent unbind
+- [Low] ALSA: hda: print_conn_list() TOCTOU logs spurious codec_err()
+  and drops output
 --
 
-commit b151e2da692966d63d2ef1ee0b847ceed77c366c
+commit f120ed88bd9a1be5a1d80af03bcc98dee86e1b4e
 Author: Yifei Gao <gyf161023@gmail.com>
 
-ALSA: pcxhr: Don't lose the resync request from the hard IRQ
+ALSA: hda: Protect the codec connection-list cache with a mutex
 
-This commit converts mgr->dsp_time_last accesses in pcxhr_interrupt() and
-pcxhr_threaded_irq() to use WRITE_ONCE(), READ_ONCE(), and cmpxchg() so an
-async hard-IRQ invalidation is not overwritten by the threaded handler.
+This commit adds codec->conn_list_lock to serialize access to
+codec->conn_list, copies the cached connection list under the lock in
+snd_hda_get_connections(), and switches proc output to use that helper.
 
-> diff --git a/sound/pci/pcxhr/pcxhr_core.c b/sound/pci/pcxhr/pcxhr_core.c
-> index f855d3bfad4b6..df059cb345aa5 100644
-> --- a/sound/pci/pcxhr/pcxhr_core.c
-> +++ b/sound/pci/pcxhr/pcxhr_core.c
-> @@ -1244,7 +1244,7 @@ irqreturn_t pcxhr_interrupt(int irq, void *dev_id)
->  			 * some kind of xrun error will probably occurred
->  			 */
->  			/* better resynchronize all streams next interrupt : */
-> -			mgr->dsp_time_last =3D PCXHR_DSP_TIME_INVALID;
-> +			WRITE_ONCE(mgr->dsp_time_last, PCXHR_DSP_TIME_INVALID);
->  		}
->  		mgr->src_it_dsp =3D reg;
->  		wake_thread =3D true;
-> @@ -1268,15 +1268,16 @@ irqreturn_t pcxhr_threaded_irq(int irq, void *dev=
-_id)
->  		/* is a 24 bit counter */
->  		int dsp_time_new =3D
->  			PCXHR_INPL(mgr, PCXHR_PLX_MBOX4) & PCXHR_DSP_TIME_MASK;
-> -		int dsp_time_diff =3D dsp_time_new - mgr->dsp_time_last;
-> +		int dsp_time_last =3D READ_ONCE(mgr->dsp_time_last);
-> +		int dsp_time_diff =3D dsp_time_new - dsp_time_last;
+> diff --git a/sound/hda/common/codec.c b/sound/hda/common/codec.c
+> index 0470f4e085f7b..9df4e75d98a18 100644
+> --- a/sound/hda/common/codec.c
+> +++ b/sound/hda/common/codec.c
 
 [ ... ]
 
-> -		mgr->dsp_time_last =3D dsp_time_new;
-> +		/*
-> +		 * The hard IRQ handler may have invalidated dsp_time_last
-> +		 * (async notification) while we were running; don't
-> +		 * overwrite that resync request.
-> +		 */
-> +		cmpxchg(&mgr->dsp_time_last, dsp_time_last, dsp_time_new);
+> @@ -190,11 +201,13 @@ int snd_hda_get_conn_list(struct hda_codec *codec, =
+hda_nid_t nid,
+>  		const struct hda_conn_list *p;
+> =20
+>  		/* if the connection-list is already cached, read it */
+> -		p =3D lookup_conn_list(codec, nid);
+> -		if (p) {
+> -			if (listp)
+> -				*listp =3D p->conns;
+> -			return p->len;
+> +		scoped_guard(mutex, &codec->conn_list_lock) {
+> +			p =3D lookup_conn_list(codec, nid);
+> +			if (p) {
+> +				if (listp)
+> +					*listp =3D p->conns;
+> +				return p->len;
+> +			}
+>  		}
+>  		if (snd_BUG_ON(added))
+>  			return -EINVAL;
+
+[Severity: Medium]
+Can a concurrent codec unbind trigger snd_BUG_ON(added) here?
+
+On a cache miss, read_and_add_raw_conns() inserts the entry and drops
+codec->conn_list_lock before returning.  If unbind runs remove_conn_list()
+before the next loop iteration reacquires the lock, lookup_conn_list()
+returns NULL with added already true:
+
+CPU0                                  CPU1
+print_conn_list()
+  snd_hda_get_conn_list()
+    lookup_conn_list() -> NULL
+    read_and_add_raw_conns()
+      lock(&codec->conn_list_lock)
+      add_conn_list()
+      unlock(&codec->conn_list_lock)
+                                      snd_hda_codec_cleanup_for_unbind()
+                                        remove_conn_list()
+    lock(&codec->conn_list_lock)
+    lookup_conn_list() -> NULL
+    unlock(&codec->conn_list_lock)
+    snd_BUG_ON(added)                 <-- WARN_ON under CONFIG_SND_DEBUG
+
+Under CONFIG_SND_DEBUG, snd_BUG_ON() emits a kernel warning and returns
+-EINVAL on the same concurrent unbind race that snd_hda_get_connections()
+handles with -ENOENT.  Returning the length (or entry) while still holding
+conn_list_lock in read_and_add_raw_conns(), or returning -ENOENT instead of
+calling snd_BUG_ON(added), would avoid the splat.
+
+[ ... ]
+
+> diff --git a/sound/hda/common/proc.c b/sound/hda/common/proc.c
+> index 3dabdb418c7bf..ce026965bd4fb 100644
+> --- a/sound/hda/common/proc.c
+> +++ b/sound/hda/common/proc.c
+
+[ ... ]
+
+> @@ -622,9 +622,16 @@ static void print_conn_list(struct snd_info_buffer *=
+buffer,
+>  	}
+> =20
+>  	/* Get Cache connections info */
+> -	cache_len =3D snd_hda_get_conn_list(codec, nid, &list);
+> +	cache_len =3D snd_hda_get_connections(codec, nid, NULL, 0);
+> +	if (cache_len > 0) {
+> +		list =3D kmalloc_objs(hda_nid_t, cache_len);
+> +		if (!list)
+> +			return;
+> +		cache_len =3D snd_hda_get_connections(codec, nid, list, cache_len);
+> +	}
+>  	if (cache_len >=3D 0 && (cache_len !=3D conn_len ||
+> -			      memcmp(list, conn, conn_len * sizeof(*conn)) !=3D 0)) {
+> +			      (cache_len &&
+> +			       memcmp(list, conn, conn_len * sizeof(*conn))))) {
+>  		snd_iprintf(buffer, "  In-driver Connection: %d\n", cache_len);
+>  		if (cache_len > 0) {
+>  			snd_iprintf(buffer, "    ");
 
 [Severity: Low]
-Should pcxhr_hardware_timer() in sound/pci/pcxhr/pcxhr.c also be updated to
-use WRITE_ONCE() when storing PCXHR_DSP_TIME_INVALID into
-mgr->dsp_time_last?
+Can the cached connection list grow between the two snd_hda_get_connections=
+()
+calls?
 
-pcxhr_hardware_timer() runs under mgr->setup_mutex rather than mgr->lock, a=
-nd
-pcxhr_close() stops the DSP timer without calling synchronize_irq(mgr->irq).
-On a rapid close and reopen, an in-flight pcxhr_threaded_irq() from the pri=
-or
-session can still be running when pcxhr_prepare() restarts the timer:
+Because codec->conn_list_lock is not held across both calls, a concurrent
+snd_hda_override_conn_list() (for example alc889_fixup_dac_route() expanding
+a pin's connections during probe) can make p->len larger than the allocated
+cache_len.  The second snd_hda_get_connections() call then logs a spurious
+codec_err() ("Too many connections ...") and returns -EINVAL, omitting the
+In-driver Connection output from proc.
 
-CPU0                                CPU1
-pcxhr_close()
-  pcxhr_hardware_timer(mgr, 0)
-                                    pcxhr_threaded_irq()
-                                      dsp_time_last =3D READ_ONCE(...)
-pcxhr_prepare()
-  pcxhr_hardware_timer(mgr, 1)
-    mgr->dsp_time_last =3D
-      PCXHR_DSP_TIME_INVALID;  <-- data race with READ_ONCE / cmpxchg
-                                      cmpxchg(&mgr->dsp_time_last, ...)
-
-This leaves an unmarked data race on mgr->dsp_time_last, and if the in-flig=
-ht
-threaded IRQ read PCXHR_DSP_TIME_INVALID, its cmpxchg() can overwrite the n=
-ew
-session's sentinel with a stale timestamp and delay a stream resync.
-Converting the store in pcxhr_hardware_timer() to WRITE_ONCE() (or
-synchronizing the IRQ when stopping the timer) would complete the conversio=
-n.
+Similarly, inside snd_hda_get_connections(), dropping conn_list_lock between
+snd_hda_get_conn_list() and lookup_conn_list() allows a concurrent
+remove_conn_list() to return -ENOENT and drop the proc output.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221011756.1868=
-5-1-gyf161023@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221011723.1812=
+0-1-gyf161023@gmail.com?part=3D2
