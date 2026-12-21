@@ -1,95 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797815857;
-	b=5IsIMDIzaspeCaAJOa34H3r+dC7y0uJ0dcy2PcIABgH6/HvOFkIQ1B9jSA+JhusuufG+
-	 MxZp4pbM5itAP9/KUE9kGODGqJCHUGgFFoIRQaMyrgrr4VQ85dEo9+9XtrqTcjezVHoXi
-	 LmMWx7vwguC22VlZYWvlD9phssY9BwfMbsqWf8NnMZj/lY/I9kzfnmTUEcVFl7tPPMpXJ
-	 VJ5+7bcUUetZj4Sw7obfNnBCv1hh2+GeGPWk/tL/I2JulM7yZUkbgiWTevv0enT/CoixC
-	 lmqhd0h9IST2oDahihn4R/ztVcVNPdWZ2wseUEXYEZIqXCUFN66JYcHlcX9fPb4Rq9g==
+	t=1797815898;
+	b=RlQBxTaE3zL7xPMqPQiZ11tnu9CiKUq6AwehxeiKdtM6i+QVkvnExoIa1HSo/d+ADX+7
+	 d7OjjTOQBxX8BmsVh4/N47Y5Cv8x6MQ6x5f1fHLZdB0CT7NkMWrF82KXg7apgsGcq1hsP
+	 mdN8tqaaoGeT5cQ4/SUEkNPNNydG0nWl2+r7sxA1WJ1bHVXEx+LvgdP73UTihQ80P6buG
+	 HiRKYUQFdUzorqD3lfkCbnBjgo9R4EeovxpLS0KZEegD9KQF2hH4RZ/spny0Ts6RdaSHZ
+	 j1jNultmWZqercaZ372+TkUxlL4K0TgCfeAohrHFGpI0cvhg4fF1CfDqjYAf7bvl7rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797815898;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yaSJvvwBqQlS38gt2dbXa7nzYe32NHdaSCUr5LUQRdw=;
-	b=uR6M2UpcYoKwxSPvXIN2sI0VsaURCRzywXzJ/tzBmYLSzGEUZj5+a+b3D5ZUCRHnZGBO
-	 NNtGUh8euBctsQUHTrL3gHZx6q5AYnqN2FGnxox7xQW+5XipdwIBBLYvkN/1QtnYhPb7/
-	 N2zLgy8UoUanNarOqYSOhwqXv0oCAHpRGsiI4/CRIkKZHoqYU5pe1P6HE5zih5R3mMku/
-	 BhfuUf6N2cPt+jO5+pM6MgOpdKTkYpQsvxCIUASBeXfK5XaLZti3QDJM/tNCp+n2Dd8io
-	 UySqBU1WeHRj4geFIANk2Jelg2Co6ROurtD/Q0A+pymn6wKCjAq7O0i9Fw0jw2kzG5Q==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6ZtyMX/jla+a9ge98zXfjjTxHFUSOZOwtiBb2XO80mA=;
+	b=5uDf31/CBAuN8waTMkD9OCwrFW7TWIXh6iItrS8q5chhjbWkjVDR8bneqZCUI2gE2rzz
+	 6JODupE5rgUzf7BdPGYMFy7fnQ3rCRBcpLvmApr0NefkFcxesk88ITXZ6pmgazsSFkdSd
+	 O0gqvcjjkkeLITZGCE4L/s31yND5vxm/XEnzAqHp7q98fkMit/9Pbd9LivftmklemA1vP
+	 3k06ht9w8ahI6uCJflREGn64oxU9q6o0vXcSLs8oWsQp3EcMKAcvez4J9Us03HGEufAqf
+	 YY7PNBFwT4tnBqUaGYPPPMXBVAXYP/u5zx3H5uOmjktTQAx68HW10wgeFNnbPOoBSdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0xepd+R;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUbUHzyj;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B73606A338
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B73606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367F4606A31A
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:18:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367F4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0xepd+R
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-56073bddeb9so11896341cf.0
-        for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 17:17:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUbUHzyj
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-952e66f8555so109637485a.1
+        for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 17:18:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797815855; x=1798420655; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yaSJvvwBqQlS38gt2dbXa7nzYe32NHdaSCUr5LUQRdw=;
-        b=v0xepd+R2aTyspgeCe2EdBaYgqt2a+MfKqEiKb4E9+qDZjrbI17ziHlIFkXpeDkBaw
-         oIupeJ1hhf+3YxJrEmgjBdny3lt2jE+LyEz4iye8YFaHe5l7T7RuGZUX1WU//UxX2qUc
-         HY/kJFC+LG5wzbeuLJRTtTsQjmnfCB25rmGrKzcjuqQE7H7WevEWxMIrQR99DzfE+eBy
-         6j6NDHaF99TzMOycxtap0QttqgepsLxC2JgCXE3kv3Ceb5u+uml35akRF+QGuWwzI8P2
-         YNIgtSJgJlU4mJWaghjWi2f336DRYBLMdSo6kulYUOgSUrOWH7uTzjZB6nrHMnur5uVj
-         ZrZw==
+        d=gmail.com; s=20260707; t=1797815897; x=1798420697; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6ZtyMX/jla+a9ge98zXfjjTxHFUSOZOwtiBb2XO80mA=;
+        b=pUbUHzyjtXOv6ASTPRc19SEujXhvfgE1ehQCnia5RxSf+Q9ILRopjNga8Onitm+fp7
+         XpPegO/7khNL7+b5Sy4t5crEjWFKeIbzWG6B5LxEqTQLAJgrljkS92nhkU4HE3wnpA5w
+         ZnON5+badcAhIHVMqeGqIyAHdsT+80skUglGNw6Uu7Te1QlFdruvdRwqOFEAa58yfw6B
+         g8WpmC7j5nOB1/CljYSoAZHZsz96Vs8OlMnTj7Dt6Uty/NIX8apCpK88hCuf0hsWzYQK
+         +b7DcND3dsR+1RrpIyOy0wY+VOmeUYAqYDjxZ5fKXw21oe88rXIyMc6EYoKATMelC6TE
+         0PpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797815855; x=1798420655;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yaSJvvwBqQlS38gt2dbXa7nzYe32NHdaSCUr5LUQRdw=;
-        b=2pAqwwxTheKAZyPRTQHU+XOMfiDTkebv25t7VD3UKeuFSTRxUMY8WG7Qc8qIxBQANR
-         76KdFg03xd0daH1j01W0GxA6anMfe12p5/iqaXwh7Gew7PKXXYb1yZ++NAmZsC9Nabbn
-         JJ+96iU5zXupCBL5mXlI1z/Ex+YL7iUuhxkYBrx7um+n7LlM5xZgED+gPdrpeaNxfjF2
-         1SaTpDV/imjQlz0hGEpGGc6gST46hSv7lOqI7o/IkzMnu0zlLpm/TQ55x4EdGE2fhvFt
-         IBiMv0kdsdeOw5EGgaPlUZj6WrMe7KWDPt35jRJh6CbSyXc7xJboG9ri+QtEDkBjdFXX
-         3k7Q==
-X-Gm-Message-State: AB4q+uHe0Q0xvpjHph826GMFVUsrou57qpKOIy+oRhSvQWUx6OskjhDS
-	WVRn4wuycrLBMwMIJX5gzoobDPvLrXGRGXDav5h8suOWy76fhPRRqbb6
-X-Gm-Gg: AZFdTZc08+gSBmPLgkvPFSa5opuagQr7C1a06FpeOM5YCJMjp7lCs6LZvCGiiv7So4B
-	AVKvlfbGShu4tG4vY+gvX6uJwgGLi2E7n5oVtCKJ50nvULAZFkxbDJ+6JBj9vQZjlwgKejj7nn/
-	eW1iI/M2WJ/EZtdYgie5aiNz/b5kPYmJhhHdxwOrAu29RfDzs3w9CrkNtbjuFsNQoHiiCM1kbUQ
-	U09/BJGKtvRKPymzi/DopdRfuHLhweTv0Uluuk9XRSenk4gl0qFl/HI0/AfBqF1HXgD7RCeR3U2
-	1J9KkkdjG0X8irPgneRg+b864iIhQ5XteLjmQ7xB6lgtygAAe1dpSdq0ZhKYEU3DWYFEckHNnib
-	KvG9yj5wyr8TFWFaA7u+KJp8zt7lgpP86F0GA0JEisbry86z5N7TMfbx7gQEUZc55N7gvXUQybI
-	LDcu+/wfkofD+GWVVJaQSP4BErGeVJdcrSkTmrm4c0ibalcm5455olDG8i8f9RWq/i8+2k8PSpP
-	9/lG3Jt6XiQeavs+rsaKNTF9UqAqPJUZF8bQbSFWYy1IQLyWBsEMOtWpIwcwnWV6phK4nj9iqum
-	KBOmmIstRnRN9cZVSXSJThco0uA5SiU5hee1EopW6zd3pddvzvUzPJ87JtVdBwDQZBLgwScpmRF
-	7CqH9MxDM6CW3FTv6wve/KzNHDPtf3A==
-X-Received: by 2002:a05:622a:313:b0:55f:6bad:5982 with SMTP id d75a77b69052e-5606a6767efmr77972251cf.25.1797815855457;
-        Sun, 20 Dec 2026 17:17:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797815897; x=1798420697;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6ZtyMX/jla+a9ge98zXfjjTxHFUSOZOwtiBb2XO80mA=;
+        b=G4Vu6uOz8OPTEztHO/4uFWF4ganbGATqLrMVav/b0WTdSrAaiapA0bOcAO4rbE3IEj
+         ZMCirSTaKSzsX5TE3JaH7J3BBPtdOQMJfaxif07nIf9YtbgfNeTc1tmdlz8EoDVcbO90
+         2mtuTVYDCnu6UImYg8LD3x0K1tGeojKFAj7Aj+M6tiNHpqXWOjgDh+E9KSrCfjy/2SyA
+         pXm72gwF0MTeU47nDPm+PX3kLYKxq0hiVB1AX96qZEscThhxOj02ZBjsAToWru4UJZXy
+         kgIi27wrWJIZP4hGv5bZw9ZG6nQjsAD0ZmgTHfvEKO81D4xq1jhDapvGtBn50ernnPIs
+         LAqQ==
+X-Gm-Message-State: AB4q+uEgh9U7sXovu1phcBXMxjkmqjnmi/rEqb1jIOAK+NEYVNx5jPUl
+	suwdYGR4xmC2jUKPg29nA887dzdIa2GgTTydSe9uevIx6WbLSVrIvD8e
+X-Gm-Gg: AZFdTZe0p9dwFE8TZqze18yKs19sWKW/yd8GkG9u5xUesgz9zkXbx/+fbhxStLQOw7A
+	DoU5Yqg4PR9FyT0YAAnP4GC0b3gmCynuoCVXjHTfzGLboabAfi6QIX5l18FCXVClhaJCWg/FZRW
+	uikMYcPkm1YlJAQP/AgHsY/g5Me+d/gVpfn6vRIhBBtaTT4qg1ryzHxOx1NXbFCE42GLzPW9rLt
+	lbRAGoLBREGBOajb3MB20aOHVafLVZ+T78UDszxAhyv+J19vPkh1ZFjeh6Uz8BG82zkqM9MVj5j
+	W+iSpNXbWudy14jimkYg0s5QNRPVSGO51Xa2n2OM00zxuPQ/+KWVsIpl3artsl2Fw44F5gAiuaF
+	y3XwHlgltpUb5A6gcIlFJWN/+T1A8iXzmeKv7/SRfe/0f7roLAg9s9bZ0msIu5X+uKUe4Ba5K+S
+	dGk9DltGC/xh2p7iFnJlh4KfLHWouNIKCCmCDXMsEzCD9Ni5bS/EyFtGrvlSb7fesvXit0153ia
+	fevbyxa7Xm5cqNG5STx0BqCuDWssBfeB1tc1Z14MtYIAwX9/9RB36gnw/51dUMrWrLQb8MMq6xB
+	ge9B6SoH8Mu7FcwW+AwMyr07pZ1FcU136JS1Zotdwqc7ZT1Pr6EXxWdrPGdSo/+6I+feELNaR/Y
+	lcyQoYjquvLx3R+Eq8+kqtqfWTwdDZw==
+X-Received: by 2002:a05:620a:29d2:b0:953:bac:6471 with SMTP id af79cd13be357-9530bac691emr568635885a.27.1797815897086;
+        Sun, 20 Dec 2026 17:18:17 -0800 (PST)
 Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56073e16097sm36347591cf.22.2026.12.20.17.17.35
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951e03c0ac9sm438860285a.43.2026.12.20.17.18.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:17:35 -0800 (PST)
+        Sun, 20 Dec 2026 17:18:16 -0800 (PST)
 From: Yifei Gao <gyf161023@gmail.com>
 To: Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>
 Cc: linux-sound@vger.kernel.org,
-	Yifei Gao <gyf161023@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 3/3] ALSA: hda/intel: Remove the chip from card_list before freeing the card
-Date: Mon, 21 Dec 2026 01:17:17 +0000
-Message-ID: <20261221011723.18120-4-gyf161023@gmail.com>
+	Yifei Gao <gyf161023@gmail.com>
+Subject: [PATCH] ALSA: pcxhr: Don't lose the resync request from the hard IRQ
+Date: Mon, 21 Dec 2026 01:17:52 +0000
+Message-ID: <20261221011756.18685-1-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221011723.18120-1-gyf161023@gmail.com>
-References: <20261221011723.18120-1-gyf161023@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,42 +96,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A power_save parameter write walks card_list and the codecs of each
-chip under card_list_lock. azx_remove() takes the chip off card_list
-only in azx_free(), after snd_card_free() has freed the codecs, so the
-parameter write can use a freed codec.
+On an async DSP notification, pcxhr_interrupt() sets dsp_time_last to
+PCXHR_DSP_TIME_INVALID so that the next timer interrupt resyncs all
+streams. pcxhr_threaded_irq() reads dsp_time_last and later stores the
+new DSP time unconditionally. mgr->lock is a mutex and the IRQ is not
+IRQF_ONESHOT, so the hard handler can set the marker in between and
+the store overwrites it. The streams are then not resynchronized.
 
-Call azx_del_card_list() before snd_card_free().
+Snapshot dsp_time_last once and store the new time with cmpxchg(), so
+a concurrent invalidation is kept for the next timer interrupt.
 
 Found by static analysis.
 
-Fixes: 65fcd41d371f ("ALSA: hda - Check the power state when power_save option is changed")
-Cc: stable@vger.kernel.org
+Fixes: 9bef72bdb26e ("ALSA: pcxhr: Use nonatomic PCM ops")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yifei Gao <gyf161023@gmail.com>
 ---
 Compile-tested only.
 
- sound/hda/controllers/intel.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ sound/pci/pcxhr/pcxhr_core.c | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
-index 5db800f48..b50c2790c 100644
---- a/sound/hda/controllers/intel.c
-+++ b/sound/hda/controllers/intel.c
-@@ -2483,6 +2483,12 @@ static void azx_remove(struct pci_dev *pci)
- 		hda = container_of(chip, struct hda_intel, chip);
- 		cancel_delayed_work_sync(&hda->probe_work);
+diff --git a/sound/pci/pcxhr/pcxhr_core.c b/sound/pci/pcxhr/pcxhr_core.c
+index f855d3bfa..df059cb34 100644
+--- a/sound/pci/pcxhr/pcxhr_core.c
++++ b/sound/pci/pcxhr/pcxhr_core.c
+@@ -1244,7 +1244,7 @@ irqreturn_t pcxhr_interrupt(int irq, void *dev_id)
+ 			 * some kind of xrun error will probably occurred
+ 			 */
+ 			/* better resynchronize all streams next interrupt : */
+-			mgr->dsp_time_last = PCXHR_DSP_TIME_INVALID;
++			WRITE_ONCE(mgr->dsp_time_last, PCXHR_DSP_TIME_INVALID);
+ 		}
+ 		mgr->src_it_dsp = reg;
+ 		wake_thread = true;
+@@ -1268,15 +1268,16 @@ irqreturn_t pcxhr_threaded_irq(int irq, void *dev_id)
+ 		/* is a 24 bit counter */
+ 		int dsp_time_new =
+ 			PCXHR_INPL(mgr, PCXHR_PLX_MBOX4) & PCXHR_DSP_TIME_MASK;
+-		int dsp_time_diff = dsp_time_new - mgr->dsp_time_last;
++		int dsp_time_last = READ_ONCE(mgr->dsp_time_last);
++		int dsp_time_diff = dsp_time_new - dsp_time_last;
  
+ 		if ((dsp_time_diff < 0) &&
+-		    (mgr->dsp_time_last != PCXHR_DSP_TIME_INVALID)) {
++		    (dsp_time_last != PCXHR_DSP_TIME_INVALID)) {
+ 			/* handle dsp counter wraparound without resync */
+ 			int tmp_diff = dsp_time_diff + PCXHR_DSP_TIME_MASK + 1;
+ 			dev_dbg(&mgr->pci->dev,
+ 				"WARNING DSP timestamp old(%d) new(%d)",
+-				    mgr->dsp_time_last, dsp_time_new);
++				    dsp_time_last, dsp_time_new);
+ 			if (tmp_diff > 0 && tmp_diff <= (2*mgr->granularity)) {
+ 				dev_dbg(&mgr->pci->dev,
+ 					"-> timestamp wraparound OK: "
+@@ -1296,14 +1297,19 @@ irqreturn_t pcxhr_threaded_irq(int irq, void *dev_id)
+ 		else if (dsp_time_diff >= (2*mgr->granularity))
+ 			dev_dbg(&mgr->pci->dev,
+ 				"ERROR DSP TIME TOO BIG old(%d) add(%d)\n",
+-				    mgr->dsp_time_last,
+-				    dsp_time_new - mgr->dsp_time_last);
++				    dsp_time_last,
++				    dsp_time_new - dsp_time_last);
+ 		else if (dsp_time_diff % mgr->granularity)
+ 			dev_dbg(&mgr->pci->dev,
+ 				"ERROR DSP TIME increased by %d\n",
+ 				    dsp_time_diff);
+ #endif
+-		mgr->dsp_time_last = dsp_time_new;
 +		/*
-+		 * Drop off card_list before the codecs are freed by
-+		 * snd_card_free(); param_set_xint() walks their list otherwise.
++		 * The hard IRQ handler may have invalidated dsp_time_last
++		 * (async notification) while we were running; don't
++		 * overwrite that resync request.
 +		 */
-+		azx_del_card_list(chip);
-+
- 		clear_bit(chip->dev_index, probed_devs);
- 		pci_set_drvdata(pci, NULL);
- 		snd_card_free(card);
++		cmpxchg(&mgr->dsp_time_last, dsp_time_last, dsp_time_new);
+ 
+ 		for (i = 0; i < mgr->num_cards; i++) {
+ 			chip = mgr->chip[i];
 -- 
 2.34.1
 
