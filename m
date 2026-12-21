@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868304;
-	b=i34uFTLEnOt6VDpcbj9bc5yP+lrwLq4KO/t+oSEGy9/VP4y43sA9g/ZpfF4jPSFd96he
-	 2iaIZMYMhw9c2XAuE0Qzj7ywXTJsbRkvASQdBgSDonWRJzyvHe4osRzuRh/mDXic688Ni
-	 3JiKrVT6M9i0diJMiBqV7njv/8/YeNLvG44Rx0OcgPYv44w6KfD13u4PAtRpQlskzZOPX
-	 xJf3zPvjh4pajaZlXC37Fn7SFjNN+kKwexAr/A5k21HLu3LdPnbyrPwuJrG2urbtUm5w6
-	 4e1HfmIh0jwSlKBxxt0uD6E1GX9tDm/eFrZB2Bv835K5M0r2ulanx6JOD7KyW+D9SuQ==
+	t=1797870341;
+	b=DruPqkmbYj8FTXKlMykRByl7jxFRbE1Lt4lDujBlRuy0b3Z0c/bLoitS8fs6Z91LcG1t
+	 TCnbexAcI76dSASwnTfm7cVSSEElFDPw0lZupFlH2SxVae19hm4fUR6JKJ2akxwM7Jx+O
+	 XDAgbnGmfacK4/s40cNRbqpWDQuzg2t948ROsVLbsiVqO6pMhWAxY+Zk1qemox29/PKDd
+	 y8PZhJ/L5A6ur2ZKfpQKoKqt8qqt0mDiwslme6TNJqQ0fRQqs0+3loqNW9vuxI9Stva+b
+	 fVuYyFrIwIjPg6Oigv9jpxsseG7tNtn4SldcBWC3hJeoKLYnxBDUMQBMGh+lT9KJLYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868304;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=N13Z+Fw1ZAPIVz0gc2XCPMVz/FVoT2nu358r4iJApiM=;
-	b=hFL+8CJJKT3MlQUpziW8mGlKnk+FuoHiIUA+E9Wj1PvwoxinBD2ZjkcddeYxw6jQ43GB
-	 qoOhTzy13+AHq82nr0EFLC4jztkqGJA4eHY4qjF66CzaUDFw9XuKMWdJxOH8UAKm9y3N2
-	 pPDh89QC55tgOeaTi8d7tckDRIvfF3GrGd6AygNG5E0wY9TDtVWf6tLbi2b1H6cFU2Fem
-	 n9CgZd9A0IYcaoSWSoK+/TphMPPvANT2B7Ezo1XaKAaIFzS/iQiyWBYUO2725I5WZUhaq
-	 CT4zSuI0e/cVAFTXiJgkqoeeUt8IFOEen6/9WYWd+D9gFOG0jXf66+VQgpsPFbbj9VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870341;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cpSlj18op5AgNB9Ea4vHuGWsztznLR+uqRcrb85KET8=;
+	b=jUzuKV35BqCBvQea2krfmsQna0Gy0F/gZry9fv/wGL26V6ZyOTl6cUPh1EhqEVQcuPY0
+	 e9uuO7al0A2uZAwP9SWXJtj7fzBrNLmzrTN8V0L0ByzTba2wNECoorBRR7C/NhPzXR/gv
+	 7AAd60r/Ny4hvjqHBeSk5LyegZHYJG1tok4GOHkfSCicfwMap3MYXznba5JcXlJu3zU6a
+	 BNVmRZmCm+/e4BC9QkzZJcXrg4Gm7Pg+A4l7Mri4gZ//2YY7t7rFyIMWCBEtrdZJGJ367
+	 1jhJCrV/MORur3zv7y121ksg8ldVEf4a1l5K94Do6O4VkM/Pp1PZaa5bQIN5ZPgxHKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuNumhO+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Q2Oh+S/E";
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718E0606A31A;
-	Mon, 21 Dec 2026 15:51:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA1C606A333
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 16:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FA1C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuNumhO+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166E51F000D9;
-	Mon, 21 Dec 2026 15:51:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797868304;
-	bh=N13Z+Fw1ZAPIVz0gc2XCPMVz/FVoT2nu358r4iJApiM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LuNumhO+TAFfH4JGI5JF22+93Ur1x7mtAtGPKsYxZc+j2gfib0hsFp2dAyJp7TGGI
-	 Sen7C6ZfHdMIXD2044BoHesAOnh9xqYkldHgkIySilKw/DsaDeThddvR9DYZeWHfdq
-	 lVnejimtL19Fp2j0izZ+ksPVSwFDjXX5gMUAdLpYEvyKftgIfYEMdu0HVlBdpBXfVZ
-	 27UOcRlUE1UQ0CAL4tSYNBmu81SboEQqFQWtkolbKVVhfbmNs+GP63yFxGyrQ6+9b2
-	 tTt+R480PRV4YGER894txVb19rJfm3JmZimApwECkaQQXFjubfSrDyn+dDcUNc5mUm
-	 wAWRiTkRMORXA==
-Message-ID: <sashiko-outbox-281896@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 7/8] ALSA: usb: babyfacepro: add the hardware DSP EQ
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SXNtYcOvbCBCYWhsb3Vs?= <ismail@ismailbahloul.com>, linux-sound@vger.kernel.org
-Cc: linux-usb@vger.kernel.org
-In-Reply-To: <20261221153136.355620-8-ismail@ismailbahloul.com>
-References: <20261221153136.355620-1-ismail@ismailbahloul.com>
- <20261221153136.355620-8-ismail@ismailbahloul.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2Oh+S/E
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5606ff21b94so23066041cf.0
+        for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 08:25:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797870340; x=1798475140; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cpSlj18op5AgNB9Ea4vHuGWsztznLR+uqRcrb85KET8=;
+        b=Q2Oh+S/EESKmqxZC+PWLb6ZDI9HejRqXv9dp96SNijrDrdwCzHMvfkSh1gMTa17Bwr
+         Oy1lr0iHea1M3H6KLT8nUOHkY3KxNhQIFIl2knC3qfhmyN5m3lqgrIGJhUXQ+M3VWRVr
+         BaMEx2jYT9y12tojFA2nHEqmRddElp0+t/WXAGclRzPVmc90bQhBkAu0h64suwiLIOO1
+         /1vows5WOg5qiCu5okTgSIZTvXYBcS/uMTS8JArfWxMNa6y/6CUf7meXCS15I+FKwopI
+         UEgARF43IPZyhgX6ZdVvQ0UFXTgssqlFzsY4HGwG1eQ9ov++ya6zlslaacKpt2uJHkf6
+         vYvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797870340; x=1798475140;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cpSlj18op5AgNB9Ea4vHuGWsztznLR+uqRcrb85KET8=;
+        b=Nf++3P2KF23pjEnkcEZ4EibkBgmx6CpjfdY7O/7Em7H32EIOnZsfKE4O3TAe/rSLuy
+         Rp0nxio9iyihAo8E/MeQ+EItt4/msJxMD/N7rIM88I2AEyQTt33fOWy76ClZ8lENeBy1
+         imXSxNmY8sAweUgimgu9c+X1tBLKRYQcamS602vcQabqxWwuztZk5HRGPqA3Gr3GCsLn
+         PE+/yXGQNZ3UPIrg5QzYivXsuOVwydBihEWvmqodOMnDoweL08ozmPWrwaH4UrwFsmhN
+         x5ArJjEkl/zTx8FbEucrW9SlLWm5siHc/96q2FnzvVvkTDOToSL4TsO6P+/gExolCqla
+         9nfw==
+X-Forwarded-Encrypted: i=1; AL+hErFI64pfRhhGQURzCSfogI7w7dv2oX/OrvqK9LVLKNfpv10OMyabItWRCDfBu1RzfDU6s3gcocY+xnf8UQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uELGxoDtterZpcdoJhrjRjldXB1kJRlDuKfnFtEPhgDV3GXmGV0
+	rAqKmtUisJcQpvHJ/43W841hlGJD9o3ozGKVZTY0SHM8KiwZ1OfnzCKh
+X-Gm-Gg: AZFdTZdtj9tF1Z3sSfeUdGdnpm8kUUnSiGIbT12R2ij/Yq3wTjyckuPGLbMnepC6kCc
+	K/0OVgl9Im779xE/JRx0N9DQ10JhEI0N1CjgwiZBo8UsYfMLZeMbq2dbHfUjZYpUblZm9k4MrF2
+	YSp2w3REuaR+37yFT3iPQxZsgfZw0ACgIuG8XMrNqxXSIIfoY6HsQMpCurYHO9aDMrY8PnZ+2RU
+	MBHcqT8D+SD8wlS/MP713oWh4zRLceK8lvyt/eSTYhxfHRrilRtCnJ9Qxoiq+4iSrdMLQIWU+kv
+	I+fu+R9MU5Jn5WqBcYE4FSZqw5/kNkfbesCqaDizmWphqlZhCMVfdpu+qGAsN+da66l+ZTtjykm
+	LR4ImyVuT2kjb+AOb5xA0RXPXo/853KQr15DsflTTTkBPYiS6iovGmg7f1ci9GwbnDsmC40yKIS
+	Y07L3klzzc6+MOoBvLSD99tCujBfNeec7qJTxrJuQUm08/iNhERmiIX2NbYKML32oxjOQWZTm1p
+	rUBFHU0glnn+W/ep7Vwq5/NgNsRCpW1KxROzIDQrT3hTadrh4hVZNCwDuQb+cpqKnUIYXuowCyB
+	jS4Z9WnLm+tuHtx0Qr3M0QenbPY3OEOiakfIjHcFO/WskI+cnuYZm7arott+MrqeyrCO4tQZ1t8
+	JuWEBwMm/8AcO4gmDElCkpZIsAmADVg==
+X-Received: by 2002:a05:622a:30b:b0:560:2144:8d6c with SMTP id d75a77b69052e-5606c38e36emr122638321cf.9.1797870340443;
+        Mon, 21 Dec 2026 08:25:40 -0800 (PST)
+Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92495da04ecsm15570566d6.26.2026.12.21.08.25.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:25:40 -0800 (PST)
+From: Yifei Gao <gyf161023@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH 0/5] slimbus: qcom-ngd-ctrl: Fix teardown and SSR/PDR races
+Date: Mon, 21 Dec 2026 16:25:35 +0000
+Message-ID: <20261221162536.12969-1-gyf161023@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221012340.24138-1-gyf161023@gmail.com>
+References: <20261221012340.24138-1-gyf161023@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,237 +98,8 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 15:51:42 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] sound/usb: premature division truncates low-cut freq in
-  bf_eq_lc_freq_raw()
-- [Medium] ALSA: usb: babyfacepro: resume EQ upload error skips
-  panel_work and eq_stale
-- [Medium] ALSA: usb: babyfacepro: unclaimed interface 1 and unvalidated
-  ep 0x0a
-- [Low] sound/usb: unratelimited error logging in bf_eq_upload() and
-  hw_params
-- [Low] sound/usb: ignored short transfer length from usb_bulk_msg() in
-  bf_eq_upload()
-- [Low] ALSA: usb: babyfacepro: undisclosed panel_restore change in EQ
-  commit
-- [Low] ALSA: usb: babyfacepro: missing eq_stale set on probe EQ reset
-  failure
---
+Please do not apply this series. I submitted it without sufficient testing.
 
-commit 85f23f1d288cc66295a0a3f1575c30591156096b
-Author: Isma=C3=AFl Bahloul <ismail@ismailbahloul.com>
-
-ALSA: usb: babyfacepro: add the hardware DSP EQ
-
-This commit adds 4-strip 3-band plus low-cut hardware DSP EQ support for
-the RME Babyface Pro, uploading 64-byte coefficient blocks over bulk
-endpoint 0x0A on interface 1 and exposing 15 ALSA controls per strip.
-
-> diff --git a/sound/usb/babyfacepro/babyfacepro-ctl.c b/sound/usb/babyface=
-pro/babyfacepro-ctl.c
-> index faea2916ac842..5e63837894d99 100644
-> --- a/sound/usb/babyfacepro/babyfacepro-ctl.c
-> +++ b/sound/usb/babyfacepro/babyfacepro-ctl.c
-
-[ ... ]
-
-> +static u32 bf_eq_lc_freq_raw(s32 freq_hz, s32 slope_db)
-> +{
-> +	s64 f, word;
-> +
-> +	if (freq_hz <=3D 0)
-> +		return BF_EQ_LC_OFF;
-> +	f =3D freq_hz;
-> +	switch (slope_db) {
-> +	case 6:
-> +		f =3D div_s64(f * 15267, 10000);
-> +		break;
-> +
-> +	case 18:
-> +		f =3D div_s64(f * 8061, 10000);
-> +		break;
-> +
-> +	case 24:
-> +		f =3D div_s64(f * 6977, 10000);
-> +		break;
-> +	}
-> +	word =3D div64_s64(11508 * f * 11656 + (11656 + f) / 2, 11656 + f);
-> +	return (u32)word;
-> +}
-
-[Severity: Medium]
-Does dividing by 10000 before the rational formula truncate low-cut
-frequencies?
-
-For freq_hz =3D=3D 1 with an 18 or 24 dB/oct slope, div_s64() truncates f t=
-o 0
-and produces word =3D=3D 0 while bf_eq_write_strip() still writes an active
-slope byte because e->lc_hz > 0.  At 20 Hz and 24 dB/oct, truncating
-13.954 Hz to 13 Hz also introduces about 6.8% error.
-
-Keeping the 10000 factor inside the rational formula
-(11508 * f_scaled * 11656 / (116560000 + f_scaled)) avoids both the
-collapse to zero at 1 Hz and the low-frequency truncation error.
-
-[ ... ]
-
-> +static int bf_eq_upload(struct snd_usb_babyface *chip, const u8 *block)
-> +{
-> +	u8 *buf;
-> +	int ret, len;
-> +
-> +	/* usb_bulk_msg DMA-maps the buffer: it must not be on the stack
-> +	 * (usb_hcd_map_urb_for_dma returns -EAGAIN for stack buffers).
-> +	 */
-> +	buf =3D kmemdup(block, BF_EQ_BLOCK_LEN, GFP_KERNEL);
-> +	if (!buf)
-> +		return -ENOMEM;
-> +	ret =3D usb_bulk_msg(chip->dev, usb_sndbulkpipe(chip->dev, 0x0a),
-> +			   buf, BF_EQ_BLOCK_LEN, &len, 1000);
-> +	kfree(buf);
-
-[Severity: Low]
-Should bf_eq_upload() verify len =3D=3D BF_EQ_BLOCK_LEN when usb_bulk_msg()
-returns 0?
-
-usb_bulk_msg() can return 0 on a short transfer with actual_length smaller
-than 64 bytes, which would let bf_eq_put() commit the new value or
-babyface_pcm_hw_params() clear chip->eq_stale even though the DSP only
-received a truncated block.  Returning -EIO when len !=3D BF_EQ_BLOCK_LEN
-would let callers roll back or retry.
-
-> +	if (ret < 0)
-> +		dev_err(&chip->dev->dev, "EQ bulk upload failed: %d\n", ret);
-> +	return ret;
-> +}
-
-[Severity: Low]
-Can repeated failed EQ uploads flood the kernel log here and in
-babyface_pcm_hw_params()?
-
-When bulk endpoint 0x0a fails, bf_eq_put() reverts the cached control
-value so repeated userspace writes keep reaching this unratelimited
-dev_err(), and while chip->eq_stale stays true, repeated hw_params calls
-emit both this dev_err() and the unratelimited dev_warn() in
-babyface_pcm_hw_params().  Using dev_err_ratelimited() and
-dev_warn_ratelimited() would match the other runtime error paths in
-babyfacepro.c.
-
-> diff --git a/sound/usb/babyfacepro/babyfacepro.c b/sound/usb/babyfacepro/=
-babyfacepro.c
-> index bf8d190723499..8f824a896313a 100644
-> --- a/sound/usb/babyfacepro/babyfacepro.c
-> +++ b/sound/usb/babyfacepro/babyfacepro.c
-
-[ ... ]
-
-> @@ -1865,6 +1880,29 @@ static int babyface_probe(struct usb_interface *in=
-tf,
->  	 * resume does not reopen it, since alsactl does not restore then.
->  	 */
->  	chip->panel_start =3D jiffies;
-> +	chip->panel_restore =3D true;
-
-[Severity: Low]
-Should setting chip->panel_restore =3D true be moved to commit "ALSA: usb:
-babyfacepro: add the front-panel poll and controls" instead of this EQ
-patch?
-
-This line activates the Front Panel Selection restore-window logic (such
-as returning -EAGAIN to alsactl on reprobe) without any mention in the
-commit message, while leaving panel_restore permanently false in the
-earlier commit.
-
-> +
-> +	/* The DSP coefficient stream (EQ, bulk ep 0x0A) lives on interface
-> +	 * 1, which has a single altsetting (alt 0) already active in the
-> +	 * default configuration - the endpoint is scheduled, no
-> +	 * SET_INTERFACE or interface claim is needed (the earlier
-> +	 * -EAGAIN was the on-stack transfer buffer, and SET_INTERFACE on
-> +	 * interface 1 wedged the iface-5 audio stream - playback URBs
-> +	 * never completed).
-> +	 */
-> +	err =3D babyface_create_eq(chip);
-> +	if (err < 0) {
-> +		dev_err(&intf->dev, "EQ control creation failed: %d\n", err);
-> +		goto error;
-> +	}
-
-[Severity: Medium]
-Should babyface_probe() claim interface 1 with
-usb_driver_claim_interface() and validate bulk OUT endpoint 0x0a before
-using it?
-
-Claiming interface 1 does not send SET_INTERFACE on the bus, and
-usb_unbind_interface() also skips SET_INTERFACE when bAlternateSetting is
-0, so claiming it avoids wedging interface 5 while still enforcing USB
-interface ownership.  Leaving interface 1 unbound allows another driver or
-usbfs to claim it concurrently and issue USBDEVFS_SETINTERFACE or
-competing transfers, and unbinding interface 5 does not cancel in-flight
-bulk transfers on interface 1.
-
-In addition, endpoint 0x0a is not checked with usb_endpoint_is_bulk_out()
-like interface 5 is in bf_check_endpoints(), so a non-conforming device
-with an interrupt endpoint at 0x0a silently gets PIPE_INTERRUPT in
-usb_bulk_msg(), and one without ep 0x0a registers 60 non-working EQ
-controls.
-
-> +	/* bf_cold_init() does not clear the DSP EQ, so a reload would leave
-> +	 * the previous filters running while the controls read Off.  Send
-> +	 * the four strips as they now are (off), as a rate change does.
-> +	 */
-> +	scoped_guard(mutex, &chip->mutex)
-> +		err =3D bf_eq_reupload(chip);
-> +	if (err < 0)
-> +		dev_warn(&intf->dev, "EQ reset failed: %d\n", err);
-
-[Severity: Low]
-Should this error path set chip->eq_stale =3D true?
-
-If the initial EQ reset fails at probe, stale DSP filters remain active in
-hardware while the ALSA controls read Off, and later streams opened at the
-default 48000 Hz rate have new_rate =3D=3D false in babyface_pcm_hw_params()
-and will never retry clearing them.
-
-[ ... ]
-
-> @@ -1972,7 +2010,14 @@ static int bf_resume_locked(struct snd_usb_babyfac=
-e *chip)
->  	err =3D babyface_restore_state(chip);
->  	if (err < 0)
->  		return err;
-> -	return bf_state_apply_flags(chip);
-> +	err =3D bf_state_apply_flags(chip);
-> +	if (err < 0)
-> +		return err;
-> +	/* The device lost its DSP across the suspend; the bulk EQ uploads
-> +	 * are not part of the register state re-applied above, so re-send
-> +	 * them.
-> +	 */
-> +	return bf_eq_reupload(chip);
->  }
-
-[Severity: Medium]
-Can returning a bf_eq_reupload() error here leave front-panel polling
-permanently disabled and the DSP EQ unprogrammed after resume?
-
-The USB core ignores errors returned from resume/reset_resume and leaves
-the interface bound, and babyface_resume() returns the card to
-SNDRV_CTL_POWER_D0 while skipping babyface_panel_start(chip) whenever
-bf_resume_locked() returns an error.  Because babyface_suspend() stopped
-chip->panel_work, a transient EQ bulk upload failure leaves front-panel
-polling dead even though interface 5 and the mixer registers were
-restored.
-
-bf_resume_locked() also leaves chip->eq_stale unchanged, so a failed EQ
-upload on resume is never retried by subsequent hw_params calls at the
-same sample rate, and a successful upload does not clear a previously
-stale flag.  Updating chip->eq_stale and warning on failure, as probe and
-hw_params do, would avoid both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221153136.3556=
-20-1-ismail@ismailbahloul.com?part=3D7
+Sorry for the noise.
