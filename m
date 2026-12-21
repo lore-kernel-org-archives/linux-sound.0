@@ -1,95 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816233;
-	b=0U2wjmPHSQ3wVZiJyvxO6yY0X9sA7izYmZ2s3lb7ld/TIVoG/WFwh/KrQSDOe+GyjAlw
-	 Po1owzBI11CbcMU/vZyse0/1kC9vO6ujEjUNiVFTglRAjPg0Hz1Gt6u3fgidIrjd8FOtU
-	 7bhpFCtou4mlDOiR89/U/hzCXUe04yfza7UecjmlmaePvMJUhu+vFtKyEohq/Ycmi5Ro0
-	 f8LS8onTmkrPsGz7UTsQh/Pc1/ei4WFdtoeMj4l4OKHZ9ZwsyMoDPxhYSygc3zrpMX+AH
-	 I4S06gqYVWePnTsyuejcjwTA6w16sTmdpMj9sB8xIwhFaJkj9zcawjwT+Gcdya1nIjg==
+	t=1797816328;
+	b=j/OB4evlDvTr0dCtK1m8Zfgslkcz9At2+bdw6GeGz6I3HEQJvcp6QuiCbqzoOcFjnIei
+	 ZKf1l8wl4Atac3HjFQo2FVMqvAedAJ5TBkdm5+OcioMFafnNAweY4Aiiz/H5rX3xISTRl
+	 iKhAT2kg2hssT9yT1vvcePBF2pzsgUyvy0q4kjZaOVJ2my9pJ/wJpVj2MsrbjPMjpsxhs
+	 1rFsGq8+HuR7BHH56kNVBgmKPt0WYn10+al4ro+iOkX3mYwm1PVu4wSsoJ3t8UK+zwDjS
+	 kCrUnQT24Vl6HkVqsxVv2u6Z0JzgcqmW9GLdZgJo0MLfxdPnqRGKvgKx5NQPyNkBB6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816233;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7UAQuTqlznbdpwCzHoAk9ApP4nmcLjQS5zltGIDYmk0=;
-	b=YBrWfLeh/WCqNOBCjmsDV6d+0EekSVPZusw2bt6DclyIJycx+49iSKKUjE30QzT/Bchq
-	 w+yiz9xkd6WZrfhRzEj+RqI62b5JJbqdnA3IpC1QHf5XGNsNUhRanpO83c0mnM1uIT33M
-	 r7XXCH58sGIgckhPi1Qr9mQ1i1XD6n3AsacWRWokOfGmSfUlWEjLibMnC00B2RoSPrmL2
-	 vb/xhhF78i10zUur4I6VFNyIfp50pVovClqWv4+bCNK5qGmGDvJ8kzCsEk1MpdzW1Zck1
-	 LR8SSPywMUpUdQsLTs0CLwP7UV5rX25uXifzGms67GFFXNzV3GF4TEjzDrgWnyulKyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816328;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=04tdreMJSwlos+WJvc27vfVsKolk8C6jpVglYV9oD74=;
+	b=ICHpKqhfmFaTuWDju5sKPX+He825yyxTo4K1X6xdxvnf0SNVwz3pANn7A6lIPdQ6A1it
+	 LZcgZYBvMjRpWZTh0e+7Q1sapPqOaU6zegvoxgJFnoxH43ohCUlyPbCz/C+rRxD01t8CD
+	 X6jNgkkYJlbUHdFhpWP4BfpMDiHODAg4WofQYZ9GUymdb3n+kld6PdvRIRVDLdVYRtL8Z
+	 18GSmQcYKPA583uMr/iNcd0NZ0S7IhLbayXP0OU+4O57itE3Cw1CImBXXWClob/fhIMLB
+	 Nh9lM59PjQoYx/eylnguv9+R+s8D7zRaaKdeCScE4vXQzsiskGDRcVNEFtnwct3cywg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DS5fbpWn;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvVOiRrJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1722B606A32F
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1722B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FB7606A31A;
+	Mon, 21 Dec 2026 01:25:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DS5fbpWn
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9215934a14cso44716196d6.0
-        for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 17:23:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816232; x=1798421032; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7UAQuTqlznbdpwCzHoAk9ApP4nmcLjQS5zltGIDYmk0=;
-        b=DS5fbpWnCBILDaZfS8nXayMxaTRt0XKfhb53WXYml6V0VVkOgDA+muGjjYdNrxa+2D
-         wuwflcAOl/13vx2d4Ix6HIhx7qT12vvmu5X4lXiIpHTF6m1/LrTLbXg5EHJnMZw7ArJm
-         wrnT1c5hxnRAQ9aDxQoo0YpHxEz0K+M0svk4bai/ktsqRGJyiQtfVsnD6QQW9T1Q6iOZ
-         DxwJ25GzpUuKTzoK3jQv+/P+SyrJ21TEwNz69+5O/IUFA/5Tdi2/yZjXEk1zeC49pI0r
-         xg9pYMp7wAjv1kuOTau1GoTWsqJ7VCk30RqtG8H1nkd3CZyZM6x1fs0J+iUOb0z7DrdP
-         xRLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816232; x=1798421032;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7UAQuTqlznbdpwCzHoAk9ApP4nmcLjQS5zltGIDYmk0=;
-        b=plBki1atU/nB1jupdtXPKRJQfr0Bd7PM6OnnHZ969qETGOs59WEmhsTi/mDvsrwo0Q
-         2InCJJAZcS/d0fsdU7xPS/q2OV3q66OKxWtHXQO7qFk63gZBhznVik12U8t8Rm2lYNCh
-         /BvmC+SgxM6vo/1O1DAwV8AlMhRDW8RMHiifd/ui0coo9deHSYFhPZQnI4imeGppO/6i
-         AwRsbxJW3guotwW4QdP6TST7MnR7JLET/J9a0enLMTTZBVsrh81CWxwcPC/JKn30qkyD
-         8UpVisPaJQ5CL0I4N0+46u+l2aY4Voyvw+fIyEY1qWM8RUcBZvb89u5TDyxBP9eeruSH
-         /O3Q==
-X-Forwarded-Encrypted: i=1; AL+hErHZ46/kMfTWqiMP24QjolniuzYxJL6KQjawvg6dLgFQn2FEd4tBpy2LveNeZwsLUo/8FcriTymxRK+qRA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9SSDni1POGr8hmtcULBsZ5aMmSmbKimIt/vGAXvv26/hfv1cr
-	RCph39xlU+IViOdP7zC4cLEty0vvqVI8CkcauY9bZ5iq/s+LZzYYTXZ5
-X-Gm-Gg: AZFdTZcEdPWT4a7KCg0512jRUTvg8TJOLnnNrv+fC0hc5XoJulz72ur3F0kYaZV6DFd
-	OqT+ndatoxt996zY2c6u0qgO2H42cZJV15zJ12S+ItlmE35EyGRVs56x0oyxt9cpaFdsGzgHKM8
-	1564mhJbXEFX2ZOkv5lTKuQUC5FbCXDi6+4/7i+zgukaC0cTFmdXiT/jtvYYeBR3kv5Z0bbD0Cn
-	qVYCQhstjsPX+u0zzQsYy92JMAxRN31irzgfZf0DmnszA7gFTehIi16SQULrxOXp2P4uLOkKleg
-	NgSBGT+PLUl3eB6ezaCalQ9tjApz4CkFGu4RbZP6fgGgbT/DcGemvPGebjd25lG1dGOm5ypL9Tf
-	sUim+Ukw8r/j4DYBlcZ0+W9Su4sASJ3f0NVskHqjsAeNKEQpRFf2WNhBHoxj1DrfncJs55QdcIg
-	ktocRRNdue/ZQfCJv6jSbhjUp5/q4M5sBU64aCZW4qn2qyzAE2avKz41XijS4ISbetVPdeLMoh9
-	pwb51rlm9Qfn8HJM6Q7mqOnGNbkJAfNn7q3Du0ZVD4+p8UgheuStnlo/fp6rq5qVRaq0Uv4lKOH
-	/MWrQa19s1t8nazG1RruKqsH/SACme+w+mbjWiJesfJ21uFZNPCTok6J8Ts6VgeDcu6n/b09KUS
-	8iqF5jzTbOeShgJ53t/tcyaweFQRw6ILOYJhZMk/axcu8dXvHrw0=
-X-Received: by 2002:ad4:5c8b:0:b0:924:81f0:39c3 with SMTP id 6a1803df08f44-92481f03ac5mr70042706d6.47.1797816232150;
-        Sun, 20 Dec 2026 17:23:52 -0800 (PST)
-Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5b2bsm42546856d6.3.2026.12.20.17.23.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:23:51 -0800 (PST)
-From: Yifei Gao <gyf161023@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Yifei Gao <gyf161023@gmail.com>
-Subject: [PATCH 5/5] slimbus: qcom-ngd-ctrl: Serialize system sleep with SSR/PDR handling
-Date: Mon, 21 Dec 2026 01:23:37 +0000
-Message-ID: <20261221012340.24138-6-gyf161023@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221012340.24138-1-gyf161023@gmail.com>
-References: <20261221012340.24138-1-gyf161023@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvVOiRrJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FFB01F000D9;
+	Mon, 21 Dec 2026 01:25:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797816327;
+	bh=04tdreMJSwlos+WJvc27vfVsKolk8C6jpVglYV9oD74=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gvVOiRrJObyaBIMQd8ZyCgVozYZf0R3KG4MCHi3EqpeFOfdsSKrR37lLLGpxI0b9F
+	 P3YrRMEYp5UJ4SWcG14RU3/K+7z1npk8Ux2FuJUsyOqtu9zguKCUi7MMagNOoATF/I
+	 7973p3YJB3K1RwtPEABrOS60dzAdJqI7k5aehf7tNvpekHDPBrXWv6uuxeY9fiyB45
+	 3M2M9HTAh/cS6HYaVYaaNee4Knvpo0zShEb2IxWfCHpaiqGcSgn1J5ABvwpPbCIxMq
+	 Pj252uPjDb52CUZXoBkR167gihAwrDlSHT5kcWm7Hv/3XZtyKLHYZjYlrAAW4ggU5j
+	 7jpZS1YfmJlJw==
+Message-ID: <sashiko-outbox-280808@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v36 01/16] ALSA: pcm: snapshot software parameters under
+ the stream lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joonho Lee" <mynameisjune111@gmail.com>
+Cc: linux-sound@vger.kernel.org, virtualization@lists.linux.dev, "Michael S.
+ Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-1-7d78a4654466@gmail.com>
+References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
+ <20261221-fix-virtio-snd-recovery-final-v36-1-7d78a4654466@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,81 +62,103 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 01:25:27 +0000
 
-The system sleep callbacks call the runtime PM callbacks directly
-through pm_runtime_force_suspend() and pm_runtime_force_resume(), and
-take no driver lock. ngd_up_work runs on the non-freezable system
-workqueue and, once runtime PM is disabled, calls
-qcom_slim_ngd_runtime_resume() directly, so it can power the controller
-up during system suspend while runtime PM considers it suspended. The
-SSR/PDR "down" teardown can also run concurrently with the sleep
-callbacks and release the DMA channels twice.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ALSA: pcm: unlocked sw_params writers race with proc
+  sw_params snapshot
+- [Low] ALSA: pcm: missing Fixes trailer for proc sw_params stream-lock
+  removal
+--
 
-Queue ngd_up_work on system_freezable_wq, and take ssr_lock in the
-system sleep callbacks.
+commit bb128a5cd60ac3a13fcc4ee93645537c9696ddd1
+Author: Joonho Lee <mynameisjune111@gmail.com>
 
-Found by static analysis.
+> ALSA: pcm: snapshot software parameters under the stream lock
+>
+> Reading the proc entry can mix fields from two software parameter
+> updates. Take the snapshot under the stream lock and format it after
+> unlocking. Mark the threshold stores used by lockless capture policy
+> readers, including the OSS path.
+>
+> OpenAI Codex assisted with the implementation and commit message.
+>
+> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 
-Fixes: a899d324863a ("slimbus: qcom-ngd-ctrl: add Sub System Restart support")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yifei Gao <gyf161023@gmail.com>
----
-Based on linux-next.
-Compile-tested only.
+[Severity: Low]
+This fixes the race in snd_pcm_substream_proc_sw_params_read()
+introduced when commit d689e34b524b ("[ALSA] Remove spinlocks around
+proc prints") dropped the stream lock around the proc reads.  Should
+this include:
 
- drivers/slimbus/qcom-ngd-ctrl.c | 30 +++++++++++++++++++++++++++---
- 1 file changed, 27 insertions(+), 3 deletions(-)
+  Fixes: d689e34b524b ("[ALSA] Remove spinlocks around proc prints")
 
-diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-ctrl.c
-index 317473c1a..ea72f29a4 100644
---- a/drivers/slimbus/qcom-ngd-ctrl.c
-+++ b/drivers/slimbus/qcom-ngd-ctrl.c
-@@ -1571,7 +1571,7 @@ static int qcom_slim_ngd_ssr_pdr_notify(struct qcom_slim_ngd_ctrl *ctrl,
- 		break;
- 	case QCOM_SSR_AFTER_POWERUP:
- 	case SERVREG_SERVICE_STATE_UP:
--		schedule_work(&ctrl->ngd_up_work);
-+		queue_work(system_freezable_wq, &ctrl->ngd_up_work);
- 		break;
- 	default:
- 		break;
-@@ -1834,9 +1834,33 @@ static int __maybe_unused qcom_slim_ngd_runtime_suspend(struct device *dev)
- 	return ret;
- }
- 
-+static int __maybe_unused qcom_slim_ngd_suspend(struct device *dev)
-+{
-+	struct qcom_slim_ngd_ctrl *ctrl = dev_get_drvdata(dev);
-+	int ret;
-+
-+	/* Serialize against the SSR/PDR down teardown */
-+	mutex_lock(&ctrl->ssr_lock);
-+	ret = pm_runtime_force_suspend(dev);
-+	mutex_unlock(&ctrl->ssr_lock);
-+
-+	return ret;
-+}
-+
-+static int __maybe_unused qcom_slim_ngd_resume(struct device *dev)
-+{
-+	struct qcom_slim_ngd_ctrl *ctrl = dev_get_drvdata(dev);
-+	int ret;
-+
-+	mutex_lock(&ctrl->ssr_lock);
-+	ret = pm_runtime_force_resume(dev);
-+	mutex_unlock(&ctrl->ssr_lock);
-+
-+	return ret;
-+}
-+
- static const struct dev_pm_ops qcom_slim_ngd_dev_pm_ops = {
--	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
--				pm_runtime_force_resume)
-+	SET_SYSTEM_SLEEP_PM_OPS(qcom_slim_ngd_suspend, qcom_slim_ngd_resume)
- 	SET_RUNTIME_PM_OPS(
- 		qcom_slim_ngd_runtime_suspend,
- 		qcom_slim_ngd_runtime_resume,
--- 
-2.34.1
+[ ... ]
 
+> diff --git a/sound/core/pcm.c b/sound/core/pcm.c
+> index da285358eb655..41fc947508c84 100644
+> --- a/sound/core/pcm.c
+> +++ b/sound/core/pcm.c
+> @@ -414,18 +416,32 @@ static void snd_pcm_substream_proc_sw_params_read(s=
+truct snd_info_entry *entry,
+>  		snd_iprintf(buffer, "closed\n");
+>  		return;
+>  	}
+> -	if (runtime->state =3D=3D SNDRV_PCM_STATE_OPEN) {
+> +	scoped_guard(pcm_stream_lock_irq, substream) {
+> +		open =3D runtime->state =3D=3D SNDRV_PCM_STATE_OPEN;
+> +		if (!open) {
+> +			params.tstamp_mode =3D runtime->tstamp_mode;
+> +			params.period_step =3D runtime->period_step;
+> +			params.avail_min =3D READ_ONCE(runtime->control->avail_min);
+> +			params.start_threshold =3D runtime->start_threshold;
+> +			params.stop_threshold =3D runtime->stop_threshold;
+> +			params.silence_threshold =3D runtime->silence_threshold;
+> +			params.silence_size =3D runtime->silence_size;
+> +			params.boundary =3D runtime->boundary;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can snd_pcm_substream_proc_sw_params_read() still observe mixed software
+parameters or a data race when other writers do not hold
+pcm_stream_lock_irq?
+
+snd_pcm_hw_params() allows reconfiguration in SNDRV_PCM_STATE_SETUP and
+SNDRV_PCM_STATE_PREPARED while holding only runtime->buffer_mutex,
+resetting all eight software parameter fields and doubling
+runtime->boundary in place:
+
+CPU0                             CPU1
+snd_pcm_hw_params()              snd_pcm_substream_proc_sw_params_read()
+  hw_params_state_check()
+  /* state is SETUP, no stream lock */
+  runtime->start_threshold =3D 1
+  WRITE_ONCE(runtime->stop_threshold, ...)
+                                   scoped_guard(pcm_stream_lock_irq, ...)
+                                     /* state !=3D OPEN */
+                                     params.stop_threshold =3D
+                                       runtime->stop_threshold  <-- data ra=
+ce
+                                     params.boundary =3D runtime->boundary
+  runtime->boundary =3D
+    runtime->buffer_size
+  while (...)
+    runtime->boundary *=3D 2
+
+Because the reader only skips SNDRV_PCM_STATE_OPEN, a concurrent proc
+read can still mix old and new fields, see an intermediate
+runtime->boundary, or race a plain load of runtime->stop_threshold
+against the unlocked WRITE_ONCE().
+
+snd_pcm_oss_mmap() (updating silence_threshold, silence_size, and
+stop_threshold), snd_pcm_oss_set_trigger() (start_threshold), and
+snd_pcm_ioctl_hw_params_compat() (boundary) also write these fields
+without pcm_stream_lock_irq.  Updating them under pcm_stream_lock_irq
+(computing boundary in a local variable in snd_pcm_hw_params()) would
+make the snapshot consistent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-fix-virtio=
+-snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D1
