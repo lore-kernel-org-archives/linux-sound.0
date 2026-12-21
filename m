@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860344;
-	b=nf79VMQe5xxOf6TVffhPVcIN39V+N/jeO2QqaYBgcR+UdvBgFUGkQMeooFBtgulqSEV/
-	 9l0ItB+XssUzl31aJzeSDYCTNjr+VfYzMRGPwlluQr5rP0EZJ63ZN10/QNVNkzfFMIgaD
-	 u3u/4BQUVXAepIHdBPowy1dYUg/S9iUst9N40fp/TH2TdpmnmG7W41nGwn/WM80iqnzY5
-	 NXRGkxZauuchq+HvcuaVqdbUjXfBel4SKFzomoJG22h8nW8PeMUShf9b7TknI0JeMmLO/
-	 PzhD8rE37NyuwwRwAkNOy8QsAws5q3OnwJ4jGwYDnW/hdMjiiEeAol3TPc3855m7CRA==
+	t=1797860617;
+	b=OX5EbBCi+v6mO5bCkEqk2h29O80SFKzyKm/PK8jI7q38narY57YUtMyDC5KPbTrrKicc
+	 a9KQNu5IN9fVx8sCu7Q3M8b38azxAk9NufOQc6o7qWzBJH47q6yylWoDto3W2BNbkcpRC
+	 /qOatsQoAcyVf+gAkkVKWBMw/gBcT39La+SY8YrHaL9NHazhRV2+/VyJ0G/Jsf8D5k7oG
+	 koWvfIfTPuwmB0pyZpopVPFGCAw8z0ochDdxGnG2lYXuB/S7+mcpUUDGKKDo8dlQJenUK
+	 vAK2g1YX4tcfHuO9j2ne3BWV/D2B7grPhAqRFcg8txsztT/TwSwHtvt0N0B1Ys3MeBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860344;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yvfr6lZ4RkD0v1j+9f/+/V569ffz009ksSzRgWWukTY=;
-	b=n8qwz5lCSWWD8nDBN22snzcpjLvFlEYkC5pxIa0Tp9cpcLfR4/QQ8xeiTCd3tw61yMHh
-	 tGgOvm1rH5XnzZj4sSJ4ef6mCWV25uHWSxZb4exPMtuTo/6J0apWcMCqoc7buQRDnCux7
-	 2qzr3v+vaubX68mR8G0utpr8d0KXBTNrEa3a3rmCp9nPKDw2s646qjEZnyMPG0DUMcx5R
-	 4wvO3/jUYzt47jKhQs5plt7PsBIdP/iQk1lDl7WhbRTFdlTmMdH2stpi08Lbe9LDfbFjS
-	 QGkUjGnaEWaH9JCV/nrLIoVWOfd2Z/FFTcTO4j1V+rMcWDPBAhS2XagHpy44uKAeD5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860617;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HJOr2kYUDPr2YkctycVN4M/si0D8nJfLPmFTyqAN7GM=;
+	b=Fq8B0AXXZNkNt8rtj06k778Ym5xUjCX8XFYGbPKTmlsTO/5BaJIWlhvVrr/yIeLMVfBl
+	 1TN/3nF5F2z4IJ1siOAsAs78oeBHXkN7AFDaPmY2YZeF09HcbRxn7xrU2RZqkSiV8/LrK
+	 vyU+2DERSw5bMgbUuL4F0OqHONWEQYjAwP2VqRwc21QoVNXuhQG4BJ4Kgkjf+1I8XEqg+
+	 jjsVOhUcNk9eA5CDfJrM9Zk6Aivk9CkQFgX658Xe6AuHPwv+zZxqu3TXmanTXAA85x0NS
+	 jb3L0KpDdGmzlaIpaLHmeLCN+vlAoSrV0nLUru8m5LGsUub4xpznsshZiRw78PbQGQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Eg0XS/uv";
-	arc=none smtp.remote-ip=91.218.175.220
-Received: from mta0.migadu.com (out-220.mta0.migadu.com [91.218.175.220])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvaRezw2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74D7606A68F
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 13:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D74D7606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E6E606A333;
+	Mon, 21 Dec 2026 13:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Eg0XS/uv
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JHge353ypqoXBD7ETK8J2liIwV6tng6vhVfI3OCWmNE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797860341; v=1; x=1798465141;
- b=Eg0XS/uvmCADRk5KmZHaN2evch1Ye7hRSPWScB9AQM6ohhKmCMCCycuHXLHDDZVgZCTk3Wbi
- cYRYwYDKkAQuSpldw2aQcxTFlTHCzVCwIG12cNXw921uhdFAWk9cPlhLxQQM5j0TIVHT7/dpa3o
- Dz5cMz3nA5HwYgl/2WlOefLY=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7ad6c37c4a466402;
-	Mon, 21 Dec 2026 13:39:00 +0000
-X-Mizu-Trace-ID: 7ad6c37c4a466402
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <68cee6bf-00c1-4d10-8f9f-020b16683be2@linux.dev>
-Date: Mon, 21 Dec 2026 14:37:10 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvaRezw2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26D371F000D9;
+	Mon, 21 Dec 2026 13:43:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797860617;
+	bh=HJOr2kYUDPr2YkctycVN4M/si0D8nJfLPmFTyqAN7GM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SvaRezw26i9tKOUqkrZPsBHVBTGzvAA5UGpeBI9GHbyxk64EY8Ps9/hfhDDOurwq2
+	 3fmT2UR5NJD4NrfSvrJXqalW2G4/E1o4Rt5oyjjK2fKpib7VjpgFJfY9eDGaNabkIZ
+	 N7c3FQDfMli6+FvTrlKlId3xMPzWhuFDru0t5D0U3qEVenVYdU862hcXuapxONa2Lp
+	 vCJnp7OA2Ae3HaqH7f4DyukHWs/41+fsSVoINAFl/uDqAzBPMED+QzFe40EMmdVAMC
+	 bRSv1Z572CvPIDhdyAezr1PxfSnjQm+zFitfaDYYX5Jba7gyXLTI4Wx71V53d3wa77
+	 8mqRCiL3Wdphg==
+Message-ID: <sashiko-outbox-281733@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] ASoC: codecs: Add Maxim MAX98505 speaker
+ amplifier support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261221-asoc-max98505-v4-2-3acdd3927c97@gmail.com>
+References: <20261221-asoc-max98505-v4-0-3acdd3927c97@gmail.com>
+ <20261221-asoc-max98505-v4-2-3acdd3927c97@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,140 +61,240 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
- hwidth for skipped block offset
-To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>,
- "Liao, Bard" <bard.liao@intel.com>, "vkoul@kernel.org" <vkoul@kernel.org>,
- "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>
-Cc: "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
- "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
- "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
- "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
- "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
- "Harsora, Deep" <deep.harsora@dell.com>,
- "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
- "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
- <20261217111601.3595292-9-Vijendar.Mukunda@amd.com>
- <92ca95cb-443b-474d-8e33-af6304edb092@linux.dev>
- <c3af39ca-3f35-41da-a5fd-953ca0900f6a@amd.com>
- <4d735202-e3a2-4363-a354-2bf756bf3f77@linux.dev>
- <SJ2PR11MB8424BF1EB20D51DA9AD64EFAFF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
- <466c3d87-e049-4696-ad5a-acb5b42e782b@amd.com>
- <ff3ebf80-0e58-4aba-96d2-c8fbd3705808@linux.dev>
- <ae148527-7147-4849-92fe-0feecd1b019e@amd.com>
- <SJ2PR11MB8424548C7D2FCBC20B152386FF592@SJ2PR11MB8424.namprd11.prod.outlook.com>
- <4c4c6611-29b8-442f-8f45-54e7612ca830@amd.com>
-Content-Language: en-US
-In-Reply-To: <4c4c6611-29b8-442f-8f45-54e7612ca830@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 13:43:36 +0000
 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] ASoC: max98505: non-forced regmap_update_bits() skips retries
+  after I2C error
+- [Medium] ASoC: max98505: failed amp disable clears active and breaks
+  suspend quiescing
+- [Medium] ASoC: max98505: unlatched shutdown and premature .remove
+  allow amp re-enable
+- [Medium] ASoC: max98505: switching BCLK to MCLK while active leaves
+  MCLK disabled
+- [Medium] ASoC: max98505: missing lock in DAI configuration callbacks
+--
 
->>>>> In all three cases bits_per_col = payload_bw = 32 exactly, so the
->>>>> old formula lands on an exact integer boundary: 1 column provides
->>>>> slots 0..31, but the payload at BO=1..32 requires slot 32, which
->>>>> falls outside the window.
->>>> Humm, I don't quite get why the offset would be set to 1 by default. In
->>>> all my simulations I only used a non-zero offset to deal with specific
->>>> channel mappings or corner cases with streams having different
->>>> bandwidths. An offset of one was only used for PDM, never for PCM.
->>>>
->>>> For 50 rows 24 bit data the assumption was that we'd use one column and
->>>> have two unused row48 and row49. If we use an offset of 1, then we'd
->>>> have an empty row0 and an empty row49, that doesn't sound right. Bard,
->>>> can you check what the hstart/hstop/offset are for typical uses?
->>>>
->>>> Wondering if it's an off-by-one error we never detected?
->>> On AMD ACP7B/7E/7F there is a hardware constraint: transitioning
->>> block_offset from a non-zero value to zero on an active stream is not
->>> supported. When this transition occurs — for example when multiple
->>> streams are running and one stream is closed, causing block_offset to
->>> be recomputed to zero for a remaining active stream — data loss is
->>> observed on that stream until the next SSP frame is issued.
+commit 9d73b3b7a573c0ef71ea1df1e9ee8bd56d06195e
+Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Erm, really? That doesn't sound right, sorry.
+ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
 
-1. Bank switches with multiple streams are supposed to happen on an SSP
-boundary, which is the point where it's safe to do those register
-changes. This is very important when the streams don't share the same
-frequency, number of channels and word length.
+This commit adds an ASoC codec driver for the Maxim MAX98505 Class-D
+speaker amplifier over I2C, including volume control, DAPM power
+management, DAI clock and format setup, and system suspend/resume.
 
-2. the block offset is in a banked register, and in theory it can take
-any value between 0 and 255. I don't quite get why the change to a
-non-zero value would cause any issue - unless you modify this register
-without the bank switch procedure, in which case the spec says 'you are
-on your own'.
+> diff --git a/sound/soc/codecs/max98505.c b/sound/soc/codecs/max98505.c
+> new file mode 100644
+> index 0000000000000..d1578caa4c0dc
+> --- /dev/null
+> +++ b/sound/soc/codecs/max98505.c
 
->>> Using port_bo = 1 as the floor prevents this non-zero-to-zero
->>> transition from ever happening during stream management. This is an
->>> intentional constraint, not an off-by-one error.
+[ ... ]
 
-with all due respect, I can't think the hardware folks actually looked
-at this algorithm which set port_bo = 1 - when all simulations shared in
-the WG and examples in the spec *never* use such an offset.
+> +static int max98505_amp_disable(struct max98505_priv *max98505)
+> +{
+> +	int ret, err;
+> +
+> +	ret =3D regmap_write_bits(max98505->regmap, MAX98505_R02D_GAIN,
+> +				MAX98505_SPK_GAIN_MASK, 0);
+> +	usleep_range(5000, 6000);
+> +
+> +	err =3D regmap_write(max98505->regmap, MAX98505_R038_GLOBAL_ENABLE, 0);
+> +	ret =3D ret ?: err;
+> +
+> +	err =3D regmap_write_bits(max98505->regmap, MAX98505_R036_BLOCK_ENABLE,
+> +				MAX98505_BST_EN_MASK | MAX98505_SPK_EN_MASK, 0);
+> +	/* Keep the reference clock running until mute and power-down. */
+> +	if (max98505->mclk_on) {
+> +		clk_disable_unprepare(max98505->mclk);
+> +		max98505->mclk_on =3D false;
+> +	}
+> +	max98505->active =3D false;
+> +
+> +	return ret ?: err;
+> +}
 
->>> Given that BO=0 is excluded, the payload for a stream occupies
->>> BO=1..payload_bw across the allocated columns. The original hwidth
->>> formula ceil(sel_col * payload_bw / full_bw) provides exactly
->>> payload_bw bit-slot positions (0..payload_bw-1) when sel_col *
->>> payload_bw is divisible by full_bw, leaving position payload_bw
->>> unreachable. The fix ceil(sel_col * (payload_bw + 1) / full_bw)
->>> is correct for AMD hardware.
->> Thanks for explaining the hardware constraint.
->>
->> However, port_bo = 1 has been in the generic allocation since it was
->> added in commit 9026118f20e2, and it was written for Intel. If I
->> understand it correctly, your existing platforms don't use the generic
->> code but amd_sdw_compute_params() with your own port_offset_map. So
->> the initial offset of 1 was not chosen for the ACP7B/7E/7F constraint.
-> This needs a correction. ACP63, ACP70, ACP71 and ACP72 all use
-> amd_acp63_sdw_compute_params() with a dedicated port_offset_map and
-> do not call sdw_compute_port_params(). ACP7B/7E/7F is a new platform
-> family introduced in this series. amd_acp7x_sdw_compute_params() calls
-> sdw_compute_port_params() directly, making the generic hwidth formula
-> and port_bo the active code path for ACP7B/7E/7F. It is the first AMD
-> platform to use the generic bandwidth allocation algorithm.
-> 
-> The +1 in sdw_compute_hwidth() is required for ACP7B/7E/7F. When
-> sel_col * payload_bw is exactly divisible by full_bw, the old formula
-> produces an hwidth that covers slots 0..payload_bw-1. Since ACP7B/7E/7F
-> starts payload at BO=1, the payload occupies slots 1..payload_bw and
-> slot payload_bw falls outside the hstart/hstop window, causing audio
-> corruption.
-> 
-> Your suggestion to make the initial block offset explicit is a good
-> improvement. We will add initial_block_offset to struct sdw_master_prop
-> (default 0). ACP7B/7E/7F will set it to 1 in amd_prop_read() to
-> enforce the hardware constraint that block_offset must never transition
-> from non-zero to zero on an active stream.
-> 
-> sdw_compute_hwidth() will use initial_block_offset instead of the
-> hardcoded 1:
-> 
->     ceil(col * (payload_bw + initial_block_offset) / full_bw)
-> 
-> _sdw_compute_port_params() will replace port_bo = 1 with:
-> 
->     port_bo = bus->prop.initial_block_offset;
-> 
-> For ACP7B/7E/7F (initial_block_offset = 1) the fix is preserved.
-> For Intel and other managers (initial_block_offset = 0) the original
-> formula is restored.
-> 
-> Bard, are you okay to go ahead with this approach? If so we will
-> post v4 with this restructuring.
->> Since the constraint is specific to ACP7B/7E/7F, would it be possible
->> to handle it on the AMD side? For example, the manager could provide
->> the initial block offset (0 by default, 1 for ACP7B/7E/7F), and the
->> hwidth calculation could take that offset into account instead of
->> always adding 1. That way the generic code can start at offset 0 for
->> the other managers, and AMD still avoids the non-zero to zero
->> transition.
+[Severity: Medium]
+Should max98505_amp_disable() keep active set and mark the cache dirty when
+the I2C shutdown writes fail?
 
-I would respectfully ask that AMD confirm that all bank switches are
-done on an SSP frame boundary and double-check what happens if they use
-an offset of zero with a bank switch done on an SSP frame boundary.
+If an I2C transfer fails during DAPM PRE_PMD, dapm_seq_check_event() only
+logs the error and moves on.  Unconditionally disabling max98505->mclk and
+clearing max98505->active cuts the clock while the boost converter and
+speaker output may still be enabled, and causes max98505_suspend() to skip
+quiescing the amplifier before entering cache-only mode.
+
+On a later max98505_resume() with dapm_on false, regcache_sync() also skips
+MAX98505_R038_GLOBAL_ENABLE because it is volatile, leaving the hardware
+enable bit set.
+
+[ ... ]
+
+> +static int max98505_set_clock(struct max98505_priv *max98505,
+> +			      unsigned int rate, unsigned int ratio)
+> +{
+> +	unsigned long freq =3D max98505->sysclk;
+> +	unsigned int clock, mdll, i;
+> +	u16 n =3D 0, m =3D 0;
+> +	u8 dai_sr =3D 8;
+> +	bool found =3D false;
+> +	int ret;
+> +
+> +	if (max98505->use_bclk) {
+> +		if (freq && freq !=3D rate * ratio)
+> +			return -EINVAL;
+
+[Severity: Medium]
+Can max98505_set_clock() race with max98505_dai_set_sysclk() on use_bclk
+and sysclk?
+
+max98505_dai_set_sysclk() updates both fields under max98505->lock, but
+max98505_dai_hw_params() -> max98505_set_clock() never takes that lock.
+Because soc_pcm_hw_params() holds only card->pcm_mutex while machine
+drivers can call snd_soc_dai_set_sysclk() from DAPM callbacks under
+card->dapm_mutex, the two can interleave across the sleeping I2C writes:
+
+CPU0                                CPU1
+soc_pcm_hw_params()                 DAPM callback
+  max98505_dai_hw_params()
+    max98505_set_clock()
+      reads sysclk, use_bclk (true)
+      writes R01B..R01F (I2C)
+                                    max98505_dai_set_sysclk(..., 0, ...)
+                                      lock(&max98505->lock)
+                                      use_bclk =3D false
+                                      unlock(&max98505->lock)
+      reads use_bclk (false)
+      writes R01A (MCLK)            <-- disagrees with R01B..R01F dividers
+
+A torn read between sysclk and use_bclk can also fail hw_params() with
+-EINVAL.  max98505_dai_set_bclk_ratio() likewise writes bclk_ratio
+unlocked, and leaving max98505_dai_hw_params() and max98505_dai_set_fmt()
+unlocked lets R01A..R020 updates interleave with max98505_amp_enable() or
+suspend/resume.
+
+Taking max98505->lock in max98505_dai_hw_params(), max98505_dai_set_fmt(),
+and max98505_dai_set_bclk_ratio() avoids these races.
+
+[ ... ]
+
+> +	ret =3D regmap_update_bits(max98505->regmap, MAX98505_R01B_DAI_CLK_MODE=
+2,
+> +				 MAX98505_DAI_SR_MASK,
+> +				 dai_sr << MAX98505_DAI_SR_SHIFT);
+> +	if (ret)
+> +		return ret;
+
+[ ... ]
+
+> +	return regmap_update_bits(max98505->regmap, MAX98505_R01A_DAI_CLK_MODE1,
+> +				  MAX98505_DAI_CLK_SOURCE_MASK | MAX98505_MDLL_MULT_MASK,
+> +				  mdll);
+> +}
+
+[Severity: Medium]
+Will these regmap_update_bits() calls silently skip the hardware write when
+retried after a transient I2C error?
+
+_regmap_write() updates the regcache before issuing the I2C transfer, and
+only sets cache_dirty in cache-only mode.  If the transfer fails, the
+attempted value stays cached while the hardware keeps the old value and
+cache_dirty stays false.
+
+On retry with the same parameters, regmap_update_bits() sees the cached
+value already matches and returns 0 without writing the bus.  A later
+regcache_sync() in max98505_amp_enable() also returns immediately because
+cache_dirty is false, leaving stale clock or format settings in hardware.
+
+The same applies to the regmap_update_bits() calls in
+max98505_dai_set_fmt(), max98505_dai_hw_params(), and
+max98505_component_probe().  Using regmap_write_bits() or marking the cache
+dirty on error avoids skipping retries.
+
+[ ... ]
+
+> +static int max98505_dai_set_sysclk(struct snd_soc_dai *dai, int clk_id,
+> +				   unsigned int freq, int dir)
+> +{
+> +	struct max98505_priv *max98505 =3D
+> +		snd_soc_component_get_drvdata(dai->component);
+> +
+> +	if (dir !=3D SND_SOC_CLOCK_IN || (clk_id !=3D 0 && clk_id !=3D 1))
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&max98505->lock);
+> +	/* A zero rate releases the machine driver's clock selection. */
+> +	if (!freq) {
+> +		max98505->use_bclk =3D !max98505->mclk;
+> +		max98505->sysclk =3D 0;
+> +		return 0;
+> +	}
+> +
+> +	/* ID 0 selects MCLK and ID 1 selects the serial bit clock. */
+> +	if (!clk_id && freq !=3D 6000000 && freq !=3D 11289600 &&
+> +	    freq !=3D 12000000 && freq !=3D 12288000)
+> +		return -EINVAL;
+> +
+> +	max98505->use_bclk =3D clk_id =3D=3D 1;
+> +	max98505->sysclk =3D freq;
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can switching from BCLK to MCLK while the amplifier is active leave
+max98505->mclk disabled?
+
+max98505_amp_enable() only calls clk_prepare_enable(max98505->mclk) when
+transitioning from inactive to active with use_bclk false.  On a board with
+an optional DT MCLK, if a stream starts on BCLK (clk_id =3D=3D 1), active
+becomes true with mclk_on still false.
+
+If max98505_dai_set_sysclk() then selects MCLK (clk_id =3D=3D 0 or freq =3D=
+=3D 0)
+while active is true, e.g. when hw_params() re-runs from PREPARED state,
+max98505_set_clock() switches MAX98505_R01A_DAI_CLK_MODE1 to MCLK while
+max98505->mclk stays off, breaking playback until DAPM cycles power.
+
+[ ... ]
+
+> +static void max98505_i2c_shutdown(struct i2c_client *client)
+> +{
+> +	struct max98505_priv *max98505 =3D i2c_get_clientdata(client);
+> +
+> +	guard(mutex)(&max98505->lock);
+> +	if (max98505_set_power(max98505, false))
+> +		dev_err(&client->dev, "Failed to shut down amplifier\n");
+> +}
+
+[Severity: Medium]
+Can DAPM re-enable the amplifier after max98505_i2c_shutdown() returns?
+
+max98505_i2c_shutdown() releases max98505->lock without latching any
+shutdown state, and max98505_set_power() only checks max98505->suspended.
+Because max98505_i2c_driver wires this to both .shutdown and .remove, a
+concurrent DAPM POST_PMU event can power the amplifier and MCLK back on
+while the ASoC component is still registered:
+
+CPU0                                CPU1
+i2c_device_remove()                 DAPM POST_PMU
+  max98505_i2c_shutdown()
+    lock(&max98505->lock)
+    max98505_set_power(..., false)
+    unlock(&max98505->lock)
+                                    max98505_amp_event()
+                                      lock(&max98505->lock)
+                                      max98505_amp_enable()  <-- re-enabled
+                                      unlock(&max98505->lock)
+  devres_release_group()
+    devm_component_release()
+
+The same race happens on .shutdown, where i2c_device_shutdown() leaves the
+card live.  Latching a shutdown flag under max98505->lock for .shutdown and
+doing remove-time teardown in a component .remove callback or a devm action
+registered before devm_snd_soc_register_component() avoids both windows.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-asoc-max98=
+505-v4-0-3acdd3927c97@gmail.com?part=3D2
