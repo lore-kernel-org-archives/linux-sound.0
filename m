@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797817138;
-	b=eP+z6bWr041fUzn/4/eXVRX1ZfUgx1624g7ZzXcMexFSfoEzI4NC3sZB+sxlOx+R6xBp
-	 5xrHnedukIMboDiEeoWtIHlbIhsN5aRlLpX8zuAvDyPWRbagEGBgqdc8yqA7KZfdc/ase
-	 Pdq32BhgICmjUwKbiv+syHTV6UhaneS84zT+cna1dJdfsN8ngSQNuzQSw4IeAFDrmo9LF
-	 T2A5BHT8cgjwC4j112k3e2jy1t/OwmlNs8MJXnLKBPzmrJzF80RDSt8C8TSiXCjjPQMBL
-	 O2J1TK02X656xwmQ4/VpXDqhFAG5lcSm6pjofF2eCB0c80jqEwasQERkLm5X3jBCrZQ==
+	b=bPjQzl8YK+3yksqvwTm8T7dlUXOl/vUxMzXsX6zAS9E5uFhWrGuNIm8CYsBv8TDoGVjW
+	 OlqKlSM07e3go7IhfelQHJeLW7TPK8Rmhb7Omo7Fg9j1YVg+gGDob/cRejZMRpptSG2q1
+	 zKEFkqN2Nss3b6QciNk4Bsqm/BEq3jHOqLI4D83H/0ewoH4emg/wmREsCLbLjce0YtJak
+	 s24pxNdO/hjEgcvFFqofxvnSovoKf8GY/sJrpcoksiL4jiZfs9XBkYB3noTddYNfFYiRd
+	 jQWq9+3J2RwBHbwq57QuXyYtysqNtqSYwS0OawRi+xiStPJpLonxq9KyGR+DEryYTOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797817138;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PQS5qHtxyI0DA/nxqa56ZStYB870d2L5qNNaCXbD+oA=;
-	b=GETM5balfL8Hm6GnZp4zQVFANmlPfHZFX5lYwyeLhQ3fxRs3oyKIgmYAp2+Jy14/eJYi
-	 N9lnmBeQP/xNo7fXZaEc0qkgPWrlPe3K1qDR5+C3VDIAWsMZN3Aj+kV398wsZv4vsDT+w
-	 Pulh9o8c7T/o3VJfaeLlTuhB5t0E+dKq+fKSYaYQhk2zHbl8JoyGz3xsj+AoSEthACttq
-	 zXFltup9nsrfCbb8nYUANOVUmEquO4QXCMNlIustMfKriabSPVU7jlnMmcgDpK0EtHpir
-	 d17TPTP06/i8fotto5nHE6Xk2OL+T+5/7kG6ZTNOILPF49HikL4ASKDgMLufdXS21MA==
+	bh=OAMfv2QAixu6xxTKK4IhdgaBf3nXNT4DoTZxdtzAatI=;
+	b=CCLTr9LvyMwNcw0nafiwaM7U7zUmdOSbXZBcYRtP9BQ4vqo6GdptUX4Phq8TL54Utlt+
+	 aqhfA7xBR8JlMmAjg/7YibfxI+7MpxaxpSas8E8KHydpoE6Gcngsw1IQhZwd1d0KbT4HV
+	 roFN5OYq/V0MT8mTQBijQ9iy0meyISivmXRlAmEHcPvOHcpgickXSBKUniAmWjiHn3bpf
+	 CcnZPCZLmctaVnufNMaBIntnFPch0FVFIwBTudi27HXhoK9MJs5KUcaYq5s9PI5tPkzoO
+	 GZVsVd8MMDkia5aScmd2QjKLkuFS9Ufm0+pU54VB168pYzxxX3eUdVNOCJ9a6oYgmlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M98nh3jB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmhWStHm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DFE606A31A;
-	Mon, 21 Dec 2026 01:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B39606A334
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M98nh3jB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95B451F000D9;
-	Mon, 21 Dec 2026 01:38:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmhWStHm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40FE31F000DA;
+	Mon, 21 Dec 2026 01:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797817137;
-	bh=PQS5qHtxyI0DA/nxqa56ZStYB870d2L5qNNaCXbD+oA=;
+	s=k20260515; t=1797817138;
+	bh=OAMfv2QAixu6xxTKK4IhdgaBf3nXNT4DoTZxdtzAatI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M98nh3jBmYOApKdZgfE+fK6Df2aJyXsoi1y7jmPkOJCcamGgxywYmX6P1SDckfUO5
-	 glJG8KN/+unqQILWGJyDMC/CYD/YfSOl3QybObInHtXybY1ylIl/Iju0uyJgh5ZRC3
-	 qFEX5BGGvYvpabWiYZTUxU1w3tt0Wa4i22OoRCWsiCoB2o0hEAV1T+8H98VM6WPI56
-	 +ENmeSQ6FaNazMSThMOkItZgLR877wBWWI+JMBe/Uru5tlY7cOw1VOrpcvtmvFM33m
-	 SsnP6FzTegDcd/TIaD2pxq7ZVKXCy15Fwtn0g/rbsHry7vIGUxN6SK1wZRhps/ZUKW
-	 MD1SCpKgCyLKg==
-Message-ID: <sashiko-outbox-280834@kernel.org>
+	b=AmhWStHm1m7VoxgwU8rC4wKIV7Dywp4vXRdi0BZ5Bcw89nmDadqINu2NGEU3fpMpO
+	 7XM8wOvooQURZ6049WuAw8HlUnLnX+7vqnPmKW91CeTNMje0+0bSFsBs6Q8wyAAenq
+	 BLpPD/Il3q3SWibifTPevw25SKJoLO7T+wgNM+31Xxf13yhkbSySh/Jk3OzEyzyPV/
+	 3owWbSQIhRBL8GLxGZHPmZqCpq5isO8IGuY4fKfymKaPWaJTk1ZVePRZVVWwG+OATk
+	 WlMNP7l1UEzlvzqXkhKEY4MNz1n3TBPD3qgDyDFukkKgqNTUNk39XwIiWpGI1L3X1s
+	 VY9JCyAdQPyNQ==
+Message-ID: <sashiko-outbox-280835@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v36 12/16] ALSA: virtio: retain control payloads until
- completion
+Subject: Re: [PATCH 5/5] slimbus: qcom-ngd-ctrl: Serialize system sleep with
+ SSR/PDR handling
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joonho Lee" <mynameisjune111@gmail.com>
-Cc: linux-sound@vger.kernel.org, virtualization@lists.linux.dev, "Michael S.
- Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-12-7d78a4654466@gmail.com>
-References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
- <20261221-fix-virtio-snd-recovery-final-v36-12-7d78a4654466@gmail.com>
+To: "Yifei Gao" <gyf161023@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261221012340.24138-6-gyf161023@gmail.com>
+References: <20261221012340.24138-1-gyf161023@gmail.com>
+ <20261221012340.24138-6-gyf161023@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -66,81 +65,73 @@ Date: Mon, 21 Dec 2026 01:38:57 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ALSA: virtio: virtsnd_ctl_msg_alloc() inflates page order for
-  large payloads
+- [Low] slimbus: qcom-ngd-ctrl: use pm_sleep_ptr() and pm_ptr() for
+  sleep PM ops
 --
 
-commit dc3fd146616f14cefad0f0a9ba9b304d87294d3a
-Author: Joonho Lee <mynameisjune111@gmail.com>
+commit a1053413fb5c10cadccb0d1d70e145d83c425ca1
+Author: Yifei Gao <gyf161023@gmail.com>
 
-ALSA: virtio: retain control payloads until completion
+slimbus: qcom-ngd-ctrl: Serialize system sleep with SSR/PDR handling
 
-This commit moves control request and response payload storage into
-struct virtio_snd_msg so the buffers remain valid if a waiter times out
-before the device completes the descriptor, and updates the mixer and
-PCM callers to use the message-owned buffers.
+This commit moves ngd_up_work to system_freezable_wq and adds system sleep
+callbacks that hold ssr_lock around pm_runtime_force_suspend() and
+pm_runtime_force_resume().
 
-> diff --git a/sound/virtio/virtio_ctl_msg.c b/sound/virtio/virtio_ctl_msg.c
-> index 6093298cdf5ac..07df43f923f55 100644
-> --- a/sound/virtio/virtio_ctl_msg.c
-> +++ b/sound/virtio/virtio_ctl_msg.c
-
-[ ... ]
-
-> @@ -85,20 +161,85 @@ void *virtsnd_ctl_msg_response(struct virtio_snd_msg=
- *msg)
->  struct virtio_snd_msg *virtsnd_ctl_msg_alloc(size_t request_size,
-> -					     size_t response_size, gfp_t gfp)
-> +					     size_t response_size,
-> +					     size_t request_data_size,
-> +					     size_t response_data_size,
-> +					     gfp_t gfp)
->  {
+> diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-c=
+trl.c
+> index 317473c1a5feb..ea72f29a4a228 100644
+> --- a/drivers/slimbus/qcom-ngd-ctrl.c
+> +++ b/drivers/slimbus/qcom-ngd-ctrl.c
 
 [ ... ]
 
-> +	/* Reserve prefix alignment slack before the first DMA region. */
-> +	dma_buffer_size =3D alignment - 1;
-> +	for (i =3D 0; i < ARRAY_SIZE(sizes); ++i) {
-> +		if (!sizes[i])
-> +			continue;
-> +
-> +		padding =3D sizes[i] % alignment;
-> +		aligned_size =3D sizes[i];
-> +		if (padding &&
-> +		    check_add_overflow(aligned_size, alignment - padding,
-> +				       &aligned_size))
-> +			return NULL;
-> +
-> +		if (check_add_overflow(dma_buffer_size, aligned_size,
-> +				       &dma_buffer_size))
-> +			return NULL;
-> +	}
+> @@ -1834,9 +1834,33 @@ static int __maybe_unused qcom_slim_ngd_runtime_su=
+spend(struct device *dev)
+>  	return ret;
+>  }
 > =20
-> -	msg =3D kzalloc(sizeof(*msg) + request_size + response_size, gfp);
-> +	msg =3D kzalloc(sizeof(*msg), gfp);
->  	if (!msg)
->  		return NULL;
-> =20
-> -	sg_init_one(&msg->sg_request, (u8 *)msg + sizeof(*msg), request_size);
-> -	sg_init_one(&msg->sg_response, (u8 *)msg + sizeof(*msg) + request_size,
-> -		    response_size);
-> +	msg->dma_buffer =3D kzalloc(dma_buffer_size, gfp);
+> +static int __maybe_unused qcom_slim_ngd_suspend(struct device *dev)
+> +{
+> +	struct qcom_slim_ngd_ctrl *ctrl =3D dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	/* Serialize against the SSR/PDR down teardown */
+> +	mutex_lock(&ctrl->ssr_lock);
+> +	ret =3D pm_runtime_force_suspend(dev);
+> +	mutex_unlock(&ctrl->ssr_lock);
+> +
+> +	return ret;
+> +}
+> +
+> +static int __maybe_unused qcom_slim_ngd_resume(struct device *dev)
+> +{
+> +	struct qcom_slim_ngd_ctrl *ctrl =3D dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	mutex_lock(&ctrl->ssr_lock);
+> +	ret =3D pm_runtime_force_resume(dev);
+> +	mutex_unlock(&ctrl->ssr_lock);
+> +
+> +	return ret;
+> +}
+> +
+>  static const struct dev_pm_ops qcom_slim_ngd_dev_pm_ops =3D {
+> -	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
+> -				pm_runtime_force_resume)
+> +	SET_SYSTEM_SLEEP_PM_OPS(qcom_slim_ngd_suspend, qcom_slim_ngd_resume)
 
 [Severity: Low]
-Does packing the alignment slack and headers into the same kzalloc() as
-the data payload inflate the page order for power-of-2 payloads?
+Should qcom_slim_ngd_dev_pm_ops use SYSTEM_SLEEP_PM_OPS() (and
+RUNTIME_PM_OPS()) instead of the legacy SET_SYSTEM_SLEEP_PM_OPS() with
+__maybe_unused, and wrap qcom_slim_ngd_driver.driver.pm with
+pm_ptr(&qcom_slim_ngd_dev_pm_ops)?
 
-virtsnd_kctl_tlv_op() previously allocated the TLV buffer on its own
-with kzalloc(size, GFP_KERNEL).  With the combined dma_buffer, a 4 KiB
-payload jumps from order-0 to order-1 (8 KiB), and a 32 KiB payload
-jumps from order-3 to order-4 (64 KiB, above PAGE_ALLOC_COSTLY_ORDER).
-
-This doubles contiguous physical memory usage for power-of-2 payloads
-of at least PAGE_SIZE and increases -ENOMEM risk under memory
-fragmentation.  Allocating the variable-size data payload separately
-from the small request and response headers would avoid this.
+Wrapping the sleep callbacks with pm_sleep_ptr() (via
+SYSTEM_SLEEP_PM_OPS()) and the ops pointer with pm_ptr() allows the
+compiler to drop the callbacks and dev_pm_ops struct as dead code when
+CONFIG_PM_SLEEP or CONFIG_PM is disabled, without needing __maybe_unused.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-fix-virtio=
--snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D12
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221012340.2413=
+8-1-gyf161023@gmail.com?part=3D5
