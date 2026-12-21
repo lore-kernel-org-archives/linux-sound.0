@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883878;
-	b=mEea2EwmhKP6wE88TwBfUFG3a1xL4mCZ5FOLx20n04/ZGWzlNpiDYDUrtBj2Xy+aGwHl
-	 h5BMxaMLyu/lFwA/9J5Hng/Ka5erVSC+DodFLrFekwZDummmlw5cuDN/WbKT4vNOcRksg
-	 w3s8Fp6Iyz+/gJTt6c8DnWD5tVhtyYftOBudt/KF0RS0ZPhXG5kNbGLvN9sb4iUKiok6Z
-	 HGskvZfTtxeuQzGU0Bgy9EUw/o2hq8XRZ05psxiUcH1+uZgIrt4pa/jjbTip8IkOQvo8x
-	 hVSlQNvmO733QdbTkzns9M1gWm7JyYbEw2KVor7OrCBMosIivReGgWpj9dIzy9xSYJw==
+	t=1797884400;
+	b=D4eOOGjlIRDP+gtUjuVV8+Q7+0NY/yP6kVBVyovSw+g4ZGx6MxFbD5u9X6ITBkfiFps8
+	 h7zMQMnnCvA8MJ7WZhR3mCzitJjyjjRGod0dC52TELaG7HzKIMnupyCQt+oSgPIj48k4R
+	 sICHIB8lJCxTvGKMJtkWj3Um8kEMfdCxbwN5QPAG0kt9Jwuef7PBOjxdqPF3caumOYe87
+	 zpqKwMXgRiMgJnUYbutRCsh+RHj5Ym3f9rBcNpBxwVKFM92xzIP3B3XXgd6XKj603gMkW
+	 I5PiGtGeZfRUU4QowA5G2FgHNu0zABPf5S+DDg7iijyNQeBjmLO3RJH250AAGMjoo5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797884400;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=M6TWgg/U3n31zJ9htlFiepBjSSzlvxJJ3PMlOGX9qgQ=;
-	b=PSGaFEh6KGyZ4+M0evbYIg9iE2dxuvFkErPv3O95UQTbl858S66HvwQEvMsPTE1sUlJr
-	 hjWGrz5Yr4lM0mR4WiegCSxTEQqQd9B4v9zdEb/LwnwHkya7wNUkA8SUYmLKxgN6MYRnm
-	 3/CKAEauTvyOneM3G8jcGPvVE0sFItVabpQCOSEkrE5ukatWHiAeNcKl/r+iouv9GeHcJ
-	 tmIOYAlyiSncJJMjXZr1Vg3On11wsGT3f2fiyFb9FvAuQ8S4YzWzKFvbnoXzgg7Aq0NnE
-	 2Q4ekJK/a7WtsVElvp3Ob5OutPkij9IA4h6q1JShw67U0FB0j2gz2uU51hamV9H9G0w==
+	bh=29xtbRbrXSjBv3rSjWgnjmPqDyLONhTsPuAQ+WdNM2Y=;
+	b=vN1+4UP24zGcU04sdf5878bLZ5VovU/FlIlg6qV75T0R+/ELlxfNhP/PaP8Yu3Twfk5T
+	 WwrpfWRJ/AO/Jdod+e7jO91l0Iqmm/n+gjbcYZbcUKWHOJXhawg/d5juHeUf9538bvm1w
+	 X1fMKBImiejVqGlpTzihhi89Qh7+SqA7u/dEqtSGFVOE1cjQtVfRFCX1ZKgkZ9R26RJ/q
+	 57rZ2fLTmK7rH7kazA3UtgJUOHOKscw22NcTARgugixvYo7NmPnuEVllCwuj+LQm6vQAe
+	 gv5FdlqHdiw3DFtfbDNwnz16T88zFUvJ3vvl/OalkLUSDwjORpj1qLt0/WqUjJNnwtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrGUA2x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcM+BLDy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84181606A31A
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 20:11:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1462C606A31A
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 20:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrGUA2x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C75C1F000D9;
-	Mon, 21 Dec 2026 20:11:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcM+BLDy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC51B1F000D9;
+	Mon, 21 Dec 2026 20:19:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797883878;
-	bh=M6TWgg/U3n31zJ9htlFiepBjSSzlvxJJ3PMlOGX9qgQ=;
+	s=k20260515; t=1797884399;
+	bh=29xtbRbrXSjBv3rSjWgnjmPqDyLONhTsPuAQ+WdNM2Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VzrGUA2x3q7NKmH+bi06d5e2OyR8Dzv87pPAEOAtkctUjnzy2i/yzVRttoNvWvjZh
-	 x26AMI3X5+LnW42ZuAwVX3VYOrJM2/qjfXpKLz/xgt36hAG5xsqSIHYlc4OwbQwpCH
-	 n+HVndtifAHz7DMhdE+qvhnHxc/v9UvEMD9vjqoo/w/XnTZTWn+Ry37/X0PrarKdsZ
-	 3jKZhorZUIRaXZtsltImJgPEEK8jnivBVnavOjy8w2jWVapY8YrH37+0TIhxBYWQR/
-	 PRRa4G1brqMZw+ZaTY6F3qQ1aI2K2C/BbdTQzs7Lxa4TAJ6s5AwuH1ATzl69b4JpL1
-	 4qU5EYMX3WeMg==
-Message-ID: <sashiko-outbox-283196@kernel.org>
+	b=EcM+BLDy0rRiV6rZzJ9gS+BQpcKrfXNdnK5JEFX1iOG8i4QEAc3RTXWhAbeqgc6nk
+	 BOnMeNOWS9m6pepXyS2Zl9To0cvrIarCMtMd75GjxmhDI+RYsd8ExNhaw27Q7NY/vc
+	 HkHvHEH8LRF71zsncd46pbR5MD/QXQGO6sIokWBnaqWEEaTeMt0Uc5wljO8Mz+p5RE
+	 MNZfP/FfRGfl9Bc++TpVEbHckcSsu6J4liUIjSCLRtU4t/33oDqseuEz+9hhdYze5O
+	 W1jaqCr5jAGB7/m6cuwQz5zrXCxPkznOHS2GidszCy8S5z4hHuavKJzXGuAjwKCTJA
+	 JvrcK2Ui+ZyaQ==
+Message-ID: <sashiko-outbox-283225@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] ASoC: pcm179x-spi: Explicitly use PCM1792A instead
- of 0 in device-id array
+Subject: Re: [PATCH 3/6] ASoC: Drop __maybe_unused for various *_device_id
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <u.kleine-koenig@baylibre.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <e10d43136d3ce233723117735bcdaf5b42fa6e05.1797875522.git.u.kleine-koenig@baylibre.com>
+Cc: linux-sound@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
+In-Reply-To: <c9b9478eb6e1fe82cfb701b7030f07214d1f2435.1797875522.git.u.kleine-koenig@baylibre.com>
 References: <cover.1797875522.git.u.kleine-koenig@baylibre.com>
- <e10d43136d3ce233723117735bcdaf5b42fa6e05.1797875522.git.u.kleine-koenig@baylibre.com>
+ <c9b9478eb6e1fe82cfb701b7030f07214d1f2435.1797875522.git.u.kleine-koenig@baylibre.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,37 +60,89 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:11:17 +0000
+Date: Mon, 21 Dec 2026 20:19:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: pcm179x-spi: commit message falsely claims driver_data is
-  used
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: gtm601: NULL dereference in gtm601_platform_probe() on
+  ACPI PRP0001
+- [Medium] ASoC: ak5558: AK5552 misidentified as AK5558 in
+  ak5558_i2c_probe() via ACPI
 --
 
-commit 31dca3ad021c3e6be1526bb9d11cb57aa96aa1f3
+commit 046c0b831c8259826fe3d4779b7e0f519d8031d1
 Author: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
 
-ASoC: pcm179x-spi: Explicitly use PCM1792A instead of 0 in device-id array
+ASoC: Drop __maybe_unused for various *_device_id
 
-This commit replaces 0 with PCM1792A for the "pcm1792a" and "pcm179x"
-entries in pcm179x_spi_ids[].
+This commit removes __maybe_unused from of_device_id and acpi_device_id
+tables across 29 ASoC drivers and drops the corresponding of_match_ptr()
+and ACPI_PTR() wrappers from their driver structs.
 
-> The .driver_data values are used in the driver and a zero is interpreted
-> as PCM1792A.
+> diff --git a/sound/soc/codecs/ak5558.c b/sound/soc/codecs/ak5558.c
+> index 9cebcaf8b74c5..8e800ae1d34ad 100644
+> --- a/sound/soc/codecs/ak5558.c
+> +++ b/sound/soc/codecs/ak5558.c
 
-[Severity: Low]
-Are the .driver_data values in pcm179x_spi_ids[] actually used?
+[ ... ]
 
-pcm179x_spi_probe() delegates directly to pcm179x_common_init() without
-calling spi_get_device_match_data() or spi_get_device_id().
-pcm179x_common_init() only calls device_get_match_data(dev), which reads
-fwnode match data and never inspects spi_device_id.driver_data.
+> @@ -504,7 +504,7 @@ MODULE_DEVICE_TABLE(of, ak5558_i2c_dt_ids);
+>  static struct i2c_driver ak5558_i2c_driver =3D {
+>  	.driver =3D {
+>  		.name =3D "ak5558",
+> -		.of_match_table =3D of_match_ptr(ak5558_i2c_dt_ids),
+> +		.of_match_table =3D ak5558_i2c_dt_ids,
+>  		.pm =3D pm_ptr(&ak5558_pm),
+>  	},
+>  	.probe =3D ak5558_i2c_probe,
 
-As a result, the .driver_data entries in pcm179x_spi_ids[] are never read.
-Should the driver be updated to use spi_get_device_match_data(), or should
-the commit message be adjusted and the unused .driver_data values dropped?
+[Severity: Medium]
+Can removing of_match_ptr() cause an AK5552 to be misidentified as an
+AK5558 on CONFIG_OF=3Dn, CONFIG_ACPI=3Dy builds?
+
+With of_match_table unconditionally set, an ACPI PRP0001 device with
+compatible "asahi-kasei,ak5552" can now probe this driver.  However,
+ak5558_i2c_probe() still calls of_device_get_match_data(&i2c->dev), which
+returns NULL under CONFIG_OF=3Dn.
+
+Because AK5558 is 0 in enum ak555x_type, casting NULL to dev_id silently
+hits case AK5558 and registers the 8-channel AK5558 component and DAI
+instead of AK5552.  Using device_get_match_data() or i2c_get_match_data()
+in ak5558_i2c_probe() would handle ACPI PRP0001 match data properly.
+
+[ ... ]
+
+> diff --git a/sound/soc/codecs/gtm601.c b/sound/soc/codecs/gtm601.c
+> index 1f165e46701f6..19272fccf1e8d 100644
+> --- a/sound/soc/codecs/gtm601.c
+> +++ b/sound/soc/codecs/gtm601.c
+
+[ ... ]
+
+> @@ -96,7 +96,7 @@ MODULE_DEVICE_TABLE(of, gtm601_codec_of_match);
+>  static struct platform_driver gtm601_codec_driver =3D {
+>  	.driver =3D {
+>  		.name =3D "gtm601",
+> -		.of_match_table =3D of_match_ptr(gtm601_codec_of_match),
+> +		.of_match_table =3D gtm601_codec_of_match,
+>  	},
+>  	.probe =3D gtm601_platform_probe,
+>  };
+
+[Severity: Medium]
+Does dropping of_match_ptr() introduce a NULL pointer dereference in
+gtm601_platform_probe() when probing an ACPI PRP0001 device?
+
+On CONFIG_OF=3Dn, CONFIG_ACPI=3Dy builds, an ACPI PRP0001 device matching
+"option,gtm601" can now bind.  gtm601_platform_probe() then gets NULL from
+of_device_get_match_data() and passes it with num_dai =3D 1 to
+devm_snd_soc_register_component().
+
+Because soc_component_dev_gtm601 sets endianness =3D 1,
+snd_soc_component_register() passes &dai_drv[0].playback to
+convert_endianness_formats() and dereferences NULL.  Using
+device_get_match_data() and checking for NULL would prevent this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797875522.gi=
-t.u.kleine-koenig@baylibre.com?part=3D1
+t.u.kleine-koenig@baylibre.com?part=3D3
