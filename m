@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797815614;
-	b=DCiuoHGLuZ/Lj1WeFSyxkX+Te8lw+xPsHPK4twDjMgo9gf1uokMkEl33iqmK6p9q0dUz
-	 SB0I0LAoanb/ourYhABFxmqBKWUWdHyxXspzA5jzRMzRhYqfgz9DaV3m84Qf/zuKjFSnK
-	 aW9XQHyS+2HtLbopGj5Q2vmiozA8r0iJ0Z1tBxg2Az9rQ83Eri2xKJSTS+Fwfy1uXqm4N
-	 6NsIqUgtNwzuTCY7t8+niEzdYhnOgAihnSnMR8a9VddCLH52JU6izrCV5CbM6jphUh37p
-	 7B920Nel6jJWGjiPRpH8IF3vs0HuToTVxE39ma3GmJJfcyusipFhD7XhrKVEWj8e6oA==
+	t=1797815620;
+	b=3x3KKiHztVdtRQN/D1FBKrrQFX1yPvA/yDHJnkqJ3rS9HQAR7OwlLn6xD7r8BVh4cbAZ
+	 U33CwDMFTs7wneB61P4bUAk34hVLC+FpAzLpXsNfBn6Mq4paTPjgu2Yr7RiRT9T6Dx904
+	 HOQEZWbvoyUwzBbHppvVi7RMczFEALYoUrGbuD9oKFduzsfGAyVZTMUCiRE1FNyr+IEYO
+	 Ci+FlpzH051ukDOjlG4BlqKFH9nl1RK0s6QpWlVMCKQh0qAa2CBotMozGKFfpBrEIs8K3
+	 SxcYhI7XK7oztL9TA8NWoEhhRWbPUJKZRRmffEywHt8aPwcLHjmD4ZKmNjecmxplAGA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815614;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=b9Z7xF0Ls1bOmjz7BiIEXdXWc4BjlUUUCs+cluitZ8E=;
-	b=NxsU1aljI4heXbArJCBI4AOFzE60RbnGz9w1oAeXkqbRCjEB7ohWgMUO7C707TDZggTt
-	 A230nJ8KVPNl3FhG+kboVAdXN5iZEpur695Cak/KKOKs/LROoL3hyhwvNHd2LO5aNcURQ
-	 0FC+WKrOGSI/K4r+kB+5hUrPhegJEMZ096feDJc/xCj+FPAZ1YvovWGdhTAuZMNnoU2ZW
-	 AbOjrW2VIri5yBGwhYrZWqaWol0PVKcIHfHquYPJGtAr7wqWfM26GoT8z1YmFgQ1kbtx1
-	 RsOff5ivmFv4EoYdtodFE6QLKJPICXLwPfEFQd9lCzwbpdVbfBev9Ym0k5HVx3UypCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797815620;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uhA/M2v5WWzqlS/0xZwsi3nXFHQVZOzHhEg0Xs0yCqI=;
+	b=uNrb2DYWk92BxDSrm37TTHUoqXWV9lfzLSJ1VKvbciIq1PQ6tQwQyHFwQyQl11BNePgv
+	 YEftwFYmwN5P3K+Q7naoaX8Y2fiGy1d8fpmvCzMkgkZN0qhzEuBBuIP+RnFH2Gr/VomgB
+	 u/QWApWXGD9e1QepqkS6wAG6WlVvGy3CbqLZsZ2MGvmsqhIhi1yXKOVyMqBholtyvgGvC
+	 I2ctus9ggsJhEnFO/rDojdpvjF2ZgQBzGljtXz0U1HKHRzZcW69A8pZw3z6/T6L/cv+yJ
+	 ouM4sDzIx//HZQx8Ru36AQ/0K8nusvA76s1r+CtmPyMzROLJt9F52MlMkKBdeyArSzQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfJbAGaW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A24YkM5m;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B61606A33C;
-	Mon, 21 Dec 2026 01:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0622D606A68B;
+	Mon, 21 Dec 2026 01:13:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfJbAGaW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A24YkM5m
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797815614;
-	b=OxMiCF7zOpju38wJBWbkk22mnuCOqGwz3XHYL7CbemnM0bhwQGsjBf60dkNzomEqsAoH
-	 ZXZR1r+6nHO48xE9gDvufXU0nUnt/KG1ZfktQNlJyK50nb6aoozMMtlLDi3hs6M6voEzz
-	 ZuS16ijK2+g/BkT+4uUfXN1AkUj1mDuT//1rqcBYr57QHTOszGJTs2hvKNP/CvuGqU8Sy
-	 m6FtvY67DC4ZV/we4PykfnlrIh+u18eEIxUeUzqR9kTCyWSQwZ7YJP6hBGW5Jo56uLUEK
-	 ZWts89gMd6RG6RlU8VS9mWykweMqTkQrUonGIyQag+rS8NucM55th4aKArSfLlFstdA==
+	t=1797815619;
+	b=W3ng68ftBLdgP3VfJt1MO5D1mJQxpOJgPrUSazrrwzf3bP+QdAdZw+0SZrAMUgTFkXFW
+	 glS7peX3CBNHH7J+/U/e6BaidOKlKACLYDez3lIXuuvzcM/JMsz05CAopC7C1Ic+vRrTD
+	 J0wiD/CYZiLz/aFYtFZ/eofmhIdQseuOB8Vlim++aq2021W3UxNb4YXrauLlvizROqNxk
+	 EkjaJX5OHJe8AMy1fWJGrmyo/pNmUH/g6rz8OMfv04aIMSgjjd7l3RtEOELpKweSvbnk+
+	 krIx0Wvrc/vnJ87h6E7RJYkDovigges4erR72nf2xQ6wRR7AarwTAcp/zzsDWrw4dLg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797815614;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=b9Z7xF0Ls1bOmjz7BiIEXdXWc4BjlUUUCs+cluitZ8E=;
-	b=jj35lfPA9Q72IVxc86shwAAgBK/EJCwp5I+oOtGTR7PSJqQInBhXZjdf343pgk27kyhx
-	 oIo92zzbOslxzQHxTyB/vh/OJ9TMD8XP6ex4hKIRJHatZC+jHcHi5/MFR51wEEyh+xkkU
-	 Bls/ewi2VWmaAjrdPHJkqI6M1nk6AHXl0SKf3f5cyLuTnZOYbFUmE5HWubS2nFZ/ZM9VU
-	 2VTHWDj/vEQeuIzKHzL1ZYkUxZ+tJW4N37I8TQ47L32jECZzQX4234fPorL+/FNEsTZiI
-	 VUZjXTruQ/klfgD3YKfESIizCfYzY/nSoidU24w6qBjoxN+hoHIpFX4L9hSIZBm2qQQ==
+	c=relaxed/relaxed; t=1797815619;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uhA/M2v5WWzqlS/0xZwsi3nXFHQVZOzHhEg0Xs0yCqI=;
+	b=gzPUiiL8jLwv8LLdkdgjEE/a2rOtiJ/VCz5Oyuja9y4J4nGsQIPdov3YDWWre+VEbi1L
+	 RjOzceRMb7AN0A+VoXXXxM/qhQTsY5QmNxLfJB34Va9UasTyVcWNAWNoIDzI6JtNI+4D6
+	 Jz5zIQgiIRmj9jtQxQWgN/DsjSyJ2Dp5DWWkqHWg8LOSP25J6mDuDDVLOoc2PPY6618qQ
+	 5YldzhCL5Y50StYZWoaxpzwtbWbYxa6U4TEsG2JzQ1LjC+GjaWta6fZZkXByI3/7PXKnG
+	 Toj/+s1zdKDIK+3zJY6pi56xHBMcaek5eMHLP1UoIo/HVW2EBRiMXNfIHQWId3+868Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 888551F000D9;
-	Mon, 21 Dec 2026 01:13:33 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3B8391F000DA;
+	Mon, 21 Dec 2026 01:13:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797815614;
-	bh=b9Z7xF0Ls1bOmjz7BiIEXdXWc4BjlUUUCs+cluitZ8E=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=YfJbAGaWyGR4OUil2VWUl6gVVOWPkACgVk/Z9docV+hTZS8arapisAkoBxpfN6Atc
-	 SPzm0O/Eh1zxsUd5vI5lWoSRFMHgf0e9Hic3Tej0cYk6NgabzwafRNUHB8/anaKVQu
-	 rjjkImrHKHeU9hOW8ikQAwGorP/CgebfPatWdNRnmllbsIiLC0h3aTNhp4qG2hR/gn
-	 J/G3TX7yabFUzLiThBjDbsqdCWlO/mfSSNNHNyFgd+5PAUb6c1ev0iOcFX+9f15OEZ
-	 ngCHD4pXJ3GT9FlmhgAUpRsk7eMSiykIB9tAhXTC9tk8jiwMjE1lVJnu+W+QORyb3u
-	 DESpag6gspRPQ==
+	s=k20260515; t=1797815619;
+	bh=uhA/M2v5WWzqlS/0xZwsi3nXFHQVZOzHhEg0Xs0yCqI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=A24YkM5mI3Bda2CAO3+DqdEBXxXS/h7kmoA9rlwOdzrA5I8d8BQcCp3sHhiSP4FOs
+	 Rllhhpc2Ff1g/y90DI9xiESXpIeHvGQzlbc+CELO0VGMxFr+NGEt9c52GNSmsu075e
+	 /JOV4s2yCkDlAZwD0FCPrgtATSFuDkL+0onMMuFt69RIV7D3RpB3JBbVFX5XtvtzIt
+	 xo9NOBhVokcke+Nm8nAKwO0j1T2+jYFxmd3wqiL6Lqj4t2B5Mlx89tV6d0BZj2mwM6
+	 Eb/ecUmY5gbMdIs+K8o60/nyke0dG7xmQ6gsRk0nQ1dyLLAR8CM2i8oud12C9OpS6D
+	 jtBJpOj7XHwbA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DE09B55E80;
-	Mon, 21 Dec 2026 01:13:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B3A9A55EC7;
+	Mon, 21 Dec 2026 01:13:36 +0000 (UTC)
 From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Subject: [PATCH v36 00/16] ALSA: virtio: preserve PCM progress and recover
- from late replies
-Date: Mon, 21 Dec 2026 10:13:21 +0900
-Message-Id: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
+Date: Mon, 21 Dec 2026 10:13:37 +0900
+Subject: [PATCH v36 16/16] docs: describe virtio-sound capture and reset
+ policies
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -85,13 +84,9 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5XOwW4CIRQF0F8xrIsBHswMrvofTRfAvHFoFBoYi
- cbMvwt2URMXtst3czncK8mYPGay21xJwuKzj6Ee0L1tiJtN2CP1Yw2IYKLjnAOd/JkWnxYfaQ4
- jTehiwXSpeTAHKhk3crBKQT+QanwnrA/uH3x8/tz5ZL/QLQ1tDWsyUptMcHOLcjxVdYqJBjwvr
- TD7vMR0uU8sIJr01zW1ThmVqJXuNQIX7n1/NP6wdfFI2pwC8D8PqsfBaJBmVOjwyZO/nmD9S09
- Wb+DaKgvMCqWfPPXgcfHSU9VjfOo4OuZGOz5667reACqGX6/wAQAA
-X-Change-ID: 20261113-fix-virtio-snd-recovery-final-401a48b55378
+Message-Id: <20261221-fix-virtio-snd-recovery-final-v36-16-7d78a4654466@gmail.com>
+References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
+In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>
 Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
  perex@perex.cz, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, 
@@ -99,107 +94,119 @@ Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
  linux-doc@vger.kernel.org, linux-sound@vger.kernel.org, 
  virtualization@lists.linux.dev, Joonho Lee <mynameisjune111@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797815610; l=4611;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797815610; l=4695;
  i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=bbeqxDrO52CBrdtO15wvIqQe5+hya3siZcvwD6oJcs8=;
- b=F7HNqccj9sh0z5i6ZzdP3i4YbCoKrURPE2AAY91HsMYQeUtwUJV8Dj5KUg3O3LiHkphKnLZq3
- AVcsBN/kf5hDR7fcAdq8nGf2hpBUu0lHy5+1NB7I+pEFyN/lT0u/dsd
+ bh=IXe/UHN4k0eN9s7AleIY9Srwd2+B4ijWo05StaYQBbA=;
+ b=BqDaI37bnuJeXAQht+RO7PdKmF87ILNE32sMG38+m1PkifRC9xeBTtH464R1sIu450OKwPZoN
+ qyMUr2HNodBA9zKtXq3PiN48C0PTecAJPvinlC1qCcVYiFcqWIFkXUa
 X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
  pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
 X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
  auth_id=1508
 X-Original-From: Joonho Lee <mynameisjune111@gmail.com>
 Reply-To: mynameisjune111@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Takashi and all,
+From: Joonho Lee <mynameisjune111@gmail.com>
 
-This revision uses the existing IOCTL1_RESET operation and takes the
-proc software parameter snapshot under the stream lock. Thanks for
-suggesting both changes.
+Document capture buffer ownership, short response layout, automatic
+pause policy selection and the consequences of late control replies.
+Explain when playback RESET can return EBUSY.
 
-Patches 1-6 cover PCM core changes. Patch 7 adds a virtqueue mapping
-option for drivers that initialize device-writable buffers. Patches
-8-13 address ACK failures, queue lifetime and timeout handling. Patch
-14 ties PCM recovery to the lifetime of each request. Patch 15 isolates
-the capture pause workaround and patch 16 documents the settings.
+OpenAI Codex assisted with the implementation and commit message.
 
-Compared with v35, RX copies now run outside the queue and stream
-locks. A stream that runs out of descriptors keeps its place in the
-refill queue. Playback RESET can still return -EBUSY while the device
-owns requests. The driver waits for late replies within a bounded
-window. A device that never replies still needs a rebind.
-
-On Apple VZ, STOP followed by START could leave capture running without
-returning buffers. Detected guests now release on pause and prepare on
-resume. The status layout is a separate option.
-
-I built each step on arm64 and tested with QEMU under KASAN and
-lockdep. With a stale waiter on an empty RX queue, v35 submitted no
-requests. This version submitted 16 and both readers finished. I also
-forced the second playback START to fail during linked drain. The first
-stream stopped and a second drain on the same handles succeeded after
-prepare.
-
-On Apple VZ I tested a USB microphone at 48 kHz with packed capture
-status enabled. Both read and mmap capture resumed after pause and
-worked after reopening. The status setting must match the backend when
-it returns a short buffer. I tested the NOMMU code path on arm64 and
-forced SWIOTLB with split and packed rings. I haven't tested native
-NOMMU or non-coherent hardware.
-
-Sashiko flagged several of the v35 issues. I used OpenAI Codex to
-review those reports, revise the PCM and virtqueue code, run regression
-tests and draft the series. The linked failure and stale waiter tests
-used instrumented kernels. I did not reproduce every timing report on
-hardware.
-
-Thanks, Joonho
-
+Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 ---
-Joonho Lee (16):
-      ALSA: pcm: snapshot software parameters under the stream lock
-      ALSA: pcm: preserve pending sync_stop requests during cleanup
-      ALSA: pcm: report partial progress without ticking the timer
-      ALSA: pcm: let IOCTL1_RESET finish the pointer rebase
-      ALSA: pcm: handle a rejected playback START during drain
-      ALSA: pcm: allow indirect playback to reuse a pointer snapshot
-      virtio_ring: allow bidirectional DMA for writable buffers
-      ALSA: virtio: propagate playback submission failures through ACK
-      ALSA: virtio: recover PCM state after a failed start
-      ALSA: virtio: retain queued messages through device reset
-      ALSA: virtio: validate PCM transfer bounds and retain MMU pages
-      ALSA: virtio: retain control payloads until completion
-      ALSA: virtio: keep control timeouts finite
-      ALSA: virtio: serialize PCM recovery and account for returned audio
-      ALSA: virtio: reprepare capture on resume for Apple VZ
-      docs: describe virtio-sound capture and reset policies
+ Documentation/admin-guide/kernel-parameters.txt | 14 ++++++++
+ Documentation/sound/alsa-configuration.rst      | 48 +++++++++++++++++++++++++
+ 2 files changed, 62 insertions(+)
 
- Documentation/admin-guide/kernel-parameters.txt |   14 +
- Documentation/sound/alsa-configuration.rst      |   48 +
- drivers/virtio/virtio_ring.c                    |   34 +-
- include/linux/virtio.h                          |    2 +
- include/sound/pcm-indirect.h                    |   24 +-
- include/sound/pcm.h                             |   27 +-
- sound/core/oss/pcm_oss.c                        |    2 +-
- sound/core/pcm.c                                |   34 +-
- sound/core/pcm_lib.c                            |   78 +-
- sound/core/pcm_native.c                         |  109 +-
- sound/virtio/virtio_card.c                      |  179 +-
- sound/virtio/virtio_card.h                      |   26 +
- sound/virtio/virtio_ctl_msg.c                   |  461 ++++-
- sound/virtio/virtio_ctl_msg.h                   |   41 +-
- sound/virtio/virtio_kctl.c                      |  109 +-
- sound/virtio/virtio_pcm.c                       |  147 +-
- sound/virtio/virtio_pcm.h                       |  210 +-
- sound/virtio/virtio_pcm_msg.c                   | 1026 +++++++++-
- sound/virtio/virtio_pcm_ops.c                   | 2314 +++++++++++++++++++++--
- 19 files changed, 4497 insertions(+), 388 deletions(-)
----
-base-commit: efcfa2959d6236d42e12f37349d456c92d97c15e
-change-id: 20261113-fix-virtio-snd-recovery-final-401a48b55378
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 62868c746143922267e4a89494f928694a3798bc..185fafbefb085246dc3adc63761fa68cc855b125 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -8370,6 +8370,20 @@ Kernel parameters
+ 
+ 			Can be used multiple times for multiple devices.
+ 
++	virtio_snd.capture_packed_status= [HW,ALSA]
++			Read an explicitly enabled packed status trailer after
++			the returned capture data. The fixed status scatterlist is
++			used by default.
++			Format: <bool>
++			Default: false.
++
++	virtio_snd.capture_pause_restart= [HW,ALSA]
++			Use RELEASE on pause and PREPARE on resume when enabled.
++			Otherwise retain the prepared stream across STOP and START.
++			Format: <bool>
++			Default: enabled on Apple Virtualization.framework guests
++			and disabled elsewhere. Omit for automatic detection.
++
+ 	vga=		[BOOT,X86-32] Select a particular video mode
+ 			See Documentation/arch/x86/boot.rst and
+ 			Documentation/admin-guide/svga.rst.
+diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
+index 6a0af5423e4096ef51c786c384c1d94849b3ffa7..2d5146b0e712ba1e39550ced437687c7ac1348af 100644
+--- a/Documentation/sound/alsa-configuration.rst
++++ b/Documentation/sound/alsa-configuration.rst
+@@ -2537,6 +2537,54 @@ midi_devs
+ 
+ This module supports multiple cards.
+ 
++Module virtio-snd
++-----------------
++
++Virtio-sound capture receives data into a separate request buffer for each
++PCM period. The driver validates the responses and appends frame-aligned audio
++to the ALSA ring in request order. Valid short responses are retained. Empty
++responses are accepted only during bounded startup or for requests already in
++flight at STOP or PAUSE.
++
++capture_packed_status
++    Enable this for backends that place the status immediately after the
++    returned audio in a partially filled capture request. The default
++    expects status in the final scatterlist entry. The layouts coincide
++    for full requests. A mismatch may only become visible when a backend
++    returns a short buffer during PAUSE or STOP. Select this independently
++    of the virtqueue ring format and the pause policy.
++    (default = false)
++
++capture_pause_restart
++    By default (-1), Apple Virtualization.framework guests release capture
++    on pause and issue PREPARE before restarting. Other guests retain the
++    prepared stream across STOP and START. Set 1 to force release and
++    reprepare or 0 to force STOP and START. The parameter reports the
++    configured policy. Omit it to select automatic detection.
++
++Each capture request uses separately allocated pages for its payload.
++The last page may be only partially used. Allocator rounding can make total
++additional memory exceed the ALSA ring size, especially with small periods.
++The request buffers remain
++allocated from hw_params until hw_free.
++Captured audio is copied from each request buffer into the ALSA ring.
++
++Playback RESET can return EBUSY while the device still owns submitted
++periods. Stop playback and wait for those requests to return before retrying.
++A linked RESET does not undo a reset already completed on an earlier member.
++
++A PCM control request that is not answered within ``msg_timeout_ms`` remains
++owned by the device. The driver sends no further PCM control request for that
++stream until the reply arrives. Trigger operations fail meanwhile. A timed-out
++request gets one additional wait window of four ``msg_timeout_ms`` intervals.
++The hw_params and prepare callbacks share the remaining time in this window.
++Open reports EBUSY while the reply is pending within the window and EIO after
++expiry. Teardown leaves unresolved requests to the transport. After a late
++reply, operations continue from the device state it reports.
++
++If the reply never arrives, the stream remains unavailable until the driver
++is rebound. The driver does not automatically reset the device.
++
+ Module snd-virtuoso
+ -------------------
+ 
 
-Best regards,
---  
-Joonho Lee <mynameisjune111@gmail.com>
+-- 
+Git-157)
 
 
