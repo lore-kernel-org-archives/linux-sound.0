@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797815852;
-	b=xvtaGMJTo1B88rtCAoYW0aQ81ss3vUYtkpHHaBpABMEBbr6J3HjyM93sg4wvgd+kh+3q
-	 dVSZotHPLFTBj9m3JwwoZ+v/zsUwtcgPhRWFSrsGjGBsAjKOzld3iRWJmMtol7vgSSlaf
-	 3YdS6kkrRJUHUCgdABtJOeEnggsJtGesgCANQZSduTlQTeuXUR7N9MBeaj75I1/7tjIhn
-	 cZJezItxSIG8f5AUJu81u4MCvUfiUZdZRYoJgpRXstwPovty3XS2we6+k1cKx4U+aXrqO
-	 NnkXdUDMnlhu/23lWxZPOZiexocjk0gU+NXSaUPUsz++ByD+uFLoHek3LONO+uM9JBQ==
+	t=1797815855;
+	b=muuBBo3nw0tRkyVb+BPreNSfr7j6Dc7m7Bg3aRRkoNahdbCYUNGzZ+6nECUcS2H8ygw+
+	 QCVsKCaNXpWgI1fekTxw1x1SeuPH2gf1etafm/kkzpMbInAghZ8JpGOv0/9JdY1FxDM3d
+	 kkTcwaxlHyNuF4262hH5qEm29E6ZUedGC3ruA8bAFbTuIFH+vqUOB967+Tb2CTqhyWLx7
+	 3Os2zYeELwKgkSiplwm7GPGlgNR3vTMxnO9zAFAjH/iAFA4BAkdZ5kU3bxaczRphZ6Dwq
+	 FKzJz1Q13o7QlDbbK+2zRGgG/AoaLrprkrcLFSrAqVunPAgDrgnB0TW50Ga9L4SSwpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797815855;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=q1VXYJaA0yi+3qENh2J1T0Q0Mt8Ysuqmd1zz1QtZBks=;
-	b=vsOaoRajA8P1xyVLatAjI8+4jKXQUV0wlHuPoHVAo1EH1zFTWPrmX34mCI7mX7gUBeM4
-	 bMFCTnGDD8WsI3pbJJXTMuENKbDh+zBnN2BY2nq2RDrt9R7/TiEbcACmaR5bPl7Q9s8e5
-	 tz0yADdFTLKTYpyrQ37uq4N28E1UPohaYQGdrIbaqYjGJhbfXRj7tGx/S3/W/+NvPvvp1
-	 WDmIM3BXdmPLD++hD/dR5NGCvpVviU4KTREBN2SABP/P4N6WG/c5I3xh2uNVF1gdgB80V
-	 00kk6A0fzVAI7fTITWNvxyJSYqdl5KY2Vr43NMta0fqvPn7QH44DFzcDcXb42V98toA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oLHliOveHq17o8qY6mHImMskZ6UcJawu2nMMXtPGSbs=;
+	b=p7Z61MAG6wONTRKFHGkcIJIboseVqRX5YK8uFe7sBpgQN6T0l+v5JXSYwexlQ1YcXT5r
+	 sBi3lPHduutsIUsv6rVcPVXfYIbR1c8l0gYUTyWdELxqY4+oM1pjIWGl3kuSwD6LC7gZC
+	 DOrXe3Ebuzkg3gaRdGhHv0Ei8NGO9a/thTOdBSXazHR/oK8el6WNmXiJNnKBU6xAOK+Jv
+	 ooiTmp5QFRQ/k1xzp9c5g2fyfq7GY9gdhBjC3ix87jvhP6Xx8Ysnx3aAYJr2BX1d1F5Mg
+	 BzP6QXkx4xOiS+MM8BPazx8EspUS3CB/hWajbPZxSKLrnR9kMWw8SXrmKZbc3C6W7NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ubjHpODM;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y32ht1ch;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA00E606A31A
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA00E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8224B606A31A
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8224B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ubjHpODM
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-56070770cafso7793091cf.2
-        for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 17:17:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y32ht1ch
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-92483006dbdso10142926d6.3
+        for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 17:17:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797815851; x=1798420651; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q1VXYJaA0yi+3qENh2J1T0Q0Mt8Ysuqmd1zz1QtZBks=;
-        b=ubjHpODMx2mGHdwkLfvwAKxEudxIe7WM07K2RPm65rJNr9wo1uQpAp3s4S//vzGNQQ
-         DCYVONC0dmc84dTWeTcHGxtrJcFrimxZ5ArakRHIW3eTkRHKNw4xgP5v50ApT3mIUDUB
-         loHTltX75fwlMn4ReVOtTTpUxhXyhBAKMw9bbidvCjYwwhYTdFbRKz4aEhKfP0ZGhTbD
-         y5JzVicg5yXpgYQ8kiavzV50Hv2fCM6JhOi14D8lUoZN9Eby+gR+MB3jLXjhgN2/TBme
-         ervY96K0MaX4F4CoeZ6wcadkiqduNNFgYNXyQJsTsrc77+Lw39NteDooUF+s9GMb6/5n
-         sknQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797815851; x=1798420651;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797815854; x=1798420654; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q1VXYJaA0yi+3qENh2J1T0Q0Mt8Ysuqmd1zz1QtZBks=;
-        b=xfgGlxTIlhEh+jUn0iRb9nX0L2l9sylfQHiLeov3bJkmsWyMaaUTd6UIWSLj45CXM7
-         THDJzsOkOAIW83y1XMUmSycKS7/qAonhoGPuz/xW1DgWk3n/EpCBJHuCMv19YawvV16K
-         S8CJYGpNh8OvtLklo3XfWAOVDq5zlzbvWsV3PokL60P9v07+d2dv3SvyL2DnnUrn0Seh
-         yhLnGumHLHqFyAzcJD9CLBZnCYWief35/PY0KeNI1QgaFPd68MqarmtYOBzUsgmSVv1q
-         mCH98vqz8oNGmgnbMXo2Cx4LY8uL6ZIcxN3Y8IBYz43eC/RiLlPxokfxGcia9OiK5KHg
-         L9Ug==
-X-Gm-Message-State: AB4q+uHZtL738KdQKLY/wVHOX7IvlMdJpvbgcNyjPP6zLRdt2A+ut3Gu
-	UpLxoRh59AUQoz5DlNkrxShjzRmOCZcbMlU7Bw0pIjjNSWUA6oTWPeEg
-X-Gm-Gg: AZFdTZdXw8tugLzli8WZySd+MrqsF1kfafBbo53mX1WIn7gAcDWCBN8+oUe4Ttf2G34
-	EmBJVLF6nFmDjAmxIsEEwVFh9JYY71ON4ML83PMorTta0ZJBDNlnuzoMSnIPBRsZ5gOmWNnBbaC
-	ouPxCN+rHopUXvqy+nk57oxp5m7M6jHXFAk4BmtGmyiXJhGsKf8Hrmo/eGM726y8pYfCoGzRzSB
-	FgQPalhV+/bnK3wcmFRBKf7PubBT/084+PJ40sWlejEPWvyoqYQRk1UsUOJ2Q71JplDi+kZa7we
-	0/vf3XU+vX4eD/Ii6QSIcr4egNhdFZ/wdxmwJnkcdZaOAJj8Lzm56ECfJKtg5XVhThZ+kUOOWgm
-	nzeNhoE+sycnbPYMnuDTYOtWuPQARTjiqxhFHnjMhUd1dHpcMW0baY6YLEZoyHWOn7tjYAvIelc
-	A/GQqpNonMEdzHE60E83U1yuSVl/gUP13I9WycWJMdyZzLeYOvRbL3T7MOaltpiuS98pshmgLqp
-	50E49SoI0dwSmYGoi9Dnl0gzBNpMxqMy/8S5D9TpDgz0FcpNgWQL91uSmFpXydKkO2UQ7/9T5es
-	1HZsQNVhN78veHbSYgang54HmJ9vBSThtBchcQ3i+rFBhwCaCcGtJBumvj6AZ9y6VtscaIe69qR
-	zpEAFU8r98MbfTRILxJm8QwFCV+C7lQ==
-X-Received: by 2002:a05:622a:14cd:b0:560:6aae:bb7 with SMTP id d75a77b69052e-5606aae0d8amr90731351cf.15.1797815850442;
-        Sun, 20 Dec 2026 17:17:30 -0800 (PST)
+        bh=oLHliOveHq17o8qY6mHImMskZ6UcJawu2nMMXtPGSbs=;
+        b=y32ht1ch2X3m2WfRdnnXBoR5Oyy8pKVIgbLWgL5fnA6LIN/gUxMCcPLgu+LqyS9Wgv
+         IB9BxOWQDZE/cMl7RvpR3VcaykzhoBT5VjCqkd4C3vd7FS1Su7VZ95Cnlvvx2+G7HxkR
+         uadj44hIbBcKALE1I8vBZ+J9yot+lTvIOeAW8UgX0F+J+eqULQaYlO+lr+jEEJx92bb2
+         POG7LL5EYRAtM/yCPrgomqMH6wM9A0p3kipLjqBCCCkYqI76YN/GB08+qO4hKs4aXoWo
+         abr2ENDqc/aXo9mdWdWTveTOkz5H2/B/y+nX3meWTeoxLnPMqcoJ7R/YUAVOQiQnab1N
+         F83Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797815854; x=1798420654;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oLHliOveHq17o8qY6mHImMskZ6UcJawu2nMMXtPGSbs=;
+        b=Zoee8kzw6ofpKfDxeHEYBIlsZO1SXWA0qOdxMMJ2mNLYq5UaJ6d/D1XpVspobnewPJ
+         +5BujRxGjB3NotE9/BI7y3MUGDze96uab/0+zYTLOM4eqgXOyOB/4UVjMsL1+OyC8teV
+         Lb3zeUGLwny4Rs+wB37ZsKs+w5qCEvmkneuyu2TeRa8Xs+pE86z/KbEVNn4Idw6vBp35
+         0xbXpTuX+5EXOoH3WyiAf82exFi6AWl9wb+1dXnNY7HPydYagZF52/bO0QAt/RlOCBN0
+         9zq7b5luK6BkI0q+q8L613OsPDR94Q4CXTWAo4QPtebWo5oX2vYj7nVXq38dKS8zd4LP
+         45Rg==
+X-Gm-Message-State: AB4q+uHxz49cKeowoCp5milug7kzlH9gWIbwT3HQUL8PTd401msXwmVd
+	KONudzfxtrPOHGl2EAW/xSlNqYEeSXZ9lGBmNYfhBxeVAmwVPv/aK5fp
+X-Gm-Gg: AZFdTZds15Ih26nmXC4pKSs1S0PN2gjG/BskP6e/E9iYfeDbDzv2FssHGXM97mhZs8v
+	uhluVnz1/miLEslCh9X/aSIgupQyAnypEkjAkY/s+MThuU7xXpi2xa6GVzez0psbd/Ngl2EFdeq
+	FxwekOjex7eTagTCxjie2oVqQ0cnyGsbbTu0u7oTBdJ8B8YU+lbHlw7F5Z1zHN3PnpsaZb8W77G
+	xmrWVbOEmu1jxoRnhZ3b7KVzZ2ZnzqBYZwt6CSnals5fsGPIZjAPkup8m1Bo27eWo5OVq4Op2jz
+	8/n75psFP1nlom+YaQFFgKTXH8NUWG8vdZWO+K0YpeMF2E7F5ZzvKU1OMR6CTWFoenJxdoPTLA6
+	9/8jQpUtpgAowfEpSAWkR4m/ai4iuysvoO++v+EG1DDsXiTK7istGbG3agMaHk2GKD6CR4kqoPl
+	7aPiNXH1Q5dHg7CgZX95h/3GiNxAiAyUmgUDBKUmDOfgow+oBM8QLJqsBUQNOXHqXygdU6Wxr99
+	TeFqfvsz8y8wniYnSGxUUYT72KXi6NUZGdu3Yn6M96gX+3NLyQHufBAnbKnLsoxCpT7wSndDeJX
+	FaLtIRCDtByA1d6vHeupY1WAOQ4NiOxSOHJK9EB2Bw0LkbnWl7w7ZnpDOgw2IUfUfAfjzkhT3CU
+	y5QSCBsAsITA1gusam+FiF8i0Hp5U+Q==
+X-Received: by 2002:a05:622a:5d1:b0:55f:92e1:1927 with SMTP id d75a77b69052e-5606c4c31ddmr92430841cf.77.1797815854394;
+        Sun, 20 Dec 2026 17:17:34 -0800 (PST)
 Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56073e16097sm36347591cf.22.2026.12.20.17.17.29
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56073e16097sm36347591cf.22.2026.12.20.17.17.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:17:30 -0800 (PST)
+        Sun, 20 Dec 2026 17:17:34 -0800 (PST)
 From: Yifei Gao <gyf161023@gmail.com>
 To: Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>
 Cc: linux-sound@vger.kernel.org,
 	Yifei Gao <gyf161023@gmail.com>
-Subject: [PATCH 0/3] ALSA: hda: Fix races on beep, connection list and card_list
-Date: Mon, 21 Dec 2026 01:17:14 +0000
-Message-ID: <20261221011723.18120-1-gyf161023@gmail.com>
+Subject: [PATCH 1/3] ALSA: hda: Move beep enabled and playing out of the bitfield
+Date: Mon, 21 Dec 2026 01:17:15 +0000
+Message-ID: <20261221011723.18120-2-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221011723.18120-1-gyf161023@gmail.com>
+References: <20261221011723.18120-1-gyf161023@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -96,19 +100,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Three independent fixes:
-- enabled and playing of hda_beep share a bitfield word and are written
-  without a common lock.
-- The codec connection-list cache is filled and read without locking.
-- hda-intel frees the codecs before taking the chip off card_list,
-  which power_save parameter writes walk.
+struct hda_beep keeps enabled and playing in one bitfield word.
+enabled is written by the beep switch put callback and playing by
+beep_work without a common lock, so one read-modify-write can undo
+the other. This leaves enabled set after the beep was turned off, or
+loses playing, and unbalances the codec power reference.
 
-Patch 1 is separate from commit 2cd913d5fc78 ("ALSA: hda: beep: Cancel
-beep work at disconnect when beep is disabled") in for-next.
+Make them separate bool members.
 
-Found by static analysis and checked against the source. All patches
-are compile-tested only.
+Found by static analysis.
 
-  ALSA: hda: Move beep enabled and playing out of the bitfield
-  ALSA: hda: Protect the codec connection-list cache with a mutex
-  ALSA: hda/intel: Remove the chip from card_list before freeing the card
+Fixes: e914b25e370a ("ALSA: hda - Fix power-saving during playing beep sound")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yifei Gao <gyf161023@gmail.com>
+---
+This is separate from commit 2cd913d5fc78 ("ALSA: hda: beep: Cancel beep
+work at disconnect when beep is disabled") in for-next.
+
+Compile-tested only.
+
+ sound/hda/common/hda_beep.h | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/sound/hda/common/hda_beep.h b/sound/hda/common/hda_beep.h
+index 923ea8624..5cb8d2ef2 100644
+--- a/sound/hda/common/hda_beep.h
++++ b/sound/hda/common/hda_beep.h
+@@ -21,10 +21,15 @@ struct hda_beep {
+ 	char phys[32];
+ 	int tone;
+ 	hda_nid_t nid;
++	/*
++	 * enabled is changed by the beep switch control and playing by
++	 * beep_work without a common lock; keep them out of the bitfield
++	 * so that their updates don't clobber each other.
++	 */
++	bool enabled;
++	bool playing;
+ 	unsigned int registered:1;
+-	unsigned int enabled:1;
+ 	unsigned int linear_tone:1;	/* linear tone for IDT/STAC codec */
+-	unsigned int playing:1;
+ 	unsigned int keep_power_at_enable:1;	/* set by driver */
+ 	struct work_struct beep_work; /* scheduled task for beep event */
+ 	void (*power_hook)(struct hda_beep *beep, bool on);
+-- 
+2.34.1
+
