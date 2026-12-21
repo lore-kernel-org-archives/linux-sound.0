@@ -1,123 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877405;
-	b=sgUm2dXbvZ/20F1mrktDeciFVXL86yPgk1UTDOZMOAcpUVhGu+BGAp+f4Ar28kcvtCfp
-	 VhlR5DOBP7+GtVBE6mrN2dz7tBSgW0Y4u6F6IKvoyzQii0k8kwRHBvKMDO3wyDwE3GJ5V
-	 ZrFjJg2DSynKawkD6s8VN6fQJuY5G3kGHP7UfW3y3+Q3NrHog4eJiJzZY4/dh4BA+L7ye
-	 jZ0hVOE955gA5n7qYNNDiXa+8tIYaTRTfya42TyY4FiV4Kx+70EFLYbOuNqF3iKeQZnt3
-	 FI+2BELa0Q8rzce6joGxU1KaOuCqLKztCdIM96xKOfM41QMBG0REPAj97jMn2KOR1aQ==
+	t=1797877407;
+	b=4WbGzXvmlm7uN3tPbwejG6qe8Wr/edFkoQGgLJ7frKztg22LeCsN3JA40aEA5clH4lqH
+	 sCCbdbtI6hTWI7w2deBmPf08//nDILvitAAOQucXEGnGH2mMx57k15mc4JX/B7d1zJOFU
+	 23G6syS+XCiXBY3yfRRyLzSh18CJEPwKE81VAKE0uPfBaC8RtcBz6qCafQu52xZVeMO1f
+	 YrnkaYlW73UiJwMHwHp+16qDOBX+JOhMirzmJBZd/zHdB9cH4X4OvNVuKczMRNbesDQpM
+	 c8cUcfLPEOZ068oNMkiJTVN2Cch8hkMtxrHzMT20+u2qR5hqQ8epPGfr/4pUnmBjhlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877407;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
 	 Content-Transfer-Encoding;
-	bh=V1hrBlzHuTo0Ij1Sr56i1IrLaNwmjXEQ0oJFNf7zYIc=;
-	b=VCorxv8DIf5LkzCduX3MKRqaKUSVfGkK0jQAS+wC/578ZcIXqTkiVmsFA6jC37L66ft4
-	 jyl3s00CsIsTcQNc4L+Mj7G6JCS69uZ2B609n/8Z56tdHl25kSBXVs2IRlx9k4162Le09
-	 h29abA8cHEZIpYhmmFm3KYXiMBIzXxN5/vV6CUOoCFbVM8AvdlCp6WNZbY/2SIy3RjYqy
-	 1tjkvZbtbGFPKmMEr5us3YEjTnelRM1kY9ttwDcOtPPw6GF7thFnbkldZA1a1FuFpexO7
-	 PbOJ1CdyLtCHh8vuukEWP4WdI1jABj3/KeBnwHH1ae1BiwWwdvZVSl2c9fafvwotglQ==
+	bh=LKlPvcENL7lvXhj4FJBdSiQn4+RK3EABeowAfSxwL98=;
+	b=UmdFdBJ8BxJ9VsveodOBO8AbvRF0vTcA0RL0tNl9oGofhAXUa2JVZPu2VMdWhgg0m3Mx
+	 inm9MsMAip/m6dp6/Rmi4DhgaUXnql+SX875Y3486U487CHMVyOOnqXHQWXYZrM4x0INP
+	 fuGHR0+x4aYH8GaEymePhFQomZXVT4A9seUcs8QMoa5BKG4+W2taZJH76zWKggKpo2Zri
+	 4+XfAmqbGYHFLH/oBjd1hIIrnTKf35TJjBvv2GuflifadoCkY6GzQiA076QVH6MraB5Xz
+	 ox2ftGWqfdni5jSqIpVWU41uKG/bmsh5HA5ZWKmc7i44MfSg7a5kkvZ/6FkJfcbPWxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=X1ASGJOz;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pOAbyJv7;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F9D606F9CD
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 18:23:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69F9D606F9CD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FAE607B8DE
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 18:23:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FAE607B8DE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=X1ASGJOz
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso383515e9.3
-        for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 10:23:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pOAbyJv7
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ec69f21c42so3251695f8f.2
+        for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 10:23:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797877403; x=1798482203; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797877405; x=1798482205; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=V1hrBlzHuTo0Ij1Sr56i1IrLaNwmjXEQ0oJFNf7zYIc=;
-        b=X1ASGJOzLxdBt+Je0IfhktjDvgGkf6XVWX4lsbY/cF0V0qrgXMnzQvZuznkAEjfiE8
-         X6VB8brRD61eSTrIPwYlrmS0s6GqzPSfiG8RevnjmlMvu7KvNn03jrEMp9iqq0Eid+a0
-         awq7RuHxchMWQUPVAFCdxAMFyu5Z+hECj+HHUfmvlCQ6FfpnmwsJXixamPBTUkNYgzZu
-         UzkwLNfzunngaO/BcHrCiAqkqtrjIw+SxuLVsYYXyJHipX27ysXE9DWIMBvnqM/TKHwI
-         0NrGHmsQmpVhgfd0VvTt58Jkz7TnaBnU38/bLJYa22oreZg4f9yeeHWzwKxDlnJOEgkA
-         3dGA==
+        bh=LKlPvcENL7lvXhj4FJBdSiQn4+RK3EABeowAfSxwL98=;
+        b=pOAbyJv75RDM3705BWGxy8nb95b4xx5n4GVHJYSpZkBYd0OWNiPj1Og0gMXFa8zJpP
+         q3Ht7qgpw4t72ZGs2QnS92vxsGscytSxxecvqW0225KbZMaNHG+T33O12bAtJvI45D1e
+         19DgjTv7u+IXSxwItwjNfINbb8KVeuIdbsSvRi9qSkd4fs6aSq5oBBNUgH9/csg1Uvlw
+         s6jEVlQm92R348ZsW0Y7bEKpv+rIMDHP4tl/IJyE0esX7/vnAk9Bx8gIIT0mGvAMzjn3
+         YnN/jOCUyyLDwni7mRgtzYRJCj6zV8Ave7sFSahmf+6e+23eGaPfn3AwzYWKgod4Wooa
+         u7DQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797877403; x=1798482203;
+        d=1e100.net; s=20260707; t=1797877405; x=1798482205;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=V1hrBlzHuTo0Ij1Sr56i1IrLaNwmjXEQ0oJFNf7zYIc=;
-        b=oMbt5yKyuyY7GPtbG92vbPyFY0d4XE5nO4kacRaTwcwMgPUMOS77EK68zm1hVn9TsS
-         k9ef/glHdysJ+3KuSWRAGd0ybvXKJR/hUhktIyx3Ha6t/WpvnmUNvPSLSlqZLiMh/Ngb
-         SrwKN5m2sY/fL+FXy6Pl23t5nBxoYyY3G+yoZxw1Jy98GHvn6H9BVrRBB9b3l7nO22G0
-         MRz2vBX5C4A8nIeh7MnwYciGew69fdpxcMv5wK3GGwighgsa5NEGMy2S+cQoas3b3rqY
-         rckV/+7sUmwpl7zmxk7EVtQD6UMwjf1FuA0im/gQKXCbXtjLExG1TBnA5236G1BYgAXJ
-         JDLQ==
-X-Forwarded-Encrypted: i=1; AL+hErGh/0reDZ8zvLjKeCw9iX0b80hxNtJqH9VPfun5keAHkE/ac7sOF37+8uvgucDculk+TMw1XzQcCvImWw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFeNFIACpP8cj//vhvmVpYq8WqtNQObAWUA9ZuaAdYjyuBdXggy
-	3GChZX/7tnUHfabfNNWSY5j/wqMrzv2T70H9fDY5aizMAncWfOG/18eXVQxz8yZlUgE=
-X-Gm-Gg: AZFdTZfhzUJ50Cl0suy4FjjsUg7vT+/+gEXiZM6D7vK6V0pHdrKXhbn0UF/MzednPqA
-	GNr3gWWMQ9dhQjP7kLFqjnzv+7+AymdtxwgATfgTD7knYprmLXKzgMm7qEhxytddGB+pUemozkW
-	IcDTVYN3HoPfVNRlrOvG4kQQwES6KvxExyYl2abPAjNuuwFrisJ+3vlew7SvuQvReTxHS2yobpf
-	3PuDjecrgfZ8UvYVZvBwG9w6bmrkvwkZHJxw0GGhB+NoahXsxQAdMsMS79SUCGaBR9VqSlaPPkr
-	ehJQR3/PFGvOlp9CsUo1eDYqhGHT0IY4mWPvea5TluTnjxX/S7DqSRbh4KPcPsN1OrrRwyrCuZl
-	/cYdilAJ9hWG1mZ5Sh1WWNOYyQaZHs6Dvv5YmGbS7tXHA+sLRBKxO36v3hH0MPYluUUGaI/Eyan
-	6Z1vapRe0u9UAk0nMOJ8Ldvs4EykP8ykj1fEpFBlDN91HeLW5+TvPYIJHtzbyYXHcQOv4Z4nQBh
-	JUrWna60dkni0Y9MUssvqXvji3cR8rQ9sbRSpFWBI19+rYJeB1jJh5hwr30RxR7nE1uiLhFeUcv
-	lUU4BpjX5TVZcGw+Le5vfG5c4RNyAGJ4JOUaNr6SUGooauKtz2uR4PMzobjQLxHATut5wLXdoQ5
-	YjwHrWGTkzl51D26s5z0cSrfowRezu5NPPz4RIw==
-X-Received: by 2002:a05:600c:6208:b0:4bd:cc46:8669 with SMTP id 5b1f17b1804b1-4bdcc4686dcmr30724725e9.22.1797877402767;
-        Mon, 21 Dec 2026 10:23:22 -0800 (PST)
+        bh=LKlPvcENL7lvXhj4FJBdSiQn4+RK3EABeowAfSxwL98=;
+        b=agYf2gumeDYI0E8VM/nICAr5Dn3ufZctTL0YshKl9N3dRzcO8Rnbyt2RT2HwTkgtgW
+         EH73TlzHm79Tioj9IU5o2XFQomAIGiNvTjlI7iOxQgR+H0yTKEVczO/niqRZXuI7vnyk
+         G9qngxRcFTlg0kAf+ZxnYZ3nvNXOPyignIDBhchfPmBJ/ePVjZ+e1ZUvyMhDlADIT32l
+         QG6MicNaMnH9x21nA2qle8oDmSO2Fz1WfkKnnt6Gi/gnkauisDEibGn0ybjGOde5JZkD
+         fyFMhRtiqXCNpN4bLRq6Nxj9Dg4cANbj0HxDxv9/HSSdf4lNvTbi0X/xLdKcL0KLffBM
+         zEtw==
+X-Forwarded-Encrypted: i=1; AL+hErGCWp6/o1JWewIT9V5n/5Tn7AvXOFyO8YLOHyozBib/zeWSBCRTyMC255qkFOurRu5vDGw0AGgD6PpQhQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQ6aU95WW8weQqaZSc9tx3D4kIAfQjl85jtO4WvmuBxIfBBAl8
+	dTu1mNMwCd31b4OBjeIUSEcQp6f5UF6ywj4Lf4nWMWHLqZUdU1HjW9sANZ9VFKsIUNE=
+X-Gm-Gg: AZFdTZf0v1a+QQuofbqDDNsU+3elx4AhzgEG/Tk4F7ck9KAurCFxk1DP5EmBoY4tX5/
+	u0lkbpftNAuYOos8lfrR6EXUcVKq01fihpvQkR5hBA/UB1o78qF+GaQpNUSGTgDcxWzG4aWCQ7Q
+	b9ScP1e5TbqHhhrEhATkULhC6e4mqBs4t/0KaWDtnJWtGWCISgfRtm6u5+AA77xCglbiP7oIfAM
+	cVYKK6d26WoTHfTgWIBRKlcGOuPpVOtK2Gnucm0Agx5+2DHapAFK3GyqBsU+jHYd+271otABOpW
+	mEeOC/du6jC6csoSfrLCy+96FAh7eN4vs6AxJuIfrMTjN5bVfYLG68v3yVEHOPm1L+RN0uvFxwh
+	jKXGQJ2aB+UsEi7bOFMbqYH5OOiaF6A9OJrrMRL6eg7gXBalchH03P6a0xn65fX5efWD7pDCpnI
+	g9rFmJ4hPh3FNbpkZrJdARurOhsQzl1gjvyqZ3FcMB6hBvl0p0A9l6LRgg8Lxm3C6zgrIItuC8X
+	LDJICoXjXUhNCH3IxELVMqAGJYayeiqS7tsimcdidj0kqTAtJ6SslxCeiI6fdU6LT0m/BMFSK/7
+	lwENwfyvApvw6mNPTF0yX74EyGrs59qPoyKp9ZvEu+hhTGxBhidzg6d6mKkUiQThiqEwC6eqbwo
+	zhRQUdBrPJLcH0x4bXLdKd0CO1pdGvovj5JBcKcGzgwIBf3WBj14yRd937RSd
+X-Received: by 2002:a05:6000:420c:b0:4ef:a59f:69b with SMTP id ffacd0b85a97d-4efa59f0841mr7334114f8f.45.1797877404760;
+        Mon, 21 Dec 2026 10:23:24 -0800 (PST)
 Received: from localhost (p200300f65f125a08a1e0613b61f67ce7.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:a1e0:613b:61f6:7ce7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm138279085e9.1.2026.12.21.10.23.22
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm11983237f8f.1.2026.12.21.10.23.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:23:22 -0800 (PST)
+        Mon, 21 Dec 2026 10:23:24 -0800 (PST)
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Liam Girdwood <lgirdwood@gmail.com>,
 	Mark Brown <broonie@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
+Cc: Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
+	Lars-Peter Clausen <lars@metafoo.de>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+	Cheng-Yi Chiang <cychiang@chromium.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Benson Leung <bleung@chromium.org>,
 	David Rhodes <david.rhodes@cirrus.com>,
 	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	=?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Kiseok Jo <kiseok.jo@irondevice.com>,
+	Hyunuk Son <hyunuk.son@irondevice.com>,
 	Shenghao Ding <shenghao-ding@ti.com>,
 	Kevin Lu <kevin-lu@ti.com>,
 	Baojun Xu <baojun.xu@ti.com>,
 	Sen Wang <sen@ti.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	Oder Chiou <oder_chiou@realtek.com>,
-	Kevin Cernekee <cernekee@chromium.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	Srinivas Kandagatla <srini@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Kunihiko Hayashi <hayashi.kunihiko@socionext.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	linux-sound@vger.kernel.org,
+	chrome-platform@lists.linux.dev,
 	patches@opensource.cirrus.com,
-	asahi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH 3/6] ASoC: Drop __maybe_unused for various *_device_id
-Date: Mon, 21 Dec 2026 19:22:56 +0100
-Message-ID:  <c9b9478eb6e1fe82cfb701b7030f07214d1f2435.1797875522.git.u.kleine-koenig@baylibre.com>
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH 4/6] ASoC: Drop unused assignment of *_device_id driver_data
+Date: Mon, 21 Dec 2026 19:22:57 +0100
+Message-ID:  <cb189c6b6e98828ed1c2acce928c9b378703c6f1.1797875522.git.u.kleine-koenig@baylibre.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797875522.git.u.kleine-koenig@baylibre.com>
 References: <cover.1797875522.git.u.kleine-koenig@baylibre.com>
@@ -131,690 +130,777 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=26714; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=1hXh2hTEpUhLQxf6Si4Q9KYotkQfoH1QnKlXam3JdkE=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrKW6FYlxzH/zbfIODv3F72mSPaJSTcUVCQj50k BlnDZLrqfiJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayluhQAKCRCPgPtYfRL+ TphNB/91Nl+mLcYgLvpWSj7A6yNJwIzyvmN0VnIOFTgcJf1WOEJlvdk/7skNhV5f2iPaI2jzUie 1yqw1JL1l/aBq0LcyN2HezkwfvhBJLJjP2eT9cBSeSrayKRUGwDxvNdKiVk7QVPaTnsymaaTRLg sEsZbGT0RodhIm1P+TRVWY4dJKISit5xq/smqYoL/Yzn51EyLxazVx9QdPxD4jiNmWd3gCgdNmZ ZLRqgUev8LW+/4QvMdoaLDB4j7RrwV6wgTYmEr6kMl/BhRrWkkm3PaQD/faWpPyOzKtAJZjPAjX Jax/PHpJrHbRxRU0QnRTTx525fovHCkpwdllDECFQS5DbErG
+X-Developer-Signature: v=1; a=openpgp-sha256; l=27225; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=bCuiEdSePcOHLXec+nUyAooL4a2fZ6FBsLMji48LYew=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrKW6HUL+iaxHYP/3jUXsOWn5pBt1PQaYu2hRW2 p5lNQAfYw6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayluhwAKCRCPgPtYfRL+ TlQUCACGNg1dv/kPRZM4zpyjEqNwuUgvR+nJugQuJAlZjhZEHiqcMu75MiJC3tAtADNFoz/JuH6 zC9O98TjuYT4a83IFGybWC+7ieTqEqRSTkCVTVOjoi1+Wh+h25xHqe7i681+ep6Jnl5t0dTMaNz hMWUU6d+9BKlLFfyWRfRHLsjffEODSPUuHV0OrMkNwyrPycOs2cMNUlJ2vQ20otdfIeKUo1GY/W aZaG8DbdRQcqUmot99qvl/RFYuM3XGm6PvUSlTRCZT3nSww4Pgc79QwgHsnL2LaSisF/PyJDtEv YBlAn+8Jdum216KVOyldfpYlqm397myCpyCHid9n81lKOg/9
 X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 
-Since commit 5ab23c7923a1 ("modpost: Create modalias for builtin
-modules") MODULE_DEVICE_TABLE() is enough to reference a device id array
-even if the driver is built-in. So the structs are always referenced and
-the __maybe_unused never needs to suppress the respective build warning.
+These drivers explicitly set the .driver_data member of various
+*_device_id to zero (or in one case to increasing integers) without
+relying on these values. Drop these unused assignments.
 
-With these structs being around, it also makes no sense to not reference
-them from the driver struct, so make the respective assignments
-non-conditional.
+While touching these lines use designated initializers.
 
 Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- sound/soc/codecs/ak5558.c          | 4 ++--
- sound/soc/codecs/bd28623.c         | 4 ++--
- sound/soc/codecs/cs42l42-i2c.c     | 8 ++++----
- sound/soc/codecs/cs42l83-i2c.c     | 4 ++--
- sound/soc/codecs/cs4341.c          | 6 +++---
- sound/soc/codecs/gtm601.c          | 4 ++--
- sound/soc/codecs/inno_rk3036.c     | 4 ++--
- sound/soc/codecs/mt6660.c          | 4 ++--
- sound/soc/codecs/pcm179x-spi.c     | 4 ++--
- sound/soc/codecs/rk3308_codec.c    | 2 +-
- sound/soc/codecs/rk3328_codec.c    | 4 ++--
- sound/soc/codecs/rt1019.c          | 4 ++--
- sound/soc/codecs/rt9120.c          | 2 +-
- sound/soc/codecs/src4xxx-i2c.c     | 4 ++--
- sound/soc/codecs/tas571x.c         | 4 ++--
- sound/soc/codecs/wm8961.c          | 4 ++--
- sound/soc/codecs/zl38060.c         | 4 ++--
- sound/soc/kirkwood/armada-370-db.c | 4 ++--
- sound/soc/meson/t9015.c            | 4 ++--
- sound/soc/qcom/apq8016_sbc.c       | 4 ++--
- sound/soc/qcom/lpass-apq8016.c     | 4 ++--
- sound/soc/qcom/lpass-ipq806x.c     | 4 ++--
- sound/soc/qcom/lpass-sc7180.c      | 4 ++--
- sound/soc/rockchip/rockchip_i2s.c  | 4 ++--
- sound/soc/rockchip/rockchip_pdm.c  | 4 ++--
- sound/soc/ti/davinci-i2s.c         | 4 ++--
- sound/soc/uniphier/aio-ld11.c      | 4 ++--
- sound/soc/uniphier/aio-pxs2.c      | 4 ++--
- sound/soc/uniphier/evea.c          | 4 ++--
- 29 files changed, 59 insertions(+), 59 deletions(-)
+ sound/soc/amd/acp-es8336.c                 |  2 +-
+ sound/soc/amd/acp-rt5645.c                 |  2 +-
+ sound/soc/codecs/adau1372-spi.c            |  2 +-
+ sound/soc/codecs/adau7002.c                |  2 +-
+ sound/soc/codecs/adav801.c                 |  2 +-
+ sound/soc/codecs/ak4104.c                  |  2 +-
+ sound/soc/codecs/aw88399.c                 |  2 +-
+ sound/soc/codecs/cros_ec_codec.c           |  2 +-
+ sound/soc/codecs/cs35l41-i2c.c             |  2 +-
+ sound/soc/codecs/cs35l41-spi.c             | 12 ++++++------
+ sound/soc/codecs/cs35l45-spi.c             |  2 +-
+ sound/soc/codecs/cs35l56-spi.c             |  4 ++--
+ sound/soc/codecs/cs42l42-i2c.c             |  2 +-
+ sound/soc/codecs/cs43130.c                 |  2 +-
+ sound/soc/codecs/cx2072x.c                 |  2 +-
+ sound/soc/codecs/es8316.c                  |  4 ++--
+ sound/soc/codecs/es8323.c                  |  2 +-
+ sound/soc/codecs/es8326.c                  |  2 +-
+ sound/soc/codecs/es8375.c                  |  2 +-
+ sound/soc/codecs/idt821034.c               |  2 +-
+ sound/soc/codecs/ma5311.c                  |  2 +-
+ sound/soc/codecs/max98357a.c               |  4 ++--
+ sound/soc/codecs/max98373-i2c.c            |  2 +-
+ sound/soc/codecs/max98373-sdw.c            |  2 +-
+ sound/soc/codecs/max98388.c                |  2 +-
+ sound/soc/codecs/max98390.c                |  2 +-
+ sound/soc/codecs/max98396.c                |  4 ++--
+ sound/soc/codecs/max98927.c                |  2 +-
+ sound/soc/codecs/nau8315.c                 |  4 ++--
+ sound/soc/codecs/nau8821.c                 |  2 +-
+ sound/soc/codecs/nau8824.c                 |  2 +-
+ sound/soc/codecs/nau8825.c                 |  2 +-
+ sound/soc/codecs/pcm512x-i2c.c             |  8 ++++----
+ sound/soc/codecs/peb2466.c                 |  2 +-
+ sound/soc/codecs/rt1015p.c                 |  4 ++--
+ sound/soc/codecs/rt5677-spi.c              |  2 +-
+ sound/soc/codecs/rt5682s.c                 |  2 +-
+ sound/soc/codecs/rt9123.c                  |  2 +-
+ sound/soc/codecs/rt9123p.c                 |  2 +-
+ sound/soc/codecs/ssm4567.c                 |  2 +-
+ sound/soc/codecs/tlv320adcx140.c           |  6 +++---
+ sound/soc/codecs/tlv320aic31xx.c           |  2 +-
+ sound/soc/codecs/tlv320dac33.c             |  5 +----
+ sound/soc/codecs/ts3a227e.c                |  2 +-
+ sound/soc/codecs/wm8750.c                  |  4 ++--
+ sound/soc/codecs/wm8804-i2c.c              |  4 ++--
+ sound/soc/codecs/wm8960.c                  |  4 ++--
+ sound/soc/codecs/wsa885x.c                 |  5 +----
+ sound/soc/codecs/zl38060.c                 |  2 +-
+ sound/soc/mediatek/mt8901/mt8901-afe-pcm.c |  2 +-
+ 50 files changed, 69 insertions(+), 75 deletions(-)
 
-diff --git a/sound/soc/codecs/ak5558.c b/sound/soc/codecs/ak5558.c
-index 9cebcaf8b74c..8e800ae1d34a 100644
---- a/sound/soc/codecs/ak5558.c
-+++ b/sound/soc/codecs/ak5558.c
-@@ -494,7 +494,7 @@ static int ak5558_i2c_probe(struct i2c_client *i2c)
- 	return 0;
- }
+diff --git a/sound/soc/amd/acp-es8336.c b/sound/soc/amd/acp-es8336.c
+index f56fd3ae3482..32b2ebf2737d 100644
+--- a/sound/soc/amd/acp-es8336.c
++++ b/sound/soc/amd/acp-es8336.c
+@@ -296,7 +296,7 @@ static int st_es8336_probe(struct platform_device *pdev)
  
--static const struct of_device_id ak5558_i2c_dt_ids[] __maybe_unused = {
-+static const struct of_device_id ak5558_i2c_dt_ids[] = {
- 	{ .compatible = "asahi-kasei,ak5558", .data = (void *) AK5558 },
- 	{ .compatible = "asahi-kasei,ak5552", .data = (void *) AK5552 },
- 	{ }
-@@ -504,7 +504,7 @@ MODULE_DEVICE_TABLE(of, ak5558_i2c_dt_ids);
- static struct i2c_driver ak5558_i2c_driver = {
- 	.driver = {
- 		.name = "ak5558",
--		.of_match_table = of_match_ptr(ak5558_i2c_dt_ids),
-+		.of_match_table = ak5558_i2c_dt_ids,
- 		.pm = pm_ptr(&ak5558_pm),
- 	},
- 	.probe = ak5558_i2c_probe,
-diff --git a/sound/soc/codecs/bd28623.c b/sound/soc/codecs/bd28623.c
-index 2c454de1bfda..ab26bdd98e2a 100644
---- a/sound/soc/codecs/bd28623.c
-+++ b/sound/soc/codecs/bd28623.c
-@@ -219,7 +219,7 @@ static int bd28623_probe(struct platform_device *pdev)
- 					       &soc_dai_bd, 1);
- }
- 
--static const struct of_device_id bd28623_of_match[] __maybe_unused = {
-+static const struct of_device_id bd28623_of_match[] = {
- 	{ .compatible = "rohm,bd28623", },
- 	{}
- };
-@@ -228,7 +228,7 @@ MODULE_DEVICE_TABLE(of, bd28623_of_match);
- static struct platform_driver bd28623_codec_driver = {
- 	.driver = {
- 		.name = "bd28623",
--		.of_match_table = of_match_ptr(bd28623_of_match),
-+		.of_match_table = bd28623_of_match,
- 	},
- 	.probe  = bd28623_probe,
- };
-diff --git a/sound/soc/codecs/cs42l42-i2c.c b/sound/soc/codecs/cs42l42-i2c.c
-index 6210fa0f3e4b..89fed8c5acf6 100644
---- a/sound/soc/codecs/cs42l42-i2c.c
-+++ b/sound/soc/codecs/cs42l42-i2c.c
-@@ -65,13 +65,13 @@ static const struct dev_pm_ops cs42l42_i2c_pm_ops = {
- 	SYSTEM_SLEEP_PM_OPS(cs42l42_suspend, cs42l42_i2c_resume)
- };
- 
--static const struct of_device_id __maybe_unused cs42l42_of_match[] = {
-+static const struct of_device_id cs42l42_of_match[] = {
- 	{ .compatible = "cirrus,cs42l42", },
- 	{}
- };
- MODULE_DEVICE_TABLE(of, cs42l42_of_match);
- 
--static const struct acpi_device_id __maybe_unused cs42l42_acpi_match[] = {
-+static const struct acpi_device_id cs42l42_acpi_match[] = {
- 	{"10134242", 0,},
- 	{}
- };
-@@ -88,8 +88,8 @@ static struct i2c_driver cs42l42_i2c_driver = {
- 	.driver = {
- 		.name = "cs42l42",
- 		.pm = pm_ptr(&cs42l42_i2c_pm_ops),
--		.of_match_table = of_match_ptr(cs42l42_of_match),
--		.acpi_match_table = ACPI_PTR(cs42l42_acpi_match),
-+		.of_match_table = cs42l42_of_match,
-+		.acpi_match_table = cs42l42_acpi_match,
- 		},
- 	.id_table = cs42l42_id,
- 	.probe = cs42l42_i2c_probe,
-diff --git a/sound/soc/codecs/cs42l83-i2c.c b/sound/soc/codecs/cs42l83-i2c.c
-index 3d52f42bf991..e632e97a0fa2 100644
---- a/sound/soc/codecs/cs42l83-i2c.c
-+++ b/sound/soc/codecs/cs42l83-i2c.c
-@@ -216,7 +216,7 @@ static const struct dev_pm_ops cs42l83_i2c_pm_ops = {
- 	SYSTEM_SLEEP_PM_OPS(cs42l42_suspend, cs42l83_i2c_resume)
- };
- 
--static const struct of_device_id __maybe_unused cs42l83_of_match[] = {
-+static const struct of_device_id cs42l83_of_match[] = {
- 	{ .compatible = "cirrus,cs42l83", },
- 	{}
- };
-@@ -226,7 +226,7 @@ static struct i2c_driver cs42l83_i2c_driver = {
- 	.driver = {
- 		.name = "cs42l83",
- 		.pm = pm_ptr(&cs42l83_i2c_pm_ops),
--		.of_match_table = of_match_ptr(cs42l83_of_match),
-+		.of_match_table = cs42l83_of_match,
- 		},
- 	.probe = cs42l83_i2c_probe,
- 	.remove = cs42l83_i2c_remove,
-diff --git a/sound/soc/codecs/cs4341.c b/sound/soc/codecs/cs4341.c
-index a4347976866a..84194fed1550 100644
---- a/sound/soc/codecs/cs4341.c
-+++ b/sound/soc/codecs/cs4341.c
-@@ -222,7 +222,7 @@ static const struct snd_soc_component_driver soc_component_cs4341 = {
- 	.endianness		= 1,
- };
- 
--static const struct of_device_id __maybe_unused cs4341_dt_ids[] = {
-+static const struct of_device_id cs4341_dt_ids[] = {
- 	{ .compatible = "cirrus,cs4341a", },
- 	{ }
- };
-@@ -274,7 +274,7 @@ MODULE_DEVICE_TABLE(i2c, cs4341_i2c_id);
- static struct i2c_driver cs4341_i2c_driver = {
- 	.driver = {
- 		.name = "cs4341-i2c",
--		.of_match_table = of_match_ptr(cs4341_dt_ids),
-+		.of_match_table = cs4341_dt_ids,
- 	},
- 	.probe = cs4341_i2c_probe,
- 	.id_table = cs4341_i2c_id,
-@@ -330,7 +330,7 @@ MODULE_DEVICE_TABLE(spi, cs4341_spi_ids);
- static struct spi_driver cs4341_spi_driver = {
- 	.driver = {
- 		.name = "cs4341-spi",
--		.of_match_table = of_match_ptr(cs4341_dt_ids),
-+		.of_match_table = cs4341_dt_ids,
- 	},
- 	.probe = cs4341_spi_probe,
- 	.id_table = cs4341_spi_ids,
-diff --git a/sound/soc/codecs/gtm601.c b/sound/soc/codecs/gtm601.c
-index 1f165e46701f..19272fccf1e8 100644
---- a/sound/soc/codecs/gtm601.c
-+++ b/sound/soc/codecs/gtm601.c
-@@ -86,7 +86,7 @@ static int gtm601_platform_probe(struct platform_device *pdev)
- 			(struct snd_soc_dai_driver *)dai_driver, 1);
- }
- 
--static const struct of_device_id gtm601_codec_of_match[] __maybe_unused = {
-+static const struct of_device_id gtm601_codec_of_match[] = {
- 	{ .compatible = "option,gtm601", .data = (void *)&gtm601_dai },
- 	{ .compatible = "broadmobi,bm818", .data = (void *)&bm818_dai },
- 	{},
-@@ -96,7 +96,7 @@ MODULE_DEVICE_TABLE(of, gtm601_codec_of_match);
- static struct platform_driver gtm601_codec_driver = {
- 	.driver = {
- 		.name = "gtm601",
--		.of_match_table = of_match_ptr(gtm601_codec_of_match),
-+		.of_match_table = gtm601_codec_of_match,
- 	},
- 	.probe = gtm601_platform_probe,
- };
-diff --git a/sound/soc/codecs/inno_rk3036.c b/sound/soc/codecs/inno_rk3036.c
-index f5dcc6804db8..c237b899175a 100644
---- a/sound/soc/codecs/inno_rk3036.c
-+++ b/sound/soc/codecs/inno_rk3036.c
-@@ -444,7 +444,7 @@ static int rk3036_codec_platform_probe(struct platform_device *pdev)
- 					       ARRAY_SIZE(rk3036_codec_dai_driver));
- }
- 
--static const struct of_device_id rk3036_codec_of_match[] __maybe_unused = {
-+static const struct of_device_id rk3036_codec_of_match[] = {
- 	{ .compatible = "rockchip,rk3036-codec", },
- 	{}
- };
-@@ -453,7 +453,7 @@ MODULE_DEVICE_TABLE(of, rk3036_codec_of_match);
- static struct platform_driver rk3036_codec_platform_driver = {
- 	.driver = {
- 		.name = "rk3036-codec-platform",
--		.of_match_table = of_match_ptr(rk3036_codec_of_match),
-+		.of_match_table = rk3036_codec_of_match,
- 	},
- 	.probe = rk3036_codec_platform_probe,
- };
-diff --git a/sound/soc/codecs/mt6660.c b/sound/soc/codecs/mt6660.c
-index 0d77e7ddc048..83ec83e9c015 100644
---- a/sound/soc/codecs/mt6660.c
-+++ b/sound/soc/codecs/mt6660.c
-@@ -550,7 +550,7 @@ static const struct dev_pm_ops mt6660_dev_pm_ops = {
- 	RUNTIME_PM_OPS(mt6660_i2c_runtime_suspend, mt6660_i2c_runtime_resume, NULL)
- };
- 
--static const struct of_device_id __maybe_unused mt6660_of_id[] = {
-+static const struct of_device_id mt6660_of_id[] = {
- 	{ .compatible = "mediatek,mt6660",},
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id st_audio_acpi_match[] = {
+-	{"AMDI8336", 0},
++	{ .id = "AMDI8336" },
  	{},
  };
-@@ -565,7 +565,7 @@ MODULE_DEVICE_TABLE(i2c, mt6660_i2c_id);
- static struct i2c_driver mt6660_i2c_driver = {
- 	.driver = {
- 		.name = "mt6660",
--		.of_match_table = of_match_ptr(mt6660_of_id),
-+		.of_match_table = mt6660_of_id,
- 		.pm = pm_ptr(&mt6660_dev_pm_ops),
- 	},
- 	.probe = mt6660_i2c_probe,
-diff --git a/sound/soc/codecs/pcm179x-spi.c b/sound/soc/codecs/pcm179x-spi.c
-index 1ad2d7bf7805..5a27fc8cc40f 100644
---- a/sound/soc/codecs/pcm179x-spi.c
-+++ b/sound/soc/codecs/pcm179x-spi.c
-@@ -29,7 +29,7 @@ static int pcm179x_spi_probe(struct spi_device *spi)
- 	return pcm179x_common_init(&spi->dev, regmap);
- }
+ MODULE_DEVICE_TABLE(acpi, st_audio_acpi_match);
+diff --git a/sound/soc/amd/acp-rt5645.c b/sound/soc/amd/acp-rt5645.c
+index 5c38fa11db7a..fe0f4e0ef09d 100644
+--- a/sound/soc/amd/acp-rt5645.c
++++ b/sound/soc/amd/acp-rt5645.c
+@@ -176,7 +176,7 @@ static int cz_probe(struct platform_device *pdev)
  
--static const struct of_device_id pcm179x_of_match[] __maybe_unused = {
-+static const struct of_device_id pcm179x_of_match[] = {
- 	{ .compatible = "ti,pcm1792a", },
- 	{ .compatible = "ti,pcm1795", .data = (void *)PCM1795, },
- 	{ .compatible = "ti,pcm1796", .data = (void *)PCM1796, },
-@@ -49,7 +49,7 @@ MODULE_DEVICE_TABLE(spi, pcm179x_spi_ids);
- static struct spi_driver pcm179x_spi_driver = {
- 	.driver = {
- 		.name = "pcm179x",
--		.of_match_table = of_match_ptr(pcm179x_of_match),
-+		.of_match_table = pcm179x_of_match,
- 	},
- 	.id_table = pcm179x_spi_ids,
- 	.probe = pcm179x_spi_probe,
-diff --git a/sound/soc/codecs/rk3308_codec.c b/sound/soc/codecs/rk3308_codec.c
-index 9cb327f5155d..85de64fcc529 100644
---- a/sound/soc/codecs/rk3308_codec.c
-+++ b/sound/soc/codecs/rk3308_codec.c
-@@ -1061,7 +1061,7 @@ static int rk3308_codec_platform_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
--static const struct of_device_id __maybe_unused rk3308_codec_of_match[] = {
-+static const struct of_device_id rk3308_codec_of_match[] = {
- 	{ .compatible = "rockchip,rk3308-codec", },
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id cz_audio_acpi_match[] = {
+-	{ "AMDI1002", 0 },
++	{ .id = "AMDI1002" },
  	{},
  };
-diff --git a/sound/soc/codecs/rk3328_codec.c b/sound/soc/codecs/rk3328_codec.c
-index cc2e70a3a559..d0a2f286d6bc 100644
---- a/sound/soc/codecs/rk3328_codec.c
-+++ b/sound/soc/codecs/rk3328_codec.c
-@@ -495,7 +495,7 @@ static int rk3328_platform_probe(struct platform_device *pdev)
- 					       ARRAY_SIZE(rk3328_dai));
+ MODULE_DEVICE_TABLE(acpi, cz_audio_acpi_match);
+diff --git a/sound/soc/codecs/adau1372-spi.c b/sound/soc/codecs/adau1372-spi.c
+index a12961e2fb1e..fd3279ffb756 100644
+--- a/sound/soc/codecs/adau1372-spi.c
++++ b/sound/soc/codecs/adau1372-spi.c
+@@ -38,7 +38,7 @@ static int adau1372_spi_probe(struct spi_device *spi)
  }
  
--static const struct of_device_id rk3328_codec_of_match[] __maybe_unused = {
-+static const struct of_device_id rk3328_codec_of_match[] = {
- 		{ .compatible = "rockchip,rk3328-codec", },
- 		{},
- };
-@@ -504,7 +504,7 @@ MODULE_DEVICE_TABLE(of, rk3328_codec_of_match);
- static struct platform_driver rk3328_codec_driver = {
- 	.driver = {
- 		   .name = "rk3328-codec",
--		   .of_match_table = of_match_ptr(rk3328_codec_of_match),
-+		   .of_match_table = rk3328_codec_of_match,
- 	},
- 	.probe = rk3328_platform_probe,
- };
-diff --git a/sound/soc/codecs/rt1019.c b/sound/soc/codecs/rt1019.c
-index 56605a018c0c..7dba62d084cd 100644
---- a/sound/soc/codecs/rt1019.c
-+++ b/sound/soc/codecs/rt1019.c
-@@ -555,7 +555,7 @@ static const struct i2c_device_id rt1019_i2c_id[] = {
- };
- MODULE_DEVICE_TABLE(i2c, rt1019_i2c_id);
- 
--static const struct of_device_id rt1019_of_match[] __maybe_unused = {
-+static const struct of_device_id rt1019_of_match[] = {
- 	{ .compatible = "realtek,rt1019", },
+ static const struct spi_device_id adau1372_spi_id[] = {
+-	{ "adau1372", 0 },
++	{ .name = "adau1372" },
  	{ }
  };
-@@ -605,7 +605,7 @@ static int rt1019_i2c_probe(struct i2c_client *i2c)
- static struct i2c_driver rt1019_i2c_driver = {
- 	.driver = {
- 		.name = "rt1019",
--		.of_match_table = of_match_ptr(rt1019_of_match),
-+		.of_match_table = rt1019_of_match,
- 		.acpi_match_table = ACPI_PTR(rt1019_acpi_match),
- 	},
- 	.probe = rt1019_i2c_probe,
-diff --git a/sound/soc/codecs/rt9120.c b/sound/soc/codecs/rt9120.c
-index 5dc34034dd1d..aad752f60786 100644
---- a/sound/soc/codecs/rt9120.c
-+++ b/sound/soc/codecs/rt9120.c
-@@ -641,7 +641,7 @@ static const struct dev_pm_ops rt9120_pm_ops = {
- 	RUNTIME_PM_OPS(rt9120_runtime_suspend, rt9120_runtime_resume, NULL)
- };
+ MODULE_DEVICE_TABLE(spi, adau1372_spi_id);
+diff --git a/sound/soc/codecs/adau7002.c b/sound/soc/codecs/adau7002.c
+index 3bf48a80153f..98daa4306032 100644
+--- a/sound/soc/codecs/adau7002.c
++++ b/sound/soc/codecs/adau7002.c
+@@ -103,7 +103,7 @@ MODULE_DEVICE_TABLE(of, adau7002_dt_ids);
  
--static const struct of_device_id __maybe_unused rt9120_device_table[] = {
-+static const struct of_device_id rt9120_device_table[] = {
- 	{ .compatible = "richtek,rt9120", },
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id adau7002_acpi_match[] = {
+-	{ "ADAU7002", 0 },
++	{ .id = "ADAU7002" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, adau7002_acpi_match);
+diff --git a/sound/soc/codecs/adav801.c b/sound/soc/codecs/adav801.c
+index f734c71211da..e286e6adf020 100644
+--- a/sound/soc/codecs/adav801.c
++++ b/sound/soc/codecs/adav801.c
+@@ -14,7 +14,7 @@
+ #include "adav80x.h"
+ 
+ static const struct spi_device_id adav80x_spi_id[] = {
+-	{ "adav801", 0 },
++	{ .name = "adav801" },
  	{ }
  };
-diff --git a/sound/soc/codecs/src4xxx-i2c.c b/sound/soc/codecs/src4xxx-i2c.c
-index 4157f7787801..f1e5fc949926 100644
---- a/sound/soc/codecs/src4xxx-i2c.c
-+++ b/sound/soc/codecs/src4xxx-i2c.c
-@@ -23,7 +23,7 @@ static const struct i2c_device_id src4xxx_i2c_ids[] = {
- };
- MODULE_DEVICE_TABLE(i2c, src4xxx_i2c_ids);
+ MODULE_DEVICE_TABLE(spi, adav80x_spi_id);
+diff --git a/sound/soc/codecs/ak4104.c b/sound/soc/codecs/ak4104.c
+index e23b40e6ed93..3154787df990 100644
+--- a/sound/soc/codecs/ak4104.c
++++ b/sound/soc/codecs/ak4104.c
+@@ -325,7 +325,7 @@ static const struct of_device_id ak4104_of_match[] = {
+ MODULE_DEVICE_TABLE(of, ak4104_of_match);
  
--static const struct of_device_id src4xxx_of_match[] __maybe_unused = {
-+static const struct of_device_id src4xxx_of_match[] = {
- 	{ .compatible = "ti,src4392", },
+ static const struct spi_device_id ak4104_id_table[] = {
+-	{ "ak4104", 0 },
++	{ .name = "ak4104" },
  	{ }
  };
-@@ -33,7 +33,7 @@ MODULE_DEVICE_TABLE(of, src4xxx_of_match);
- static struct i2c_driver src4xxx_i2c_driver = {
- 	.driver = {
- 		.name = "src4xxx",
--		.of_match_table = of_match_ptr(src4xxx_of_match),
-+		.of_match_table = src4xxx_of_match,
- 	},
- 	.probe = src4xxx_i2c_probe,
- 	.id_table = src4xxx_i2c_ids,
-diff --git a/sound/soc/codecs/tas571x.c b/sound/soc/codecs/tas571x.c
-index d6c5a8874cd8..48b0a0d1deb2 100644
---- a/sound/soc/codecs/tas571x.c
-+++ b/sound/soc/codecs/tas571x.c
-@@ -1058,7 +1058,7 @@ static void tas571x_i2c_remove(struct i2c_client *client)
- 	regulator_bulk_disable(priv->chip->num_supply_names, priv->supplies);
- }
+ MODULE_DEVICE_TABLE(spi, ak4104_id_table);
+diff --git a/sound/soc/codecs/aw88399.c b/sound/soc/codecs/aw88399.c
+index 1050c56497d6..5ae4967aa0af 100644
+--- a/sound/soc/codecs/aw88399.c
++++ b/sound/soc/codecs/aw88399.c
+@@ -806,7 +806,7 @@ MODULE_DEVICE_TABLE(i2c, aw88399_i2c_id);
  
--static const struct of_device_id tas571x_of_match[] __maybe_unused = {
-+static const struct of_device_id tas571x_of_match[] = {
- 	{ .compatible = "ti,tas5707", .data = &tas5707_chip, },
- 	{ .compatible = "ti,tas5711", .data = &tas5711_chip, },
- 	{ .compatible = "ti,tas5717", .data = &tas5717_chip, },
-@@ -1085,7 +1085,7 @@ MODULE_DEVICE_TABLE(i2c, tas571x_i2c_id);
- static struct i2c_driver tas571x_i2c_driver = {
- 	.driver = {
- 		.name = "tas571x",
--		.of_match_table = of_match_ptr(tas571x_of_match),
-+		.of_match_table = tas571x_of_match,
- 	},
- 	.probe = tas571x_i2c_probe,
- 	.remove = tas571x_i2c_remove,
-diff --git a/sound/soc/codecs/wm8961.c b/sound/soc/codecs/wm8961.c
-index 13716035a6e9..8b34395c0637 100644
---- a/sound/soc/codecs/wm8961.c
-+++ b/sound/soc/codecs/wm8961.c
-@@ -989,7 +989,7 @@ static const struct i2c_device_id wm8961_i2c_id[] = {
- };
- MODULE_DEVICE_TABLE(i2c, wm8961_i2c_id);
- 
--static const struct of_device_id wm8961_of_match[] __maybe_unused = {
-+static const struct of_device_id wm8961_of_match[] = {
- 	{ .compatible = "wlf,wm8961", },
- 	{ }
- };
-@@ -998,7 +998,7 @@ MODULE_DEVICE_TABLE(of, wm8961_of_match);
- static struct i2c_driver wm8961_i2c_driver = {
- 	.driver = {
- 		.name = "wm8961",
--		.of_match_table = of_match_ptr(wm8961_of_match),
-+		.of_match_table = wm8961_of_match,
- 	},
- 	.probe = wm8961_i2c_probe,
- 	.id_table = wm8961_i2c_id,
-diff --git a/sound/soc/codecs/zl38060.c b/sound/soc/codecs/zl38060.c
-index fc67999c84e4..a9bf18f80714 100644
---- a/sound/soc/codecs/zl38060.c
-+++ b/sound/soc/codecs/zl38060.c
-@@ -615,7 +615,7 @@ static int zl38_spi_probe(struct spi_device *spi)
- 					       &zl38_dai, 1);
- }
- 
--static const struct of_device_id zl38_dt_ids[] __maybe_unused = {
-+static const struct of_device_id zl38_dt_ids[] = {
- 	{ .compatible = "mscc,zl38060", },
- 	{ /* sentinel */ }
- };
-@@ -630,7 +630,7 @@ MODULE_DEVICE_TABLE(spi, zl38_spi_ids);
- static struct spi_driver zl38060_spi_driver = {
- 	.driver	= {
- 		.name = DRV_NAME,
--		.of_match_table = of_match_ptr(zl38_dt_ids),
-+		.of_match_table = zl38_dt_ids,
- 	},
- 	.probe = zl38_spi_probe,
- 	.id_table = zl38_spi_ids,
-diff --git a/sound/soc/kirkwood/armada-370-db.c b/sound/soc/kirkwood/armada-370-db.c
-index a60aa78d316e..304cdb6d8f27 100644
---- a/sound/soc/kirkwood/armada-370-db.c
-+++ b/sound/soc/kirkwood/armada-370-db.c
-@@ -164,7 +164,7 @@ static int a370db_probe(struct platform_device *pdev)
- 	return devm_snd_soc_register_card(card->dev, card);
- }
- 
--static const struct of_device_id a370db_dt_ids[] __maybe_unused = {
-+static const struct of_device_id a370db_dt_ids[] = {
- 	{ .compatible = "marvell,a370db-audio" },
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id aw88399_acpi_match[] = {
+-	{ "AWDZ8399", 0 },
++	{ .id = "AWDZ8399" },
  	{ },
  };
-@@ -173,7 +173,7 @@ MODULE_DEVICE_TABLE(of, a370db_dt_ids);
- static struct platform_driver a370db_driver = {
- 	.driver		= {
- 		.name	= "a370db-audio",
--		.of_match_table = of_match_ptr(a370db_dt_ids),
-+		.of_match_table = a370db_dt_ids,
- 	},
- 	.probe		= a370db_probe,
- };
-diff --git a/sound/soc/meson/t9015.c b/sound/soc/meson/t9015.c
-index 8665dc82a113..3e03df893f4a 100644
---- a/sound/soc/meson/t9015.c
-+++ b/sound/soc/meson/t9015.c
-@@ -297,7 +297,7 @@ static int t9015_probe(struct platform_device *pdev)
- 					       &t9015_dai, 1);
- }
+ MODULE_DEVICE_TABLE(acpi, aw88399_acpi_match);
+diff --git a/sound/soc/codecs/cros_ec_codec.c b/sound/soc/codecs/cros_ec_codec.c
+index 63d29d475636..f67da65c62f4 100644
+--- a/sound/soc/codecs/cros_ec_codec.c
++++ b/sound/soc/codecs/cros_ec_codec.c
+@@ -1062,7 +1062,7 @@ MODULE_DEVICE_TABLE(of, cros_ec_codec_of_match);
  
--static const struct of_device_id t9015_ids[] __maybe_unused = {
-+static const struct of_device_id t9015_ids[] = {
- 	{ .compatible = "amlogic,t9015", },
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id cros_ec_codec_acpi_id[] = {
+-	{ "GOOG0013", 0 },
++	{ .id = "GOOG0013" },
  	{ }
  };
-@@ -306,7 +306,7 @@ MODULE_DEVICE_TABLE(of, t9015_ids);
- static struct platform_driver t9015_driver = {
- 	.driver = {
- 		.name = "t9015-codec",
--		.of_match_table = of_match_ptr(t9015_ids),
-+		.of_match_table = t9015_ids,
- 	},
- 	.probe = t9015_probe,
- };
-diff --git a/sound/soc/qcom/apq8016_sbc.c b/sound/soc/qcom/apq8016_sbc.c
-index 44767fbaef2b..f2dc9a93beb5 100644
---- a/sound/soc/qcom/apq8016_sbc.c
-+++ b/sound/soc/qcom/apq8016_sbc.c
-@@ -334,7 +334,7 @@ static int apq8016_sbc_platform_probe(struct platform_device *pdev)
- 	return devm_snd_soc_register_card(&pdev->dev, card);
- }
+ MODULE_DEVICE_TABLE(acpi, cros_ec_codec_acpi_id);
+diff --git a/sound/soc/codecs/cs35l41-i2c.c b/sound/soc/codecs/cs35l41-i2c.c
+index 4b19b3063ca4..1402128aeb0e 100644
+--- a/sound/soc/codecs/cs35l41-i2c.c
++++ b/sound/soc/codecs/cs35l41-i2c.c
+@@ -71,7 +71,7 @@ MODULE_DEVICE_TABLE(of, cs35l41_of_match);
  
--static const struct of_device_id apq8016_sbc_device_id[] __maybe_unused = {
-+static const struct of_device_id apq8016_sbc_device_id[] = {
- 	{ .compatible = "qcom,apq8016-sbc-sndcard", .data = apq8016_sbc_add_ops },
- 	{ .compatible = "qcom,msm8916-qdsp6-sndcard", .data = msm8916_qdsp6_add_ops },
- 	{},
-@@ -344,7 +344,7 @@ MODULE_DEVICE_TABLE(of, apq8016_sbc_device_id);
- static struct platform_driver apq8016_sbc_platform_driver = {
- 	.driver = {
- 		.name = "qcom-apq8016-sbc",
--		.of_match_table = of_match_ptr(apq8016_sbc_device_id),
-+		.of_match_table = apq8016_sbc_device_id,
- 	},
- 	.probe = apq8016_sbc_platform_probe,
- };
-diff --git a/sound/soc/qcom/lpass-apq8016.c b/sound/soc/qcom/lpass-apq8016.c
-index 5f5d49c70e22..aafb14904d74 100644
---- a/sound/soc/qcom/lpass-apq8016.c
-+++ b/sound/soc/qcom/lpass-apq8016.c
-@@ -288,7 +288,7 @@ static const struct lpass_variant apq8016_data = {
- 	.free_dma_channel	= apq8016_lpass_free_dma_channel,
- };
- 
--static const struct of_device_id apq8016_lpass_cpu_device_id[] __maybe_unused = {
-+static const struct of_device_id apq8016_lpass_cpu_device_id[] = {
- 	{ .compatible = "qcom,lpass-cpu-apq8016", .data = &apq8016_data },
- 	{ .compatible = "qcom,apq8016-lpass-cpu", .data = &apq8016_data },
- 	{}
-@@ -298,7 +298,7 @@ MODULE_DEVICE_TABLE(of, apq8016_lpass_cpu_device_id);
- static struct platform_driver apq8016_lpass_cpu_platform_driver = {
- 	.driver	= {
- 		.name		= "apq8016-lpass-cpu",
--		.of_match_table	= of_match_ptr(apq8016_lpass_cpu_device_id),
-+		.of_match_table	= apq8016_lpass_cpu_device_id,
- 	},
- 	.probe	= asoc_qcom_lpass_cpu_platform_probe,
- 	.remove = asoc_qcom_lpass_cpu_platform_remove,
-diff --git a/sound/soc/qcom/lpass-ipq806x.c b/sound/soc/qcom/lpass-ipq806x.c
-index e57d29ea4ce7..86ada6bec203 100644
---- a/sound/soc/qcom/lpass-ipq806x.c
-+++ b/sound/soc/qcom/lpass-ipq806x.c
-@@ -160,7 +160,7 @@ static const struct lpass_variant ipq806x_data = {
- 	.free_dma_channel	= ipq806x_lpass_free_dma_channel,
- };
- 
--static const struct of_device_id ipq806x_lpass_cpu_device_id[] __maybe_unused = {
-+static const struct of_device_id ipq806x_lpass_cpu_device_id[] = {
- 	{ .compatible = "qcom,lpass-cpu", .data = &ipq806x_data },
- 	{}
- };
-@@ -169,7 +169,7 @@ MODULE_DEVICE_TABLE(of, ipq806x_lpass_cpu_device_id);
- static struct platform_driver ipq806x_lpass_cpu_platform_driver = {
- 	.driver	= {
- 		.name		= "lpass-cpu",
--		.of_match_table	= of_match_ptr(ipq806x_lpass_cpu_device_id),
-+		.of_match_table	= ipq806x_lpass_cpu_device_id,
- 	},
- 	.probe	= asoc_qcom_lpass_cpu_platform_probe,
- 	.remove = asoc_qcom_lpass_cpu_platform_remove,
-diff --git a/sound/soc/qcom/lpass-sc7180.c b/sound/soc/qcom/lpass-sc7180.c
-index 8c727fbfef98..f96dab8d188c 100644
---- a/sound/soc/qcom/lpass-sc7180.c
-+++ b/sound/soc/qcom/lpass-sc7180.c
-@@ -304,7 +304,7 @@ static const struct lpass_variant sc7180_data = {
- 	.free_dma_channel	= sc7180_lpass_free_dma_channel,
- };
- 
--static const struct of_device_id sc7180_lpass_cpu_device_id[] __maybe_unused = {
-+static const struct of_device_id sc7180_lpass_cpu_device_id[] = {
- 	{.compatible = "qcom,sc7180-lpass-cpu", .data = &sc7180_data},
- 	{}
- };
-@@ -313,7 +313,7 @@ MODULE_DEVICE_TABLE(of, sc7180_lpass_cpu_device_id);
- static struct platform_driver sc7180_lpass_cpu_platform_driver = {
- 	.driver = {
- 		.name = "sc7180-lpass-cpu",
--		.of_match_table = of_match_ptr(sc7180_lpass_cpu_device_id),
-+		.of_match_table = sc7180_lpass_cpu_device_id,
- 		.pm = pm_ptr(&sc7180_lpass_pm_ops),
- 	},
- 	.probe = asoc_qcom_lpass_cpu_platform_probe,
-diff --git a/sound/soc/rockchip/rockchip_i2s.c b/sound/soc/rockchip/rockchip_i2s.c
-index 32f10b1d0d22..6dbc6067fd92 100644
---- a/sound/soc/rockchip/rockchip_i2s.c
-+++ b/sound/soc/rockchip/rockchip_i2s.c
-@@ -659,7 +659,7 @@ static const struct rk_i2s_pins rk3399_i2s_pins = {
- 	.shift = 11,
- };
- 
--static const struct of_device_id rockchip_i2s_match[] __maybe_unused = {
-+static const struct of_device_id rockchip_i2s_match[] = {
- 	{ .compatible = "rockchip,px30-i2s", },
- 	{ .compatible = "rockchip,rk1808-i2s", },
- 	{ .compatible = "rockchip,rk3036-i2s", },
-@@ -864,7 +864,7 @@ static struct platform_driver rockchip_i2s_driver = {
- 	.probe = rockchip_i2s_probe,
- 	.driver = {
- 		.name = DRV_NAME,
--		.of_match_table = of_match_ptr(rockchip_i2s_match),
-+		.of_match_table = rockchip_i2s_match,
- 		.pm = pm_ptr(&rockchip_i2s_pm_ops),
- 	},
- };
-diff --git a/sound/soc/rockchip/rockchip_pdm.c b/sound/soc/rockchip/rockchip_pdm.c
-index e60cd99a7905..bb733d0b36d1 100644
---- a/sound/soc/rockchip/rockchip_pdm.c
-+++ b/sound/soc/rockchip/rockchip_pdm.c
-@@ -534,7 +534,7 @@ static const struct regmap_config rockchip_pdm_regmap_config = {
- 	.cache_type = REGCACHE_FLAT,
- };
- 
--static const struct of_device_id rockchip_pdm_match[] __maybe_unused = {
-+static const struct of_device_id rockchip_pdm_match[] = {
- 	{ .compatible = "rockchip,pdm",
- 	  .data = (void *)RK_PDM_RK3229 },
- 	{ .compatible = "rockchip,px30-pdm",
-@@ -698,7 +698,7 @@ static struct platform_driver rockchip_pdm_driver = {
- 	.remove = rockchip_pdm_remove,
- 	.driver = {
- 		.name = "rockchip-pdm",
--		.of_match_table = of_match_ptr(rockchip_pdm_match),
-+		.of_match_table = rockchip_pdm_match,
- 		.pm = pm_ptr(&rockchip_pdm_pm_ops),
- 	},
- };
-diff --git a/sound/soc/ti/davinci-i2s.c b/sound/soc/ti/davinci-i2s.c
-index 287e4c0ea7e9..839a74ab7d2b 100644
---- a/sound/soc/ti/davinci-i2s.c
-+++ b/sound/soc/ti/davinci-i2s.c
-@@ -921,7 +921,7 @@ static void davinci_i2s_remove(struct platform_device *pdev)
- 	clk_disable_unprepare(dev->ext_clk);
- }
- 
--static const struct of_device_id davinci_i2s_match[] __maybe_unused = {
-+static const struct of_device_id davinci_i2s_match[] = {
- 	{ .compatible = "ti,da850-mcbsp" },
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id cs35l41_acpi_match[] = {
+-	{ "CSC3541", 0 }, /* Cirrus Logic PnP ID + part ID */
++	{ .id = "CSC3541" }, /* Cirrus Logic PnP ID + part ID */
  	{},
  };
-@@ -932,7 +932,7 @@ static struct platform_driver davinci_mcbsp_driver = {
- 	.remove		= davinci_i2s_remove,
- 	.driver		= {
- 		.name	= "davinci-mcbsp",
--		.of_match_table = of_match_ptr(davinci_i2s_match),
-+		.of_match_table = davinci_i2s_match,
- 	},
- };
+ MODULE_DEVICE_TABLE(acpi, cs35l41_acpi_match);
+diff --git a/sound/soc/codecs/cs35l41-spi.c b/sound/soc/codecs/cs35l41-spi.c
+index b1be68441287..d1b82fea7f5d 100644
+--- a/sound/soc/codecs/cs35l41-spi.c
++++ b/sound/soc/codecs/cs35l41-spi.c
+@@ -18,10 +18,10 @@
+ #include "cs35l41.h"
  
-diff --git a/sound/soc/uniphier/aio-ld11.c b/sound/soc/uniphier/aio-ld11.c
-index a041ce8e23a4..5af23c398a8f 100644
---- a/sound/soc/uniphier/aio-ld11.c
-+++ b/sound/soc/uniphier/aio-ld11.c
-@@ -328,7 +328,7 @@ static const struct uniphier_aio_chip_spec uniphier_aio_ld20_spec = {
- 	.addr_ext  = 1,
- };
- 
--static const struct of_device_id uniphier_aio_of_match[] __maybe_unused = {
-+static const struct of_device_id uniphier_aio_of_match[] = {
- 	{
- 		.compatible = "socionext,uniphier-ld11-aio",
- 		.data = &uniphier_aio_ld11_spec,
-@@ -344,7 +344,7 @@ MODULE_DEVICE_TABLE(of, uniphier_aio_of_match);
- static struct platform_driver uniphier_aio_driver = {
- 	.driver = {
- 		.name = "snd-uniphier-aio-ld11",
--		.of_match_table = of_match_ptr(uniphier_aio_of_match),
-+		.of_match_table = uniphier_aio_of_match,
- 	},
- 	.probe    = uniphier_aio_probe,
- 	.remove = uniphier_aio_remove,
-diff --git a/sound/soc/uniphier/aio-pxs2.c b/sound/soc/uniphier/aio-pxs2.c
-index 889f64b2c01f..502674223a67 100644
---- a/sound/soc/uniphier/aio-pxs2.c
-+++ b/sound/soc/uniphier/aio-pxs2.c
-@@ -241,7 +241,7 @@ static const struct uniphier_aio_chip_spec uniphier_aio_pxs2_spec = {
- 	.addr_ext  = 0,
- };
- 
--static const struct of_device_id uniphier_aio_of_match[] __maybe_unused = {
-+static const struct of_device_id uniphier_aio_of_match[] = {
- 	{
- 		.compatible = "socionext,uniphier-pxs2-aio",
- 		.data = &uniphier_aio_pxs2_spec,
-@@ -253,7 +253,7 @@ MODULE_DEVICE_TABLE(of, uniphier_aio_of_match);
- static struct platform_driver uniphier_aio_driver = {
- 	.driver = {
- 		.name = "snd-uniphier-aio-pxs2",
--		.of_match_table = of_match_ptr(uniphier_aio_of_match),
-+		.of_match_table = uniphier_aio_of_match,
- 	},
- 	.probe    = uniphier_aio_probe,
- 	.remove = uniphier_aio_remove,
-diff --git a/sound/soc/uniphier/evea.c b/sound/soc/uniphier/evea.c
-index d5f29737b945..5783a6e7c218 100644
---- a/sound/soc/uniphier/evea.c
-+++ b/sound/soc/uniphier/evea.c
-@@ -548,7 +548,7 @@ static void evea_remove(struct platform_device *pdev)
- 	clk_disable_unprepare(evea->clk);
- }
- 
--static const struct of_device_id evea_of_match[] __maybe_unused = {
-+static const struct of_device_id evea_of_match[] = {
- 	{ .compatible = "socionext,uniphier-evea", },
+ static const struct spi_device_id cs35l41_id_spi[] = {
+-	{ "cs35l40", 0 },
+-	{ "cs35l41", 0 },
+-	{ "cs35l51", 0 },
+-	{ "cs35l53", 0 },
++	{ .name = "cs35l40" },
++	{ .name = "cs35l41" },
++	{ .name = "cs35l51" },
++	{ .name = "cs35l53" },
  	{}
  };
-@@ -557,7 +557,7 @@ MODULE_DEVICE_TABLE(of, evea_of_match);
- static struct platform_driver evea_codec_driver = {
- 	.driver = {
- 		.name = DRV_NAME,
--		.of_match_table = of_match_ptr(evea_of_match),
-+		.of_match_table = evea_of_match,
- 	},
- 	.probe  = evea_probe,
- 	.remove = evea_remove,
+ 
+@@ -73,8 +73,8 @@ MODULE_DEVICE_TABLE(of, cs35l41_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id cs35l41_acpi_match[] = {
+-	{ "CSC3541", 0 }, /* Cirrus Logic PnP ID + part ID */
+-	{ "CLSA3541", 0 }, /* Cirrus Logic PnP ID + part ID */
++	{ .id = "CSC3541" }, /* Cirrus Logic PnP ID + part ID */
++	{ .id = "CLSA3541" }, /* Cirrus Logic PnP ID + part ID */
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, cs35l41_acpi_match);
+diff --git a/sound/soc/codecs/cs35l45-spi.c b/sound/soc/codecs/cs35l45-spi.c
+index 76f46dc5ab2c..3bbb890e2bb3 100644
+--- a/sound/soc/codecs/cs35l45-spi.c
++++ b/sound/soc/codecs/cs35l45-spi.c
+@@ -55,7 +55,7 @@ static const struct of_device_id cs35l45_of_match[] = {
+ MODULE_DEVICE_TABLE(of, cs35l45_of_match);
+ 
+ static const struct spi_device_id cs35l45_id_spi[] = {
+-	{ "cs35l45", 0 },
++	{ .name = "cs35l45" },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(spi, cs35l45_id_spi);
+diff --git a/sound/soc/codecs/cs35l56-spi.c b/sound/soc/codecs/cs35l56-spi.c
+index 9be173184a9d..1a6a3b2d0207 100644
+--- a/sound/soc/codecs/cs35l56-spi.c
++++ b/sound/soc/codecs/cs35l56-spi.c
+@@ -51,14 +51,14 @@ static void cs35l56_spi_remove(struct spi_device *spi)
+ }
+ 
+ static const struct spi_device_id cs35l56_id_spi[] = {
+-	{ "cs35l56", 0 },
++	{ .name = "cs35l56" },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(spi, cs35l56_id_spi);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id cs35l56_asoc_acpi_match[] = {
+-	{ "CSC355C", 0 },
++	{ .id = "CSC355C" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, cs35l56_asoc_acpi_match);
+diff --git a/sound/soc/codecs/cs42l42-i2c.c b/sound/soc/codecs/cs42l42-i2c.c
+index 89fed8c5acf6..23900fe2135d 100644
+--- a/sound/soc/codecs/cs42l42-i2c.c
++++ b/sound/soc/codecs/cs42l42-i2c.c
+@@ -72,7 +72,7 @@ static const struct of_device_id cs42l42_of_match[] = {
+ MODULE_DEVICE_TABLE(of, cs42l42_of_match);
+ 
+ static const struct acpi_device_id cs42l42_acpi_match[] = {
+-	{"10134242", 0,},
++	{ .id = "10134242" },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(acpi, cs42l42_acpi_match);
+diff --git a/sound/soc/codecs/cs43130.c b/sound/soc/codecs/cs43130.c
+index 13a5d9245f0d..7c1c08b3249f 100644
+--- a/sound/soc/codecs/cs43130.c
++++ b/sound/soc/codecs/cs43130.c
+@@ -2821,7 +2821,7 @@ MODULE_DEVICE_TABLE(of, cs43130_of_match);
+ 
+ #if IS_ENABLED(CONFIG_ACPI)
+ static const struct acpi_device_id cs43130_acpi_match[] = {
+-	{ "CSC4399", 0 },
++	{ .id = "CSC4399" },
+ 	{}
+ };
+ 
+diff --git a/sound/soc/codecs/cx2072x.c b/sound/soc/codecs/cx2072x.c
+index 0ad205dbcce4..51ea819da286 100644
+--- a/sound/soc/codecs/cx2072x.c
++++ b/sound/soc/codecs/cx2072x.c
+@@ -1692,7 +1692,7 @@ MODULE_DEVICE_TABLE(i2c, cx2072x_i2c_id);
+ 
+ #ifdef CONFIG_ACPI
+ static struct acpi_device_id cx2072x_acpi_match[] = {
+-	{ "14F10720", 0 },
++	{ .id = "14F10720" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, cx2072x_acpi_match);
+diff --git a/sound/soc/codecs/es8316.c b/sound/soc/codecs/es8316.c
+index 9eb3d2f196dd..8c70b53f8c0c 100644
+--- a/sound/soc/codecs/es8316.c
++++ b/sound/soc/codecs/es8316.c
+@@ -922,8 +922,8 @@ MODULE_DEVICE_TABLE(of, es8316_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id es8316_acpi_match[] = {
+-	{"ESSX8316", 0},
+-	{"ESSX8336", 0},
++	{ .id = "ESSX8316" },
++	{ .id = "ESSX8336" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, es8316_acpi_match);
+diff --git a/sound/soc/codecs/es8323.c b/sound/soc/codecs/es8323.c
+index 4cd9ddc48412..d7612f95da3f 100644
+--- a/sound/soc/codecs/es8323.c
++++ b/sound/soc/codecs/es8323.c
+@@ -800,7 +800,7 @@ static const struct i2c_device_id es8323_i2c_id[] = {
+ MODULE_DEVICE_TABLE(i2c, es8323_i2c_id);
+ 
+ static const struct acpi_device_id es8323_acpi_match[] = {
+-	{ "ESSX8323", 0 },
++	{ .id = "ESSX8323" },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(acpi, es8323_acpi_match);
+diff --git a/sound/soc/codecs/es8326.c b/sound/soc/codecs/es8326.c
+index 23e6f2c888ff..78b201bba4a0 100644
+--- a/sound/soc/codecs/es8326.c
++++ b/sound/soc/codecs/es8326.c
+@@ -1522,7 +1522,7 @@ MODULE_DEVICE_TABLE(of, es8326_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id es8326_acpi_match[] = {
+-	{"ESSX8326", 0},
++	{ .id = "ESSX8326" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, es8326_acpi_match);
+diff --git a/sound/soc/codecs/es8375.c b/sound/soc/codecs/es8375.c
+index 7bb6c8d3a778..fb748b261f5d 100644
+--- a/sound/soc/codecs/es8375.c
++++ b/sound/soc/codecs/es8375.c
+@@ -777,7 +777,7 @@ MODULE_DEVICE_TABLE(i2c, es8375_id);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id es8375_acpi_match[] = {
+-	{"ESSX8375", 0},
++	{ .id = "ESSX8375" },
+ 	{},
+ };
+ 
+diff --git a/sound/soc/codecs/idt821034.c b/sound/soc/codecs/idt821034.c
+index bcbcf615cf40..3a76abffcc1d 100644
+--- a/sound/soc/codecs/idt821034.c
++++ b/sound/soc/codecs/idt821034.c
+@@ -1131,7 +1131,7 @@ static const struct of_device_id idt821034_of_match[] = {
+ MODULE_DEVICE_TABLE(of, idt821034_of_match);
+ 
+ static const struct spi_device_id idt821034_id_table[] = {
+-	{ "idt821034", 0 },
++	{ .name = "idt821034" },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(spi, idt821034_id_table);
+diff --git a/sound/soc/codecs/ma5311.c b/sound/soc/codecs/ma5311.c
+index 0cc683177282..f3f89770ad67 100644
+--- a/sound/soc/codecs/ma5311.c
++++ b/sound/soc/codecs/ma5311.c
+@@ -2269,7 +2269,7 @@ static int ma5311_i2c_probe(struct i2c_client *client)
+ }
+ 
+ static const struct i2c_device_id ma5311_i2c_id[] = {
+-	{ .name = "ma5311", .driver_data = 0 },
++	{ .name = "ma5311" },
+ 	{ }
+ };
+ 
+diff --git a/sound/soc/codecs/max98357a.c b/sound/soc/codecs/max98357a.c
+index 0510d47d50eb..392cd186c2d3 100644
+--- a/sound/soc/codecs/max98357a.c
++++ b/sound/soc/codecs/max98357a.c
+@@ -160,8 +160,8 @@ MODULE_DEVICE_TABLE(of, max98357a_device_id);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id max98357a_acpi_match[] = {
+-	{ "MX98357A", 0 },
+-	{ "MX98360A", 0 },
++	{ .id = "MX98357A" },
++	{ .id = "MX98360A" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, max98357a_acpi_match);
+diff --git a/sound/soc/codecs/max98373-i2c.c b/sound/soc/codecs/max98373-i2c.c
+index c7c728f7983e..61ec28c32e31 100644
+--- a/sound/soc/codecs/max98373-i2c.c
++++ b/sound/soc/codecs/max98373-i2c.c
+@@ -607,7 +607,7 @@ MODULE_DEVICE_TABLE(of, max98373_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id max98373_acpi_match[] = {
+-	{ "MX98373", 0 },
++	{ .id = "MX98373" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, max98373_acpi_match);
+diff --git a/sound/soc/codecs/max98373-sdw.c b/sound/soc/codecs/max98373-sdw.c
+index a1b8820849c3..bee8ef56c0e7 100644
+--- a/sound/soc/codecs/max98373-sdw.c
++++ b/sound/soc/codecs/max98373-sdw.c
+@@ -840,7 +840,7 @@ MODULE_DEVICE_TABLE(of, max98373_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id max98373_acpi_match[] = {
+-	{ "MX98373", 0 },
++	{ .id = "MX98373" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, max98373_acpi_match);
+diff --git a/sound/soc/codecs/max98388.c b/sound/soc/codecs/max98388.c
+index 7d465939423f..eb26d53328cc 100644
+--- a/sound/soc/codecs/max98388.c
++++ b/sound/soc/codecs/max98388.c
+@@ -1005,7 +1005,7 @@ static const struct of_device_id max98388_of_match[] = {
+ MODULE_DEVICE_TABLE(of, max98388_of_match);
+ 
+ static const struct acpi_device_id max98388_acpi_match[] = {
+-	{ "ADS8388", 0 },
++	{ .id = "ADS8388" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, max98388_acpi_match);
+diff --git a/sound/soc/codecs/max98390.c b/sound/soc/codecs/max98390.c
+index 537134bc6414..8c1ece22f93b 100644
+--- a/sound/soc/codecs/max98390.c
++++ b/sound/soc/codecs/max98390.c
+@@ -1124,7 +1124,7 @@ MODULE_DEVICE_TABLE(of, max98390_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id max98390_acpi_match[] = {
+-	{ "MX98390", 0 },
++	{ .id = "MX98390" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, max98390_acpi_match);
+diff --git a/sound/soc/codecs/max98396.c b/sound/soc/codecs/max98396.c
+index e8bbfc2667dd..fb46c777e8a5 100644
+--- a/sound/soc/codecs/max98396.c
++++ b/sound/soc/codecs/max98396.c
+@@ -1919,8 +1919,8 @@ MODULE_DEVICE_TABLE(of, max98396_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id max98396_acpi_match[] = {
+-	{ "ADS8396", 0 },
+-	{ "ADS8397", 0 },
++	{ .id = "ADS8396" },
++	{ .id = "ADS8397" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, max98396_acpi_match);
+diff --git a/sound/soc/codecs/max98927.c b/sound/soc/codecs/max98927.c
+index 5a753500c556..aabc547bd26b 100644
+--- a/sound/soc/codecs/max98927.c
++++ b/sound/soc/codecs/max98927.c
+@@ -905,7 +905,7 @@ MODULE_DEVICE_TABLE(of, max98927_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id max98927_acpi_match[] = {
+-	{ "MX98927", 0 },
++	{ .id = "MX98927" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, max98927_acpi_match);
+diff --git a/sound/soc/codecs/nau8315.c b/sound/soc/codecs/nau8315.c
+index a4f4ea23222c..465c85e59e4b 100644
+--- a/sound/soc/codecs/nau8315.c
++++ b/sound/soc/codecs/nau8315.c
+@@ -144,8 +144,8 @@ MODULE_DEVICE_TABLE(of, nau8315_device_id);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id nau8315_acpi_match[] = {
+-	{ "NVTN2010", 0 },
+-	{ "NVTN2012", 0},
++	{ .id = "NVTN2010" },
++	{ .id = "NVTN2012" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, nau8315_acpi_match);
+diff --git a/sound/soc/codecs/nau8821.c b/sound/soc/codecs/nau8821.c
+index 7f1394983ee6..6325a1a26173 100644
+--- a/sound/soc/codecs/nau8821.c
++++ b/sound/soc/codecs/nau8821.c
+@@ -2014,7 +2014,7 @@ MODULE_DEVICE_TABLE(of, nau8821_of_ids);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id nau8821_acpi_match[] = {
+-	{ "NVTN2020", 0 },
++	{ .id = "NVTN2020" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, nau8821_acpi_match);
+diff --git a/sound/soc/codecs/nau8824.c b/sound/soc/codecs/nau8824.c
+index 45a06069056d..08b3123b8a37 100644
+--- a/sound/soc/codecs/nau8824.c
++++ b/sound/soc/codecs/nau8824.c
+@@ -2067,7 +2067,7 @@ MODULE_DEVICE_TABLE(of, nau8824_of_ids);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id nau8824_acpi_match[] = {
+-	{ "10508824", 0 },
++	{ .id = "10508824" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, nau8824_acpi_match);
+diff --git a/sound/soc/codecs/nau8825.c b/sound/soc/codecs/nau8825.c
+index 03768e099e0e..0640c9c9bdf7 100644
+--- a/sound/soc/codecs/nau8825.c
++++ b/sound/soc/codecs/nau8825.c
+@@ -2978,7 +2978,7 @@ MODULE_DEVICE_TABLE(of, nau8825_of_ids);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id nau8825_acpi_match[] = {
+-	{ "10508825", 0 },
++	{ .id = "10508825" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, nau8825_acpi_match);
+diff --git a/sound/soc/codecs/pcm512x-i2c.c b/sound/soc/codecs/pcm512x-i2c.c
+index 836865d11d22..af6e26e37f88 100644
+--- a/sound/soc/codecs/pcm512x-i2c.c
++++ b/sound/soc/codecs/pcm512x-i2c.c
+@@ -62,10 +62,10 @@ MODULE_DEVICE_TABLE(of, pcm512x_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id pcm512x_acpi_match[] = {
+-	{ "104C5121", 0 },
+-	{ "104C5122", 0 },
+-	{ "104C5141", 0 },
+-	{ "104C5142", 0 },
++	{ .id = "104C5121" },
++	{ .id = "104C5122" },
++	{ .id = "104C5141" },
++	{ .id = "104C5142" },
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(acpi, pcm512x_acpi_match);
+diff --git a/sound/soc/codecs/peb2466.c b/sound/soc/codecs/peb2466.c
+index c9b8a459c795..5e39e32e020c 100644
+--- a/sound/soc/codecs/peb2466.c
++++ b/sound/soc/codecs/peb2466.c
+@@ -2038,7 +2038,7 @@ static const struct of_device_id peb2466_of_match[] = {
+ MODULE_DEVICE_TABLE(of, peb2466_of_match);
+ 
+ static const struct spi_device_id peb2466_id_table[] = {
+-	{ "peb2466", 0 },
++	{ .name = "peb2466" },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(spi, peb2466_id_table);
+diff --git a/sound/soc/codecs/rt1015p.c b/sound/soc/codecs/rt1015p.c
+index 3bd48b7c8b59..c1510a4e9f1b 100644
+--- a/sound/soc/codecs/rt1015p.c
++++ b/sound/soc/codecs/rt1015p.c
+@@ -133,8 +133,8 @@ MODULE_DEVICE_TABLE(of, rt1015p_device_id);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id rt1015p_acpi_match[] = {
+-	{ "RTL1015", 0},
+-	{ "RTL1019", 0},
++	{ .id = "RTL1015" },
++	{ .id = "RTL1019" },
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(acpi, rt1015p_acpi_match);
+diff --git a/sound/soc/codecs/rt5677-spi.c b/sound/soc/codecs/rt5677-spi.c
+index 0b2166082437..c05a1977c400 100644
+--- a/sound/soc/codecs/rt5677-spi.c
++++ b/sound/soc/codecs/rt5677-spi.c
+@@ -636,7 +636,7 @@ MODULE_DEVICE_TABLE(acpi, rt5677_spi_acpi_id);
+ #endif
+ 
+ static const struct spi_device_id rt5677_spi_ids[] = {
+-	{ "rt5677", 0 },
++	{ .name = "rt5677" },
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(spi, rt5677_spi_ids);
+diff --git a/sound/soc/codecs/rt5682s.c b/sound/soc/codecs/rt5682s.c
+index 60f4ccd982ee..18bbb02676a1 100644
+--- a/sound/soc/codecs/rt5682s.c
++++ b/sound/soc/codecs/rt5682s.c
+@@ -3346,7 +3346,7 @@ static const struct of_device_id rt5682s_of_match[] = {
+ MODULE_DEVICE_TABLE(of, rt5682s_of_match);
+ 
+ static const struct acpi_device_id rt5682s_acpi_match[] = {
+-	{"RTL5682", 0,},
++	{ .id = "RTL5682" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, rt5682s_acpi_match);
+diff --git a/sound/soc/codecs/rt9123.c b/sound/soc/codecs/rt9123.c
+index f71742f8e5e7..7ed41388c863 100644
+--- a/sound/soc/codecs/rt9123.c
++++ b/sound/soc/codecs/rt9123.c
+@@ -490,7 +490,7 @@ MODULE_DEVICE_TABLE(of, rt9123_device_id);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id rt9123_acpi_match[] = {
+-	{ "RT9123", 0 },
++	{ .id = "RT9123" },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(acpi, rt9123_acpi_match);
+diff --git a/sound/soc/codecs/rt9123p.c b/sound/soc/codecs/rt9123p.c
+index b4cde6531806..6da0fc20cc1e 100644
+--- a/sound/soc/codecs/rt9123p.c
++++ b/sound/soc/codecs/rt9123p.c
+@@ -149,7 +149,7 @@ MODULE_DEVICE_TABLE(of, rt9123p_device_id);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id rt9123p_acpi_match[] = {
+-	{ "RT9123P", 0 },
++	{ .id = "RT9123P" },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(acpi, rt9123p_acpi_match);
+diff --git a/sound/soc/codecs/ssm4567.c b/sound/soc/codecs/ssm4567.c
+index 2628e291a970..bb7f1512de49 100644
+--- a/sound/soc/codecs/ssm4567.c
++++ b/sound/soc/codecs/ssm4567.c
+@@ -501,7 +501,7 @@ MODULE_DEVICE_TABLE(of, ssm4567_of_match);
+ #ifdef CONFIG_ACPI
+ 
+ static const struct acpi_device_id ssm4567_acpi_match[] = {
+-	{ "INT343B", 0 },
++	{ .id = "INT343B" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, ssm4567_acpi_match);
+diff --git a/sound/soc/codecs/tlv320adcx140.c b/sound/soc/codecs/tlv320adcx140.c
+index ba1013b40fbf..e9d43c1c4267 100644
+--- a/sound/soc/codecs/tlv320adcx140.c
++++ b/sound/soc/codecs/tlv320adcx140.c
+@@ -1338,9 +1338,9 @@ static int adcx140_i2c_probe(struct i2c_client *i2c)
+ }
+ 
+ static const struct i2c_device_id adcx140_i2c_id[] = {
+-	{ .name = "tlv320adc3140", .driver_data = 0 },
+-	{ .name = "tlv320adc5140", .driver_data = 1 },
+-	{ .name = "tlv320adc6140", .driver_data = 2 },
++	{ .name = "tlv320adc3140" },
++	{ .name = "tlv320adc5140" },
++	{ .name = "tlv320adc6140" },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, adcx140_i2c_id);
+diff --git a/sound/soc/codecs/tlv320aic31xx.c b/sound/soc/codecs/tlv320aic31xx.c
+index c9fd93e26468..1390a33c6c02 100644
+--- a/sound/soc/codecs/tlv320aic31xx.c
++++ b/sound/soc/codecs/tlv320aic31xx.c
+@@ -1480,7 +1480,7 @@ MODULE_DEVICE_TABLE(of, tlv320aic31xx_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id aic31xx_acpi_match[] = {
+-	{ "10TI3100", 0 },
++	{ .id = "10TI3100" },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(acpi, aic31xx_acpi_match);
+diff --git a/sound/soc/codecs/tlv320dac33.c b/sound/soc/codecs/tlv320dac33.c
+index 75bda2cc8c71..8730bfc59f12 100644
+--- a/sound/soc/codecs/tlv320dac33.c
++++ b/sound/soc/codecs/tlv320dac33.c
+@@ -1533,10 +1533,7 @@ static void dac33_i2c_remove(struct i2c_client *client)
+ }
+ 
+ static const struct i2c_device_id tlv320dac33_i2c_id[] = {
+-	{
+-		.name = "tlv320dac33",
+-		.driver_data = 0,
+-	},
++	{ .name = "tlv320dac33" },
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(i2c, tlv320dac33_i2c_id);
+diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
+index dfd16ac19469..756d97242899 100644
+--- a/sound/soc/codecs/ts3a227e.c
++++ b/sound/soc/codecs/ts3a227e.c
+@@ -438,7 +438,7 @@ MODULE_DEVICE_TABLE(of, ts3a227e_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static struct acpi_device_id ts3a227e_acpi_match[] = {
+-	{ "104C227E", 0 },
++	{ .id = "104C227E" },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, ts3a227e_acpi_match);
+diff --git a/sound/soc/codecs/wm8750.c b/sound/soc/codecs/wm8750.c
+index 439763e3944e..d6f2e08adeb5 100644
+--- a/sound/soc/codecs/wm8750.c
++++ b/sound/soc/codecs/wm8750.c
+@@ -775,8 +775,8 @@ static int wm8750_spi_probe(struct spi_device *spi)
+ }
+ 
+ static const struct spi_device_id wm8750_spi_ids[] = {
+-	{ "wm8750", 0 },
+-	{ "wm8987", 0 },
++	{ .name = "wm8750" },
++	{ .name = "wm8987" },
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(spi, wm8750_spi_ids);
+diff --git a/sound/soc/codecs/wm8804-i2c.c b/sound/soc/codecs/wm8804-i2c.c
+index 3c49abd33d28..e504f1f77435 100644
+--- a/sound/soc/codecs/wm8804-i2c.c
++++ b/sound/soc/codecs/wm8804-i2c.c
+@@ -46,8 +46,8 @@ MODULE_DEVICE_TABLE(of, wm8804_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id wm8804_acpi_match[] = {
+-	{ "1AEC8804", 0 }, /* Wolfson PCI ID + part ID */
+-	{ "10138804", 0 }, /* Cirrus Logic PCI ID + part ID */
++	{ .id = "1AEC8804" }, /* Wolfson PCI ID + part ID */
++	{ .id = "10138804" }, /* Cirrus Logic PCI ID + part ID */
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(acpi, wm8804_acpi_match);
+diff --git a/sound/soc/codecs/wm8960.c b/sound/soc/codecs/wm8960.c
+index d77397d8efcb..c61e83622914 100644
+--- a/sound/soc/codecs/wm8960.c
++++ b/sound/soc/codecs/wm8960.c
+@@ -1578,8 +1578,8 @@ MODULE_DEVICE_TABLE(of, wm8960_of_match);
+ 
+ #if defined(CONFIG_ACPI)
+ static const struct acpi_device_id wm8960_acpi_match[] = {
+-	{ "1AEC8960", 0 }, /* Wolfson PCI ID + part ID */
+-	{ "10138960", 0 }, /* Cirrus Logic PCI ID + part ID */
++	{ .id = "1AEC8960" }, /* Wolfson PCI ID + part ID */
++	{ .id = "10138960" }, /* Cirrus Logic PCI ID + part ID */
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(acpi, wm8960_acpi_match);
+diff --git a/sound/soc/codecs/wsa885x.c b/sound/soc/codecs/wsa885x.c
+index 2582b4945a9b..3becdd9ac43c 100644
+--- a/sound/soc/codecs/wsa885x.c
++++ b/sound/soc/codecs/wsa885x.c
+@@ -1519,10 +1519,7 @@ static const struct of_device_id wsa885x_dt_match[] = {
+ MODULE_DEVICE_TABLE(of, wsa885x_dt_match);
+ 
+ static const struct i2c_device_id wsa885x_id[] = {
+-	{
+-		.name = "wsa885x",
+-		.driver_data = 0,
+-	},
++	{ .name = "wsa885x" },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(i2c, wsa885x_id);
+diff --git a/sound/soc/codecs/zl38060.c b/sound/soc/codecs/zl38060.c
+index a9bf18f80714..4acfede6314e 100644
+--- a/sound/soc/codecs/zl38060.c
++++ b/sound/soc/codecs/zl38060.c
+@@ -622,7 +622,7 @@ static const struct of_device_id zl38_dt_ids[] = {
+ MODULE_DEVICE_TABLE(of, zl38_dt_ids);
+ 
+ static const struct spi_device_id zl38_spi_ids[] = {
+-	{ "zl38060", 0 },
++	{ .name = "zl38060" },
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(spi, zl38_spi_ids);
+diff --git a/sound/soc/mediatek/mt8901/mt8901-afe-pcm.c b/sound/soc/mediatek/mt8901/mt8901-afe-pcm.c
+index 2f4f73c2c44c..af4fc8e143e5 100644
+--- a/sound/soc/mediatek/mt8901/mt8901-afe-pcm.c
++++ b/sound/soc/mediatek/mt8901/mt8901-afe-pcm.c
+@@ -1901,7 +1901,7 @@ static int mt8901_afe_pcm_dev_probe(struct platform_device *pdev)
+ 
+ /* ACPI HID of the MT8901 AFE */
+ static const struct acpi_device_id mt8901_afe_acpi_match[] = {
+-	{ "NVDA9022", 0 },
++	{ .id = "NVDA9022" },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(acpi, mt8901_afe_acpi_match);
 -- 
 2.56.0.rc1
 
