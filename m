@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797815898;
-	b=RlQBxTaE3zL7xPMqPQiZ11tnu9CiKUq6AwehxeiKdtM6i+QVkvnExoIa1HSo/d+ADX+7
-	 d7OjjTOQBxX8BmsVh4/N47Y5Cv8x6MQ6x5f1fHLZdB0CT7NkMWrF82KXg7apgsGcq1hsP
-	 mdN8tqaaoGeT5cQ4/SUEkNPNNydG0nWl2+r7sxA1WJ1bHVXEx+LvgdP73UTihQ80P6buG
-	 HiRKYUQFdUzorqD3lfkCbnBjgo9R4EeovxpLS0KZEegD9KQF2hH4RZ/spny0Ts6RdaSHZ
-	 j1jNultmWZqercaZ372+TkUxlL4K0TgCfeAohrHFGpI0cvhg4fF1CfDqjYAf7bvl7rg==
+	t=1797816230;
+	b=0nEdu1UeEKnGrZ5qTfV1/48EnBfBZ01S9//JktTAnLidV4Pn5dDsjTGwm0hrR7Qxz0Ey
+	 RgoejaRJ3yBG6NFNPCFC4KZC0Srl4LVyIIKmdZrxMehKwcRV/lBarZ5Bh/TqeWHLeQ69N
+	 KpVaVsnvISuVUpDM0tpKsXYMiKR278i01MBLfxIYnfJSBpz1bbvBa3GWgKytBrgcJy3Ab
+	 McSpT0cHrFiuO6zLF7qKNSWhC9g3w0UnnoMGdInP4geR9eEHD539dMiNoAHuEk/B3+HNd
+	 nK4t9YA+pf4PLgA99X8BpXC1kxVuoUZi6BP3GsQKGsXbOR8rohKqri3veFCnACGtNlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816230;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6ZtyMX/jla+a9ge98zXfjjTxHFUSOZOwtiBb2XO80mA=;
-	b=5uDf31/CBAuN8waTMkD9OCwrFW7TWIXh6iItrS8q5chhjbWkjVDR8bneqZCUI2gE2rzz
-	 6JODupE5rgUzf7BdPGYMFy7fnQ3rCRBcpLvmApr0NefkFcxesk88ITXZ6pmgazsSFkdSd
-	 O0gqvcjjkkeLITZGCE4L/s31yND5vxm/XEnzAqHp7q98fkMit/9Pbd9LivftmklemA1vP
-	 3k06ht9w8ahI6uCJflREGn64oxU9q6o0vXcSLs8oWsQp3EcMKAcvez4J9Us03HGEufAqf
-	 YY7PNBFwT4tnBqUaGYPPPMXBVAXYP/u5zx3H5uOmjktTQAx68HW10wgeFNnbPOoBSdQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TBBdKvDa2uDmyRAxAXe5Hgjgl02642wGvVK2rfBRX/8=;
+	b=4P29jrhcCk60TYOZSi7zKtZjS7LmBW9qbpwrgG+e3fa4icI6bAWKgTv8MYtEISJpj5er
+	 NpUbv13Ons3AQ2XW1PZ/lcujrcO2+VEIFsZETcZZ5grAxCUDv9zSnfalgkRCKzlv3WNCC
+	 A/BsEGUN/XRAr89VREsZCVezcWxHkZLK8VYbsDMLPI8OJeJu0NNCTUFIkybIehPUHoelg
+	 QrQggRiAkU+VFKv63DPZLB5UVpgByGkAdmTCTgxmYtRNXVTX91xDe5HeG+B1vZYfen0rn
+	 kRDikT/LPL3byt1kVvaqMU+6MfN/ferGvKkh8eFSf3Ahy0SvwnVorFsOZ0CHHfGroiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUbUHzyj;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eUYHxmg7;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367F4606A31A
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:18:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367F4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C417606A31A
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C417606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUbUHzyj
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-952e66f8555so109637485a.1
-        for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 17:18:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eUYHxmg7
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-952968a0784so108180185a.1
+        for <linux-sound@vger.kernel.org>; Sun, 20 Dec 2026 17:23:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797815897; x=1798420697; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797816229; x=1798421029; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6ZtyMX/jla+a9ge98zXfjjTxHFUSOZOwtiBb2XO80mA=;
-        b=pUbUHzyjtXOv6ASTPRc19SEujXhvfgE1ehQCnia5RxSf+Q9ILRopjNga8Onitm+fp7
-         XpPegO/7khNL7+b5Sy4t5crEjWFKeIbzWG6B5LxEqTQLAJgrljkS92nhkU4HE3wnpA5w
-         ZnON5+badcAhIHVMqeGqIyAHdsT+80skUglGNw6Uu7Te1QlFdruvdRwqOFEAa58yfw6B
-         g8WpmC7j5nOB1/CljYSoAZHZsz96Vs8OlMnTj7Dt6Uty/NIX8apCpK88hCuf0hsWzYQK
-         +b7DcND3dsR+1RrpIyOy0wY+VOmeUYAqYDjxZ5fKXw21oe88rXIyMc6EYoKATMelC6TE
-         0PpA==
+        bh=TBBdKvDa2uDmyRAxAXe5Hgjgl02642wGvVK2rfBRX/8=;
+        b=eUYHxmg7UbctxGMkxVeuYQmV1LYpl0sFueTFyKoPCZWvX4tXIAW+VoYnFoAheSRR39
+         9SkrkeyahIYcZDGQ6cfPXG+7SNoM8liaJEMqEt8POol2qTmnCWlg6S/X0Na7MrWgugdG
+         yNv7iBXrifcBD+X3IbeAO81xmoVHAQliYA6rsUgxixD12mhIE/OLLVKaxPUOlQOo1BVz
+         h1E1ag8cL9Kh17ybvoDoiSqagH3E8IZ+QJPvBIQA32dIePg+XWHYse14LuxAvsAylr7y
+         ydLQd7bYy6N/1iWV0H5tST9alhtZ0eB6p3wYrNMCbLHxIeBVcE78NTCjqL8NG0kIoe4e
+         pk/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797815897; x=1798420697;
+        d=1e100.net; s=20260707; t=1797816229; x=1798421029;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6ZtyMX/jla+a9ge98zXfjjTxHFUSOZOwtiBb2XO80mA=;
-        b=G4Vu6uOz8OPTEztHO/4uFWF4ganbGATqLrMVav/b0WTdSrAaiapA0bOcAO4rbE3IEj
-         ZMCirSTaKSzsX5TE3JaH7J3BBPtdOQMJfaxif07nIf9YtbgfNeTc1tmdlz8EoDVcbO90
-         2mtuTVYDCnu6UImYg8LD3x0K1tGeojKFAj7Aj+M6tiNHpqXWOjgDh+E9KSrCfjy/2SyA
-         pXm72gwF0MTeU47nDPm+PX3kLYKxq0hiVB1AX96qZEscThhxOj02ZBjsAToWru4UJZXy
-         kgIi27wrWJIZP4hGv5bZw9ZG6nQjsAD0ZmgTHfvEKO81D4xq1jhDapvGtBn50ernnPIs
-         LAqQ==
-X-Gm-Message-State: AB4q+uEgh9U7sXovu1phcBXMxjkmqjnmi/rEqb1jIOAK+NEYVNx5jPUl
-	suwdYGR4xmC2jUKPg29nA887dzdIa2GgTTydSe9uevIx6WbLSVrIvD8e
-X-Gm-Gg: AZFdTZe0p9dwFE8TZqze18yKs19sWKW/yd8GkG9u5xUesgz9zkXbx/+fbhxStLQOw7A
-	DoU5Yqg4PR9FyT0YAAnP4GC0b3gmCynuoCVXjHTfzGLboabAfi6QIX5l18FCXVClhaJCWg/FZRW
-	uikMYcPkm1YlJAQP/AgHsY/g5Me+d/gVpfn6vRIhBBtaTT4qg1ryzHxOx1NXbFCE42GLzPW9rLt
-	lbRAGoLBREGBOajb3MB20aOHVafLVZ+T78UDszxAhyv+J19vPkh1ZFjeh6Uz8BG82zkqM9MVj5j
-	W+iSpNXbWudy14jimkYg0s5QNRPVSGO51Xa2n2OM00zxuPQ/+KWVsIpl3artsl2Fw44F5gAiuaF
-	y3XwHlgltpUb5A6gcIlFJWN/+T1A8iXzmeKv7/SRfe/0f7roLAg9s9bZ0msIu5X+uKUe4Ba5K+S
-	dGk9DltGC/xh2p7iFnJlh4KfLHWouNIKCCmCDXMsEzCD9Ni5bS/EyFtGrvlSb7fesvXit0153ia
-	fevbyxa7Xm5cqNG5STx0BqCuDWssBfeB1tc1Z14MtYIAwX9/9RB36gnw/51dUMrWrLQb8MMq6xB
-	ge9B6SoH8Mu7FcwW+AwMyr07pZ1FcU136JS1Zotdwqc7ZT1Pr6EXxWdrPGdSo/+6I+feELNaR/Y
-	lcyQoYjquvLx3R+Eq8+kqtqfWTwdDZw==
-X-Received: by 2002:a05:620a:29d2:b0:953:bac:6471 with SMTP id af79cd13be357-9530bac691emr568635885a.27.1797815897086;
-        Sun, 20 Dec 2026 17:18:17 -0800 (PST)
+        bh=TBBdKvDa2uDmyRAxAXe5Hgjgl02642wGvVK2rfBRX/8=;
+        b=bWRbh8kVsGeRKMFqzdTdx9pB81I9L2wInXz+qTJ2g28p+1TC+9S9ej9e9FELdIhW/b
+         aO7N52GQ4oBk0j9DPqHNCMSxkYrHdBvuD8Gh94HGADCdF6aq4v5hM6E5BAnr04ezUuD7
+         dqkWiVm832CzR9iTNp9N914fX3peS7Mp7n8GXZ+eHQyqBkAHypGAud7cdboB6q23OQmN
+         64sJbmvNw95kzMARohKqeHs8hr85uHZsYUfPN/on4CNuoJjwVyuHJWoCkWgI74QyqYzK
+         SxExImGHDcX5N8zaK740YsGxdB1OW1KvVhgRGW3AwuhsOf/4aJXiKDBjUeNtOW06GTk2
+         9fMg==
+X-Forwarded-Encrypted: i=1; AL+hErGqPuTjSdTkOeSHYpJ+7ElhkK8tynglh410PX3w8rWsSPsXQ6ei/FxkTecYQT5JykXXR9QrwZUXYTyhiQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTS2wgkxzgQqxOzfrvnrb8tPtJdFY7V0OVfqAdgye7xoYa3Byb
+	1JcTcj9JluoA9a3NJ+rHReJABSQoR//KwL5L7FEvKVi2cK9ZNDzu9OrS
+X-Gm-Gg: AZFdTZfA3+Tp0WTqd1pW/5JhosuUvvfCjGUTDg9abQ4sbdnhCFG15Cuc3ugYs17AL1E
+	FhXsmW1akjTA4JqUL/vGwD5lefrrObTZcCuMHO3yGsKSOxqUPUa+/v5EzNvb3SCUFxHNzaedcNh
+	K09mW/KkNZ55vktoflqL8VeCIMFNj1FMTKRTSdtq0OSXgtbLBiOTPW4mo7sS3d0lx8jgZwCPuaU
+	T3xnVU1I7TeP4tC/T6eAglgO+n+5bE1/pX0lk1xB3sk27CAjoRA1CPr5okQLRKi3UICceYkvsfU
+	NA2syZXs3Ii58nudaH1+SSR4cgurPZ+Q97I78fNg0pX9Z5L4dGQmgIY0lMmxyosjsht1HkGQEiP
+	aO66sTnjAkMDuLEAVuo5HCV2Iappu6hUZifE+SH1GhvodQ6WIXE/wAaip0Sc60GlvCdY30rAjra
+	eNjWaD1FAsofSYpv7KmQZIIQmUJU4snEfdMYUuWvOyOg/qMn2BgziEfUbOmxdeIlC06nL7dVFeL
+	cvatTS50eI5T+0Br3DUW8G7RmXk6Kte3W7/Ni/qLelNHOaa22iN50P2XblL2Q2cZfti6GfawzKL
+	KVicRhyf8wBwz9U21ibBjSjkrOWw/wS4H4j3kukcP4nklBI32yQjWDx6HAcfHAvOWmKaRRqStMH
+	wsb11MTF3t0BfT8X2EUH+wuQ2kioC/g==
+X-Received: by 2002:a05:6214:1c46:b0:924:83bd:8754 with SMTP id 6a1803df08f44-92483bd884amr61750066d6.57.1797816229451;
+        Sun, 20 Dec 2026 17:23:49 -0800 (PST)
 Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951e03c0ac9sm438860285a.43.2026.12.20.17.18.16
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5b2bsm42546856d6.3.2026.12.20.17.23.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:18:16 -0800 (PST)
+        Sun, 20 Dec 2026 17:23:49 -0800 (PST)
 From: Yifei Gao <gyf161023@gmail.com>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org,
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
 	Yifei Gao <gyf161023@gmail.com>
-Subject: [PATCH] ALSA: pcxhr: Don't lose the resync request from the hard IRQ
-Date: Mon, 21 Dec 2026 01:17:52 +0000
-Message-ID: <20261221011756.18685-1-gyf161023@gmail.com>
+Subject: [PATCH 0/5] slimbus: qcom-ngd-ctrl: Fix teardown and SSR/PDR races
+Date: Mon, 21 Dec 2026 01:23:32 +0000
+Message-ID: <20261221012340.24138-1-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -96,83 +98,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On an async DSP notification, pcxhr_interrupt() sets dsp_time_last to
-PCXHR_DSP_TIME_INVALID so that the next timer interrupt resyncs all
-streams. pcxhr_threaded_irq() reads dsp_time_last and later stores the
-new DSP time unconditionally. mgr->lock is a mutex and the IRQ is not
-IRQF_ONESHOT, so the hard handler can set the marker in between and
-the store overwrites it. The streams are then not resynchronized.
+Patches 1-3 fix use-after-free of the NGD device on unbind and
+remove: manual unbind, ngd_up_work and the interrupt. Patches 4-5
+serialize SSR/PDR handling with runtime PM and system sleep. Patch 3
+depends on patch 1.
 
-Snapshot dsp_time_last once and store the new time with cmpxchg(), so
-a concurrent invalidation is kept for the next timer interrupt.
+Based on linux-next.
 
-Found by static analysis.
+Found by static analysis and checked against the source. All patches
+are compile-tested only.
 
-Fixes: 9bef72bdb26e ("ALSA: pcxhr: Use nonatomic PCM ops")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yifei Gao <gyf161023@gmail.com>
----
-Compile-tested only.
-
- sound/pci/pcxhr/pcxhr_core.c | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
-
-diff --git a/sound/pci/pcxhr/pcxhr_core.c b/sound/pci/pcxhr/pcxhr_core.c
-index f855d3bfa..df059cb34 100644
---- a/sound/pci/pcxhr/pcxhr_core.c
-+++ b/sound/pci/pcxhr/pcxhr_core.c
-@@ -1244,7 +1244,7 @@ irqreturn_t pcxhr_interrupt(int irq, void *dev_id)
- 			 * some kind of xrun error will probably occurred
- 			 */
- 			/* better resynchronize all streams next interrupt : */
--			mgr->dsp_time_last = PCXHR_DSP_TIME_INVALID;
-+			WRITE_ONCE(mgr->dsp_time_last, PCXHR_DSP_TIME_INVALID);
- 		}
- 		mgr->src_it_dsp = reg;
- 		wake_thread = true;
-@@ -1268,15 +1268,16 @@ irqreturn_t pcxhr_threaded_irq(int irq, void *dev_id)
- 		/* is a 24 bit counter */
- 		int dsp_time_new =
- 			PCXHR_INPL(mgr, PCXHR_PLX_MBOX4) & PCXHR_DSP_TIME_MASK;
--		int dsp_time_diff = dsp_time_new - mgr->dsp_time_last;
-+		int dsp_time_last = READ_ONCE(mgr->dsp_time_last);
-+		int dsp_time_diff = dsp_time_new - dsp_time_last;
- 
- 		if ((dsp_time_diff < 0) &&
--		    (mgr->dsp_time_last != PCXHR_DSP_TIME_INVALID)) {
-+		    (dsp_time_last != PCXHR_DSP_TIME_INVALID)) {
- 			/* handle dsp counter wraparound without resync */
- 			int tmp_diff = dsp_time_diff + PCXHR_DSP_TIME_MASK + 1;
- 			dev_dbg(&mgr->pci->dev,
- 				"WARNING DSP timestamp old(%d) new(%d)",
--				    mgr->dsp_time_last, dsp_time_new);
-+				    dsp_time_last, dsp_time_new);
- 			if (tmp_diff > 0 && tmp_diff <= (2*mgr->granularity)) {
- 				dev_dbg(&mgr->pci->dev,
- 					"-> timestamp wraparound OK: "
-@@ -1296,14 +1297,19 @@ irqreturn_t pcxhr_threaded_irq(int irq, void *dev_id)
- 		else if (dsp_time_diff >= (2*mgr->granularity))
- 			dev_dbg(&mgr->pci->dev,
- 				"ERROR DSP TIME TOO BIG old(%d) add(%d)\n",
--				    mgr->dsp_time_last,
--				    dsp_time_new - mgr->dsp_time_last);
-+				    dsp_time_last,
-+				    dsp_time_new - dsp_time_last);
- 		else if (dsp_time_diff % mgr->granularity)
- 			dev_dbg(&mgr->pci->dev,
- 				"ERROR DSP TIME increased by %d\n",
- 				    dsp_time_diff);
- #endif
--		mgr->dsp_time_last = dsp_time_new;
-+		/*
-+		 * The hard IRQ handler may have invalidated dsp_time_last
-+		 * (async notification) while we were running; don't
-+		 * overwrite that resync request.
-+		 */
-+		cmpxchg(&mgr->dsp_time_last, dsp_time_last, dsp_time_new);
- 
- 		for (i = 0; i < mgr->num_cards; i++) {
- 			chip = mgr->chip[i];
--- 
-2.34.1
-
+  slimbus: qcom-ngd-ctrl: Prevent manual unbind of the NGD device
+  slimbus: qcom-ngd-ctrl: Cancel ngd_up_work before removing the NGD
+  slimbus: qcom-ngd-ctrl: Disable the interrupt before removing the NGD
+  slimbus: qcom-ngd-ctrl: Serialize SSR/PDR down with runtime PM
+  slimbus: qcom-ngd-ctrl: Serialize system sleep with SSR/PDR handling
