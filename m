@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797843958;
-	b=1V70Ym39Cj60byK6xDn7E9ZNNXvqAAQacvfniYcoee/3k/P0foGOjputeOXiW3kjDc7U
-	 G2AfS4X07fDTHRm1HU8bdK+T1CMX5xXp+MGJicn6kB4GYnmj30qoWKMsg/kKrSOH/wo1j
-	 1wSm1tUIjlSFkDnpUMPNnIJCIuG4l/E90gnQjnndRdTnqhSx1Wv5PRxpomabxDAfX/HQc
-	 DfrqeWmt2+etPV0n/Bu/wQ6fVd8d6bgwYQq5JK+eabFNsPZeIoLAExL7wn7MkKEmKV/41
-	 viT4rAxkXvCKegQQqoPHy4wgHw7sJqQVQVKWY65601LvQ/DNG+Bztw3EdEmdDrUwIfQ==
+	t=1797844561;
+	b=kH45uWqEszYL0CgqQ7/ixGIPyGBSWweputhu/uPkrOriyhmPp4wKrEwSTfW94EBkj1jf
+	 ExZeHjDl67oJ++95cVtOH4K8PIFzxGVgTd4wMrf8eIxLRK/ySyRxOG4gnIMosLec/vspR
+	 corK2xUKG/SZj+whPAziCrYvSJkNwbLJ5Lb5XGpA+2ErPuOpELpmUZLXo7sa9TYj9pDnq
+	 dtZuDdWDokIREYKM607d3JRSZbKohTN6NUWj+4u9KSvsNYjX4VYbjp0a2uXDX53FreodD
+	 VYl6nRyJ9T4SCBxI8wRNW2heU+rGJJbs4pHTBwyuBkIURdGUGfZKUq63G84lU1sfnIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843958;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gwYg+ALajvG3OMbtvYNUkBOXfSCOKGWFiOAj9r2UaDA=;
-	b=j2vsrEeVjZrSB4oAEZWNtxIbul7/ger/7T7bVH3XXEbpSJcwPEiUqm3Y0ntgR8cIznNR
-	 J9ZAz75uq7YjlvI5+S9BgG3/wRtCGD5W/MQ53HfaVLSv4Oud4voCigAmcpkXUbnHmxBeE
-	 qvWCOh06CCv9nuJf/sBsJIYQLsrJzsLg7ul8/IScRyF7MjRl2s5TryCGT7CemV0xMZpfr
-	 K7LnbLMsz4qfkKttECxPcSPqNfrJHTbm5SKh1lZGToI3EE4o1v7g4XxoLEgBO1+gBrH82
-	 hjoi7a1BqlR4TX9R5/pmYBPD/Xvm9EV/6vjyJakbtmcPBSWnT/Ba0I/QiGi/X/ilMaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844561;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZXwk7TnJC4TpkYfXJwOVoRLZ1/X1Xhrmr2PEnu0ersg=;
+	b=toHlOjs+5Q5Lh4blVdgfDXVaNxK+27InWEfs3LLu8vKV5NCKT4+XnrjmPdwrvMNMUlY7
+	 36tWWAdNiGmHoBem1aFi7uSWQ++IgWOKVTzgAjsHcCuO3WzFoODQ9Z8IescrtPatj5/Wv
+	 SPUgY/xVNNvhoDTqG4LaCrw4SnlPrVn8NDbPNnlKoEuUPMFFicLjybLgoBlPg9YbMHe6+
+	 Atjas5BOIXBvnFvMZrsxFYijjPyZ3Tx8fCq8TRHEMTPyxQUTDp6Ujnp+5+e7Wb/yTMBUL
+	 Ye18lufv1zd/mUX5IhwE1a4fDkNfSZS9nQaMvW2T6yYYW7u6t1yZhVACN1tidgRJwYg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqOY+X85;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VCtiYsA9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.14
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013014.outbound.protection.outlook.com [40.93.201.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 099FD606A31A;
-	Mon, 21 Dec 2026 09:05:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6E960A260A
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 09:16:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC6E960A260A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqOY+X85
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797843957;
-	b=dV2/TRBU5e7VbJnCs0jzcpVB3uFt8Ry70/T/zcU81wwtKJVW0cX1BhSbUbduvj5acZsk
-	 Tix5QV7PJGoRZZXeaOapZ4rHQaEKPu+YX+b5SpBAB74HFP230LzonY7CZzomO2tp4HZXL
-	 ZYSYNkmIGLCxEznl0ic3Hs7sQAIqaAu0ZilY9XAh6Ay3IXXa4EdrCirHeoiORJuJUjf8z
-	 v476TybfG2mkr0fCUKjrkV0lwxgap0LlD5dHrc4l0hcmsSJ2Wdl/x/eOQAAx1Xz8PlgNO
-	 FDHG2Mq10BHNXyiQm9UcA6/rBBnMVgpsf/VSs52bCFR0JtKBYBHqqF6s2nwbqRMPZQw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797843957;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gwYg+ALajvG3OMbtvYNUkBOXfSCOKGWFiOAj9r2UaDA=;
-	b=wqVwcnEeSDotqnlmBlJSVUVnynpu6j0/NpD58kMbHrIDyqwcvj17wAtsClhoZRax/oeo
-	 9S2faQtzmDu6Mgw/PsRY6/CFQd/oKI9OICsDBZWdJOD2IrkxUCPG18qj5Aq3UhnjmbqZX
-	 xXNXryBBLtml9hhqNUJs7ONeZf0pH9jZKjNmb4IAMXyI03LQSmLzWJwzEtij6zdRFje1R
-	 7rw/aJIR/U+nioS01QiAiGKLSpy8E3dOoostT9tCEIWCfIiaDLGqoxmhGgj6vfUrn6v5b
-	 K13KUin2WaDx8rTM+Zg/ae98WiD2s//q5DzBEdfeJOz+SeDVAPwrd+6HOA8JI7PxfZg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 70AFD1F000D9;
-	Mon, 21 Dec 2026 09:05:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797843957;
-	bh=gwYg+ALajvG3OMbtvYNUkBOXfSCOKGWFiOAj9r2UaDA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PqOY+X85ZexGeR9sNmBYF9uXndAL+WS5dCyTz8AJlYetsh3jCLYNO8zB+6S5bMOpg
-	 7waRUOMxCvVPr9yBpDoqdk8jH6b5LimyZMCGoDsr+YFwTcNwT63tC2ijf29nzW9fY/
-	 7OyLniyhYfRmGFKYBBvujYqAT5p1iv+zbLbWapuEyE5i+KLgaPktCtNclmX+tjRHfd
-	 HJST4sGUfZuVGo+1GAkkDLIQfFP3XmocDyrMYjKtAjmNjnwLB2vJmm3xeUXal7Nl20
-	 PYNQYI5uwUDZuXin/0AI9QufRseam8eWNJCK5kHyi3fE7E2w0N8VCzAlFJb1rT8GuH
-	 n15rKdGmanz1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C3F8B56139;
-	Mon, 21 Dec 2026 09:05:55 +0000 (UTC)
-From: Jiebing Chen via B4 Relay <devnull+jiebing.chen.amlogic.com@kernel.org>
-Date: Mon, 21 Dec 2026 17:05:41 +0800
-Subject: [PATCH v12] arm64: dts: amlogic: Add Amlogic S4 Audio
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VCtiYsA9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LMRCLJ6w6VlTBIvtC10dHHf4si09I+dwN5EYyjApSPzhvRxu19MVlTlP2AN+Tw4r88Apv4ulairCM98NRz+bEJODD7F0Y5+mZgq2fRNXZZ2bsH8xeKPQEWSUm8gMiXDdqBbkh8y5mnFQKM8kZX3bTkxW1TPQXt6IjWiZcU2RiGNbf6JLBie0APkJuLUeSDqtN9M6N9x4xgZQnDjA9oxh1Ys+C36bUEzDnzniO5YXuFEttVjpKF9pZm3vIPsSFX3/5SmThIgm3pKbW9neXfxvYEXh5HsITKDPkB8RjFfSg2Zv0YLOJZSQYBbXLmHBCtRvpfLGjwiWl2gS5YmM+Np3oA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZXwk7TnJC4TpkYfXJwOVoRLZ1/X1Xhrmr2PEnu0ersg=;
+ b=uRVNOXPHPNUiyqj1rW31DJByokGvHKhVJ2lEOBj8uYlnLzvWM4ZIG9fg+ZPAJ93ipsFfletpTNsCJFUQoNkEjoz5/pJ+pyDJYXuFxb6lPeMcLtYMzDutwvMFTJB6JhqNvB6PIw65JZDLyfgkfDa0nBB1+ArWEqBSm5S8RDyv8xsdE/xAcJ3v9ImZxKSBll2QqcqqSRnznw5D8Y5KqAmUeICLGGzJqWl58X9/8wMMak1m7rJj9RkB/+blWgGmknV/26xrjFJFbMyyeqivYwNsNIZAp+tK2hfq76/jC9Hsg0IRAApvyXfO9TRDjLOdqrWOKeDMfs1oaixHVV6L/np3Sw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZXwk7TnJC4TpkYfXJwOVoRLZ1/X1Xhrmr2PEnu0ersg=;
+ b=VCtiYsA9M8mA+v7lPNeGbktu9HrF32xKjor5F7fh5kWG06GXY2HCTiw//xQES9oaRn97qqxanMDXimxVCMNNBg26QwK7NK518+KiECPj9yHykkRZy1Yk7k656tTqUwsHLORjowFolfsz3lexorO+x4CfusgZkYZpwRMJVoXhhtg=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by SN7PR12MB8002.namprd12.prod.outlook.com (2603:10b6:806:34b::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 09:15:57 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 09:15:56 +0000
+Message-ID: <6749a4b1-0502-483d-9894-981b6e7b57ba@amd.com>
+Date: Mon, 21 Dec 2026 14:44:39 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 10/23] soundwire: amd: cache ping slave status to
+ avoid spurious disconnect on timeout
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ Mario Limonciello <Mario.Limonciello@amd.com>,
+ "Prasad, Prasad" <venkataprasad.potturu@amd.com>,
+ Syed Saba Kareem <syed.sabakareem@amd.com>, "N, Poojitha"
+ <Poojitha.N@amd.com>, "Harsora, Deep" <Deep.Harsora@Dell.com>
+References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
+ <20261217110108.3531886-11-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-275117@kernel.org>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <sashiko-outbox-275117@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0165.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1ba::7) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -82,868 +105,250 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-audio_drvier-v12-1-edd696305f7f@amlogic.com>
-X-B4-Tracking: v=1; b=H4sIAOTrKGsC/23S207DMAwG4FeZek2RnTgHc8V7IITSNN0isRW1U
- IGmvTvepNEtQbmKo++P5eTYzGnKaW6eNsdmSkue83iQDaqHTRN34bBNbe6l0ChQBhChDV99Ht/
- 6aclpasEFoz1GYuoaIR9TGvL3Je/lVfa7PH+O088lfsFz9Rqk74MWbKH1Eck5GLQP8Bz27+M2x
- 8c47ptz1KJWrpAKroRr5z0OQbvIqeb6hitfcC2874ZegwGXKNacVq6RC07CrZflhtA75Jqblbt
- yiIs5305ozIDJkaWa2yu3gMoW3ApnTtqAN6aLqubuj6PMruBOuOo4pJA4dj7U3K+8+gGLF47kW
- RHK4LyuOa9cQXk7C4+hkzOSdwdXc4RbX45e+sFW/g0DB0UJ/T8BeBOAZQNSQHm80BEEtpbxPuB
- 0Ov0Cf7yDLiUDAAA=
-X-Change-ID: 20250110-audio_drvier-07a5381c494b
-To: Jerome Brunet <jbrunet@baylibre.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Stephen Boyd <sboyd@kernel.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
- jian.xu@amlogic.com, shuai.li@amlogic.com, zhe.wang@amlogic.com, 
- Jiebing Chen <jiebing.chen@amlogic.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797843954; l=26738;
- i=jiebing.chen@amlogic.com; s=20250110; h=from:subject:message-id;
- bh=H3sjGFR8FycUg2RPb/X865hsa5TiNIwJPM0Xbl4hmpU=;
- b=5DR7gcySnq3sn5JMiCdKlj94kYJLxmOulRxYPy0ykbVCNATJRD7BafcDVAWak3K6mFpODnF5I
- 0ZNjd2CNn8dC1YqB6JtaUpb4PeiT8AHkTpbrbYxtJQaJWY/ingEdMwH
-X-Developer-Key: i=jiebing.chen@amlogic.com; a=ed25519;
- pk=6rFvvF45A84pLNRy03hfUHeROxHCnZ+1KAGw/DoqKic=
-X-Endpoint-Received: by B4 Relay for jiebing.chen@amlogic.com/20250110 with
- auth_id=316
-X-Original-From: Jiebing Chen <jiebing.chen@amlogic.com>
-Reply-To: jiebing.chen@amlogic.com
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|SN7PR12MB8002:EE_
+X-MS-Office365-Filtering-Correlation-Id: 84b3a7f3-ae78-4409-8e31-08df5f4304ef
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|4143699003|11063799006|56012099006|22082099003|18002099003|3023799007|10067099003|261021121427099003|261021135927099003|261021130227099003|261022075727099003|261022115727099003|261022105027099003|261022113327099003|261021133027099003|261021123027099003|261009223027099003|261028144727099003|261026140227099003|261026130827099003|261102123227099003|261026135527099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	IGpNVHjs4sbsun9HDLvDlJc6FD3gpqIS+KD3QYWRUBw4WXxgV4HOX/WGjT5o0A7xRo5H+2+8TqPHHsbD6VeH1IOuvalKWQKixsbaxVqCeGDZNAfcpqArheKG/OyxOgUuI9EAV/bhGTIqRiX+lBo2IE2LwpJ/+rUS6dSWrdW7BZfo0+pbQamClgPdxhW4JNgd238x3cxDNIaWEZmRaXySgVGjjI3TeN9PCVyFoPJmJYPWLmzplPEUs/KvRoASVagorpronv2rbeWqnyXrcH1vKSPf0vSK1WdLJ6QQrtj7COfDjtNb3U+M5euE7O6xqY8G6+JBiTxmu101AM/s6p3SxXHxWlUYoNMPELDPY3bQdYqrFXPvONw0+TGWKQFelcObZfNOQQMcBV/e8jfEph4ZTb0xSgwZAqezTs5t7vfWjNltVO3/4zSOzbrv5uLWwd7wTBi9jZk/FyJjwUdx8AiV5NxGGImWHlgbADEU8uplMfnJP5K+4qHsPnLKNDCpSKttLBS6IGSq+Hh1fTHfS/YwK+xRezHlelyMwE3wfQYq4VKDgVTCagmoqEGF1dmIl8ZcuHehSXCdNZgOgKYAkAZY0m3G22mBo2FwQWhyT1qogWB4TnB6ulJZTo1ZmkiqQXdI
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(3023799007)(10067099003)(261021121427099003)(261021135927099003)(261021130227099003)(261022075727099003)(261022115727099003)(261022105027099003)(261022113327099003)(261021133027099003)(261021123027099003)(261009223027099003)(261028144727099003)(261026140227099003)(261026130827099003)(261102123227099003)(261026135527099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?N0VFc2FaTFFZMFNBRzBzMWY3WmlGT2ZWZFUyR0R5ZUo2TEd1VVFGSW9DSnhJ?=
+ =?utf-8?B?R1ZTN2IvZ29qM0h1d3NkV1JBV0psbWJGUWhlc1hpZk5FcTZRZmkyb2JYaGlY?=
+ =?utf-8?B?NHRLTEhnZHpzUHpmb0dnQUU3UnFPU0JmSWdLQ0ZqMXlGOFVUb1pDKzNpKy9J?=
+ =?utf-8?B?dHcxSlR4ZVFlY0duMjY3STdjamFJNjZ5STRRd2ZGTUVtMUZ4bHgwejBValkz?=
+ =?utf-8?B?dU16N0hsdFpxUjlla3JJNkdsV3NrUlVaSWszUzFTRm0zbHZZMTFacWRqRllV?=
+ =?utf-8?B?WFpreHFLRG1ySXpVOWhyRWhaMVluNnBVemFJOGg0eUdQOWZObEkyWk1vWUo5?=
+ =?utf-8?B?K3IwZFYvb1BvbHhMMUFTVGt4L00rMTkyZzFLa25SRzR0ZGNyT0t2SlQxeFlH?=
+ =?utf-8?B?Nm5PQmRTSUNIRzZsWHdLdG41SjdHSmJ5dHpsZzFWL0dRNll1OW5DR281RGdX?=
+ =?utf-8?B?cjVzeXhzYlZkcGVsaExUT0tnMmo0czQ1d2pETEtEVnZXWWcybFd1UC9ycGJw?=
+ =?utf-8?B?Yk1ydHFIN2VQZE1IWWU4MkR2ZFJ3eHJWbHUrdHV1aDAwMDNoajhJd2JNTEda?=
+ =?utf-8?B?dDQ0ZnZ5enYxN1lkeFhRNnI4dU1oVDdDSmE2V3gwNTR3TU9XdXVuVE9OL0Vu?=
+ =?utf-8?B?LzhLek10TGtrNFFPN3BLNkdhS1dpeUxNNFZEYW5YNUVXc05waTBwTlRteUJr?=
+ =?utf-8?B?YmRhVnkwYk9taVRUejllQ281WFVCZUJ3QUJBTzN4eEdSb1BRYUxSYnFheFNW?=
+ =?utf-8?B?d21iQ3BpZEJGUmR2eEdESElCNi9Tc3MrbzY1RGZZUzZGTnBQMXhxRlZCWjFV?=
+ =?utf-8?B?c3NNOHV3N0hEQXZQWTlYR2xiUTBKMVNkR2thTEpobnlOZUlraTVTWkR1MUNt?=
+ =?utf-8?B?ZlZYcjZlVU1WQzlwZTJnMWMyWFBwbUk0MU5vUTc0dFROTkg0MzlwZkJmdmU0?=
+ =?utf-8?B?ZEtEb0JweHZjUzlyNHVJQ0ZTZEJFZ0NhWVdTY3c3cGJwQktMUzExbWl6RkEy?=
+ =?utf-8?B?WW5QWGJCUDRiRVl1TTQ5UWpYeVVzcmJjNDhkRGlQOUtqOXY4Rm5VY2ZCTzJq?=
+ =?utf-8?B?bS8vVllGN1FOSlNCeENuNVBSRExiZGpIM3BtanR4dVczdng2d2pFWm9QYy9D?=
+ =?utf-8?B?RTA0VUdYTGlzR3NaU3dvRkpsTE05dVZjaFpXa0R5WDBaZnA1amxwU3Y1OUlO?=
+ =?utf-8?B?VU4xR0M4a2xmS3lWeFZhMExkSVhQdUE5NVFRUVR3RFJpOFlEeHIrUU42am9M?=
+ =?utf-8?B?UmxFQXlkZVhQSzgxSzI1MVl1a2pmUVZac2Y3N1VzVzdrUHFCMjQvdUxjRlFl?=
+ =?utf-8?B?N3loUmlIbXh6Z3NFbGZCN0ZUQ1lhSGxVQlg2Z3dlekVDRDVXNHFPSDJiWDlo?=
+ =?utf-8?B?Nk1sRTlTNnZva2ZvbHpkUm5ablEwVm56NHlNN0NQVFVRZHBheUl1N1ljeU9N?=
+ =?utf-8?B?aDZ6ejFaOEdYa0Y0b0ExNWZmRm9nTGl5MHBIMnVYcHREZkFuaVhqVUU1NmMr?=
+ =?utf-8?B?Vk11d1JPcjFDSllGblZXZUtvQ0hWditFRWVVMmJ2T1hsblFyN3ppaVZDdkYv?=
+ =?utf-8?B?MjZrdUthOTY2Rld0enpzUVNVblo3OWhCbWx1Vi9rNUV0c0pUOWxscW43S2JP?=
+ =?utf-8?B?d1V2UWcwRDhKS2ZqTW90TCs1RUlXSy8rOE5GUzgrM25ZN0VpWTJ0dVJGTFB4?=
+ =?utf-8?B?Z2lsWXRrdHV5T3M5ZlhDVDhid0R6MWM2eFluMCtPMXovbTlFcHZxS3JPR2d0?=
+ =?utf-8?B?b21DSnFpY2F5bk9hTHpZU2t0ZE1POVRDZ01pb1NsS1V3S0oxa0FKNVVkZWFB?=
+ =?utf-8?B?cFk4Z0YvaXNYWUhUN0tWc1A1WUM2djdDV3ZNd2h0UmdDLy9aRXp2MURaMkVl?=
+ =?utf-8?B?N29wVEMwRnFRN2t3eE4valRMTmIxU3JWM0NyQUJCcjZNTmJuc0RHdkVzY3Rl?=
+ =?utf-8?B?aXN3d1c4bVNpNGQ2MGJHYnQxVE04S2liLysvdDAxMkg5cE8xR1lXRlJYQkM4?=
+ =?utf-8?B?cytxWHVwN3Z1ZEd6WnF0OGlwdTBFSVdiUVZCL1UxQkUyc2g5OHppZ1NyOFBr?=
+ =?utf-8?B?dFROcmpOdUhDUVdoUExicWcvUXhtODI2R0VYbnV5NjdwZUx6VEZpMmhjNjJO?=
+ =?utf-8?B?UWYxazZwTlVZSUR6bTRndlcwQW5CZlpJalRmdSt2SGJDdlpHNnM4MmVuMktG?=
+ =?utf-8?B?bUdkd1BEekt4K05mUit6QlV5ekdmV1ZrT0JjeHdZVXhTWlI3TDBkYmE5TmEz?=
+ =?utf-8?B?dFJ6WkhHQkRORzZPemUwVWNndnJrMnFNTkZRUnlUUHJrS25nc0w2OHhXekFi?=
+ =?utf-8?B?dnU3VzJwb1V0d0dDSFBDOVdpUUZFc2IvZ2JLMmFrL01GNkxFcDZuZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 84b3a7f3-ae78-4409-8e31-08df5f4304ef
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 09:15:56.4200
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jyu9b7IlINGAV239chAuId0cZvUKhNy7k2SevZ+VDgQqvrcuPGOPvwcOfBXh3yglytUZ4MHB0BnwQ9s6jDQ+nA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8002
 
-From: Jiebing Chen <jiebing.chen@amlogic.com>
 
-Add basic audio driver support for the Amlogic S4 based
-Amlogic AQ222 board.
 
-Signed-off-by: Jiebing Chen <jiebing.chen@amlogic.com>
----
-Describe the S4 audio devices and enable them on the AQ222 board.
-The SoC node adds the audio clock controller, TDM, SPDIF, analog
-codec, to-ACODEC, to-HDMITX, and PDM, all disabled by default. AQ222
-enables the devices it uses and connects them with an AXG sound card
-for HDMI, coaxial SPDIF, and analog line output.
----
-Changes in v12:
-- TDMIN_LB is back on the card and enabled. TDM_A/B/C Loopback go to TDMIN_LB IN 0/1/2, TDM_A/B/C Capture go to IN 3/4/5,
-  and TDMIN_LB OUT goes to TODDR_A/B/C IN 6.
-- TDM C is enabled (tdmif_c, tdmout_c). Playback is FRDDR_* OUT 2 → TDMOUT_C → TDM_C Playback, on dai-link-8 to toacodec IN_C with four slot masks.
-  Capture is TDMIN_A/B/C IN 2. Loopback is TDMIN_A/B/C IN 15. S/PDIF is dai-link-9, and the internal codec is dai-link-10.
-- Link to v11: https://patch.msgid.link/20261211-audio_drvier-v11-1-68ab40a96691@amlogic.com
+On 12/17/26 16:48, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] soundwire: amd: read_ping_status() ignores clk_stopped and
+>    masks timeouts
+> - [Medium] soundwire: amd: ping_slave_stat goes stale on non-PREQ
+>    state-change IRQs
+> - [Medium] soundwire: amd: ping_slave_stat not cleared on POWER_OFF_MODE
+>    suspend
+> --
+>
+> commit 6f0fc487e4263da8c54e0bb793af129ebba43095
+> Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+>
+> soundwire: amd: cache ping slave status to avoid spurious disconnect on timeout
+>
+> This commit adds ping_slave_stat to struct amd_sdw_manager to cache the
+> last successful ping response and return it on timeout in
+> amd_sdw_read_ping_status(), resetting the cache in probe and
+> AMD_SDW_POWER_OFF_MODE resume.
+>
+>> diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
+>> index bce2ec36a8c8e..2a0a5b896ebc5 100644
+>> --- a/drivers/soundwire/amd_manager.c
+>> +++ b/drivers/soundwire/amd_manager.c
+>> @@ -549,6 +549,9 @@ static void amd_sdw_read_and_process_ping_status(struct amd_sdw_manager *amd_man
+>>   		mutex_unlock(&amd_manager->bus.msg_lock);
+>>   		return;
+>>   	}
+>> +	amd_manager->ping_slave_stat =
+>> +		FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_0_3, response) |
+>> +		(FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_4_11, response) << 8);
+>>   	mutex_unlock(&amd_manager->bus.msg_lock);
+>>   	amd_sdw_process_ping_status(response, amd_manager);
+>>   }
+> [Severity: Medium]
+> Can ping_slave_stat go stale when a peripheral detaches via a non-PREQ
+> state-change interrupt?
+Marked as False Positive.
 
-Changes in v11:
-- Removed the S/PDIF input path. AQ222 has no S/PDIF input connector, so spdif_dir, the &spdifin enable,
-and the SPDIFIN Capture routes are gone. Those routes pointed at a widget that was never bound,
-and snd_soc_bind_card() would fail with -ENODEV.
-- The HDMI playback path is left out for now because the HDMI TX driver has not been added yet.
-TDM A and TDM B connect only to toacodec. Coaxial S/PDIF stays on spdifout_a. TDM C, spdifout_b, and &tohdmitx stay disabled.
-The DAI links are numbered 0 through 9.
-- Renamed the S/PDIF transmitter node from audio-spdif-out to audio-codec-0, which matches the names used on the other Amlogic boards.
-- Link to v10: https://patch.msgid.link/20261209-audio_drvier-v10-1-c14909a24e18@amlogic.com
+The combined scenario - non-PREQ detach followed by a PING timeout
+- is not reachable in normal operation.
 
-Changes in v10:
-- Remove SPDIF in sound card node due to AP222 does not have an SPDIF IN AUX port
-- Fixed the incorrect SPDIF IN interrupt.
-- Link to v9: https://patch.msgid.link/20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com
+In CLK_STOP_MODE the SoundWire bus clock is stopped. State-change
+interrupts cannot be delivered to the host without a running bus
+clock, so amd_sdw_irq_thread() cannot fire in this mode.
+ping_slave_stat therefore cannot go stale from a non-PREQ
+state-change interrupt while the clock is stopped.
 
-Changes in v9:
-- Separate out the clk-related patches for independent submission. .
-- Link to v8: https://patch.msgid.link/20261110-audio_drvier-v8-0-1489241e4c83@amlogic.com
+Outside CLK_STOP_MODE the bus clock is running. PING is a
+manager-driven broadcast command; the manager sends it and reads
+the hardware response register regardless of peripheral state.
+If a peripheral detaches, the PING response reflects the updated
+status immediately — no timeout occurs and the cache is updated
+with accurate topology data.
 
-Changes in v8: 
-- The S4 clock-enable macros now have an _S4 suffix, and S4 uses its own source mux at the correct bit instead of the SM1 one.
-- Align the new CTRL0_BCLK_ENABLE_SHIFT and CTRL0_MCLK_ENABLE_SHIFT macros with the existing style: two spaces after #define, 
-  and the values lined up with the other CTRL0_* macros.
-- Rename the DAPM supplies from I2S BCLK Gate and I2S MCLK Gate to I2S BCLK EN and I2S MCLK EN.
-- Connect both clock supplies directly to OUT EN. They are no longer chained, so the audio path does not pass through them. 
-  OUT EN enables BCLK and MCLK when it is powered on. The audio path remains IN -> SRC -> OUT EN -> OUT Capture.
-- 5 V regulator. Drop regulator-boot-on and regulator-always-on from vcc5v_reg. It stays the amplifier VCC-supply and is enabled only when the amplifier is in use.
-- Unused codec. Remove the dmics node. Nothing referenced it.
-- Amplifier name. Change sound-name-prefix from 10U2 to Analog_PA, and update the audio-routing entries to Analog_PA INL, 
-  Analog_PA INR, Analog_PA OUTL, and Analog_PA OUTR.
-- 64 kHz clocks. Keep CLKID_HIFI_PLL at 1179648000 for the 48 kHz family and CLKID_MPLL0 at 270950400 for the 44.1 kHz family. Add CLKID_MPLL1 at 393216000 for the 64 kHz family.
-- Coaxial SPDIF output. Add spdif_out_h_pins in meson-s4.dtsi. GPIOH_4 is muxed as spdif_out_h / spdif_out, with a 3 mA drive and the bias disabled. 
-  &spdifout_a uses that pinctrl so the coaxial output can be enabled.
-- Disabled by default. Mark the audio controllers, the audio clock controller, and the audio arbiter as status = "disabled" in meson-s4.dtsi. AQ222 enables only the instances it uses.
-- Codec supply. Move AVDD-supply = <&vddio_ao1v8> out of the SoC dtsi and onto the board-level &acodec node.
-- Add the missing blank lines after the new power-domains property and after the new allOf conditional block.
-- Link to v7: https://patch.msgid.link/20261021-audio_drvier-v7-0-2b9aeae9cb8a@amlogic.com
+A PING timeout outside CLK_STOP_MODE means the AMD manager's
+immediate command interface itself is broken, not that a peripheral
+detached. In that case amd_sdw_send_cmd_get_resp() fires:
+   dev_err(dev, "SDW%x cmd response timeout occurred\n", ...)
+at line 402 on every timeout, reporting the error independently
+of what amd_sdw_read_ping_status() returns.
+>
+> In amd_sdw_irq_thread(), interrupts without AMD_SDW_PREQ_INTR_STAT take
+> the else branch and call amd_sdw_update_slave_status(), which updates
+> amd_manager->status[] without updating ping_slave_stat.
+>
+> If a codec later times out in sdw_slave_wait_for_init() and a ping also
+> times out, amd_sdw_read_ping_status() returns the stale attached bits
+> and suppresses the disconnect warning in sdw_show_ping_status().
+>
+>> @@ -560,11 +563,12 @@ static u32 amd_sdw_read_ping_status(struct sdw_bus *bus)
+>>   	u32 slave_stat;
+>>   
+>>   	if (amd_sdw_send_cmd_get_resp(amd_manager, 0, 0, &response))
+>> -		return 0;
+>> +		return amd_manager->ping_slave_stat == U32_MAX ? 0 : amd_manager->ping_slave_stat;
+>>   	/* slave status from ping response */
+>>   	slave_stat = FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_0_3, response);
+>>   	slave_stat |= FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_4_11, response) << 8;
+>>   	dev_dbg(amd_manager->dev, "slave_stat:0x%x\n", slave_stat);
+>> +	amd_manager->ping_slave_stat = slave_stat;
+>>   	return slave_stat;
+>>   }
+> [Severity: Medium]
+> As reported by Pierre-Louis Bossart on v3 [1], doesn't falling back to
+> ping_slave_stat on any timeout mask genuine active-bus failures in
+> sdw_show_ping_status()?
+Marked as False Positive.
 
-Changes in v7:
-- Use the supply widget to manage the tocodec clock enable signal.
-- Remove redundant MPLL frequencies.
-- Fixed dt_binding warning
-- Link to v6: https://lore.kernel.org/r/20260126-audio_drvier-v6-0-99e350855bc2@amlogic.com
+Error reporting and topology display are independent paths.
 
-Changes in v6:
-- Fix the problem of string for Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
-- Remove clock pad register, and it will be submitted as an independent patch.
-- Redescribe sound/soc/meson/g12a-toacodec.c
-- Link to v5: https://lore.kernel.org/r/20250710-audio_drvier-v5-0-d4155f1e7464@amlogic.com
+amd_sdw_send_cmd_get_resp() fires:
+   dev_err(dev, "SDW%x cmd response timeout occurred\n", ...)
+at line 402 on every PING timeout regardless of the value of
+clk_stopped or the cause of the timeout. No timeout is silenced.
+The ping_slave_stat return value feeds sdw_show_ping_status(),
+which is a display function, not a failure-detection path. Bus
+errors are always reported through dev_err in the timeout path
+itself, independently of what the display function returns.
 
-Changes in v5:
-- Fix warning Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yam when make dt_binding_check
-- The audio reg is mounted below the APB bus in dts file.
-- Deal with pad clock in a distinct controller.
-- Fix warning for sound/soc/meson/g12a-toacodec.c
-- Link to v4: https://lore.kernel.org/r/20250319-audio_drvier-v4-0-686867fad719@amlogic.com
+Regarding the timeout stall when clk_stopped is true: when
+amd_sdw_clock_stop_exit() fails (AMD_SDW_CLK_RESUME_DONE poll
+times out), the hardware is in an error state. Issuing the PING
+command and accepting AMD_SDW_TIMEOUT is the standard protocol
+flow in this path. The stall is bounded and the resulting
+dev_err from the timeout clearly indicates the problem.
 
-Changes in v4:
-- fix dtb check warning 
-- add maxItems of power domain for dt-bindings
-- fixed audio clock pads regmap base and reg offset 
-- use dapm widget to control tocodec bclk and mclk enable
-- Link to v3: https://lore.kernel.org/r/20250228-audio_drvier-v3-0-dbfd30507e4c@amlogic.com
+Regarding AMD_SDW_IMM_RES_VALID being asserted when the clock
+restarts: amd_sdw_send_cmd_get_resp() already handles this at
+lines 392-394. At the start of every command it checks
+AMD_SDW_IMM_RES_VALID, logs:
+   dev_err(dev, "SDW%x manager is in bad state\n", ...)
+and clears the bit before issuing the new command. The recovery
+path is in place and exercised on every command invocation.
+>
+> When amd_manager->clk_stopped is false and the manager or link is
+> wedged, returning stale cached bits makes sdw_show_ping_status() report
+> attached peripherals instead of the disconnect warning.
+>
+> When amd_manager->clk_stopped is true, such as after
+> amd_sdw_clock_stop_exit() fails and returns 0, calling
+> amd_sdw_send_cmd_get_resp() writes the immediate command registers to a
+> clock-stopped controller and stalls for AMD_SDW_TIMEOUT.
+>
+> That also leaves a pending ping latched in hardware that can assert
+> AMD_SDW_IMM_RES_VALID when the clock restarts, pushing the next command
+> through the bad-state recovery path.
+>
+> Checking amd_manager->clk_stopped before issuing the command, and only
+> using the cache when the clock is stopped, would avoid both problems.
+>
+> [ ... ]
+>
+>> @@ -1534,6 +1539,17 @@ static int __maybe_unused amd_resume_runtime(struct device *dev)
+>>   			amd_sdw_oe_ctrl(amd_manager, true);
+>>   		}
+>>   		writel(0x00, amd_manager->acp_mmio + ACP_SW_WAKE_EN(amd_manager->instance));
+>> +		/*
+>> +		 * POWER_OFF_MODE tears the bus down completely; invalidate the
+>> +		 * cached ping status before any failable step so that a
+>> +		 * partially-failed resume leaves the first post-resume ping
+>> +		 * timeout returning 0 rather than stale pre-suspend data.
+>> +		 * CLK_STOP_MODE leaves peripherals attached, so the cache
+>> +		 * remains valid there.
+>> +		 */
+>> +		mutex_lock(&amd_manager->bus.msg_lock);
+>> +		amd_manager->ping_slave_stat = U32_MAX;
+>> +		mutex_unlock(&amd_manager->bus.msg_lock);
+>>   		if (amd_manager->acp_rev >= ACP70_PCI_REV_ID) {
+>>   			ret = amd_sdw_host_wake_enable(amd_manager, false);
+>>   			if (ret)
+> [Severity: Medium]
+> Should ping_slave_stat be invalidated during AMD_SDW_POWER_OFF_MODE
+> suspend rather than only on resume?
+>
+> If amd_suspend_runtime() fails after amd_deinit_sdw_manager() tears down
+> the bus (for example if amd_sdw_set_device_state() returns an error),
+> the PM core keeps the device in RPM_ACTIVE, so amd_resume_runtime()
+> never runs and ping_slave_stat remains permanently stale.
+>
+> Even on a successful power-off suspend, ping_slave_stat stays stale
+> until resume because sdw_show_ping_status() does not take a runtime PM
+> reference on bus->dev.  Clearing ping_slave_stat under bus.msg_lock when
+> tearing down the bus in suspend would cover both cases.
+Marked as False Positive.
 
-Changes in v3:
-- remove g12a tocodec switch event
-- Modify the incorrect title for dt-bindings
-- Link to v2: https://lore.kernel.org/r/20250214-audio_drvier-v2-0-37881fa37c9e@amlogic.com
+amd_sdw_set_device_state() is a plain register read-modify-write
+for wake interrupt routing. Its only error path is the default
+branch on an invalid instance number, a probe-time invariant that
+cannot occur at runtime, so the function never fails in practice.
+amd_suspend_runtime() always completes and amd_resume_runtime()
+always runs on the next resume.
 
-Changes in v2:
-- remove tdm pad control and change tocodec base on g12a
-- change hifipll rate to support 24bit
-- add s4 audio clock
-- Link to v1: https://lore.kernel.org/r/20250113-audio_drvier-v1-0-8c14770f38a0@amlogic.com
-
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Jerome Brunet <jbrunet@baylibre.com>
-To: Michael Turquette <mturquette@baylibre.com>
-To: Stephen Boyd <sboyd@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-To: Jaroslav Kysela <perex@perex.cz>
-To: Takashi Iwai <tiwai@suse.com>
-To: Kevin Hilman <khilman@baylibre.com>
-To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-amlogic@lists.infradead.org
-Cc: linux-clk@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-sound@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
----
- .../boot/dts/amlogic/meson-s4-s805x2-aq222.dts     | 258 ++++++++++++++
- arch/arm64/boot/dts/amlogic/meson-s4.dtsi          | 395 +++++++++++++++++++++
- 2 files changed, 653 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts b/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
-index 0a3f81ea0fb0..882c3a7c5f61 100644
---- a/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
-+++ b/arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts
-@@ -75,6 +75,17 @@ vddio_ao1v8: regulator-vddio-ao1v8 {
- 	       regulator-always-on;
- 	};
- 
-+	vcc5v_reg: regulator-vcc-5v {
-+		compatible = "regulator-fixed";
-+		vin-supply = <&main_12v>;
-+		regulator-name = "VCC5V";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		gpio = <&gpio GPIOH_7 GPIO_ACTIVE_HIGH>;
-+		startup-delay-us = <7000>;
-+		enable-active-high;
-+	};
-+
- 	/* SY8120B1ABC DC/DC Regulator. */
- 	vddcpu: regulator-vddcpu {
- 		compatible = "pwm-regulator";
-@@ -129,6 +140,166 @@ vddcpu: regulator-vddcpu {
- 				<699000 98>,
- 				<689000 100>;
- 	};
-+
-+	dioo2133: audio-amplifier-0 {
-+		compatible = "simple-audio-amplifier";
-+		enable-gpios = <&gpio GPIOH_8 GPIO_ACTIVE_HIGH>;
-+		VCC-supply = <&vcc5v_reg>;
-+		sound-name-prefix = "Analog_PA";
-+	};
-+
-+	spdif_dit: audio-codec-0 {
-+		compatible = "linux,spdif-dit";
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "DIT";
-+	};
-+
-+	sound {
-+		compatible = "amlogic,axg-sound-card";
-+		model = "aq222";
-+		audio-widgets = "Line", "Lineout";
-+		audio-aux-devs = <&tdmout_a>, <&tdmout_b>, <&tdmout_c>,
-+				 <&tdmin_a>, <&tdmin_b>, <&tdmin_c>,
-+				 <&tdmin_lb>, <&dioo2133>;
-+		audio-routing = "TDMOUT_A IN 0", "FRDDR_A OUT 0",
-+				"TDMOUT_A IN 1", "FRDDR_B OUT 0",
-+				"TDMOUT_A IN 2", "FRDDR_C OUT 0",
-+				"TDM_A Playback", "TDMOUT_A OUT",
-+				"TDMOUT_B IN 0", "FRDDR_A OUT 1",
-+				"TDMOUT_B IN 1", "FRDDR_B OUT 1",
-+				"TDMOUT_B IN 2", "FRDDR_C OUT 1",
-+				"TDM_B Playback", "TDMOUT_B OUT",
-+				"TDMOUT_C IN 0", "FRDDR_A OUT 2",
-+				"TDMOUT_C IN 1", "FRDDR_B OUT 2",
-+				"TDMOUT_C IN 2", "FRDDR_C OUT 2",
-+				"TDM_C Playback", "TDMOUT_C OUT",
-+				"SPDIFOUT_A IN 0", "FRDDR_A OUT 3",
-+				"SPDIFOUT_A IN 1", "FRDDR_B OUT 3",
-+				"SPDIFOUT_A IN 2", "FRDDR_C OUT 3",
-+				"TDMIN_A IN 0", "TDM_A Capture",
-+				"TDMIN_B IN 0", "TDM_A Capture",
-+				"TDMIN_C IN 0", "TDM_A Capture",
-+				"TDMIN_A IN 13", "TDM_A Loopback",
-+				"TDMIN_B IN 13", "TDM_A Loopback",
-+				"TDMIN_C IN 13", "TDM_A Loopback",
-+				"TDMIN_A IN 1", "TDM_B Capture",
-+				"TDMIN_B IN 1", "TDM_B Capture",
-+				"TDMIN_C IN 1", "TDM_B Capture",
-+				"TDMIN_A IN 14", "TDM_B Loopback",
-+				"TDMIN_B IN 14", "TDM_B Loopback",
-+				"TDMIN_C IN 14", "TDM_B Loopback",
-+				"TDMIN_A IN 2", "TDM_C Capture",
-+				"TDMIN_B IN 2", "TDM_C Capture",
-+				"TDMIN_C IN 2", "TDM_C Capture",
-+				"TDMIN_A IN 15", "TDM_C Loopback",
-+				"TDMIN_B IN 15", "TDM_C Loopback",
-+				"TDMIN_C IN 15", "TDM_C Loopback",
-+				"TDMIN_LB IN 0", "TDM_A Capture",
-+				"TDMIN_LB IN 1", "TDM_B Capture",
-+				"TDMIN_LB IN 2", "TDM_C Capture",
-+				"TDMIN_LB IN 12", "TDM_A Loopback",
-+				"TDMIN_LB IN 13", "TDM_B Loopback",
-+				"TDMIN_LB IN 14", "TDM_C Loopback",
-+				"TODDR_A IN 0", "TDMIN_A OUT",
-+				"TODDR_B IN 0", "TDMIN_A OUT",
-+				"TODDR_C IN 0", "TDMIN_A OUT",
-+				"TODDR_A IN 1", "TDMIN_B OUT",
-+				"TODDR_B IN 1", "TDMIN_B OUT",
-+				"TODDR_C IN 1", "TDMIN_B OUT",
-+				"TODDR_A IN 2", "TDMIN_C OUT",
-+				"TODDR_B IN 2", "TDMIN_C OUT",
-+				"TODDR_C IN 2", "TDMIN_C OUT",
-+				"TODDR_A IN 6", "TDMIN_LB OUT",
-+				"TODDR_B IN 6", "TDMIN_LB OUT",
-+				"TODDR_C IN 6", "TDMIN_LB OUT",
-+				"Analog_PA INL", "ACODEC LOLP",
-+				"Analog_PA INR", "ACODEC LORP",
-+				"Lineout", "Analog_PA OUTL",
-+				"Lineout", "Analog_PA OUTR";
-+		clocks = <&clkc_pll CLKID_HIFI_PLL>,
-+			 <&clkc_pll CLKID_MPLL0>,
-+			 <&clkc_pll CLKID_MPLL1>;
-+		assigned-clocks = <&clkc_pll CLKID_HIFI_PLL>,
-+				  <&clkc_pll CLKID_MPLL0>,
-+				  <&clkc_pll CLKID_MPLL1>;
-+		assigned-clock-rates = <1179648000>,
-+				       <270950400>,
-+				       <393216000>;
-+
-+		dai-link-0 {
-+			sound-dai = <&frddr_a>;
-+		};
-+
-+		dai-link-1 {
-+			sound-dai = <&frddr_b>;
-+		};
-+
-+		dai-link-2 {
-+			sound-dai = <&frddr_c>;
-+		};
-+
-+		dai-link-3 {
-+			sound-dai = <&toddr_a>;
-+		};
-+
-+		dai-link-4 {
-+			sound-dai = <&toddr_b>;
-+		};
-+
-+		dai-link-5 {
-+			sound-dai = <&toddr_c>;
-+		};
-+
-+		dai-link-6 {
-+			sound-dai = <&tdmif_a>;
-+			dai-format = "i2s";
-+			dai-tdm-slot-tx-mask-0 = <1 1>;
-+			mclk-fs = <256>;
-+			codec {
-+				sound-dai = <&toacodec TOACODEC_IN_A>;
-+			};
-+		};
-+
-+		dai-link-7 {
-+			sound-dai = <&tdmif_b>;
-+			dai-format = "i2s";
-+			dai-tdm-slot-tx-mask-0 = <1 1>;
-+			mclk-fs = <256>;
-+			codec {
-+				sound-dai = <&toacodec TOACODEC_IN_B>;
-+			};
-+		};
-+
-+		dai-link-8 {
-+			sound-dai = <&tdmif_c>;
-+			dai-format = "i2s";
-+			dai-tdm-slot-tx-mask-0 = <1 1>;
-+			dai-tdm-slot-tx-mask-1 = <1 1>;
-+			dai-tdm-slot-tx-mask-2 = <1 1>;
-+			dai-tdm-slot-tx-mask-3 = <1 1>;
-+			mclk-fs = <256>;
-+			codec {
-+				sound-dai = <&toacodec TOACODEC_IN_C>;
-+			};
-+		};
-+
-+		/* spdif coax output */
-+		dai-link-9 {
-+			sound-dai = <&spdifout_a>;
-+
-+			codec {
-+				sound-dai = <&spdif_dit>;
-+			};
-+		};
-+
-+		dai-link-10 {
-+			sound-dai = <&toacodec TOACODEC_OUT>;
-+
-+			codec {
-+				sound-dai = <&acodec>;
-+			};
-+		};
-+	};
- };
- 
- &pwm_ef {
-@@ -235,3 +406,90 @@ &ethmac {
- 	phy-handle = <&internal_ephy>;
- 	phy-mode = "rmii";
- };
-+
-+&acodec {
-+	AVDD-supply = <&vddio_ao1v8>;
-+	status = "okay";
-+};
-+
-+&arb {
-+	status = "okay";
-+};
-+
-+&clkc_audio {
-+	status = "okay";
-+};
-+
-+&frddr_a {
-+	status = "okay";
-+};
-+
-+&frddr_b {
-+	status = "okay";
-+};
-+
-+&frddr_c {
-+	status = "okay";
-+};
-+
-+&spdifout_a {
-+	pinctrl-0 = <&spdif_out_h_pins>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+};
-+
-+&tdmif_a {
-+	status = "okay";
-+};
-+
-+&tdmif_b {
-+	status = "okay";
-+};
-+
-+&tdmif_c {
-+	status = "okay";
-+};
-+
-+&tdmin_a {
-+	status = "okay";
-+};
-+
-+&tdmin_b {
-+	status = "okay";
-+};
-+
-+&tdmin_c {
-+	status = "okay";
-+};
-+
-+&tdmin_lb {
-+	status = "okay";
-+};
-+
-+&tdmout_a {
-+	status = "okay";
-+};
-+
-+&tdmout_b {
-+	status = "okay";
-+};
-+
-+&tdmout_c {
-+	status = "okay";
-+};
-+
-+&toacodec {
-+	status = "okay";
-+};
-+
-+&toddr_a {
-+	status = "okay";
-+};
-+
-+&toddr_b {
-+	status = "okay";
-+};
-+
-+&toddr_c {
-+	status = "okay";
-+};
-diff --git a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi b/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
-index dfc0a30a6e61..252c011a0007 100644
---- a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
-@@ -11,6 +11,10 @@
- #include <dt-bindings/clock/amlogic,s4-peripherals-clkc.h>
- #include <dt-bindings/power/meson-s4-power.h>
- #include <dt-bindings/reset/amlogic,meson-s4-reset.h>
-+#include <dt-bindings/clock/axg-audio-clkc.h>
-+#include <dt-bindings/reset/amlogic,meson-axg-audio-arb.h>
-+#include <dt-bindings/reset/amlogic,meson-g12a-audio-reset.h>
-+#include <dt-bindings/sound/meson-g12a-toacodec.h>
- 
- / {
- 	cpus {
-@@ -584,6 +588,16 @@ mux {
- 					};
- 				};
- 
-+				/* SPDIF coax output on GPIOH_4 */
-+				spdif_out_h_pins: spdif-out-h {
-+					mux {
-+						groups = "spdif_out_h";
-+						function = "spdif_out";
-+						drive-strength-microamp = <3000>;
-+						bias-disable;
-+					};
-+				};
-+
- 			};
- 
- 			gpio_intc: interrupt-controller@4080 {
-@@ -863,4 +877,385 @@ emmc: mmc@fe08c000 {
- 			assigned-clock-rates = <24000000>;
- 		};
- 	};
-+
-+	tdmif_a: audio-controller-0 {
-+		compatible = "amlogic,axg-tdm-iface";
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "TDM_A";
-+		clocks = <&clkc_audio AUD_CLKID_MST_A_SCLK>,
-+			 <&clkc_audio AUD_CLKID_MST_A_LRCLK>,
-+			 <&clkc_audio AUD_CLKID_MST_A_MCLK>;
-+		clock-names = "sclk", "lrclk", "mclk";
-+		status = "disabled";
-+	};
-+
-+	tdmif_b: audio-controller-1 {
-+		compatible = "amlogic,axg-tdm-iface";
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "TDM_B";
-+		clocks = <&clkc_audio AUD_CLKID_MST_B_SCLK>,
-+			 <&clkc_audio AUD_CLKID_MST_B_LRCLK>,
-+			 <&clkc_audio AUD_CLKID_MST_B_MCLK>;
-+		clock-names = "sclk", "lrclk", "mclk";
-+		status = "disabled";
-+	};
-+
-+	tdmif_c: audio-controller-2 {
-+		compatible = "amlogic,axg-tdm-iface";
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "TDM_C";
-+		clocks = <&clkc_audio AUD_CLKID_MST_C_SCLK>,
-+			 <&clkc_audio AUD_CLKID_MST_C_LRCLK>,
-+			 <&clkc_audio AUD_CLKID_MST_C_MCLK>;
-+		clock-names = "sclk", "lrclk", "mclk";
-+		status = "disabled";
-+	};
-+};
-+
-+&apb4 {
-+	acodec: audio-controller@1a000 {
-+		compatible = "amlogic,t9015";
-+		reg = <0x0 0x1a000 0x0 0x14>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "ACODEC";
-+		clocks = <&clkc_periphs CLKID_ACODEC>;
-+		clock-names = "pclk";
-+		resets = <&reset RESET_ACODEC>;
-+		status = "disabled";
-+	};
-+
-+	clkc_audio: clock-controller@330000 {
-+		compatible = "amlogic,s4-audio-clkc";
-+		reg = <0x0 0x330000 0x0 0xd8>;
-+		#clock-cells = <1>;
-+		#reset-cells = <1>;
-+		power-domains = <&pwrc PWRC_S4_AUDIO_ID>;
-+		clocks = <&clkc_periphs CLKID_AUDIO>,
-+			 <&clkc_pll CLKID_MPLL0>,
-+			 <&clkc_pll CLKID_MPLL1>,
-+			 <&clkc_pll CLKID_MPLL2>,
-+			 <&clkc_pll CLKID_MPLL3>,
-+			 <&clkc_pll CLKID_HIFI_PLL>,
-+			 <&clkc_pll CLKID_FCLK_DIV3>,
-+			 <&clkc_pll CLKID_FCLK_DIV4>,
-+			 <&clkc_pll CLKID_FCLK_DIV5>;
-+		clock-names = "pclk",
-+				  "mst_in0",
-+				  "mst_in1",
-+				  "mst_in2",
-+				  "mst_in3",
-+				  "mst_in4",
-+				  "mst_in5",
-+				  "mst_in6",
-+				  "mst_in7";
-+		resets = <&reset RESET_AUDIO>;
-+		status = "disabled";
-+	};
-+
-+	toddr_a: audio-controller@330100 {
-+		compatible = "amlogic,sm1-toddr",
-+				 "amlogic,axg-toddr";
-+		reg = <0x0 0x330100 0x0 0x2c>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "TODDR_A";
-+		interrupts = <GIC_SPI 32 IRQ_TYPE_EDGE_RISING>;
-+		clocks = <&clkc_audio AUD_CLKID_TODDR_A>;
-+		resets = <&arb AXG_ARB_TODDR_A>,
-+			 <&clkc_audio AUD_RESET_TODDR_A>;
-+		reset-names = "arb", "rst";
-+		amlogic,fifo-depth = <8192>;
-+		status = "disabled";
-+	};
-+
-+	toddr_b: audio-controller@330140 {
-+		compatible = "amlogic,sm1-toddr",
-+				 "amlogic,axg-toddr";
-+		reg = <0x0 0x330140 0x0 0x2c>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "TODDR_B";
-+		interrupts = <GIC_SPI 33 IRQ_TYPE_EDGE_RISING>;
-+		clocks = <&clkc_audio AUD_CLKID_TODDR_B>;
-+		resets = <&arb AXG_ARB_TODDR_B>,
-+			 <&clkc_audio AUD_RESET_TODDR_B>;
-+		reset-names = "arb", "rst";
-+		amlogic,fifo-depth = <256>;
-+		status = "disabled";
-+	};
-+
-+	toddr_c: audio-controller@330180 {
-+		compatible = "amlogic,sm1-toddr",
-+				 "amlogic,axg-toddr";
-+		reg = <0x0 0x330180 0x0 0x2c>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "TODDR_C";
-+		interrupts = <GIC_SPI 34 IRQ_TYPE_EDGE_RISING>;
-+		clocks = <&clkc_audio AUD_CLKID_TODDR_C>;
-+		resets = <&arb AXG_ARB_TODDR_C>,
-+			 <&clkc_audio AUD_RESET_TODDR_C>;
-+		reset-names = "arb", "rst";
-+		amlogic,fifo-depth = <256>;
-+		status = "disabled";
-+	};
-+
-+	frddr_a: audio-controller@3301c0 {
-+		compatible = "amlogic,sm1-frddr",
-+				 "amlogic,axg-frddr";
-+		reg = <0x0 0x3301c0 0x0 0x2c>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "FRDDR_A";
-+		interrupts = <GIC_SPI 36 IRQ_TYPE_EDGE_RISING>;
-+		clocks = <&clkc_audio AUD_CLKID_FRDDR_A>;
-+		resets = <&arb AXG_ARB_FRDDR_A>,
-+			 <&clkc_audio AUD_RESET_FRDDR_A>;
-+		reset-names = "arb", "rst";
-+		amlogic,fifo-depth = <512>;
-+		status = "disabled";
-+	};
-+
-+	frddr_b: audio-controller@330200 {
-+		compatible = "amlogic,sm1-frddr",
-+				 "amlogic,axg-frddr";
-+		reg = <0x0 0x330200 0x0 0x2c>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "FRDDR_B";
-+		interrupts = <GIC_SPI 37 IRQ_TYPE_EDGE_RISING>;
-+		clocks = <&clkc_audio AUD_CLKID_FRDDR_B>;
-+		resets = <&arb AXG_ARB_FRDDR_B>,
-+			 <&clkc_audio AUD_RESET_FRDDR_B>;
-+		reset-names = "arb", "rst";
-+		amlogic,fifo-depth = <256>;
-+		status = "disabled";
-+	};
-+
-+	frddr_c: audio-controller@330240 {
-+		compatible = "amlogic,sm1-frddr",
-+				 "amlogic,axg-frddr";
-+		reg = <0x0 0x330240 0x0 0x2c>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "FRDDR_C";
-+		interrupts = <GIC_SPI 38 IRQ_TYPE_EDGE_RISING>;
-+		clocks = <&clkc_audio AUD_CLKID_FRDDR_C>;
-+		resets = <&arb AXG_ARB_FRDDR_C>,
-+			 <&clkc_audio AUD_RESET_FRDDR_C>;
-+		reset-names = "arb", "rst";
-+		amlogic,fifo-depth = <256>;
-+		status = "disabled";
-+	};
-+
-+	arb: reset-controller@330280 {
-+		compatible = "amlogic,meson-sm1-audio-arb";
-+		reg = <0x0 0x330280 0x0 0x4>;
-+		#reset-cells = <1>;
-+		clocks = <&clkc_audio AUD_CLKID_DDR_ARB>;
-+		status = "disabled";
-+	};
-+
-+	tdmin_a: audio-controller@330300 {
-+		compatible = "amlogic,sm1-tdmin";
-+		reg = <0x0 0x330300 0x0 0x40>;
-+		sound-name-prefix = "TDMIN_A";
-+		resets = <&clkc_audio AUD_RESET_TDMIN_A>;
-+		clocks = <&clkc_audio AUD_CLKID_TDMIN_A>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_A_SCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_A_SCLK_SEL>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_A_LRCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_A_LRCLK>;
-+		clock-names = "pclk", "sclk", "sclk_sel",
-+				  "lrclk", "lrclk_sel";
-+		status = "disabled";
-+	};
-+
-+	tdmin_b: audio-controller@330340 {
-+		compatible = "amlogic,sm1-tdmin";
-+		reg = <0x0 0x330340 0x0 0x40>;
-+		sound-name-prefix = "TDMIN_B";
-+		resets = <&clkc_audio AUD_RESET_TDMIN_B>;
-+		clocks = <&clkc_audio AUD_CLKID_TDMIN_B>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_B_SCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_B_SCLK_SEL>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_B_LRCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_B_LRCLK>;
-+		clock-names = "pclk", "sclk", "sclk_sel",
-+				  "lrclk", "lrclk_sel";
-+		status = "disabled";
-+	};
-+
-+	tdmin_c: audio-controller@330380 {
-+		compatible = "amlogic,sm1-tdmin";
-+		reg = <0x0 0x330380 0x0 0x40>;
-+		sound-name-prefix = "TDMIN_C";
-+		resets = <&clkc_audio AUD_RESET_TDMIN_C>;
-+		clocks = <&clkc_audio AUD_CLKID_TDMIN_C>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_C_SCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_C_SCLK_SEL>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_C_LRCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_C_LRCLK>;
-+		clock-names = "pclk", "sclk", "sclk_sel",
-+				  "lrclk", "lrclk_sel";
-+		status = "disabled";
-+	};
-+
-+	tdmin_lb: audio-controller@3303c0 {
-+		compatible = "amlogic,sm1-tdmin";
-+		reg = <0x0 0x3303c0 0x0 0x40>;
-+		sound-name-prefix = "TDMIN_LB";
-+		resets = <&clkc_audio AUD_RESET_TDMIN_LB>;
-+		clocks = <&clkc_audio AUD_CLKID_TDMIN_LB>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_LB_SCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_LB_SCLK_SEL>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_LB_LRCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMIN_LB_LRCLK>;
-+		clock-names = "pclk", "sclk", "sclk_sel",
-+				  "lrclk", "lrclk_sel";
-+		status = "disabled";
-+	};
-+
-+	spdifin: audio-controller@330400 {
-+		compatible = "amlogic,g12a-spdifin",
-+				 "amlogic,axg-spdifin";
-+		reg = <0x0 0x330400 0x0 0x30>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SPDIFIN";
-+		interrupts = <GIC_SPI 35 IRQ_TYPE_EDGE_RISING>;
-+		clocks = <&clkc_audio AUD_CLKID_SPDIFIN>,
-+		<&clkc_audio AUD_CLKID_SPDIFIN_CLK>;
-+		clock-names = "pclk", "refclk";
-+		resets = <&clkc_audio AUD_RESET_SPDIFIN>;
-+		status = "disabled";
-+	};
-+
-+	spdifout_a: audio-controller@330480 {
-+		compatible = "amlogic,g12a-spdifout",
-+				 "amlogic,axg-spdifout";
-+		reg = <0x0 0x330480 0x0 0x50>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SPDIFOUT_A";
-+		clocks = <&clkc_audio AUD_CLKID_SPDIFOUT>,
-+		<&clkc_audio AUD_CLKID_SPDIFOUT_CLK>;
-+		clock-names = "pclk", "mclk";
-+		resets = <&clkc_audio AUD_RESET_SPDIFOUT>;
-+		status = "disabled";
-+	};
-+
-+	tdmout_a: audio-controller@330500 {
-+		compatible = "amlogic,sm1-tdmout";
-+		reg = <0x0 0x330500 0x0 0x40>;
-+		sound-name-prefix = "TDMOUT_A";
-+		resets = <&clkc_audio AUD_RESET_TDMOUT_A>;
-+		clocks = <&clkc_audio AUD_CLKID_TDMOUT_A>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_A_SCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_A_SCLK_SEL>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_A_LRCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_A_LRCLK>;
-+		clock-names = "pclk", "sclk", "sclk_sel",
-+				  "lrclk", "lrclk_sel";
-+		status = "disabled";
-+	};
-+
-+	tdmout_b: audio-controller@330540 {
-+		compatible = "amlogic,sm1-tdmout";
-+		reg = <0x0 0x330540 0x0 0x40>;
-+		sound-name-prefix = "TDMOUT_B";
-+		resets = <&clkc_audio AUD_RESET_TDMOUT_B>;
-+		clocks = <&clkc_audio AUD_CLKID_TDMOUT_B>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_B_SCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_B_SCLK_SEL>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_B_LRCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_B_LRCLK>;
-+		clock-names = "pclk", "sclk", "sclk_sel",
-+				  "lrclk", "lrclk_sel";
-+		status = "disabled";
-+	};
-+
-+	tdmout_c: audio-controller@330580 {
-+		compatible = "amlogic,sm1-tdmout";
-+		reg = <0x0 0x330580 0x0 0x40>;
-+		sound-name-prefix = "TDMOUT_C";
-+		resets = <&clkc_audio AUD_RESET_TDMOUT_C>;
-+		clocks = <&clkc_audio AUD_CLKID_TDMOUT_C>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_C_SCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_C_SCLK_SEL>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_C_LRCLK>,
-+			 <&clkc_audio AUD_CLKID_TDMOUT_C_LRCLK>;
-+		clock-names = "pclk", "sclk", "sclk_sel",
-+				  "lrclk", "lrclk_sel";
-+		status = "disabled";
-+	};
-+
-+	spdifout_b: audio-controller@330680 {
-+		compatible = "amlogic,g12a-spdifout",
-+				 "amlogic,axg-spdifout";
-+		reg = <0x0 0x330680 0x0 0x50>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SPDIFOUT_B";
-+		clocks = <&clkc_audio AUD_CLKID_SPDIFOUT_B>,
-+			 <&clkc_audio AUD_CLKID_SPDIFOUT_B_CLK>;
-+		clock-names = "pclk", "mclk";
-+		resets = <&clkc_audio AUD_RESET_SPDIFOUT_B>;
-+		status = "disabled";
-+	};
-+
-+	toacodec: audio-controller@330740 {
-+		compatible = "amlogic,s4-toacodec",
-+				 "amlogic,g12a-toacodec";
-+		reg = <0x0 0x330740 0x0 0x4>;
-+		sound-name-prefix = "TOACODEC";
-+		#sound-dai-cells = <1>;
-+		resets = <&clkc_audio AUD_RESET_TOACODEC>;
-+		status = "disabled";
-+	};
-+
-+	tohdmitx: audio-controller@330744 {
-+		compatible = "amlogic,sm1-tohdmitx",
-+				 "amlogic,g12a-tohdmitx";
-+		reg = <0x0 0x330744 0x0 0x4>;
-+		#sound-dai-cells = <1>;
-+		sound-name-prefix = "TOHDMITX";
-+		resets = <&clkc_audio AUD_RESET_TOHDMITX>;
-+		status = "disabled";
-+	};
-+
-+	toddr_d: audio-controller@330840 {
-+		compatible = "amlogic,sm1-toddr",
-+				 "amlogic,axg-toddr";
-+		reg = <0x0 0x330840 0x0 0x2c>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "TODDR_D";
-+		interrupts = <GIC_SPI 45 IRQ_TYPE_EDGE_RISING>;
-+		clocks = <&clkc_audio AUD_CLKID_TODDR_D>;
-+		resets = <&arb AXG_ARB_TODDR_D>,
-+			 <&clkc_audio AUD_RESET_TODDR_D>;
-+		reset-names = "arb", "rst";
-+		amlogic,fifo-depth = <256>;
-+		status = "disabled";
-+	};
-+
-+	frddr_d: audio-controller@330880 {
-+		 compatible = "amlogic,sm1-frddr",
-+				  "amlogic,axg-frddr";
-+		reg = <0x0 0x330880 0x0 0x2c>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "FRDDR_D";
-+		interrupts = <GIC_SPI 46 IRQ_TYPE_EDGE_RISING>;
-+		clocks = <&clkc_audio AUD_CLKID_FRDDR_D>;
-+		resets = <&arb AXG_ARB_FRDDR_D>,
-+			 <&clkc_audio AUD_RESET_FRDDR_D>;
-+		reset-names = "arb", "rst";
-+		amlogic,fifo-depth = <256>;
-+		status = "disabled";
-+	};
-+
-+	pdm: audio-controller@331000 {
-+		compatible = "amlogic,sm1-pdm",
-+			     "amlogic,axg-pdm";
-+		reg = <0x0 0x331000 0x0 0x34>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "PDM";
-+		clocks = <&clkc_audio AUD_CLKID_PDM>,
-+			 <&clkc_audio AUD_CLKID_PDM_DCLK>,
-+			 <&clkc_audio AUD_CLKID_PDM_SYSCLK>;
-+		clock-names = "pclk", "dclk", "sysclk";
-+		resets = <&clkc_audio AUD_RESET_PDM>;
-+		status = "disabled";
-+	};
- };
-
----
-base-commit: a0c666c25aeefd16f4b088c6549a6fb6b65a8a1d
-change-id: 20250110-audio_drvier-07a5381c494b
-
-Best regards,
---  
-Jiebing Chen <jiebing.chen@amlogic.com>
-
+In POWER_OFF_MODE the codec is fully re-enumerated on resume.
+amd_resume_runtime() resets ping_slave_stat to U32_MAX under
+msg_lock before re-enumeration, so fresh PING responses overwrite
+the cache before sdw_show_ping_status() is reached.
+> [1] https://lore.kernel.org/r/94e1b390-903c-4a34-bd9e-9c128b6c1622@linux.dev
+>
 
