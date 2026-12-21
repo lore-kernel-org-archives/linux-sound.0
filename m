@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797817017;
-	b=d4iqfMaviDk7nLqgf9KBtOJC37+MljeshtW5zPspkVnQDOW/EwhJtB6+Ki1/uWiNZNFh
-	 IrjMFoH36K1S50fbFO692VCNBsBaXq5MJ1aAiw6KvZqZ4IT1MblTqh1w/Zio6INhGM1eI
-	 /Y2bGLzLrOLXoa2f1Ybkkvq5akZQV27Sfmpt+i9kckAX5IWBnn7b1+gfkr40Tnjt4pQyY
-	 7l7EPwEEJxpdl0M4WYjMDOBJduahKbi72OPBE2oii/7mjZnEDWCyVVkfOayKpLrt6LAZT
-	 kZ0CLHz5CmDbCwdRofMMp8K89MT9ssFm12aZLvyeF1xbF9N0oH0EtCcVQTfOWJlHcxw==
+	t=1797817047;
+	b=zKjiYFPvDzTnbvockKzVHl/55UORXtRHW9wTVYejXvHYq21SMh7G4dDgvGnfus96cv/F
+	 OB+a0OntLDcm5YpubO7iJWDAzWnZLTBZpdttNU4NFZqIcjqyWNXyK7XhGnhbIoyyd5MgX
+	 OVz4/AqCzBwc/UkKpP1K4u34W5YupSDUftvGGkamfPXsXAGPVYL+I4jWpTPr0N/um9ggZ
+	 x+lDIzivUgEB6JHGV4GWilk8H73J+4WgYi0LSbStZhZisB2wVsWHqhpp6IEUjMVsEgud2
+	 9hdG6i1lkqk1kG8s5eJR62UbD2c5RtWwWKx+20ejhGvDln28LvL6PkASAWLQdj/qHkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797817017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797817047;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ltIdL3ZYCt9L9JTK8ZjqT6nT2GcVDC03i5ZePshsfzA=;
-	b=EqYgb/7UQ2Pm6mkkMAnQZPa+AdnYC7nkJKGdA6hppr0kpl8Yn5VY0cZpNYGbtwD1IgPE
-	 Cr0IYKNqsns4iPcCidI17c9ParGr8qe4MA+ScQJWcc//kKBAO7k/HKF3Mshhm0WHQ241t
-	 WBithSvtmVaVkulIusLUhjlbvcCWXEgJepWv2sYAMQSxKPFg/B1HMd+Nl9qEELwEwjkHV
-	 6jmefa4pHRpNKSppj3MRPTPVEF0u6xylBwd36vkZAao3yKDt3x5WIN5RB5dnT/D074sk/
-	 U80zhbSVKETuAuscSQ0qEXfB+/hkGymMAQWveL808c6NBlpG7VNBPlIErvSzwzYJ+vA==
+	bh=GMLtNMAU9GlcYecAhSzcGtvcWmutnCPv9tYrYiblab4=;
+	b=BWzbQIKcDZ98KzpkPeCRN5PT46o8xCty7UD5coVTki+Vltng9xvL/AS025aghblNL8vc
+	 0Pys95ZGymfQiSvwElEOdv7/DH0t30F+ritW1n+wUY3wmSI8QoGiq8xMdkXaxPqaQiead
+	 FvN9oFlTUNrYSl3FIlGI0dTOz5t1Gs35mjgWn6zDaQ9j1QIMgsuhVj1KQQqeaxSjgT5ER
+	 bY4V0vM7hNV5aTnV9RpVc2HVJoVqigfmNqtNaW/wTQ7uIvmLdSugYsdBhqKcpOtIXNPEF
+	 BzZMGx/PkG9VcVnoHCRu0JhR0eGPREafnT5tQjY6r1nIzCBBWK5AuV6Ke2l3jtWA3hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR6UNq1E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVkI2qDF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AD0606A31A
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:36:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C238E606A31A
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR6UNq1E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6EC91F000D9;
-	Mon, 21 Dec 2026 01:36:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVkI2qDF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52D371F000D9;
+	Mon, 21 Dec 2026 01:37:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797817016;
-	bh=ltIdL3ZYCt9L9JTK8ZjqT6nT2GcVDC03i5ZePshsfzA=;
+	s=k20260515; t=1797817047;
+	bh=GMLtNMAU9GlcYecAhSzcGtvcWmutnCPv9tYrYiblab4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WR6UNq1EGxYxKNSnaeVmty7pe2lm7UpARkjLEg9Hm7zznqCErfbYlbHNJBRWyXQJ1
-	 tXr5e7cefWe5qCcUcQ7/paMTR2cpQ/UWn1dmiMj8wwvDTK5xQ8l/+uS2XCn1stp873
-	 ElxvfSJurMDFnmGnTFWZXjI6QZm3ZZgx9AQNM9Y9OTs3cF5SniIzO7PVrCyh7Vha09
-	 ztCAlq5a5pWdkWc1EEV7iQZRSeDIMOWVLLgjfw8VNnr38Ue4lI1dDLoCSdyoCneGVl
-	 OeXLSKdsfVjbeWxx03tOul/IMD/hik2VLLFTTqhvuz4jOchcrrRZlpZNrfSnnTtglC
-	 42tTq8hXOlFBg==
-Message-ID: <sashiko-outbox-280831@kernel.org>
+	b=oVkI2qDFUjBcJTfhISeaaBkQqfvg0OzSSKSWBzEDH4PYwCxQAjuvrA5+fmm7HrYv/
+	 5TE7Z8zH97c2G+xjKZgApZ8muJnhn6ZRdmcIcbqan38h8i46huK52VGhExhUaZCTR9
+	 slL6L0YTZh+Ik3Lig1rnqp5mqf0Qc0c73YB9nx178QFrxdSqpoZn63F5oC7fFvQ3Uj
+	 L3C5YJThCoZ0sK1Rfx9YIQ758oNQxTov7SONSL+1wRByXwsgEOXay23CQbZc9ewZ2B
+	 0lahsVEmiaa0lD/1ekZjR3UPAvZ5HEyLbpn8vR914ED9Y5WgYbGRrDB14X3y2XTfjO
+	 ak3a1xzN4qd8A==
+Message-ID: <sashiko-outbox-280833@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] ALSA: hda: Protect the codec connection-list cache
- with a mutex
+Subject: Re: [PATCH 4/5] slimbus: qcom-ngd-ctrl: Serialize SSR/PDR down with
+ runtime PM
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yifei Gao" <gyf161023@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261221011723.18120-3-gyf161023@gmail.com>
-References: <20261221011723.18120-1-gyf161023@gmail.com>
- <20261221011723.18120-3-gyf161023@gmail.com>
+In-Reply-To: <20261221012340.24138-5-gyf161023@gmail.com>
+References: <20261221012340.24138-1-gyf161023@gmail.com>
+ <20261221012340.24138-5-gyf161023@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,128 +61,92 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 01:36:56 +0000
+Date: Mon, 21 Dec 2026 01:37:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: hda: snd_hda_get_conn_list() hits snd_BUG_ON(added) on
-  concurrent unbind
-- [Low] ALSA: hda: print_conn_list() TOCTOU logs spurious codec_err()
-  and drops output
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] slimbus: qcom_slim_ngd_down() still races with
+  qcom_slim_ngd_runtime_resume()
 --
 
-commit f120ed88bd9a1be5a1d80af03bcc98dee86e1b4e
+commit 717e6bd9a55cbe6b5950363cde6a76d4e314fee1
 Author: Yifei Gao <gyf161023@gmail.com>
 
-ALSA: hda: Protect the codec connection-list cache with a mutex
+slimbus: qcom-ngd-ctrl: Serialize SSR/PDR down with runtime PM
 
-This commit adds codec->conn_list_lock to serialize access to
-codec->conn_list, copies the cached connection list under the lock in
-snd_hda_get_connections(), and switches proc output to use that helper.
+This commit moves the QCOM_SLIM_NGD_CTRL_DOWN state check, state transition,
+pm_runtime_get_noresume(), and qcom_slim_ngd_exit_dma() under
+ctrl->ssr_lock in qcom_slim_ngd_down(), and adds pm_runtime_barrier()
+before marking the controller down.
 
-> diff --git a/sound/hda/common/codec.c b/sound/hda/common/codec.c
-> index 0470f4e085f7b..9df4e75d98a18 100644
-> --- a/sound/hda/common/codec.c
-> +++ b/sound/hda/common/codec.c
+> diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-c=
+trl.c
+> index e34db60d474e7..317473c1a5feb 100644
+> --- a/drivers/slimbus/qcom-ngd-ctrl.c
+> +++ b/drivers/slimbus/qcom-ngd-ctrl.c
+> @@ -1528,9 +1528,18 @@ MODULE_DEVICE_TABLE(of, qcom_slim_ngd_dt_match);
+>  static void qcom_slim_ngd_down(struct qcom_slim_ngd_ctrl *ctrl)
+>  {
+>  	mutex_lock(&ctrl->ssr_lock);
+> +	if (ctrl->state =3D=3D QCOM_SLIM_NGD_CTRL_DOWN)
+> +		goto out;
+> +
+> +	pm_runtime_get_noresume(ctrl->ctrl.dev);
+> +	/* Wait for runtime PM callbacks running through the PM core */
+> +	pm_runtime_barrier(ctrl->ctrl.dev);
+> +	ctrl->state =3D QCOM_SLIM_NGD_CTRL_DOWN;
+>  	device_for_each_child(ctrl->ctrl.dev, NULL,
+>  			      qcom_slim_ngd_update_device_status);
+>  	qcom_slim_ngd_enable(ctrl, false);
+> +	qcom_slim_ngd_exit_dma(ctrl);
+> +out:
+>  	mutex_unlock(&ctrl->ssr_lock);
+>  }
 
-[ ... ]
+[Severity: High]
+Can qcom_slim_ngd_runtime_resume() still run concurrently with
+qcom_slim_ngd_down() when ctrl->ctrl.dev is already runtime-suspended?
 
-> @@ -190,11 +201,13 @@ int snd_hda_get_conn_list(struct hda_codec *codec, =
-hda_nid_t nid,
->  		const struct hda_conn_list *p;
-> =20
->  		/* if the connection-list is already cached, read it */
-> -		p =3D lookup_conn_list(codec, nid);
-> -		if (p) {
-> -			if (listp)
-> -				*listp =3D p->conns;
-> -			return p->len;
-> +		scoped_guard(mutex, &codec->conn_list_lock) {
-> +			p =3D lookup_conn_list(codec, nid);
-> +			if (p) {
-> +				if (listp)
-> +					*listp =3D p->conns;
-> +				return p->len;
-> +			}
->  		}
->  		if (snd_BUG_ON(added))
->  			return -EINVAL;
+pm_runtime_get_noresume() only increments usage_count to block future
+suspends, and pm_runtime_barrier() only waits for in-flight callbacks.
+If ctrl->ctrl.dev is already autosuspended, pm_runtime_barrier() returns
+with runtime_status still RPM_SUSPENDED and runtime PM enabled.
 
-[Severity: Medium]
-Can a concurrent codec unbind trigger snd_BUG_ON(added) here?
+A concurrent SLIMbus transfer in slim_do_transfer() can then call
+pm_runtime_get_sync(ctrl->ctrl.dev) and enter
+qcom_slim_ngd_runtime_resume() without holding ctrl->ssr_lock:
 
-On a cache miss, read_and_add_raw_conns() inserts the entry and drops
-codec->conn_list_lock before returning.  If unbind runs remove_conn_list()
-before the next loop iteration reacquires the lock, lookup_conn_list()
-returns NULL with added already true:
+CPU0                              CPU1
+qcom_slim_ngd_down()
+  pm_runtime_get_noresume(...)
+  pm_runtime_barrier(...)
+  /* still RPM_SUSPENDED */
+                                  slim_do_transfer()
+                                    pm_runtime_get_sync(...)
+                                      qcom_slim_ngd_runtime_resume()
+                                        qcom_slim_ngd_power_up()
+  ctrl->state =3D QCOM_SLIM_NGD_CTRL_DOWN
+  qcom_slim_ngd_enable(..., false)
+    qcom_slim_qmi_exit()
+      qmi_handle_release(...)
+      devm_kfree(..., qmi.handle)
+                                          qcom_slim_qmi_power_request()
+                                            <-- use-after-free
 
-CPU0                                  CPU1
-print_conn_list()
-  snd_hda_get_conn_list()
-    lookup_conn_list() -> NULL
-    read_and_add_raw_conns()
-      lock(&codec->conn_list_lock)
-      add_conn_list()
-      unlock(&codec->conn_list_lock)
-                                      snd_hda_codec_cleanup_for_unbind()
-                                        remove_conn_list()
-    lock(&codec->conn_list_lock)
-    lookup_conn_list() -> NULL
-    unlock(&codec->conn_list_lock)
-    snd_BUG_ON(added)                 <-- WARN_ON under CONFIG_SND_DEBUG
+The same race also lets qcom_slim_ngd_init_dma() run concurrently with
+qcom_slim_ngd_exit_dma(), or lets qcom_slim_ngd_runtime_resume() overwrite
+ctrl->state back to QCOM_SLIM_NGD_CTRL_AWAKE so a second SSR/PDR down
+notification repeats the teardown and double-frees ctrl->id.
 
-Under CONFIG_SND_DEBUG, snd_BUG_ON() emits a kernel warning and returns
--EINVAL on the same concurrent unbind race that snd_hda_get_connections()
-handles with -ENOENT.  Returning the length (or entry) while still holding
-conn_list_lock in read_and_add_raw_conns(), or returning -ENOENT instead of
-calling snd_BUG_ON(added), would avoid the splat.
+Even if qcom_slim_ngd_runtime_resume() runs after ctrl->state is set to
+QCOM_SLIM_NGD_CTRL_DOWN or ctrl->qmi.handle is cleared, it still returns 0,
+allowing pm_runtime_get_sync() to succeed and qcom_slim_ngd_xfer_msg() to
+fault on a NULL ctrl->tx_base when ctrl->tx_tail is non-zero.
 
-[ ... ]
-
-> diff --git a/sound/hda/common/proc.c b/sound/hda/common/proc.c
-> index 3dabdb418c7bf..ce026965bd4fb 100644
-> --- a/sound/hda/common/proc.c
-> +++ b/sound/hda/common/proc.c
-
-[ ... ]
-
-> @@ -622,9 +622,16 @@ static void print_conn_list(struct snd_info_buffer *=
-buffer,
->  	}
-> =20
->  	/* Get Cache connections info */
-> -	cache_len =3D snd_hda_get_conn_list(codec, nid, &list);
-> +	cache_len =3D snd_hda_get_connections(codec, nid, NULL, 0);
-> +	if (cache_len > 0) {
-> +		list =3D kmalloc_objs(hda_nid_t, cache_len);
-> +		if (!list)
-> +			return;
-> +		cache_len =3D snd_hda_get_connections(codec, nid, list, cache_len);
-> +	}
->  	if (cache_len >=3D 0 && (cache_len !=3D conn_len ||
-> -			      memcmp(list, conn, conn_len * sizeof(*conn)) !=3D 0)) {
-> +			      (cache_len &&
-> +			       memcmp(list, conn, conn_len * sizeof(*conn))))) {
->  		snd_iprintf(buffer, "  In-driver Connection: %d\n", cache_len);
->  		if (cache_len > 0) {
->  			snd_iprintf(buffer, "    ");
-
-[Severity: Low]
-Can the cached connection list grow between the two snd_hda_get_connections=
-()
-calls?
-
-Because codec->conn_list_lock is not held across both calls, a concurrent
-snd_hda_override_conn_list() (for example alc889_fixup_dac_route() expanding
-a pin's connections during probe) can make p->len larger than the allocated
-cache_len.  The second snd_hda_get_connections() call then logs a spurious
-codec_err() ("Too many connections ...") and returns -EINVAL, omitting the
-In-driver Connection output from proc.
-
-Similarly, inside snd_hda_get_connections(), dropping conn_list_lock between
-snd_hda_get_conn_list() and lookup_conn_list() allows a concurrent
-remove_conn_list() to return -ENOENT and drop the proc output.
+Disabling runtime PM before tearing down the controller (and re-enabling it
+on bring-up) would prevent new rpm_resume() calls from entering
+qcom_slim_ngd_runtime_resume() while the controller is down.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221011723.1812=
-0-1-gyf161023@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221012340.2413=
+8-1-gyf161023@gmail.com?part=3D4
