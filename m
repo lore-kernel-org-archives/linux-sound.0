@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.68
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797896753;
-	b=JefnnTU73auL2cOcVyp0F5i+U0uopipu4csGRbL0a3Eh71QSRhBUYN+qXLhZC4yqCdrQ
-	 mxojvwF+nYyhatCy6hxwCnsRLh5+hZADy/7jAJjSfphF4oBv3qN5d5Mk7d0/nVmcaMERy
-	 p6vLho4St6hw/ue6bM839GonXGpfENTR6xFbfkJQHvnUYwaOrsBoLBJa0H1+h7FbYT2VI
-	 thksX7btbAn9gMs3YeK8parqqQShdgczNNXjcyxC2wh47g8JVlRTCH+M84uv/tOHn+cOH
-	 0lbqWbqk1O0Pc1eMiBLm5GzvUsmSUuCAYSHAlp7sLyPBatKHHaQJVakPgJWGDKugXfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797896753;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Oe5fKFLGNCkzBL7CwJTOj8i1SpYYDC4TG7LpLD6Ro8g=;
-	b=wPtdKpRgTSoF3TcZs0b37DpNJpuqAJn84AHcMtTfnuC+bYzjPGPDue7EZ+xBjcWA1xEa
-	 hMMNGYPhPByjw/+WBJjJDgId71+3EdpaNzLbVnNn8tTFzQU9ePYsUYaFjfs0e8fLKrPuC
-	 hv2XBFPsc3flVp92UIn1G2kJA9Z/DfpZKH5O71U/7UGPBAwV/qyq81AEgFievKwkaUvdV
-	 vNra8OnzryUb7lzY29aEBqd4INusk6ZFjORkw9pEJONx/sY6dYdcFr39ODh9LG7P3UjOI
-	 anT++s1gg3NEZX5zme1w8BPWaiH+P22FI3leb55A7YvxvJiHVRdhBN1N+5MuLbju63g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=azqaljj2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.68
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012068.outbound.protection.outlook.com [52.101.53.68])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797896763;
+	b=0FlCfJa9QRPP0RkxbXKkAllJKngW6sLwOi+vK+BVdyp/TBSH7UMcGOrQKEAKSQ2/wbDj
+	 oErUhh/q2+47Jae02ge1SWD/wnuJ0PFucD6w1tlq2vAHP/OeY08SO31IzqCXVe9XRt23Y
+	 8WUtdxq7nH15uEZYOzK8gfyFYJh3yPbRZpFJXJ1wbX9lIAyJsoQLpUwiLY01XbPQcrmyq
+	 0RC+ec/0bh+5XfmCHFVXCZB7WYDRjzwoOgvL2Hf8ZNAkm171Y0QmzmaHgIA/C/ZsrdtKs
+	 SfrlVAHcPFyijSA/N8CAzvVrYOjrtmio5O2UrvmRMOCu+Hy0QO9+SQKHIiIpfvbY9ZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797896763;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EalGivwdmda1p8nWBn3PeV4mkIwRJ/cqt5UBt79Wrg4=;
+	b=mtM7tBvfpni5uIP/SBfeBHWXsmQRJg9f49Rz5pcftd8dHjk4YXJ7VOAKnz5DYTHVIH/9
+	 AdEgC3Xjs9HpJz3qr1pLktgUkFmbsbXCL3it7FNMthcFTNe538Bx7g2mfwToHAOlieAFE
+	 bB4pTzG5sA9P/CYXi1zacCdJ+iVD2z2f+6WWJuXjggACIG4VQ6NHr2x3N0t41ukuSTZ9J
+	 ofwqEqA7fa6cg06MN24zdn8VK4rPrQRqNKFg5ObbdLr109SB/RNtVB8wVqagEd3wuV/0K
+	 BGWCf5RRSd63SjC+/NvG9kAEceKBuC2wZhmiN9jiKmDSPmJZDYv8xa+IteSBzZ9mkvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VoLgAI5O;
+	arc=none smtp.remote-ip=209.85.167.179
+Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFDA2606A31A;
-	Mon, 21 Dec 2026 23:45:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFDA2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B4E606A689
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 23:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B4E606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=azqaljj2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lJB1EjO3GKDNtAGxgTAoXmEXR+LYWYqta0AaZZNIZ5GRIXlTnIUN+W1JaUCk0u/bK+xjehQ/BoDqO+kfP5JNVV1X+E7LXETEzCkKii0JYnV+Sl8D//ZdQQnjeTqmOKVzB3E2OT/wdDlzrYhUx0QzCG6gMPUERjAjHbbnYydU6rAA+GI22uFVoeVZ2EhZkDfeB9X57aAnt1oIx4gYiLBduO1NDSkJZtBMWAS+pv+ZWY036xSgJPz1q1R/KUZPYsStwDlEIK1ZAMUcx7Fj6HXfvsqMCFzk/ehdr4nx40QzbOneNJLRmJUcKQG3E8h6j5GtfUdhZ85xEO5Eanq9vGWG5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Oe5fKFLGNCkzBL7CwJTOj8i1SpYYDC4TG7LpLD6Ro8g=;
- b=dzv+rmGOxdMhAsfM6hzyLoLD293FRURZFKMetvdWqdvGwOEmUJBGnPFKVcNC9NrufP3AHdZAVvuHLh9cwjQfhgyPiSzkN4v5u594vL0BWPt0y9TMedGdKZlKReRTNWC81lm1UCVfqOD1FfSo9MZst1TgWRUIzmIBc7pmgVy31mZqXXhalhcg6igK7ljNJa2aYq6MM6MwJnvYZh/tY5FS5nugfBgOcbW+39SBmSQ976sn+IhOI3mEZFiHJOlBTu+CUOrk7KXPqw/k/sq8QluP/cImNI2dZCs+SsE12YOKggLHNlNahTo24FW1Kup03L8XeIrt1Q05baiguroz1eiLnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Oe5fKFLGNCkzBL7CwJTOj8i1SpYYDC4TG7LpLD6Ro8g=;
- b=azqaljj2etiYTVBpowryg9r3tlnspZA28xH5lHwGceOlvcvXn/4X/uGGYE5det9R7ldmC6uw8mcS/QdpD7FMghJ80GAMSEChqLj107NJMf1heU1yaKFavVGWmbDUMF5Q7jNN/J9yiQy5zG/uYYJrNd/+cdAWZyYC59gbTEZIeDjSfocuYNBONvcjjCOwleHTG/4Qf+lsUOOnuIPJJslfkKilaN1+bjEjUjLkL6B0z15fJykdkFqappQw886da5KspoUaHpy3Ny8sB4GhKaGQ0qgMW2RVpVxBfOF/VKFrY4era8hHJL4/RIOJ3p0AVgB11FU5NU60f+F2luhWsOpwig==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
- by MW6PR12MB8997.namprd12.prod.outlook.com (2603:10b6:303:23e::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
- 2026 23:45:48 +0000
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Mon, 21 Dec 2026
- 23:45:47 +0000
-From: David Cemin <dcemin@nvidia.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VoLgAI5O
+Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-585faccec3dso101554b6e.1
+        for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 15:46:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797896759; x=1798501559; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EalGivwdmda1p8nWBn3PeV4mkIwRJ/cqt5UBt79Wrg4=;
+        b=VoLgAI5OhbN4CnXmjFM2GYxeIH8aIQk7EfFNsBIp5yIFbXxl8aMoPKan4dCan5z4Bl
+         FxRSWT1mzZmH/idFlPDOGItKWRQnxIlF4wxSiIvjGI7SdFTD/OFh9K9JqhvIfd+qnMGz
+         uzOHpRsgZyfji1d8GmW7juNetn9YKn6U3PE8ulFCTy4QB83BxBBAplVachlv0AoJjwhm
+         ZW4fLJYvcWaa25Z5U4tNyJslDg6DSQXH4Zmaj5Wqefedz49T37AOorbO252jPoKwF5vs
+         3jP3F8DvPjXJztGK7JDO83lMLlwwAd/YsH+v/jVntPXlU644at+/auP26tVnawIuLirF
+         dCBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797896759; x=1798501559;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EalGivwdmda1p8nWBn3PeV4mkIwRJ/cqt5UBt79Wrg4=;
+        b=fWe9+7+5La6UEAOknp9/w5OW00Xdzp8ycZH7huCWzOG7eaLaUrpvwTVWMNAS1oUO0P
+         kaIAfZKyrv/NXKS3edJ7hjmECr3PuhrwOStOjylS2e1eCvREUYM3JZ79JSJErn571wJA
+         /QPMkjbHuTdXZLZBAdBHOtWiL4jY5jN8TO4MAnLivCcoKk+KYA4YPd104HtQAth/Has1
+         5K4WXFTSq5H4vJ3nGc2AdCq9lqYYdO0mwuXYDZo6P9l0EFeUM3Tv3MJ7i7lNUDH90YOj
+         Gt3ehtJ/ITWu1we6NqKi1BE/aQidPLJXyulnKUHm1Gdmca5//4oAIJXVdguXy7bJUxnB
+         D9YQ==
+X-Gm-Message-State: AB4q+uEkGlA+Da+xqG9YtygCPLFeHNgJGrUULMemvQPKZZYkoDTaoxgG
+	BjTu3GJR3ZA9xRTJOZCbOom0dNed9FgIup0aHYVBLOrWWvCu1UdSCSOG
+X-Gm-Gg: AZFdTZdguy92LG20SxniXCSrbbxfvOa6p+d0JQHmwuV02vnnex090TTbBPMDwowfFpV
+	W1aasx8X8qGwAK1LjWeqdLVQ41+Zxw0AvHhhKDCKadLnkZDSyOZWYJi+91RHpnv9/KclpcNth4A
+	uV3asU+61tV2Wwj9RAisTCBGnqnwsif92pK2N1W9Z7/R8wO0/GtY+T7v43/rN6J/m9cusfV1N5o
+	OWICMdgQ2LhUaonG1ba4zF26ARwrgvc0jRhogmo6HWOQjajffILg8HsJ3cW1d0pyhzdUR/0TT0h
+	dnAlJf1wk3yT3ynSo29yw0Gb0BHEqk+fJr9ti4zLqiJrGChqvPzlgSsXbIy87QGdO9ZBdO0cDKE
+	ekLd3FDZdeIFX3mEWj1CN0ltCIeOPy009kYDRsIE5fBz1Ue0LATS1TuBCqTgKNbFAMYQoXT3zLF
+	Uul/8YH7tIOTLIXVPob9CfDtMLqocPaGBJ+U+M3uVxZd7MO5OF8+FSWKmlPX8Fu4pvtmeFRG/5k
+	eYFglf7YTAIUrdgoVtVzVqtfrZxoSuzRSfraarPhBXtFk4I3O5w0zLzBTO/DHnLEVVxVJkjOwAN
+	6GX+mHBhfonXfTtuj+Vfnkt3tSgnAqH6c2iw4CTzbtLC2H1mAONBDsxijhOcnlIu7uKW3DqrtmM
+	1RueaBAM1i4mN5PVmI0gqLMdGS3kkSlHx0wfoyUv4UwfqY3hGXeZJ4OXDJYnf
+X-Received: by 2002:a05:6808:c137:b0:586:85aa:f250 with SMTP id 5614622812f47-5899cabccd6mr352997b6e.30.1797896759448;
+        Mon, 21 Dec 2026 15:45:59 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58566e0f697sm5493868b6e.15.2026.12.21.15.45.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:45:59 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Trevor Wu <trevor.wu@mediatek.com>,
-	Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
-	Akari Tsuyukusa <akkun11.open@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] ASoC: mediatek: mt8901: limit the front end formats to the back end codecs
-Date: Mon, 21 Dec 2026 15:45:42 -0800
-Message-ID: <20261221234542.759762-1-dcemin@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR13CA0199.namprd13.prod.outlook.com
- (2603:10b6:a03:2c3::24) To CH0PR12MB5089.namprd12.prod.outlook.com
- (2603:10b6:610:bc::8)
+	Guenter Roeck <linux@roeck-us.net>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Mohammad Rafi Shaik <quic_mohs@quicinc.com>,
+	Alexey Klimov <alexey.klimov@linaro.org>
+Cc: linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ASoC: codecs: wsa883x: Disable vdd on all probe error paths
+Date: Mon, 21 Dec 2026 23:45:47 +0000
+Message-ID: <20261221234547.1011969-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,103 +106,161 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|MW6PR12MB8997:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8681e7d5-91a6-4b54-f7fb-08df5fbc896c
-X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|18002099003|261026140227099003|10067099003|261102123227099003|261009223027099003|261021121427099003|261022105027099003|261028144727099003|261026121527099003|56012099006|5023799004|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
- AnaDscYWq84BW9FvNM9tGqbmJwvA+cyscqjQR4YtUlTL8kC1R454d0Mz7txBnVHtTw07rQBimUAyvOojdEFKe2kHLbxKyzoK/bG1mzjBPkmag5soZ3p8LV9IyQWG8caANPq5nWPQVLV2+kILKnnM1ow7lsIcabA2m3fXNVCEwhN9sKDF6TugbNEiO6qZslsqksaJ26P4bTXG7V7cXWIJIWc3zw5rhmyzD6X1kZ3nSR9KcnJaY5jzZkeiLffqH6vf4MVl4bv3Ajqu/0ifNSMXli9wrXQxEcb6Gf/Z7lRZmJa/crp+/QjJLEdQHxBoWch0viImSVVTOS+Hah7gNxIQ6z2Yk6+VMbSFQCxELMJTSmLrPffF3/cgIDVaH4HxkEx8h8zAAfVBTcfKC/V4dgLiV6YaP59TlBrXa1DNfREGWjK1eCS5YitGa+4Th/PHlct6BGuCv5Ff3etqPD7EWM881Qx2Qykiej5zgwVLJq5K6rjPsHkXgxxT6jBtv+epM3Fys4/JQOXRIElpucgwNNTECfdzYjPnYD5xyRwXYuc2svGtBOxuGmpY2wNB+4IcshNep8xz7uyeRWiXMusEvekFETpKCIl+XE/KjVfO3l9ppKeH1jKsAWVsfz+xRmvIKNrSsoO+T0f46yaZaMsM8TJsf774NS9uMdAz/3OWU5fCR0s=
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(18002099003)(261026140227099003)(10067099003)(261102123227099003)(261009223027099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026121527099003)(56012099006)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?us-ascii?Q?o8iMjUAWkFoJgbe0w/lSY0MR5w+by2+9B942OIeoWUM+K+P4bk/4iXtehENi?=
- =?us-ascii?Q?9H0YVzBcPDya30pFv3t0B3SGFtJcLp4kxtAqWZ36m7ewZZfU70FdOZbqd2Nt?=
- =?us-ascii?Q?r5fEuShk7HrGKc24u2hII7bxPhgd20GYE88ACB4lStb+nO8v+SVQ7er+KuLr?=
- =?us-ascii?Q?KrGlVhYUKus9yrsQWv2glRwIv8g/yPWbLyfkfH+BORmr4h4tEZDtybSnf285?=
- =?us-ascii?Q?rqIPOWKxaqk/cMUELcOXWMVN5DywD1in0QEv1iAUrTIDJNa9b3eFEkKb62Ty?=
- =?us-ascii?Q?AbTDqPv96wZa/l88hLlxtQM43fEmgpDcT3jtz6RYe8qF+lGZ9wr7Sf65IdI1?=
- =?us-ascii?Q?2GCRd6vRcBYViUbd5oFo70VsUUCkw82HZ1F4Wq/0sRio+468wM+/5CAFMT2r?=
- =?us-ascii?Q?QMNkIooP16RVIUxzJThHJeuMygg1hPYEn/Y8oH89hBJSuaw4p6nUe4hKiTPY?=
- =?us-ascii?Q?VBFGTjsxdiAWSjctdiUwHtV0NX1e2n1+p8KzNFCZdxxxtimfxzxE3NskfK93?=
- =?us-ascii?Q?fLwQ6UBUrPrHwV+vXQKPQE6y7vy4Qjy2P0zwCkiKyNaYC7ZdJeJotG21xYIl?=
- =?us-ascii?Q?P94I6Jab+Aa74ys6935VtWrLFiKvxTFyyj2+9vqDoolPYiThvNZaFZxQME06?=
- =?us-ascii?Q?SDU404MK8L5OtcB3wHaLRcWujlYoX4eR6v3FSb3Qr0L97aIcIdRK8CmuJeGX?=
- =?us-ascii?Q?h+zHB2FWe/9mehs00UajBDduTnoNzikmIKsdnTezglBlW17iNQ8vgGBSvXJ6?=
- =?us-ascii?Q?0GHnQtq08nscsHF1HrMm/Yz5ccxqqiiatjndPpV3PW5XMZWnUAyX8mQITTCx?=
- =?us-ascii?Q?ImlRAlId/nsyuwjBLF3G7ywi03x86Nigx1OdG4/9VGIkFab6HAtaJvEaqnX0?=
- =?us-ascii?Q?/5yHGkzHehbQoTiCyWcvtepMMsatRASZmIHXlpsflnX5btIN7Kkuchu4Ha1n?=
- =?us-ascii?Q?EI1YQhsC1XGav8JhfL0hSk7N3/FsMm1CutieInd7SiV4kI2kACDbMYwbzhZ9?=
- =?us-ascii?Q?Vaf/VblYpvhiJHaCWtliy62p3NWjUSA1nWQ2HcT1Au9ffRR0sYT0uZoF/r8L?=
- =?us-ascii?Q?LyNrqZzNQVtmsfLYeLfBTOE3JUUfsxC1kwfSg00dNrsAkIe3bEKchh941hgP?=
- =?us-ascii?Q?3R2G5F2hQz5TS6QAVLT0UGyssoj+Y/uJPSAGb/7PQ9bWjz6/9Txaukds7Mzg?=
- =?us-ascii?Q?sZMoD0XuSPIoL5np6Mib1PtN9rTsZQwlkCTH5Or22GeTJdy+z6jhU3opopjd?=
- =?us-ascii?Q?jRrnI57SPG4Bvi9rJPhuQzciaNPtc5MxmwOroIkVkjhV7RYIZFxNiAzrEQ6w?=
- =?us-ascii?Q?P/BBYkRQckywyWMBJfTorDxjFw35a4KfvwfUqUx2uYK5+g/5qiCdvnSTfbXT?=
- =?us-ascii?Q?yZjB21hjVyIAg1xSkt1krIUVvqJXOcK7aAlvOdQhGlyYKcriFdeaFTrav74o?=
- =?us-ascii?Q?EM3Bj0Qq/fGZ7ZAIRmy8KFUV8sMxl55ihrXZXkzKqVFBJR4nnGGnG3B3aGsL?=
- =?us-ascii?Q?HKAQ1fafFZf+RzGif+3m4MNoeVD0/5+qVr/xEOYJcuNRxHnyQFAHl276c+5p?=
- =?us-ascii?Q?xR2GgaJ9XwTbjVe00uEVoKDhaat9yHbr6AfGTpEJeMOqETeDsysxha4bu4bd?=
- =?us-ascii?Q?jCUJBwGQpTZ3URtXR2Zb8slQ1McemBlM9OXiCYPnFwRb7lOZxXhmgPP0cHDC?=
- =?us-ascii?Q?UtIoP/5JesLZJV08kArxNXhHcJdYqn+ry3cNK03YEo1o8spDeRFic5/cfs8e?=
- =?us-ascii?Q?qW5rxq1Dcg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8681e7d5-91a6-4b54-f7fb-08df5fbc896c
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 23:45:47.6832
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mCyLN6HvTmI7AGzSyewyWuUjX66NtsfSrtTA2eWNQ3KrfNtnIxenzKN8LyhEHZlM9wPmIHZMfoDSCs+TwyCMiw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8997
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The AFE front ends offer S16_LE, S24_LE and S32_LE. The codec on the
-SoundWire back end may accept less: the SoundWire DAIs of the CS42L43
-and the playback DAI of the CS35L56 only declare S16_LE and S24_LE.
-Nothing limits the front end to that, so user space can open S32_LE on
-such a board, and PipeWire picks it by default. The stream then starts
-without an error, but the left channel is distorted and the right
-channel is very quiet, on the speakers and on the jack.
+wsa883x_probe() enables the vdd regulator with regulator_enable() and
+undoes it only at the err label. The regulator itself comes from
+devm_regulator_get(), which only puts it, and the driver has no remove
+callback, so nothing else disables it.
 
-Set dpcm_merged_format on the front end links, so that the PCM only
-offers the formats of the codecs on the connected back end. S32_LE is
-then refused on those boards. It should stay available where the codecs
-declare it, for example with the RT1320 amplifiers, but that
-combination was not tested.
+Two error paths return directly instead of going through err: the
+failure of devm_add_action_or_reset() for the reset action, and the
+failure of devm_hwmon_device_register_with_info(). On either one, probe
+fails with vdd still enabled and its enable count unbalanced, so the
+supply can never be switched off again, and a later successful probe
+adds another enable on top. vdd also stays enabled when the driver core
+fails after wsa883x_probe() has returned 0, and when the driver is
+unbound.
 
-Tested on a board with one CS42L43 and four CS35L56, on a downstream
-kernel with the same front end formats and the same machine driver
-logic: before the change S32_LE is offered and plays as described
-above, after it the PCMs offer S16_LE and S24_LE only and S32_LE is
-refused, on both the speaker and the jack PCM.
+Get and enable the regulator with devm_regulator_get_enable(), as
+wsa885x_probe() does, and return directly from every error path. vdd is
+only used in the probe function, so the pointer in struct wsa883x_priv
+goes away. devres now disables vdd on every probe failure and on unbind,
+and does so after the reset line has been asserted again, the reverse
+of the power-up order. The err label disabled vdd before that.
 
-Fixes: 1113b44d452f ("ASoC: mediatek: mt8901: add SoundWire legacy machine driver")
-Signed-off-by: David Cemin <dcemin@nvidia.com>
+This was found with an experimental script that looks for error returns
+in the middle of a function that skip the cleanup label used by earlier
+failures. We wrote it for a research project that turns review feedback
+on earlier kernel patches into search rules. The hit was then checked by
+an AI code review agent, and I confirmed it by reading the code.
+
+I have no WSA883x hardware, so the probe was run in a QEMU guest on
+v7.4-rc7-58-gdb76e4b3b62c, on a SoundWire bus and a vdd regulator
+registered by a test module, with allocation failures injected into the
+probe one at a time (fail-nth). Without this patch 76 probes failed. 28
+of them left vdd enabled after wsa883x_probe() had returned an error,
+one with the failed allocation in devm_add_action_or_reset() and the
+others in the hwmon registration. 17 more left it enabled after
+wsa883x_probe() had returned 0, and so did removing a bound device.
+Each time the regulator core warns when devres puts the supply:
+
+  WARNING: drivers/regulator/core.c:2678 at _regulator_put+0x70/0x80
+
+With this patch 73 probes failed and none of them left vdd enabled, the
+use count of vdd is 0 after a bound device has been removed, and the
+warning does not appear. Not tested on real hardware.
+
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
+
+Fixes: cf6518224776 ("ASoC: codecs: wsa883x: Handle shared reset GPIO for WSA883x speakers")
+Fixes: a02c42d41af7 ("ASoC: codecs: wsa883x: Implement temperature reading and hwmon")
+Suggested-by: Alvin Šipraga <alvin.sipraga@analog.com>
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
- sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/codecs/wsa883x.c | 30 ++++++++----------------------
+ 1 file changed, 8 insertions(+), 22 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c b/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-index 5b57c6bae878..7da488c594e7 100644
---- a/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-+++ b/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
-@@ -197,6 +197,8 @@ static int create_FE_dailinks(struct snd_soc_card *card,
- 		link->num_platforms = 1;
+Changes in v2:
+- Use devm_regulator_get_enable() and return directly, instead of
+  adding two more gotos (Alvin Šipraga). The Sashiko review of v1
+  raised the same point about the teardown order.
+- vdd is therefore also disabled on unbind and when the driver core
+  fails after the probe; commit message and test results updated.
+
+v1: https://lore.kernel.org/r/20261220170019.3834498-1-bailuyao1997@gmail.com
+
+This removes the vdd member of struct wsa883x_priv, which is a context
+line of "ASoC: codecs: wsa883x: add VI sense capture DAI" (v6 08/25).
+The two changes merge without conflict in a three-way merge (git am -3).
+
+The allocation of the reset action is reached in only a few runs of
+the test, because the number of allocations before the probe varies by
+one from run to run. The numbers above are from a run that reached it;
+in the other runs every leak of the first kind is in the hwmon
+registration.
+
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
+
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
+
+diff --git a/sound/soc/codecs/wsa883x.c b/sound/soc/codecs/wsa883x.c
+index 64391d654a08..f9a7b7baec2b 100644
+--- a/sound/soc/codecs/wsa883x.c
++++ b/sound/soc/codecs/wsa883x.c
+@@ -465,7 +465,6 @@
+ struct wsa883x_priv {
+ 	struct regmap *regmap;
+ 	struct device *dev;
+-	struct regulator *vdd;
+ 	struct sdw_slave *slave;
+ 	struct sdw_stream_config sconfig;
+ 	struct sdw_stream_runtime *sruntime;
+@@ -1606,18 +1605,13 @@ static int wsa883x_probe(struct sdw_slave *pdev,
+ 	if (!wsa883x)
+ 		return -ENOMEM;
  
- 		link->dynamic   = 1; /* DPCM front end */
-+		/* only offer the formats that the codecs on the back end accept */
-+		link->dpcm_merged_format = 1;
- 		link->nonatomic = 1; /* same as BE */
- 		link->trigger[0] = SND_SOC_DPCM_TRIGGER_POST;
- 		link->trigger[1] = SND_SOC_DPCM_TRIGGER_POST;
+-	wsa883x->vdd = devm_regulator_get(dev, "vdd");
+-	if (IS_ERR(wsa883x->vdd))
+-		return dev_err_probe(dev, PTR_ERR(wsa883x->vdd),
+-				     "No vdd regulator found\n");
+-
+-	ret = regulator_enable(wsa883x->vdd);
++	ret = devm_regulator_get_enable(dev, "vdd");
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to enable vdd regulator\n");
+ 
+ 	ret = wsa883x_get_reset(dev, wsa883x);
+ 	if (ret)
+-		goto err;
++		return ret;
+ 
+ 	dev_set_drvdata(dev, wsa883x);
+ 	wsa883x->slave = pdev;
+@@ -1647,11 +1641,9 @@ static int wsa883x_probe(struct sdw_slave *pdev,
+ 		return ret;
+ 
+ 	wsa883x->regmap = devm_regmap_init_sdw(pdev, &wsa883x_regmap_config);
+-	if (IS_ERR(wsa883x->regmap)) {
+-		ret = dev_err_probe(dev, PTR_ERR(wsa883x->regmap),
+-				    "regmap_init failed\n");
+-		goto err;
+-	}
++	if (IS_ERR(wsa883x->regmap))
++		return dev_err_probe(dev, PTR_ERR(wsa883x->regmap),
++				     "regmap_init failed\n");
+ 
+ 	if (IS_REACHABLE(CONFIG_HWMON)) {
+ 		struct device *hwmon;
+@@ -1671,18 +1663,12 @@ static int wsa883x_probe(struct sdw_slave *pdev,
+ 	pm_runtime_set_active(dev);
+ 	ret = devm_pm_runtime_enable(dev);
+ 	if (ret)
+-		goto err;
++		return ret;
+ 
+-	ret = devm_snd_soc_register_component(dev,
+-					      &wsa883x_component_drv,
++	return devm_snd_soc_register_component(dev,
++					       &wsa883x_component_drv,
+ 					       wsa883x_dais,
+ 					       ARRAY_SIZE(wsa883x_dais));
+-err:
+-	if (ret)
+-		regulator_disable(wsa883x->vdd);
+-
+-	return ret;
+-
+ }
+ 
+ static int wsa883x_runtime_suspend(struct device *dev)
 
-base-commit: 4d035c8bc1f893589a801a206c3821b3893e70f9
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 -- 
-2.56.1
+2.43.0
 
