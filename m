@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849950;
-	b=VuJqR9/SGh09K9cWuwP0AFYyTpLhAj0nIavdXaSNErwybXxhsPS15qiOmhPYvqS/soot
-	 dnXn6k1+pWupUBPual6EJY1BnmEVXtARMV/jmyaeKWCrqOxUSlD6Gnh6zmxIq3yhAcoG9
-	 jhoNZk4MCWd2EMvwGmvA7IVIQqmk2liFC9GmTwEiJU6YwIh41Btzro25LDs3E1sg2x8Jq
-	 uYv/2se9pi6FwFiX0/ZPBqDtFAQQnZpyjehGsGj1DG5iwj2EVBfp8ZvFPgWSiayNBSBah
-	 xSpS73y3OizyM8DO/1JBmKqSCWs0Rt1ipyDVJDgre3c+88DMIelSaL6loWQsOXRuYvg==
+	t=1797850078;
+	b=mekPD1tN53cudX5O0IzghpoG3o7Y5u1ZDcv2N3MCUkkz+MI3CI8tmOauiKFarhwl8S+4
+	 /8q1bglyI2zSW/KL8RXaLwONhsN191yzf35ODdfHlyYZsbFtkI4zw3OOcPOuMxY+uyVyn
+	 +1+ru6j8Vu8OKzWZG1n6lXPEa3ZgjgJPWoYl5uP164n1M2/hVMyaO7vgpyioqy5wMaouV
+	 LwKtysYTZmmiPlf2AkJEKbVHTHSIImUIH03hs15902kGIPAkLgSUZJ9hzsWN3/lb3yONE
+	 rWLgRhZolqlCVf2EbHnh+xNVdWhd+Seb1LfQzKnjuYG/NdTtFqtBO9iXXmVmmoCF1ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850078;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FWkRZBqVlPNbXP448TV4zjeKWkGjKd4+g7ABHhOysNs=;
-	b=AjOVe0aI6gd2VZJG6XEIuGBc0wr5LJubX683v2mhuffX6R9NV6Ebm/Q1j2XZ2zYG1tWv
-	 4xNnaZmwp5fm6TteNKwDz8rRdAb7DNTKjfGV6VBIcMkvSqJD1C5usPjLg0UU5iYyBhxK0
-	 lHq0hL8//TJ0kKFuYzUwIX/dR13DRZYE2L/1y9SRnGvnH3BVW08hIjmPccjpGEW9umq+X
-	 vXPvKEXaX8YbuDu09SDZEPMyr6ZFfHSmxHNHHHStbSZSXAk3psBD3R/OFM9LfLT9d4+4L
-	 C1nneJ/8X/jlLuTFFgtxMVz//sIq64/551q6iPymv3zjTV7lJzhmy3a3+S5Yweuu7ZQ==
+	bh=vR3sDl8WRfqaUXgIaPfGKd2bvq+AoyGJ276l/QCuHHk=;
+	b=cwqcdFvnP4vAyenNlJ1lM+qCwB1oqNyU9hQosIv7MU62dAC9oFGKZmWXD6hIjoMHHBHc
+	 SVnn4VtMyQG+tSa5J5JHKiwnK28h4Vxr7vOdF+ftgmpwT8n00HKOvg5jNWnVLmJNIwPqC
+	 v5hCKUy4gx+SERSkUlidC071030FuQj3IuCX/xQ7Fw8LvBN1MPr6dfiNpotSpbjm41b3j
+	 5L6hemYU/cx17CU5k09rumzvvjrS0jhRHRP5nBmkunEz/SKIlps0WFnLaThUWFBIxzRuh
+	 6qBQrN//k5uv0c6+RLeZl96xkkrDodL742xJPlD9CT2oQrO2g4ymwDyBy6c7CcVADxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcFs8quR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHDqFmIy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4E1606A334;
-	Mon, 21 Dec 2026 10:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C499D606A31A;
+	Mon, 21 Dec 2026 10:47:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcFs8quR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CA8F1F000D9;
-	Mon, 21 Dec 2026 10:45:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHDqFmIy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF8891F000D9;
+	Mon, 21 Dec 2026 10:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849950;
-	bh=FWkRZBqVlPNbXP448TV4zjeKWkGjKd4+g7ABHhOysNs=;
+	s=k20260515; t=1797850078;
+	bh=vR3sDl8WRfqaUXgIaPfGKd2bvq+AoyGJ276l/QCuHHk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gcFs8quRJbP1tuXzZXtGgLYCjpb+v+GQWRhqxtp7ruZGLuCMiTypKWGcZ2a8tL8So
-	 v4qDSx789WU2vNYx0wZiWZq9lTXd4Bnsb/NzezpuoH/XXoAYBS8LrQPtcJdtUKjQsP
-	 ONehKmdv+Xg3FDbfzIE/wGM02CEsrpKqmI+uuwfRjpqh+/BPgBhFlfMMClLKyJb2gR
-	 43BpeQ2gQ4JVdqpchtUvo81vclNbh44jCKcc+V22I8/gITqDaT8osK34tnjwqVc+ky
-	 pQM0RttvIvkG55YKblyuO7RIvxWiKha0owk1IKKw71Y6zRc09E/jgVWSg3iX21p7O7
-	 csQEIHznGNGdA==
-Date: Mon, 21 Dec 2026 11:45:46 +0100
+	b=AHDqFmIyPsRtWrp07TReibmVz2QMlIQfwG+3cyRr2hG5q8wm4TiPL5jEup8OjZolW
+	 i+vdoxrtMMxquOofSjE2PECEV0lyTB81k4nGAeUii8lDJBf7AZhNVdkwz8p2HrRobj
+	 UMxXI2C1eZ4QAfe4SupHmnK8f7wHL4/0tRDHtLhIIXx7g1iSrAjlEOqOSZb4Fle5g5
+	 aYJ5n/9kKl5sLEGKGg9O97HFYVx3v1S+HJQMqBmr1zJGjx2RK7I5f+roYih7fGVYNG
+	 XGlwWML8HJLNNpVA98x0nF1cfaJx4Mg57g9XppmujB5DXWeaNSYIQyLbOizsmKK1MP
+	 hA9n4gXgCj4Tg==
+Date: Mon, 21 Dec 2026 11:47:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Devon Openheim <devopenm@proton.me>
-Cc: David Rhodes <david.rhodes@cirrus.com>, 
-	Richard Fitzgerald <rf@opensource.cirrus.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
-	patches@opensource.cirrus.com, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] ASoC: dt-bindings: cirrus,cs35l35: Convert to
- dtschema
-Message-ID: <20261221-hairy-amusing-ostrich-a58cc0@quoll>
-References: <20261210-cs35l35-yaml-bindings-v1-0-cbfa4f687c12@proton.me>
- <20261210-cs35l35-yaml-bindings-v1-1-cbfa4f687c12@proton.me>
+To: Mehmet Fide <mehmet.fide@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH 3/3] ASoC: dt-bindings: nau8810: List compatible and reg
+ first in the example
+Message-ID: <20261221-esoteric-sponge-of-perfection-8b2f2a@quoll>
+References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
+ <20261210132317.3605139-4-mehmet.fide@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,29 +63,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210-cs35l35-yaml-bindings-v1-1-cbfa4f687c12@proton.me>
+In-Reply-To: <20261210132317.3605139-4-mehmet.fide@gmail.com>
 
-On Thu, Dec 10, 2026 at 03:23:25AM +0100, Devon Openheim wrote:
-> Convert the Cirrus Logic CS35L35 Boosted Speaker Amplifier
-> devicetree binding from txt to DT schema format.
+On Thu, Dec 10, 2026 at 02:23:17PM +0100, Mehmet Fide wrote:
+> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 > 
-> Fix discrepancies between the old txt binding and
-> sound/soc/codecs/cs35l35.c while converting:
-> - Rename cirrus,bst-pdn-fet-on to cirrus,boost-pdn-fet-on, as
->   read by the driver.
-> - Fix the example cirrus,classh-headroom-millivolt to
->   cirrus,classh-headroom, as read by the driver.
-> - Fix the example cirrus,imon array to 4 bytes, as the driver
->   reads 4 bytes (depth, location, frame and ADC scale).
-> - Add #sound-dai-cells to the binding and example.
+> Use the usual property order in the example, as Sashiko pointed out.
 > 
-> The Class H property ranges are derived from the register
-> masks in cs35l35.h.
-> 
-> Signed-off-by: Devon Openheim <devopenm@proton.me>
+> Fixes: 39fc148050c7 ("ASoC: dt-bindings: nau8810: Add MCLK clock")
 
-Feedback from Sashiko looks reasonable and I do not see it being
-responded to. Dropping from DT Patchwork.
+No bug to fix. Drop.
+
+> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+> ---
+
+Please either fix entire subsystem or at least multiple codecs or no.
+Dealing with this file-by-file is too much churn.
 
 Best regards,
 Krzysztof
