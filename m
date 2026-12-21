@@ -1,56 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897141;
-	b=eB15iJLg3Dhs0cIkLe+zcjfXpIrJqJ/eOMoxsZIEye7ktasuPjM1hyl+0vBhGO5cHsi7
-	 orkxEcaggJwva9Y2N12YVlJJkxJlxkQ3zxmUGv173DKeK89/lMeDaB/BtWUoytgQI+/Ml
-	 BN/4JVdHPhccytk6rvvpGQ+Lhwn85hAQsfw2ej3fxzozGsUlyWznxcQma0FFi4FnYNAeE
-	 eUkfV+GtF3cFPPs73fgRAUfYHd+FEw+mFWB2/hyrurfcMPWSqM+kKCpjjjRSQ1dqPPiPs
-	 YQYLH7fghs/LSeBCjGHzi+v9vx1imcqElQnmp90S70Kp3I/86cN5TsFt+7hsBKtGs3A==
+	t=1797897386;
+	b=ms2Rx1eorLV/jcb+LIjpIXXLXGCD0bIqsLp24Ft9t02Ze9etQxLOWIRhcg5dG5bDNVzo
+	 cLAT1AYs+TKpZlyqQZy8Uk/2JpH4KlB+ggPj5dKovVsto1O3rcbYUbcWIEvVZBmDEo5aH
+	 fIlHmwf1HSUoPaobifbRm9r7mfz7+yX2CZmnqA+k4pQfbs712SnQ+8bKLM2hRbaCDicMS
+	 ub86kJscZ8ZtSGUMe7xCyh6GDEW9bo3nTNsXZK2wJrJy+AgFzNlUzJHO+y15CsYOtd9mp
+	 Owk/RUfU4LUGyy6iReHp4veXO1IzmSGidpFuK/018v3kZjdTDXpCeD6xJcJjhTbeeeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897141;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rTgxRkflyZ+6LsP1KWG6/n4o5fIPNpvdNrJYLuOCsk0=;
-	b=5JpKgpqqQiVsmTW3XKFTmGbVENXW9PkhHJl8xamxcGERtH+9XiOfQJgVHsZP1ThDPAJU
-	 YHwepcmG+bIY9zkFU40Zz4TWMPtWW0eCzQBIJ6/jx2QPiY8GQkHeRQfZ4BlvDYtF7QKO+
-	 KGHvKQkqIbrBlseD35epAAuxoMj6mXPwtkj+3Y8rs1IjJMGsTw+e5p7Ieef5XEhgMLkU/
-	 NP9RxSikdgf7F/hoJLWEBF/KjfxmfdhfT3eSHaZof/+1M19kS//pf/zORiqTzajsqVRx7
-	 DSJz3H2YWQPYtJ6Ly32l3VBtszlWTls+lUgQYU6XldboglxeR35WZd7PxPE8ZiYpg4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897386;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OrM+cnHTai5PPMazZWtM2lFb7vhPzw2YA9y3f2OkZZE=;
+	b=mVxLcmmRdrCqL8lcWfxywMir/wq6UB412CQJwPz+RODG4lQlrmdVd40Q2BR5Yl+s4GUV
+	 ZsEt8QUKhlkI07hpsmFsoiqDNB4OJjXXDJzPty1gz/uC5FywPcKighO2c+9VqTqxMhtGT
+	 RooOYsjDBGUnIM/+w+JmZFhGv2JhNb9eKNAnZPmJV91bijnKVxk9aX6lzjmlZ7y+9IaK5
+	 7+ghLBc5RFLmpYZNGWNnjbikUCcFAmYNQmZFI4515mbEB1wac6Y9oM3U1wUUMrYqXmKN1
+	 YUdPfeZu4ImjxvR7jo4cVRuxcGIKGg3Cmv5l3CAzo/t9wVN15XJ8EKkFPPI4JlrDBoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WezGiayU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1uMopJ7;
+	arc=none smtp.remote-ip=209.85.210.44
+Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F076606A336;
-	Mon, 21 Dec 2026 23:52:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71700606A336
+	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 23:56:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71700606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WezGiayU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4451F000DB;
-	Mon, 21 Dec 2026 23:52:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897141;
-	bh=rTgxRkflyZ+6LsP1KWG6/n4o5fIPNpvdNrJYLuOCsk0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WezGiayU7N6AN6nyuSpVfUtLEKK6UfaIZm2JejhhjmudSu03q9NuvIroc2JKw3Col
-	 9Ham1r8iABdiqXBLGY6FDEecZkH6qlWm4zK/kQAAuZgyYr88Cn2mv90fBkBM0Mu59K
-	 xZghW2lP8mhiz15ai7rK2yBHNN7I2WHsev9b/9dnIFu3/Xvj8t20AYHmkL6WcPV+oJ
-	 4eSliwMfr+VParIKV6WaWu1BB4OaGCNgFBGkY1JvQ66v4RZDH4q8NNEbwO6KXf3Old
-	 qaWFDHEs9AnLIefv8bMPDc9DMkRK9yImbnYv0sQGy+h2vCcEl4BxtZfDREu5giTuut
-	 zhP5eJcj/+WBg==
-Message-ID: <sashiko-outbox-283500@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ASoC: codecs: wsa883x: Disable vdd on all probe
- error paths
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Luyao Bai" <bailuyao1997@gmail.com>
-Cc: linux-sound@vger.kernel.org, linux-hwmon@vger.kernel.org
-In-Reply-To: <20261221234547.1011969-1-bailuyao1997@gmail.com>
-References: <20261221234547.1011969-1-bailuyao1997@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1uMopJ7
+Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-86288992de5so200053a34.1
+        for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 15:56:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797897385; x=1798502185; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OrM+cnHTai5PPMazZWtM2lFb7vhPzw2YA9y3f2OkZZE=;
+        b=L1uMopJ76l1uCzTC7RicdbPe/eo8gB89d4sH9dMlv4NWqodzA98yUnPe4mOuU+fbsw
+         RCoAF/k4/x4OF1LShfqvP8QiVGtEXOkaGWiud+ngwuDwwSjmMGIyXnHRScy93OAQSYHt
+         A0osTL0CfpBaWUEc6tfNaVGYwolneW+3bUEUgnsKTdgmjWTRwSMeXoLETE9AezW8cknf
+         R2YKeG2yAdnVIfP92PTQw5sft7XzaY2lVQlAkem0YbHwEPBF4PO3UyR7bIGjveqG5AWH
+         +88jqDsnqpy7sVhmStDy3/5dQeMcZ4ORgM5C55G8FEZD/h8ICG1BXvi5vTOEdmnzYW/C
+         JMIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797897385; x=1798502185;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OrM+cnHTai5PPMazZWtM2lFb7vhPzw2YA9y3f2OkZZE=;
+        b=Yt+QaBZTuBsaqjczZQGb7tPuMttsDtCoIAvTC7r3nkR7HhMshl+f/dKkG540QhlyQG
+         grVDGAinSMfkR2CxCtoj6b0wKAnfJdW1dUQrC7X7stwBtWLVlWb++e1ltuVfzRayqFpR
+         TxW7x07xs/ijRc9gc8tU54CJgtw1A4nrg3yyfiKh8za1lBBzoU7CXA8FJL1ol/9QXJt2
+         DYGf0hrmYStrRiPxFC9Lezd4/45bcg/P1nz7EnwmhSme4VljVCL6zUWkn/jEN5QGGJRL
+         fC2pcT+dBi8kd36TIWndvv1rOoVJURPsgDOkRSY7CgPFaINDuHUGO97u9M1mUt2cgwEd
+         l7qw==
+X-Forwarded-Encrypted: i=1; AL+hErHSWl51CUoRk28Emq+fXPx/JS40hqG10A7HwO0e8INM7zMcfCR90Zr33zLyxPzErlqwFpBnZ4JI87slNw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVq+F135LmXKmUT27Dn06R8tzEPL+mFo8tEliFPKecN3egLVsT
+	0XjjavXChdqjjLx4PpTxI9QpAmq4cAeb1BlpV3gs1RZPhgLIWen90juK
+X-Gm-Gg: AZFdTZdEsN0cJek1WXxr7Q8hE+dz5KQ+dvadAKOp/gYC6l0PkkJB89oGSkh45vkuIds
+	0bk24xOxPypLxKC2xDvNkAmG0ZIltsLBx/vUTxr6bB8ENRXtG8wQiftetaIDHJHPnpd7EkQJ4Ge
+	KQUQOKSbPm91Gc1qDRc38wtMoFYFi9RY4+P+EI0dBdFd1RRD6cWKq4lpG7Y5PW54wXNEYAq4VtN
+	eI+YHyWksLcogOGVXN3HdyPpm+tU80V87aXnOgCrRAKGlwE6VlrHmgt+s5F9cTuvwcwSFiTNCa2
+	TAybxRzVpdn/SnRYPL9SjKri5+LyBL6oGVIMY6getxuGhHPV5doLfwcdVAp+XxKnH5zu8cByaRl
+	+JjuXkx1QUDk0iFiG/3pdh5i0oJhNDwmiYE4luo66VcBouIg+V5r6gVgOJfOdkN0LVeDnXZrPdt
+	+ttp8gyqe4UG1jDaQLMOburzftWnQV6HS/VVOVXHk1VC+KsmKOzEDiqEsVrbkpEIPwI9lIeumdF
+	+rf0GrjZLWC4ZoaHvVTUyvy+hB7xJ7ACVwzgFWxXWyCY/2H6Qo5fH93l+eQRrPkyxjPwTTxKWYV
+	sxIlYyK/z9MDWTKU1Zm0uaDSx9fzQUGRzA0KDGdEB1uoaqH42pR4lTxODzKY+SbEDZLrtTsWZ6v
+	3Ufstg7N4vHYu0/Fvzj9zI7czO5tnKgj4o5Zisw4=
+X-Received: by 2002:a05:6830:25d0:b0:866:65d2:1832 with SMTP id 46e09a7af769-8667b645a93mr1214125a34.36.1797897385302;
+        Mon, 21 Dec 2026 15:56:25 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665440a4desm8456213a34.19.2026.12.21.15.56.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:56:25 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Cezary Rojewski <cezary.rojewski@intel.com>,
+	Liam Girdwood <liam.r.girdwood@linux.intel.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Maciej Strozek <mstrozek@opensource.cirrus.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Ranjani Sridharan <ranjani.sridharan@linux.intel.com>,
+	HyeongJun An <sammiee5311@gmail.com>,
+	Deep Harsora <Deep_Harsora@dell.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Jairaj Arava <jairaj.arava@intel.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: Intel: sof_sdw: Fix sof_ends leak on aux allocation failure
+Date: Mon, 21 Dec 2026 23:56:21 +0000
+Message-ID: <20261221235621.1020808-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,86 +110,73 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 23:52:20 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: codecs: wsa883x: missing Fixes tag for unbind vdd
-  regulator leak
---
+sof_card_dai_links_create() allocates sof_dais and then sof_ends, and
+frees them on the error path through the err_end and err_dai labels.
+When the devm allocation of sof_aux fails, the code jumps to err_dai,
+which only frees sof_dais, so the sof_ends array allocated just before
+is leaked. This needs a card with at least one auxiliary device; with
+num_aux == 0 nothing is allocated for sof_aux and the allocation cannot
+fail.
 
-commit 5593750f6bad04d721bef1a2c9cb7b374d4f4222
-Author: Luyao Bai <bailuyao1997@gmail.com>
+Jump to err_end instead, so that sof_ends is freed as well.
 
-> ASoC: codecs: wsa883x: Disable vdd on all probe error paths
->
-> wsa883x_probe() enables the vdd regulator with regulator_enable() and
-> undoes it only at the err label. The regulator itself comes from
-> devm_regulator_get(), which only puts it, and the driver has no remove
-> callback, so nothing else disables it.
->
-> Two error paths return directly instead of going through err: the
-> failure of devm_add_action_or_reset() for the reset action, and the
-> failure of devm_hwmon_device_register_with_info(). On either one, probe
-> fails with vdd still enabled and its enable count unbalanced, so the
-> supply can never be switched off again, and a later successful probe
-> adds another enable on top. vdd also stays enabled when the driver core
-> fails after wsa883x_probe() has returned 0, and when the driver is
-> unbound.
->
-> Get and enable the regulator with devm_regulator_get_enable(), as
-> wsa885x_probe() does, and return directly from every error path. vdd is
-> only used in the probe function, so the pointer in struct wsa883x_priv
-> goes away. devres now disables vdd on every probe failure and on unbind,
-> and does so after the reset line has been asserted again, the reverse
-> of the power-up order. The err label disabled vdd before that.
->
-> This was found with an experimental script that looks for error returns
-> in the middle of a function that skip the cleanup label used by earlier
-> failures. We wrote it for a research project that turns review feedback
-> on earlier kernel patches into search rules. The hit was then checked by
-> an AI code review agent, and I confirmed it by reading the code.
->
-> I have no WSA883x hardware, so the probe was run in a QEMU guest on
-> v7.4-rc7-58-gdb76e4b3b62c, on a SoundWire bus and a vdd regulator
-> registered by a test module, with allocation failures injected into the
-> probe one at a time (fail-nth). Without this patch 76 probes failed. 28
-> of them left vdd enabled after wsa883x_probe() had returned an error,
-> one with the failed allocation in devm_add_action_or_reset() and the
-> others in the hwmon registration. 17 more left it enabled after
-> wsa883x_probe() had returned 0, and so did removing a bound device.
-> Each time the regulator core warns when devres puts the supply:
->
->   WARNING: drivers/regulator/core.c:2678 at _regulator_put+0x70/0x80
->
-> With this patch 73 probes failed and none of them left vdd enabled, the
-> use count of vdd is 0 after a bound device has been removed, and the
-> warning does not appear. Not tested on real hardware.
->
-> Also build-tested: x86_64 allmodconfig with W=3D1 and sparse (C=3D1), no =
-new
-> warnings.
->
-> Fixes: cf6518224776 ("ASoC: codecs: wsa883x: Handle shared reset GPIO for=
- WSA883x speakers")
-> Fixes: a02c42d41af7 ("ASoC: codecs: wsa883x: Implement temperature readin=
-g and hwmon")
-> Suggested-by: Alvin =C5=A0ipraga <alvin.sipraga@analog.com>
-> Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+This was found with an experimental script that looks for error gotos
+that skip the release of something the function has already acquired.
+We wrote it for a research project that turns review feedback on
+earlier kernel patches into search rules. The hit was then checked by an
+AI code review agent, and I confirmed it by reading the code.
 
-[Severity: Low]
-Since switching to devm_regulator_get_enable() also fixes leaving vdd
-enabled on unbind and on post-probe driver core failures, should this
-also include a Fixes tag for the commit that originally enabled vdd in
-wsa883x_probe() without disabling it on unbind?
+I tested without audio hardware, in a QEMU guest on
+v7.4-rc7-58-gdb76e4b3b62c, with a test module that provides a SoundWire
+bus without hardware, a CS42L45 peripheral on it, and the sof_sdw
+platform device with a machine description for that codec, which has an
+auxiliary device. The unmodified mc_probe() then runs through the
+driver core, and the N-th allocation of the binding task is made to
+fail (fail-nth), in 10 sweeps over N. Allocations and frees of the task
+were followed with the kmalloc and kfree tracepoints. Without this
+patch the sof_aux allocation failed in 12 probes, and each of them left
+the 192-byte sof_ends array allocated. With this patch it failed in 9
+probes and nothing was left allocated. (Without a fault the probe ends
+with -EPROBE_DEFER after sof_card_dai_links_create() has returned,
+because the guest has no driver for the codec; no card is registered
+in this test.) The failures of the sof_dais and
+sof_ends allocations (10 and 11 probes without the patch, 11 and 11
+with it) left nothing allocated in either case. Not tested on real
+hardware.
 
-  Fixes: 43b8c7dc85a1 ("ASoC: codecs: add wsa883x amplifier support")
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
 
-Commit 3e29fb747976 ("ASoC: codecs: wsa883x: add clock stop support")
-later removed the runtime PM regulator_disable() call, making that unbind
-leak unconditional, and neither commit is covered by the existing 2025
-Fixes tags for older stable trees.
+Fixes: c66297d09e1a ("ASoC: intel: sof_sdw: Add ability to have auxiliary devices")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+---
+ sound/soc/intel/boards/sof_sdw.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221234547.1011=
-969-1-bailuyao1997@gmail.com?part=3D1
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
+
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
+
+diff --git a/sound/soc/intel/boards/sof_sdw.c b/sound/soc/intel/boards/sof_sdw.c
+index 1e5de71c0f21..6abe757711a2 100644
+--- a/sound/soc/intel/boards/sof_sdw.c
++++ b/sound/soc/intel/boards/sof_sdw.c
+@@ -1295,7 +1295,7 @@ static int sof_card_dai_links_create(struct snd_soc_card *card)
+ 	sof_aux = devm_kzalloc_objs(dev, *sof_aux, num_aux);
+ 	if (!sof_aux) {
+ 		ret = -ENOMEM;
+-		goto err_dai;
++		goto err_end;
+ 	}
+ 
+ 	ret = asoc_sdw_parse_sdw_endpoints(dev, ctx, sof_aux, sof_dais, sof_ends, &num_confs);
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
+
