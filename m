@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797817047;
-	b=zKjiYFPvDzTnbvockKzVHl/55UORXtRHW9wTVYejXvHYq21SMh7G4dDgvGnfus96cv/F
-	 OB+a0OntLDcm5YpubO7iJWDAzWnZLTBZpdttNU4NFZqIcjqyWNXyK7XhGnhbIoyyd5MgX
-	 OVz4/AqCzBwc/UkKpP1K4u34W5YupSDUftvGGkamfPXsXAGPVYL+I4jWpTPr0N/um9ggZ
-	 x+lDIzivUgEB6JHGV4GWilk8H73J+4WgYi0LSbStZhZisB2wVsWHqhpp6IEUjMVsEgud2
-	 9hdG6i1lkqk1kG8s5eJR62UbD2c5RtWwWKx+20ejhGvDln28LvL6PkASAWLQdj/qHkg==
+	t=1797817138;
+	b=eP+z6bWr041fUzn/4/eXVRX1ZfUgx1624g7ZzXcMexFSfoEzI4NC3sZB+sxlOx+R6xBp
+	 5xrHnedukIMboDiEeoWtIHlbIhsN5aRlLpX8zuAvDyPWRbagEGBgqdc8yqA7KZfdc/ase
+	 Pdq32BhgICmjUwKbiv+syHTV6UhaneS84zT+cna1dJdfsN8ngSQNuzQSw4IeAFDrmo9LF
+	 T2A5BHT8cgjwC4j112k3e2jy1t/OwmlNs8MJXnLKBPzmrJzF80RDSt8C8TSiXCjjPQMBL
+	 O2J1TK02X656xwmQ4/VpXDqhFAG5lcSm6pjofF2eCB0c80jqEwasQERkLm5X3jBCrZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797817047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797817138;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GMLtNMAU9GlcYecAhSzcGtvcWmutnCPv9tYrYiblab4=;
-	b=BWzbQIKcDZ98KzpkPeCRN5PT46o8xCty7UD5coVTki+Vltng9xvL/AS025aghblNL8vc
-	 0Pys95ZGymfQiSvwElEOdv7/DH0t30F+ritW1n+wUY3wmSI8QoGiq8xMdkXaxPqaQiead
-	 FvN9oFlTUNrYSl3FIlGI0dTOz5t1Gs35mjgWn6zDaQ9j1QIMgsuhVj1KQQqeaxSjgT5ER
-	 bY4V0vM7hNV5aTnV9RpVc2HVJoVqigfmNqtNaW/wTQ7uIvmLdSugYsdBhqKcpOtIXNPEF
-	 BzZMGx/PkG9VcVnoHCRu0JhR0eGPREafnT5tQjY6r1nIzCBBWK5AuV6Ke2l3jtWA3hw==
+	bh=PQS5qHtxyI0DA/nxqa56ZStYB870d2L5qNNaCXbD+oA=;
+	b=GETM5balfL8Hm6GnZp4zQVFANmlPfHZFX5lYwyeLhQ3fxRs3oyKIgmYAp2+Jy14/eJYi
+	 N9lnmBeQP/xNo7fXZaEc0qkgPWrlPe3K1qDR5+C3VDIAWsMZN3Aj+kV398wsZv4vsDT+w
+	 Pulh9o8c7T/o3VJfaeLlTuhB5t0E+dKq+fKSYaYQhk2zHbl8JoyGz3xsj+AoSEthACttq
+	 zXFltup9nsrfCbb8nYUANOVUmEquO4QXCMNlIustMfKriabSPVU7jlnMmcgDpK0EtHpir
+	 d17TPTP06/i8fotto5nHE6Xk2OL+T+5/7kG6ZTNOILPF49HikL4ASKDgMLufdXS21MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVkI2qDF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M98nh3jB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C238E606A31A
-	for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 01:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DFE606A31A;
+	Mon, 21 Dec 2026 01:38:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVkI2qDF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52D371F000D9;
-	Mon, 21 Dec 2026 01:37:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M98nh3jB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95B451F000D9;
+	Mon, 21 Dec 2026 01:38:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797817047;
-	bh=GMLtNMAU9GlcYecAhSzcGtvcWmutnCPv9tYrYiblab4=;
+	s=k20260515; t=1797817137;
+	bh=PQS5qHtxyI0DA/nxqa56ZStYB870d2L5qNNaCXbD+oA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oVkI2qDFUjBcJTfhISeaaBkQqfvg0OzSSKSWBzEDH4PYwCxQAjuvrA5+fmm7HrYv/
-	 5TE7Z8zH97c2G+xjKZgApZ8muJnhn6ZRdmcIcbqan38h8i46huK52VGhExhUaZCTR9
-	 slL6L0YTZh+Ik3Lig1rnqp5mqf0Qc0c73YB9nx178QFrxdSqpoZn63F5oC7fFvQ3Uj
-	 L3C5YJThCoZ0sK1Rfx9YIQ758oNQxTov7SONSL+1wRByXwsgEOXay23CQbZc9ewZ2B
-	 0lahsVEmiaa0lD/1ekZjR3UPAvZ5HEyLbpn8vR914ED9Y5WgYbGRrDB14X3y2XTfjO
-	 ak3a1xzN4qd8A==
-Message-ID: <sashiko-outbox-280833@kernel.org>
+	b=M98nh3jBmYOApKdZgfE+fK6Df2aJyXsoi1y7jmPkOJCcamGgxywYmX6P1SDckfUO5
+	 glJG8KN/+unqQILWGJyDMC/CYD/YfSOl3QybObInHtXybY1ylIl/Iju0uyJgh5ZRC3
+	 qFEX5BGGvYvpabWiYZTUxU1w3tt0Wa4i22OoRCWsiCoB2o0hEAV1T+8H98VM6WPI56
+	 +ENmeSQ6FaNazMSThMOkItZgLR877wBWWI+JMBe/Uru5tlY7cOw1VOrpcvtmvFM33m
+	 SsnP6FzTegDcd/TIaD2pxq7ZVKXCy15Fwtn0g/rbsHry7vIGUxN6SK1wZRhps/ZUKW
+	 MD1SCpKgCyLKg==
+Message-ID: <sashiko-outbox-280834@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] slimbus: qcom-ngd-ctrl: Serialize SSR/PDR down with
- runtime PM
+Subject: Re: [PATCH v36 12/16] ALSA: virtio: retain control payloads until
+ completion
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yifei Gao" <gyf161023@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261221012340.24138-5-gyf161023@gmail.com>
-References: <20261221012340.24138-1-gyf161023@gmail.com>
- <20261221012340.24138-5-gyf161023@gmail.com>
+To: "Joonho Lee" <mynameisjune111@gmail.com>
+Cc: linux-sound@vger.kernel.org, virtualization@lists.linux.dev, "Michael S.
+ Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-12-7d78a4654466@gmail.com>
+References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
+ <20261221-fix-virtio-snd-recovery-final-v36-12-7d78a4654466@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,92 +62,85 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 01:37:26 +0000
+Date: Mon, 21 Dec 2026 01:38:57 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] slimbus: qcom_slim_ngd_down() still races with
-  qcom_slim_ngd_runtime_resume()
+- [Low] ALSA: virtio: virtsnd_ctl_msg_alloc() inflates page order for
+  large payloads
 --
 
-commit 717e6bd9a55cbe6b5950363cde6a76d4e314fee1
-Author: Yifei Gao <gyf161023@gmail.com>
+commit dc3fd146616f14cefad0f0a9ba9b304d87294d3a
+Author: Joonho Lee <mynameisjune111@gmail.com>
 
-slimbus: qcom-ngd-ctrl: Serialize SSR/PDR down with runtime PM
+ALSA: virtio: retain control payloads until completion
 
-This commit moves the QCOM_SLIM_NGD_CTRL_DOWN state check, state transition,
-pm_runtime_get_noresume(), and qcom_slim_ngd_exit_dma() under
-ctrl->ssr_lock in qcom_slim_ngd_down(), and adds pm_runtime_barrier()
-before marking the controller down.
+This commit moves control request and response payload storage into
+struct virtio_snd_msg so the buffers remain valid if a waiter times out
+before the device completes the descriptor, and updates the mixer and
+PCM callers to use the message-owned buffers.
 
-> diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-c=
-trl.c
-> index e34db60d474e7..317473c1a5feb 100644
-> --- a/drivers/slimbus/qcom-ngd-ctrl.c
-> +++ b/drivers/slimbus/qcom-ngd-ctrl.c
-> @@ -1528,9 +1528,18 @@ MODULE_DEVICE_TABLE(of, qcom_slim_ngd_dt_match);
->  static void qcom_slim_ngd_down(struct qcom_slim_ngd_ctrl *ctrl)
+> diff --git a/sound/virtio/virtio_ctl_msg.c b/sound/virtio/virtio_ctl_msg.c
+> index 6093298cdf5ac..07df43f923f55 100644
+> --- a/sound/virtio/virtio_ctl_msg.c
+> +++ b/sound/virtio/virtio_ctl_msg.c
+
+[ ... ]
+
+> @@ -85,20 +161,85 @@ void *virtsnd_ctl_msg_response(struct virtio_snd_msg=
+ *msg)
+>  struct virtio_snd_msg *virtsnd_ctl_msg_alloc(size_t request_size,
+> -					     size_t response_size, gfp_t gfp)
+> +					     size_t response_size,
+> +					     size_t request_data_size,
+> +					     size_t response_data_size,
+> +					     gfp_t gfp)
 >  {
->  	mutex_lock(&ctrl->ssr_lock);
-> +	if (ctrl->state =3D=3D QCOM_SLIM_NGD_CTRL_DOWN)
-> +		goto out;
+
+[ ... ]
+
+> +	/* Reserve prefix alignment slack before the first DMA region. */
+> +	dma_buffer_size =3D alignment - 1;
+> +	for (i =3D 0; i < ARRAY_SIZE(sizes); ++i) {
+> +		if (!sizes[i])
+> +			continue;
 > +
-> +	pm_runtime_get_noresume(ctrl->ctrl.dev);
-> +	/* Wait for runtime PM callbacks running through the PM core */
-> +	pm_runtime_barrier(ctrl->ctrl.dev);
-> +	ctrl->state =3D QCOM_SLIM_NGD_CTRL_DOWN;
->  	device_for_each_child(ctrl->ctrl.dev, NULL,
->  			      qcom_slim_ngd_update_device_status);
->  	qcom_slim_ngd_enable(ctrl, false);
-> +	qcom_slim_ngd_exit_dma(ctrl);
-> +out:
->  	mutex_unlock(&ctrl->ssr_lock);
->  }
+> +		padding =3D sizes[i] % alignment;
+> +		aligned_size =3D sizes[i];
+> +		if (padding &&
+> +		    check_add_overflow(aligned_size, alignment - padding,
+> +				       &aligned_size))
+> +			return NULL;
+> +
+> +		if (check_add_overflow(dma_buffer_size, aligned_size,
+> +				       &dma_buffer_size))
+> +			return NULL;
+> +	}
+> =20
+> -	msg =3D kzalloc(sizeof(*msg) + request_size + response_size, gfp);
+> +	msg =3D kzalloc(sizeof(*msg), gfp);
+>  	if (!msg)
+>  		return NULL;
+> =20
+> -	sg_init_one(&msg->sg_request, (u8 *)msg + sizeof(*msg), request_size);
+> -	sg_init_one(&msg->sg_response, (u8 *)msg + sizeof(*msg) + request_size,
+> -		    response_size);
+> +	msg->dma_buffer =3D kzalloc(dma_buffer_size, gfp);
 
-[Severity: High]
-Can qcom_slim_ngd_runtime_resume() still run concurrently with
-qcom_slim_ngd_down() when ctrl->ctrl.dev is already runtime-suspended?
+[Severity: Low]
+Does packing the alignment slack and headers into the same kzalloc() as
+the data payload inflate the page order for power-of-2 payloads?
 
-pm_runtime_get_noresume() only increments usage_count to block future
-suspends, and pm_runtime_barrier() only waits for in-flight callbacks.
-If ctrl->ctrl.dev is already autosuspended, pm_runtime_barrier() returns
-with runtime_status still RPM_SUSPENDED and runtime PM enabled.
+virtsnd_kctl_tlv_op() previously allocated the TLV buffer on its own
+with kzalloc(size, GFP_KERNEL).  With the combined dma_buffer, a 4 KiB
+payload jumps from order-0 to order-1 (8 KiB), and a 32 KiB payload
+jumps from order-3 to order-4 (64 KiB, above PAGE_ALLOC_COSTLY_ORDER).
 
-A concurrent SLIMbus transfer in slim_do_transfer() can then call
-pm_runtime_get_sync(ctrl->ctrl.dev) and enter
-qcom_slim_ngd_runtime_resume() without holding ctrl->ssr_lock:
-
-CPU0                              CPU1
-qcom_slim_ngd_down()
-  pm_runtime_get_noresume(...)
-  pm_runtime_barrier(...)
-  /* still RPM_SUSPENDED */
-                                  slim_do_transfer()
-                                    pm_runtime_get_sync(...)
-                                      qcom_slim_ngd_runtime_resume()
-                                        qcom_slim_ngd_power_up()
-  ctrl->state =3D QCOM_SLIM_NGD_CTRL_DOWN
-  qcom_slim_ngd_enable(..., false)
-    qcom_slim_qmi_exit()
-      qmi_handle_release(...)
-      devm_kfree(..., qmi.handle)
-                                          qcom_slim_qmi_power_request()
-                                            <-- use-after-free
-
-The same race also lets qcom_slim_ngd_init_dma() run concurrently with
-qcom_slim_ngd_exit_dma(), or lets qcom_slim_ngd_runtime_resume() overwrite
-ctrl->state back to QCOM_SLIM_NGD_CTRL_AWAKE so a second SSR/PDR down
-notification repeats the teardown and double-frees ctrl->id.
-
-Even if qcom_slim_ngd_runtime_resume() runs after ctrl->state is set to
-QCOM_SLIM_NGD_CTRL_DOWN or ctrl->qmi.handle is cleared, it still returns 0,
-allowing pm_runtime_get_sync() to succeed and qcom_slim_ngd_xfer_msg() to
-fault on a NULL ctrl->tx_base when ctrl->tx_tail is non-zero.
-
-Disabling runtime PM before tearing down the controller (and re-enabling it
-on bring-up) would prevent new rpm_resume() calls from entering
-qcom_slim_ngd_runtime_resume() while the controller is down.
+This doubles contiguous physical memory usage for power-of-2 payloads
+of at least PAGE_SIZE and increases -ENOMEM risk under memory
+fragmentation.  Allocating the variable-size data payload separately
+from the small request and response headers would avoid this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221012340.2413=
-8-1-gyf161023@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-fix-virtio=
+-snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D12
