@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923316;
-	b=TGE9Gx9/HkHFlICnZP7/t1XoKSzLphgq3IoQG1/VB5DIUwimMCR3ODE5R0d4zj23pWlu
-	 I2gKmJIM6oYZn8NxEx07xyt43dZFzkpQt9tT85Gz4eaK+Vqkt0+BWWSnKLVYAEHWu+Fgj
-	 8YCiC6Ar1AdaqQPh3V4+sRwFMUoF9KFFpJz0AxEg6sYLunqcP51BCUNwzg7vFrEg5vb3K
-	 GVqzN3HduXVwurZ2hVz4IiIf47D2XPJnRwYh3dVNmviO/gp7hcIxd/TouG8WShXy645sC
-	 eTAWRcpm2YsSpf5pnkxDAwoh4YlOuibiVsT3xQW4ODvGKFyTeWTler9cK5DxA7MRBtw==
+	t=1797928635;
+	b=kwNmS9erTDmhDDKEKcU4JRyTl9InqMZyZdv8Y+BS778nPGDnBeR2GlQ/GIK03CpG8u5R
+	 Rq/uu/oG0KW201Fym5rCUOikunkK5NSkKcez7KEm4jPpv3GKRt3F+xXsViQH1gC0qiAbC
+	 8atoKZYVKtta1HdrZcyJMThVCEGh9BHovlUYggmytt3HXkdxe2ctiPeFWF0cmgaPSws/4
+	 BgQuFPqA4kYhsjI2HIOmEM/nMNNubQIlUBswLdTXak+Wngu/Z6zvInoxXA7EMJs/izjeP
+	 KydoKSz8G6EkAtbnJK3no460KlWxqklITqlMeJgfe1a6YcRZCt91s1FAfCGUY2fIKvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923316;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6+RYUR6slUasbJIQdJtQDKj36iODrPORw+cE34O9Uuc=;
-	b=D2mGcBI6aqB5IkPf0vRAzeyvAz5VDkcDbQWEuYmgfueDG+PVt0t4+vRSMvIQdKcBuFaH
-	 eKn5cF8Etcff1xFW45ycHnhKG+f41eKqW1VplHbhQa9DfpGtOveCnHom5bmYbZJ6X+4r6
-	 A+YtPotspV/C5uhsGNP5ClCewCd8wMSKnyUc2TORd5xfYP3kRqImdVYXZf3If20IYNUF5
-	 1rUNkSoiAXpHIWY6KSf1m99RsOWfNgzh/4Qj8KvzYs9zq937Tkxgq5ALACjWP/DHIG94T
-	 U48s6vmGe8rKDXNrTwJoYh5UyVEByeLue2Xqy5C+Kxs4cHTNsdTcRiWFI2bIN8b36mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928635;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KRVGx2rDBDTjZcWYQDrP1Xu12nP4518U7MGdH3z54j4=;
+	b=Mxr+Cd5elh/nH8ueZLP68go5TSt0mB4LhtntkdXQ9vMB6IC5aJL8H+YiXNh+o2Z+AaTQ
+	 Pam7dOA/kTSkVKYQCU+IYm56rT9cLevWjZbHp3/95Dr9i1P2WYlbbkp0vQE9HPH2/5aZP
+	 SwvDjVu1eujRPTZX7VLtb7Ospi+A4eLZSSoH0nB2aYSjzXe7ezwydn57C5UztA2VUIblW
+	 mwVaXYCfJXe82M/xsxWTE/JZQGJhaCThxY/HItx4/VwDkV/tLBJe8IJNpR7FaxiEOnX91
+	 or8SUaxyn1RbaNX33q/z5U7X1kwlyAPOs4omCAYkxBuLX9QOD6ryEdpL5DRickWsayA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm2jZwxh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzfMcohN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4EA606A31A
-	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 07:08:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9825B606A334;
+	Tue, 22 Dec 2026 08:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm2jZwxh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33BC31F000D9;
-	Tue, 22 Dec 2026 07:08:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzfMcohN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821821F000DA;
+	Tue, 22 Dec 2026 08:37:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797923316;
-	bh=6+RYUR6slUasbJIQdJtQDKj36iODrPORw+cE34O9Uuc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hm2jZwxhKFqnUoaXO1CGrMyzWqB65K9PeLSZRpnPQMx1jXyR10tFRlFxiXiREtq25
-	 rL/JFqfGxRhRDtwhB+YPqNFD3f0j/B6uNFCaZ9cCvwPhN1kuiisPQG/YG3XU3tKfUM
-	 4TTk+9o8Ih3+JL32jb9tcKGIbG6MlwZPkW8wdgVX2LuxRLfdEsjl+qrVaxb9+peLgA
-	 s4K9b9i9ISgqzVyh2CNznc6JIo1FiHEJeRnYYGusSnkGI9t1pTA7PJCtNbYTAsI9qC
-	 1fxeUj+N6aJ7n80iJbIMV9QK0v+HKxkodWaLhgEciq5jIXDTdI1LIqfYh5ZxeIKWlD
-	 5M6QyssKOvhUw==
-Message-ID: <sashiko-outbox-283916@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: usb-audio: us144mkii: Verify interface 0 driver
- on probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dave Tian" <3474749622@qq.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <tencent_AC1AB2DD6441651A3BCC3FE70422381A4608@qq.com>
-References: <tencent_AC1AB2DD6441651A3BCC3FE70422381A4608@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797928635;
+	bh=KRVGx2rDBDTjZcWYQDrP1Xu12nP4518U7MGdH3z54j4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nzfMcohNJaBmPPqB5GQdqdMViSX0ONM+qrf3sBkv3falzbvLsPOsk/dKdr9Yqlbni
+	 NuCFbjzs/dkwHKSk3BcJLNSagksWME3P+rzdk6c4CqJatNAslqaKpE50GxCfjHTna4
+	 PXqNmgn1cLZWzY9Hocequ9tjLgxJI+Vw9+Rkr5w7Dj7X63cbYwxKFHPfJinNWcCtbx
+	 tV2DNeNN2poCv9fVOHw2+imVAArwW/cvFFA90m3S6lAyrXYVTyMsXXJYD7oP67l3I8
+	 BvxhLDSv4pyQ9Q8OsqDp0p7oQL4fH+TBylm1qMyPyEgItHoDe+VoTafPz+HO5RwN8T
+	 SOTA6a8cZ3s/A==
+Date: Tue, 22 Dec 2026 09:37:12 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: broonie@kernel.org, marco_giunta@outlook.it, lgirdwood@gmail.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, perex@perex.cz, 
+	tiwai@suse.com, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 01/11] ASoC: dt-bindings: awinic,aw88395: drop
+ unneeded AW88461 constraints
+Message-ID: <20261222-gay-tarsier-of-effort-6d988b@quoll>
+References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261220030550.1032198-2-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,70 +60,24 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 07:08:35 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261220030550.1032198-2-xiaqinghuan@mail.ustc.edu.cn>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: us144mkii: tascam_probe() breaks non-sequential
-  interface 1 binding
---
+On Sun, Dec 20, 2026 at 11:05:40AM +0800, Qianhui Xu wrote:
+> The RSTN pin may be tied high on a board and the driver falls back to a
+> default firmware name, so neither reset-gpios nor firmware-name is
 
-commit 3e4edf234b436a81a620d319aa5115d8c849efbe
-Author: Dave Tian <3474749622@qq.com>
+This is fine
 
-ALSA: usb-audio: us144mkii: Verify interface 0 driver on probe
+> mandatory for the AW88461.  awinic,sync-flag is a driver capability, not
+> a property of the hardware, so the binding must not reject it.
 
-This commit checks that interface 0 is bound to tascam_alsa_driver and
-has non-NULL intfdata before attaching interface 1 to it in
-tascam_probe().
+But this I do not understand why. If it is driver capability thus
+completely wrong property, why do we agree now to have it for a new
+device? If it is wrong, for sure should not keep spreading to new
+devices.
 
-> diff --git a/sound/usb/usx2y/us144mkii.c b/sound/usb/usx2y/us144mkii.c
-> index 58ef23146f209..36f94bdc37471 100644
-> --- a/sound/usb/usx2y/us144mkii.c
-> +++ b/sound/usb/usx2y/us144mkii.c
+Best regards,
+Krzysztof
 
-[ ... ]
-
-> @@ -422,13 +424,14 @@ static int tascam_probe(struct usb_interface *intf,
->  	if (intf->cur_altsetting->desc.bInterfaceNumber =3D=3D 1) {
->  		struct usb_interface *intf_zero =3D usb_ifnum_to_if(dev, 0);
-> =20
-> -		if (!intf_zero)
-> +		if (!intf_zero ||
-> +		    intf_zero->dev.driver !=3D &tascam_alsa_driver.driver)
->  			return -ENODEV;
->  		tascam =3D usb_get_intfdata(intf_zero);
-> -		if (tascam) {
-> -			usb_set_intfdata(intf, tascam);
-> -			tascam->iface1 =3D intf;
-> -		}
-> +		if (!tascam)
-> +			return -ENODEV;
-> +		usb_set_intfdata(intf, tascam);
-> +		tascam->iface1 =3D intf;
->  		return 0; /* Let the core handle this interface */
->  	}
-
-[Severity: Medium]
-Can returning -ENODEV here leave interface 1 unclaimed if interface 1 is
-probed before interface 0?
-
-usb_parse_configuration() records interfaces in descriptor order rather than
-by bInterfaceNumber, and usb_set_configuration() probes them in that order.
-Previously, tascam_probe() still returned 0 when interface 0 had no intfdata
-yet, keeping interface 1 bound.
-
-With this change, interface 1 stays unbound and another driver can claim it.
-The subsequent interface 0 probe then calls usb_set_interface(dev, 1, 1) on
-an interface it does not own and uses interface 1 MIDI endpoints with
-tascam->iface1 unset.
-
-Instead of relying on a separate probe, could tascam_probe() reject
-bInterfaceNumber !=3D 0 with -ENODEV, claim interface 1 via
-usb_driver_claim_interface() during interface 0 probe, and release it with
-usb_driver_release_interface() on error and disconnect (as in ua101_probe()=
-)?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_AC1AB2DD644=
-1651A3BCC3FE70422381A4608@qq.com?part=3D1
