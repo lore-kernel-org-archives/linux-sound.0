@@ -1,88 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797959117;
-	b=KLllrMWxIDHcBrzYephq4XBxIEBJt8eYZ0m9Tt+C9K078fViqlLLL7wR16/ERt+rPs8N
-	 zqWBQ51RcZCP19/oZO15eY60L2uvyMXdFicJ7gkuYkj5DCqxOZ5vz7TRJ/ab1rPdBI9DP
-	 /koWHObUVKYYb5C/zVqU6ULoN6ODDsifpbAcr/iaD3A1wSW2lGDq+R06WpYnaA1NkrPdb
-	 ifwQnGTenlBFqpzwgF8YTqTNgfjH2qz0YYnAFKreeem25Qax55+ScsK+xflDYqSfx6YPD
-	 LbS9MCSLrJ84d3B+DSfXzToCbxEPdKHJ593Mt5S2ZbLtVX9MiVjwMeD50AGbusPJDCQ==
+	t=1797959241;
+	b=hX0rkBvsKUaSgR1+za5rnWcr+L0GNE26mRaPCZ7GebtO0ILmePb0o21AapwqblvO0ckH
+	 EVF4NnagcI+otqKdLwDEyFgycyDGD0UKS0kFbLXlWJjMQzhD409zz9R/XEdVTnxmgta8A
+	 DllokBTwOlneuFhTjqflSNoOFCyEugh6U8thtJOY88N4gc7CefQLe1o1O9TU/msAG/ZsD
+	 d0z6mEvt1yWZBrC00BCS663eQq2sAJAmGslqNaK5MTrmX3xE1lCKUZzVmkWWV9Jdvc/Mv
+	 Kc2lF0Z0MUxro1oe6f8uZXpmakE17UcHCfKCeMqBGtbDAwQlhEi0eGMeouHMOhCeHXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959117;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=dlZ/bpHdrYKl2Us8AO2uHlgO65uxRpUm+J4H6wFBykM=;
-	b=CzE6DeUVK6EUDnr4FlRJH8x46CNeZGQINAZoTFrtwF6kEwCoN6Aowl0LQe7N2/LbQDrc
-	 grcungQ44dYwau7hFugGfN3ZlJRz43lgMsE2aYtHGqTwo6apxLv7BVJnuoDM4gQWIJTf7
-	 cKDDFimNR3zHl01yH/ChGan6Y62nCJPBsxRe/v/SQehSpi0YsZqtD2TS7ec4tosc0y2BV
-	 +8lA0cosi7/kA7UpgjCA79XT6rMyVYNylHSPKAi2z2JL2DTeXTI658v0TL/qLr+4UR9a3
-	 k/wukvNd2QMxl35KwdDVPIrv8Zly39GEUcoNG0iOL7aaoQcrdev7StkJOBNrL/cYqlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959241;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
+	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
+	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
+	bh=JRCQXEe8QWG0Re4j0kP5ws7Z5mnle6rBtFarJRwDEfs=;
+	b=Ul5YXS1m9kLMNZA9DJnHOJcGhyALvDywPAdX+Pfhke88XWIbNqQwxDSQdEmHY0EvsDTE
+	 gW+UXyq+7rFu4jc9uTOLG+CYJWZ7ws+ruL1Ee00cYk3uLI67snZ586lCmLNkGynk+dTUm
+	 dROK4qaheFRl04r6UTYcPt2MOunVHgrUb+Z40GaLvJ+l1TMd8oEm/mXgH0YOMYgtMsr24
+	 OzpAe8UTXHUFaUlWX46usqYzonKrFcJZy4hUDL8q8uXjggNxpDA0+fQkvVz5mR7cxOr6y
+	 Kfart27HEg3hEWAtfrXfAmt4557UEiS1H+q11olF1j3HKB+9SzBcKCIndKkwKEU943A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OUrT30Qf;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="ubxqg/Th";
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77E7606A33F
-	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 17:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C77E7606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176A9606A31A
+	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 17:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 176A9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OUrT30Qf
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so9798905e9.0
-        for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 09:05:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797959115; x=1798563915; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dlZ/bpHdrYKl2Us8AO2uHlgO65uxRpUm+J4H6wFBykM=;
-        b=OUrT30QfN7GaDA/YB0kXc2WMBX4v4S+CJzLanGILccdU6WxZzcBulHhhIFvP4PiwdM
-         JzpxDJgGSzbt/5mR/bomSsTBIaMICrfg2NdhLEQ1PlBQXysKm6lJKThK31DphSExx67c
-         RrjkWrG7kM2/ckzVSCbF/QzNSk3zQ+B/g2y/oomcPgq3EjQt6JAwWnh08vyBHz8AKtUd
-         sJ36X8zpUHzPyYwqpe5X6j5x0lwaf4reQn3qPVEGtXOQDrVgO6FFyi4Xaj0xZCpVuatA
-         wsSHCfBjieZEu2N0K2LrRIa3O3y3IizjDruGYxzyhT8mU9/hcW5m/xchxMQCkogaEPN0
-         AJ3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797959115; x=1798563915;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dlZ/bpHdrYKl2Us8AO2uHlgO65uxRpUm+J4H6wFBykM=;
-        b=ACbKi22mhoZ97kfY11ttO8QDX7yCBwzemG3FpmFxlFhkdJsVyNkzsK6W6GFkvI90KQ
-         2jPZs0zVm3TUxjY3qHP7yWOXdAuw3eaiz7jb0rX3dxsi3HgsgoKxvdCdD6DdAuheLcBY
-         Kz86RPyMBRawNhleCG6++0VJXXV1TPnrzz0veWjErNmORwhmiVNwSdp8HYhh/lWQamsc
-         f8bgzWi/m1vhhtS921azLOND707AknEC3TUu/ebYX8XCLjnxKsAm00Lr4JfrnubaU6eL
-         lfVuKY0SbH09Kk3PNUZLVN0tW3sloo1s6MlOV3pc6+fenPRa2Hfh5P/T+p6jRjIA5Lih
-         ExCg==
-X-Forwarded-Encrypted: i=1; AL+hErEI/QO642TIkGAvEsC8ZO881pM+klaDtPZH/kRly9AW7SkDgRobERyUyp+rdL3Cec85BhSTcx++7q0fdw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuAM1sDvrmGzu6BaZiVU5dTSrjOnI9F4tb9tpTNJecjFMQJIhF
-	5Lt3QF4vhrY8QRqtNw1VQVxpQ4WvtV/HgNQaeyN6TAgEKNN5zlFuQyq9szBgv0XpOg0=
-X-Gm-Gg: AZFdTZc86M07Fw0RCJhWJ2wPO5pWE7kBBpM5bHSWIhntjCT61S0wwyroYbY5ISa42km
-	UPppor1pG9j59hs6ORVl2j+Cs4TrrFoBmGo5f08Vrpg7Xi6HDuvCF9cPfdih/0lIsUMo3kZ3ZA/
-	gncMn1ebVZYX27FeXl6akSgFLyVq3q7UvnFxhOy2Y09Tb/R/NhSHlio5yRz4dKMTa+xKW6Jg3fq
-	03wr3jtAy0vQtmBcL/trgCfncQtsa0da0HacnSyd6nl/72ye90lvbcNck8smFowc7KipXmau3BI
-	sTVg2DRptUgfqChkw3bebTAIpAtM+Vtt6trp73mQZvMDWU5B8IIUycSiEBVv09wtizxKR6lGxRZ
-	SqGHPAV99uUFUhi9OlJWlkNLIvsyXi9Qj6jde7PjSQ/jyQJjl7WOsR4FP91gKDlSPSXmg3SgEeh
-	syzR+dWFXoO25S+RPigjyfkNniCVjoLDMx2Mha9Oi1ub01au8gNjvsFNThcywIsC77WmVZwLMKS
-	2NxivMGAoytgXb8ydL3A8pXJDn8A17DRX1cUJJlZDck+3YLQeMOO0y9XSw3xCs1K083chUrGq9r
-	XvueYO1uc74lha1KD7+Mb5h5au+eNcyK5zB/ea5h9rtU/T4=
-X-Received: by 2002:a05:600c:8715:b0:4bd:84ee:f6c7 with SMTP id 5b1f17b1804b1-4bdcf8be67fmr49938155e9.29.1797959115083;
-        Tue, 22 Dec 2026 09:05:15 -0800 (PST)
-Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm21368686f8f.19.2026.12.22.09.05.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:05:14 -0800 (PST)
-From: Valerio Setti <vsetti@baylibre.com>
-Date: Tue, 22 Dec 2026 18:05:05 +0100
-Subject: [PATCH v2 2/2] ASoC: meson: audin: extend regmap range to 1KB
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ubxqg/Th
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261222170718euoutp017bebbb16f0f7e83ca92c51fcc54c570f~zombEVd-o1408114081euoutp01D
+	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 17:07:18 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261222170718euoutp017bebbb16f0f7e83ca92c51fcc54c570f~zombEVd-o1408114081euoutp01D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797959238;
+	bh=JRCQXEe8QWG0Re4j0kP5ws7Z5mnle6rBtFarJRwDEfs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=ubxqg/Th223CAaBzYqhxL71Bc/VazRACWDpinGyAkbBHdR1R/PxWBuuhUEwC9z1IU
+	 t+TU17KGZ4d0O+7DkZqWAgpkRnftzXASjjxbE6dkaLHUQqSaN13U/lOLoOrsv46jEg
+	 ofdFf2OQhK3XQKuAZ52cU7jdxILLrJFGA9qqWUFw=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261222170718eucas1p28ad7cd180ddfdf890ba297be3df76ee7~zomao7vX32831928319eucas1p2P;
+	Tue, 22 Dec 2026 17:07:18 +0000 (GMT)
+Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261222170717eusmtip2ffb423b895a868b64d4c33350481510f~zomZ8uneI0249202492eusmtip2h;
+	Tue, 22 Dec 2026 17:07:17 +0000 (GMT)
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Srinivas Kandagatla
+	<srini@kernel.org>, Vinod Koul <vkoul@kernel.org>, Bard Liao
+	<yung-chuan.liao@linux.intel.com>, Pierre-Louis Bossart
+	<pierre-louis.bossart@linux.dev>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+	Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai
+	<tiwai@suse.com>, Bartosz Golaszewski <brgl@kernel.org>, Bjorn Andersson
+	<andersson@kernel.org>, Linus Walleij <linusw@kernel.org>
+Subject: [PATCH v1 1/4] soundwire: qcom: Honour the irq trigger type from DT
+Date: Tue, 22 Dec 2026 18:07:07 +0100
+Message-ID: <e3b383f2364363a710ef5e971f3749c4e4f14c05.1797612032.git.m.szyprowski@samsung.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797612032.git.m.szyprowski@samsung.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -92,58 +76,52 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261222170718eucas1p28ad7cd180ddfdf890ba297be3df76ee7
+X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-audin-increase-reg-range-v2-2-b2a3fafd59ba@baylibre.com>
-References: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
-In-Reply-To: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
-To: Jerome Brunet <jbrunet@baylibre.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- Valerio Setti <vsetti@baylibre.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=916; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=WIZu01LMqKvtqbzvEjmOkiZVj8J4zvJWQfD3OQIoYhI=;
- b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlaa0/8lmSQyrSZfmiCz8GaI9FHMi94bmeq+nU8ftKxh
- ba2143SO0pZGMS4GGTFFFlYpt/7XVCq9tA44WQBzBxWJpAhDFycAjCRVmlGhk3WlvfiNawF7/68
- vDk2wN+KvezgLf40hgWxZ0MWTL90eCnDf9f0prWlhdmfb5/QzXly9pCLk3ByWc3F6nrTBcnqoVV
- rGAE=
-X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
- fpr=0497DEFB707526E13360C970DE4B936DD13A0100
+X-RootMTR: 20261222170718eucas1p28ad7cd180ddfdf890ba297be3df76ee7
+X-EPHeader: CA
+X-CMS-RootMailID: 20261222170718eucas1p28ad7cd180ddfdf890ba297be3df76ee7
+References: <cover.1797612032.git.m.szyprowski@samsung.com>
+	<CGME20261222170718eucas1p28ad7cd180ddfdf890ba297be3df76ee7@eucas1p2.samsung.com>
 
-Following an offline discussion with Amlogic engineers, it turned out that
-AUDIN actually takes the full 1KB range. Extend 'max_register' to match
-the full block.
+The controller irq is requested with IRQF_TRIGGER_RISING, while all the
+DTs and the binding describe it as a level high interrupt. Requesting the
+irq with a trigger type changes it for good and freeing the irq does not
+restore the original one.
 
-Fixes: c8874647313b ("ASoC: meson: add AUDIN driver")
-Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
-Signed-off-by: Valerio Setti <vsetti@baylibre.com>
+When the driver is bound again, of_irq_get() compares the type from DT
+with the changed one, fails with "irq: type mismatch, failed to map
+hwirq" and returns 0, so the probe ends with:
+
+  qcom-soundwire a610000.soundwire: error -EINVAL: request_irq(0) ...
+  qcom-soundwire a610000.soundwire: Failed to request soundwire irq
+  qcom-soundwire a610000.soundwire: probe with driver qcom-soundwire failed with error -22
+
+This happens e.g. when the audio DSP is restarted and the controller is
+probed again.
+
+Do not force a trigger type, so the one from DT is used.
+
+Fixes: 02efb49aa805 ("soundwire: qcom: add support for SoundWire controller")
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- sound/soc/meson/audin.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/soundwire/qcom.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/sound/soc/meson/audin.c b/sound/soc/meson/audin.c
-index 808e7d4fd31a..88532dccd976 100644
---- a/sound/soc/meson/audin.c
-+++ b/sound/soc/meson/audin.c
-@@ -120,7 +120,7 @@ static const struct regmap_config audin_regmap_cfg = {
- 	.reg_bits	= 32,
- 	.val_bits	= 32,
- 	.reg_stride	= 4,
--	.max_register	= 0x148,
-+	.max_register	= 0x3fc,
- };
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index e882052201cc..0b2c2461f4d3 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -2044,7 +2044,6 @@ static int qcom_swrm_probe(struct platform_device *pdev)
  
- static int audin_probe(struct platform_device *pdev)
-
+ 	ret = devm_request_threaded_irq(dev, ctrl->irq, NULL,
+ 					qcom_swrm_irq_handler,
+-					IRQF_TRIGGER_RISING |
+ 					IRQF_ONESHOT,
+ 					"soundwire", ctrl);
+ 	if (ret) {
 -- 
-2.47.3
+2.43.0
 
