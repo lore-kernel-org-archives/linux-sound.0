@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931956;
-	b=Z0eecVSVOWZrvaWq4dQn/Ea/kJaRqvny0Q7H68l8eFbs6zrMPsXW1IW6TnsL1WdPGdTh
-	 dRc3RBdw7HEcpDIwXx30+xrl3NB5wsh+OYLAg5lp0buLrB8KRZyWFlb9W1CZ1yFLH202V
-	 QBC2E12hcp1UqNCZ4ZWVga6+dOEFM6zridbm2rDJxihylKnDZ8KuMDiXzHl9Da1VMiYOq
-	 mnCGFsIZ/LMQmuIjkpgKvtlxErooaK0VPZjpvItxzNUKlXh+joW6WScgH80wJcpMNZnG0
-	 Yix8rrr+D34W2KE5hR1tW7nOIQydMD2KOw1SYLZSVfnYaFNLkZh4CHqkZ9S0HYV3COQ==
+	t=1797932184;
+	b=MTwmxjoixLsbXbOKq6IlnZNmXfkGqpzSFvKQpqzX/3PHOP+BhmNjtnzismqErEO7ryhL
+	 dZDKLlYAXhP0y1SS+ict5dqJfQzwOhSd75VY9VyfXqCKsAPbkMw6acX8ypxTyhKH+1CE2
+	 TAGFIT+ril1EQenxqPrHyQ2FvYMvthjBxzchQcMJIfs6CcmK64lcIz+Q5L5GWmEj7UtuH
+	 lyN9Q/jMi2BfChOi3Nxq24MqxQNtL/+4t6zHra3/SC6WgXpVYbnnz+QJ7MtloO4LBP4tY
+	 9RYUHXfaZ1Cg72fElS8kLNfczK9JUqfLt1lP1RAcZ/oZEoUnt3wKM+OmREY3C6BsFGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931956;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ech5XeW6siClaCwfmrrfkhTDuOlOWm0Lc4nBkscerFU=;
-	b=IC1DtREGDp05HE5Sdxb964B0OtIKLmMsa2schrpfq5PuXSHZ4orgv++hgAKF4wxbrs2s
-	 YYAjArmAXMRtuwYMybJFd+MxNFUTmQuw+c2zQ/ml34BQTxCuxVn+QcxgfWqLqMMBOOzVH
-	 BxDA8ybyotG3u8N7EB3rawaRVC0FUhl4AXgDY1wKLN/F96slFJMCWSyZ/vxKiNAwvDNSn
-	 et8Qgo8+LC1NJ/+PyGczG4vFXMY0Z+7LPVf8+r8mE/PuM4yo5COfqhK1wrHx5v9ROps1i
-	 I4Z07IO6luVT2TfgXRRces/R77dnNy+8dKjNrVAjSf6WWOFniiiPdqcrkMLFToDiXBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932184;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=50uIV0TN6Hx5jXV6WuIpmSF8al0CxBXu4nY/kLDH79Q=;
+	b=QKZf874EA4V9lE53ddjE376Fl048vP56l4WusKs4EgyWyvcj7GXr+9ykMUDmaghnjoC2
+	 KSGPSrIzu86N14wXtI5JbJDFEF40n8nDc6hwPNJd0Af2coiXA7+bz0HhHHJv+ptuAMJIU
+	 aiho/nm7k098DfScBqQZmFpE+koDorNDiNFwpugwDReqWiegd9RJHDMwuFivWivUKdglR
+	 taOZA8xIMO/V+IXBRYqT6ydL6xhxsxQ4B4K8ZjGuqdnkG6hhaD9Cw9d3sX1vNv4HkjpSE
+	 7ugqsdL49jPja01T8I0n8Nk2sKJlv59e8z0xscXVCBmJOkuT9gpR+PTNj6XCQNwXHdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGGUwSLX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474C5606A31A
-	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 09:32:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGGUwSLX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C23591F000D9;
-	Tue, 22 Dec 2026 09:32:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797931955;
-	bh=ech5XeW6siClaCwfmrrfkhTDuOlOWm0Lc4nBkscerFU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=aGGUwSLX3XJOMBaWaPDScKkh601AFtZb7sdZnU71O0VUg6hkDZNMswaFMDOZ/vra2
-	 JzY4i1EdS5HaLPobxBIU8fLuBUNPw/RPJCgz41eIEhHd/kOWFwfyT8HtLO/ffkRLHb
-	 Q07lDBFGXnawCv80LTwdHULeh4UGvpArBAGrl+YkwnaHi9yr8ZLXMWofKP2LCkHkHd
-	 VopwoYwHciq6arND/7tgOzUhoi/HwM497xjKd2abT3SRlZu/xDsZZwSbmt/2nBv5sq
-	 AGmoZuqYGamzK3upHEKalHentS/W/ufHvxPfAn0ceXSuU7H7SeyQy9XAuMcG4hSEnv
-	 ibRFPFhzgO6Dw==
-Message-ID: <sashiko-outbox-284074@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: fsl_asrc_dma: Unwind partial cyclic DMA setup
-Reply-To: sashiko-reviews@lists.linux.dev
-To: shengjiu.wang@oss.nxp.com, linux-sound@vger.kernel.org
-In-Reply-To: <20261222091136.3683034-1-shengjiu.wang@oss.nxp.com>
-References: <20261222091136.3683034-1-shengjiu.wang@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FA7606A333;
+	Tue, 22 Dec 2026 09:36:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65FA7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xfuZw-000000004zx-38Hz;
+	Tue, 22 Dec 2026 09:36:15 +0000
+Date: Tue, 22 Dec 2026 09:36:11 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Ryan Walklin <ryan@testtoast.com>,
+	Andre Przywara <andre.przywara@arm.com>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-sound@vger.kernel.org
+Cc: stable@vger.kernel.org, Marcus Cooper <codekipper@gmail.com>,
+	Philippe Simons <simons.philippe@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [PATCH v2 1/2] clk: sunxi-ng: h616: Fix the audio PLL sigma-delta
+ rates
+Message-ID: <bda63b6bf8e81f9f91c91fac57ee481f863a1ae6.1797902264.git.daniel@makrotopia.org>
+References: <cover.1797902264.git.daniel@makrotopia.org>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,147 +67,61 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 09:32:35 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1797902264.git.daniel@makrotopia.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ASoC: fsl_asrc_dma: race between sync_stop() and
-  release_chans() on dma_chan
-- [Medium] ASoC: fsl_asrc_dma: sync_stop() can clobber newer
-  dma_cleanup_pending flag
-- [Medium] ASoC: fsl_asrc_dma: -EBUSY in trigger() breaks PAUSE_RELEASE
-  recovery
---
+The sigma-delta table of the H616 audio PLL holds the PLL_AUDIO(4X)
+rates of 90.3168 and 98.304 MHz, which already include the M0 output
+divider of 2, and ccu_nm divides the table rate by fixed_post_div once
+more. The PLL and the 4x, 2x and 1x clocks derived from it are therefore
+reported at half their real frequency: N = 40, P = 5, M0 = 2 and
+pattern 0xc001eb85 (a fractional N of 40.96) give 24 MHz * 40.96 / 5 /
+2 = 98.304 MHz for PLL_AUDIO(4X). Store the rates in front of the post
+divider.
 
-commit 9d4c436e60f96f2b5cdaff814cf0c96ab713feb3
-Author: Shengjiu Wang <shengjiu.wang@nxp.com>
+Fixes: d0c322b6e4bf ("clk: sunxi-ng: h616: Add sigma-delta modulation settings for audio PLL")
+Cc: stable@vger.kernel.org
+Cc: Ryan Walklin <ryan@testtoast.com>
+Cc: Andre Przywara <andre.przywara@arm.com>
+Cc: Marcus Cooper <codekipper@gmail.com>
+Cc: Philippe Simons <simons.philippe@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+---
+The H616 codec was tuned on top of the halved rates: apply this
+together with patch 2, which doubles the module clock it requests.
 
-ASoC: fsl_asrc_dma: Unwind partial cyclic DMA setup
+The real rates follow the PLL_AUDIO_CTRL formula of the H616 manual
+(3.3.5.12) from the register contents (0xb9042701 with pattern
+0xc001eb85 for the 48 kHz family, 0xb9021501 with 0xc001288d for 44.1
+kHz). The same halving made sun4i-spdif play a 4 s file in 2.01 s
+whenever the codec had moved the PLL to its sigma-delta setting first;
+with the fix it played in real time when the PLL already ran in the
+rate family of the stream. These S/PDIF runs predate commit
+d0cd486a2b64 ("clk: sunxi-ng: h616: Let the S/PDIF clock set the audio
+PLL rate") in linux-next and were not repeated on top of it.
 
-This commit checks both cyclic DMA submission results, terminates any
-partially queued channels on trigger failure, and adds a sync_stop/prepare
-callback with a dma_cleanup_pending guard so retries wait until channel
-synchronization completes.
+v2:
+- split; the codec change is now patch 2 (Jernej Skrabec)
+---
+ drivers/clk/sunxi-ng/ccu-sun50i-h616.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> diff --git a/sound/soc/fsl/fsl_asrc_dma.c b/sound/soc/fsl/fsl_asrc_dma.c
-> index 6e53f4c5af28a..d01a6d1956252 100644
-> --- a/sound/soc/fsl/fsl_asrc_dma.c
-> +++ b/sound/soc/fsl/fsl_asrc_dma.c
-
-[ ... ]
-
-> @@ -104,6 +120,9 @@ static int fsl_asrc_dma_trigger(struct snd_soc_compon=
-ent *component,
->  	case SNDRV_PCM_TRIGGER_START:
->  	case SNDRV_PCM_TRIGGER_RESUME:
->  	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-> +		if (READ_ONCE(pair->dma_cleanup_pending))
-> +			return -EBUSY;
-> +
->  		ret =3D fsl_asrc_dma_prepare_and_submit(substream, component);
->  		if (ret)
->  			return ret;
-
-[Severity: Medium]
-Can rejecting SNDRV_PCM_TRIGGER_PAUSE_RELEASE with -EBUSY break ALSA
-recovery from SNDRV_PCM_STATE_PAUSED?
-
-If Back-End DMA preparation fails during PAUSE_RELEASE (on eDMA-backed
-ASRC SoCs where pause is supported), fsl_asrc_dma_prepare_and_submit()
-sets dma_cleanup_pending and ALSA's snd_pcm_undo_pause() leaves the
-stream in SNDRV_PCM_STATE_PAUSED with stop_operating false.
-
-From PAUSED, snd_pcm_drop() and snd_pcm_prepare() call
-snd_pcm_pause(substream, false) before .prepare or .sync_stop can clear
-dma_cleanup_pending.  Rejecting PAUSE_RELEASE leaves the stream PAUSED,
-so snd_pcm_do_stop() skips SNDRV_PCM_TRIGGER_STOP and stop_operating.
-
-Skipping STOP leaves fe_pause true and be_pause at 1 in
-dpcm_be_dai_trigger(), so the next pause cycle bumps be_pause to 2 and
-permanently prevents Back-End STOP triggers.  Skipping stop_operating
-also makes snd_pcm_sync_stop() in snd_pcm_drop() a no-op.
-
-[ ... ]
-
-> @@ -123,6 +142,21 @@ static int fsl_asrc_dma_trigger(struct snd_soc_compo=
-nent *component,
->  	return 0;
->  }
-> =20
-> +static int fsl_asrc_dma_sync_stop(struct snd_soc_component *component,
-> +				  struct snd_pcm_substream *substream)
-> +{
-> +	struct fsl_asrc_pair *pair =3D substream->runtime->private_data;
-> +
-> +	if (pair->dma_chan[IN])
-> +		dmaengine_synchronize(pair->dma_chan[IN]);
-> +	if (pair->dma_chan[OUT])
-> +		dmaengine_synchronize(pair->dma_chan[OUT]);
-
-[Severity: High]
-Can fsl_asrc_dma_sync_stop() race with fsl_asrc_dma_release_chans() on
-pair->dma_chan[]?
-
-Unlike pcm_dmaengine, fsl_asrc_dma acquires and releases pair->dma_chan[]
-in hw_params()/hw_free() under runtime->buffer_mutex and dpcm_mutex.
-snd_pcm_drop() calls snd_pcm_sync_stop() with no locks held after moving
-the stream to SNDRV_PCM_STATE_SETUP, and snd_soc_pcm_component_sync_stop()
-does not take dpcm_mutex.
-
-CPU0 (SNDRV_PCM_IOCTL_DROP)       CPU1 (SNDRV_PCM_IOCTL_HW_FREE)
-snd_pcm_drop()
-  state =3D SETUP
-  stop_operating =3D true
-  snd_pcm_sync_stop()
-    stop_operating =3D false
-    fsl_asrc_dma_sync_stop()
-      if (pair->dma_chan[IN])
-                                  snd_pcm_hw_free()
-                                    fsl_asrc_dma_release_chans()
-                                      dma_release_channel(...)
-                                      pair->dma_chan[IN] =3D NULL
-      dmaengine_synchronize(
-        pair->dma_chan[IN])       <-- NULL deref / use-after-free
-
-Because pair->dma_chan[] is read without locking or READ_ONCE(), CPU0 can
-reload NULL and oops in dmaengine_synchronize(), or synchronize a channel
-whose resources are being freed.  Serializing sync_stop() against
-fsl_asrc_dma_release_chans() with a mutex in pair would prevent this.
-
-> +
-> +	WRITE_ONCE(pair->dma_cleanup_pending, false);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can this unconditional clear of pair->dma_cleanup_pending overwrite a
-newer pending flag from a concurrent failed START?
-
-Because snd_pcm_sync_stop() clears stop_operating before calling
-fsl_asrc_dma_sync_stop(), another thread on the same PCM fd can run
-PREPARE and START while CPU0 is between dmaengine_synchronize() and this
-store:
-
-CPU0 (SNDRV_PCM_IOCTL_DROP)       CPU1 (PREPARE / START)
-snd_pcm_drop()
-  state =3D SETUP
-  snd_pcm_sync_stop()
-    stop_operating =3D false
-    fsl_asrc_dma_sync_stop()
-      dmaengine_synchronize(...)
-                                  snd_pcm_prepare()
-                                  snd_pcm_start()
-                                    fsl_asrc_dma_prepare_and_submit()
-                                      dmaengine_terminate_async(...)
-                                      dma_cleanup_pending =3D true
-      dma_cleanup_pending =3D false <-- clobbers newer pending flag
-
-CPU0's dmaengine_synchronize() ran before CPU1's
-dmaengine_terminate_async(), so clearing dma_cleanup_pending lets a direct
-START retry bypass the -EBUSY guard without synchronization.  A generation
-counter or serialized check-and-clear would avoid the lost update.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222091136.3683=
-034-1-shengjiu.wang@oss.nxp.com?part=3D1
+diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
+index 8f53605eaafa6..f18a025d20275 100644
+--- a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
++++ b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
+@@ -223,8 +223,8 @@ static struct ccu_nkmp pll_de_clk = {
+  * frequencies with less error.
+  */
+ static struct ccu_sdm_setting pll_audio_sdm_table[] = {
+-	{ .rate = 90316800, .pattern = 0xc001288d, .m = 3, .n = 22 },
+-	{ .rate = 98304000, .pattern = 0xc001eb85, .m = 5, .n = 40 },
++	{ .rate = 180633600, .pattern = 0xc001288d, .m = 3, .n = 22 },
++	{ .rate = 196608000, .pattern = 0xc001eb85, .m = 5, .n = 40 },
+ };
+ 
+ #define SUN50I_H616_PLL_AUDIO_REG	0x078
+-- 
+2.56.1
