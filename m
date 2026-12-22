@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943417;
-	b=Y+EuhYepA+zbMAtlxmhgMsgjMl1QlvpThcz7S296O4bdgjE8cPkkIa+6Swf3IRWcpKQD
-	 v+/EP0mVly/kwaOs7eD6j0ZEw1lHl+iidoVNLivugL4MXH4Ab3RIQtKKZps9/h7+MU7nC
-	 j6yDIFQhviE+/vr9kwqelzWKqQcDI4W6gD4mj5d4+7jGykQ6qudkID6Zd08P8lQEq7XQw
-	 qgjd4iD3Y/oWL5ss2ZoPOnL/3GeL7srUXjR2/eLv4PW3grenvS7P2icoX6cP8z4uq7jVi
-	 HlunaAmFB3rprzaWvewIukzQTl5nNtcxToorPrJ75sM5mgJMX7tSkoUJUW9FiFMd6lw==
+	t=1797943466;
+	b=MedS053u+65U7yo8M+fKLcPtHxi5yXoX5PBkZf8XaEkDPHaPXeHF1tW3NW5SXCPvqohS
+	 R8dK4S85NL2z4kuD18vK5oebkNfTXf9Dl6iNn6Gs50nVzYaNbkUrDU6FSAEjVckUc0I/q
+	 Jhbev59NfeZP9d3YXrFdIY90/vEYAdg6THPmKXr6B3I5qtMo0MORXku/Da8t7Cn16Vvlu
+	 5anZUyiec58j0J7Cti3sRTwS8aBftthDTwrNLN9SqdcnCak8jE6zz+9Qa/DfhMD0MSUAx
+	 CGt9iyHjWMVpN/sB2nOcNMFzepPXxHKUTDLbKTBuF8mwGTdZm3w56rtVwpKXqDyj+Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943466;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6h3m+8p8+0jf5TxhAInv3VTgSc/54HI+gJQJFm2SflI=;
-	b=OhzM0sAhxm24XzDqZR8uVxObU7uVg7hAnb/b0hY4d+yqR113baHozAh+WRYXAKAYxqPK
-	 D2wTZ+iti/s/5nfnX06IYoIpNse7VYJsBSm7e2t9vG/ZIjS/QWkwMH8/DpFWuE70gd8bF
-	 CQX5jWBQehDoMjTzw0bTIAzn9Q/+Wr68dA+yGOTClkk5xwGCDlAgYfsRnOVvvmhC26FD8
-	 SnBeJ3P1Y2zvIUmNROCybPW2Igo0OCOQ8SWXdceJW4WTH/q3r2QH3UnbBYqG2Fv61slx7
-	 1su6ZucQSIbjHG4tkWkTb/1LDbpfW4oFFAu6+tpHVn5hEc9NBLnp00nCyhdrekzJC9g==
+	bh=LD8D0Dsmi5YWfAL+FZ3j0IlVogZ0r/FdXC99SnVl4fA=;
+	b=cfW1FFya4OOKC3ULYULxRFqvfVhhpAwOip9lFyzhBuFJQijf9o6Sdb7JprgrA/4MZDHe
+	 r9YZgi9ykfv90htzxmNB1zl816M4voFQ1Hb3Ud815yx/08gE4HSniCenA0J7Nw5ooJ2Na
+	 wOZ/Niz9UknO9AZ8G4WmrngFvj7lFqwBLAipE8m5y+ZUVxAMusSlQcXjvSWlXEOKvdvxA
+	 4et1NQcnwMr4je6leRqV2NmFHJvMrn1s/hIPD0/dcJVfVoqQJQH0zhPWEejGQckDaViMl
+	 Ga91OAyPv+0lK2rmSfaP0Qfgy8XZ2JpEWaic06dlbXHVt44ZObFiAw3I5faa5m+q+Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cu73m9Yv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EudQ2Rjr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB4F606A31A;
-	Tue, 22 Dec 2026 12:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE034606A31A;
+	Tue, 22 Dec 2026 12:44:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cu73m9Yv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 322E21F000D9;
-	Tue, 22 Dec 2026 12:43:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EudQ2Rjr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 868FF1F000D9;
+	Tue, 22 Dec 2026 12:44:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797943417;
-	bh=6h3m+8p8+0jf5TxhAInv3VTgSc/54HI+gJQJFm2SflI=;
+	s=k20260515; t=1797943466;
+	bh=LD8D0Dsmi5YWfAL+FZ3j0IlVogZ0r/FdXC99SnVl4fA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cu73m9YvM3rU4OINlxphzUN6/7U9GesEc6mNyc+NMqsV4ej/TNUJvrl8McJbtRwMs
-	 kk/NX8trfmk87x4ji2TZniPGz7l07CbY4c2CTtJl060+o/M2JSzUDaVF2wXrLCmydh
-	 uzaxbsnWoLb8TQFkWcPRl/edkzybtTQwf348T0RFsYA7GKwBCXtCetT91wLKmM9JVt
-	 wF6/lBJzAuIdE5y4wURk92ZOSyFVXwJdJiZJJzN6akUUyWP5dAUSHa6rJRuY8aRG0K
-	 YKjYOb5oDGSuBgVqAYJio4+exM1NbmIgxDqtwtuMax1IXIKeGCdY6yEOlshGXB1hU1
-	 HpRLZ9oYjOlFA==
-Message-ID: <sashiko-outbox-284290@kernel.org>
+	b=EudQ2RjrxM/slFF7jv3SBBaGsiBmU+NsdTrOI2gFQai7cdkvL/BD7DTZwG9QlMrIq
+	 Eoc2adzfWUWzH7hCU2mH9LmzNXNG0EIoqBPpYhQmljIp8S+SRj1DKL02lkQDf65oFQ
+	 wPt2MITKNvn2Dvd62GydfBYLuxrxSJGpnhz7+k6/N+eOkg37qpi4TOf8uFo/RXBxzN
+	 cjg4lxRwZ5MZ9U44RO5JO0CBGyGzcyrnQEMAnVwvSwDOMDhiFMiLqAzpKGxdcjYRyq
+	 NBhLxXIxz45asJUfI4xNArrcVAEHU8V0ly3nXH4xKZkHG+7kwawk1nPhvQADRZXxDW
+	 zkC0yOB8MO0lg==
+Message-ID: <sashiko-outbox-284294@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 08/11] ASoC: codecs: aw88461: simplify the profile
- loader
+Subject: Re: [PATCH v3 03/11] ASoC: codecs: aw88461: support boards without
+ an RSTN line
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222123213.1311302-9-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261222123213.1311302-4-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261222123213.1311302-9-xiaqinghuan@mail.ustc.edu.cn>
+ <20261222123213.1311302-4-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,42 +61,75 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 12:43:36 +0000
+Date: Tue, 22 Dec 2026 12:44:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ASoC: aw88461: commit message misstates prior non-zero 0xff
-  sentinel handling
+- [Medium] ASoC: aw88461: aw88461_recover() skips aw88461_down() without
+  RSTN
 --
 
-commit 46897e9577030ab0e1993c5546341ab97a94f0e4
+commit aef90ad5e904467cfc362d689d4444a25dd9abca
 Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-ASoC: codecs: aw88461: simplify the profile loader
+ASoC: codecs: aw88461: support boards without an RSTN line
 
-This commit simplifies aw88461_load_profile() by using a scoped firmware
-reference, allocating the image with devm_kzalloc_flex(), referencing the
-register section directly instead of duplicating it, and dropping the
-register-address whitelist.
+This commit makes the reset GPIO optional for boards where RSTN is tied
+high, skipping the hardware reset pulse during probe and fault recovery
+when the line is absent.  At shutdown, it runs aw88461_stop() instead of
+asserting reset when no reset GPIO is present.
 
-> The register-address whitelist had no source other than one ACF image, and
-> regmap already rejects writes past max_register, so drop it.  The section
-> still must encode unused registers as 0xff with a zero value; a non-zero
-> sentinel is no longer dropped silently but fails the register write.
+> diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+> index c1a8cf14157e8..92d5e13351f16 100644
+> --- a/sound/soc/codecs/aw88461.c
+> +++ b/sound/soc/codecs/aw88461.c
 
-[Severity: Low]
-Is this accurate about how a non-zero 0xff sentinel was handled before?
+[ ... ]
 
-Previously, aw88461_load_profile() validated every entry before calling
-aw88461_apply_seq(), skipping only address =3D=3D 0xff && !value and reject=
-ing
-any other 0xff entry with -EINVAL.  A non-zero sentinel therefore never
-reached aw88461_apply_seq() and was not dropped silently.
+> @@ -147,17 +161,16 @@ static int aw88461_down(struct aw88461 *amp, int er=
+ror)
+>  }
+> =20
+>  /*
+> - * The fault bits of SYSST are sticky in the chip, so a hardware fault n=
+eeds a
+> - * reset; the ACF register sequence and the I2S format computed in hw_pa=
+rams()
+> - * are replayed afterwards because the reset also drops them.
+> + * The fault bits of SYSST are sticky in the chip.  With an RSTN line, p=
+ulse
+> + * it; without one, replay the profile through its software reset, which=
+ is
+> + * the only reset path left.  After either reset the ACF register sequen=
+ce and
+> + * the I2S format computed in hw_params() are replayed because the reset
+> + * drops them.
+>   */
+>  static int aw88461_recover(struct aw88461 *amp, unsigned int status)
+>  {
+>  	dev_err(amp->aw_dev.dev, "amplifier fault, status %#x\n", status);
+> -	aw88461_reset(amp);
+> -	usleep_range(1000, 1200);
+> -	gpiod_set_value_cansleep(amp->reset, 0);
+> -	usleep_range(2000, 2500);
+> +	aw88461_hw_reset(amp);
+>  	amp->powered =3D false;
+>  	if (aw88461_apply_seq(amp))
+>  		return -EIO;
 
-Tightening the check in aw88461_apply_seq() preserves rejection after
-removing the whitelist loop, changing the error from upfront -EINVAL to
-mid-sequence -EIO from regmap_write().
+[Severity: Medium]
+Can this leave the amplifier powered on while amp->powered is false?
+
+Without an RSTN GPIO, aw88461_hw_reset() is a no-op and the software reset
+at the start of aw88461_apply_seq() is the only reset path.  If that I2C
+write fails, aw88461_recover() returns -EIO directly after clearing
+amp->powered without calling aw88461_down().
+
+Because amp->powered is then false, later aw88461_stop() calls (including
+aw88461_shutdown() on boards without RSTN) return early without muting or
+powering down the class-D stage.  Calling aw88461_down(amp, -EIO) on the
+aw88461_apply_seq() failure path avoids leaving the amplifier active.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222123213.1311=
-302-1-xiaqinghuan@mail.ustc.edu.cn?part=3D8
+302-1-xiaqinghuan@mail.ustc.edu.cn?part=3D3
