@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797959241;
-	b=r88SgKdbGcqZu/JvDh6bx9swoOhc8ZL+gdooapv6+gnGkUOSRSGIzuINN3K4VjRPLFu8
-	 ZMU42xWvaKzM+HfS0h+YHUYUPTMDj56/kk//fuDCYP3fy4OWkujF26rGf6vn3wE0LY9z/
-	 X4lPo4GVTo7q4gkKW2qpWIsD/9i2xG24oyf5WnFEkQGoNPe6L7nWxP5dhhA/8wMwvkJJG
-	 DFSZu/SPFjexsbSXakLYCu0G/g9AsDRgrIwRGpriimAeOAKrG/ZY88NMNvA8yF+GDnKRl
-	 kp3h8fb68K8oKFiYzCKXtttq0Pt3wzebtVh2X2T+b5guOEgTeq2Jsq0CjtkTYil2HiA==
+	b=HfeXtAXX69U1c3ssSPcJcGJRzJwsWLadqyaOfknagWBK7mSXZPCFOTLJwI2usz7zV/tX
+	 fSjJJuYGEQpp3oN0NeBwKcRkgVghVgtJEtxU+s8cuC4VWyphHZyksrlr6ixuw7dq5YCGw
+	 ZecqZNkZxVuOgoWUeBX2LusNdzWiug2+SOzNb1L31a3y0/ZSuUxOm+zCg3SNr5nyfY2Qi
+	 Zr+Gnmq02Xp1LDmwAcFKivcEkm2JzAry68ZtO4FqwYviAsghQ5CfGu2uM40ztMjgoNR2f
+	 Rgnzc1mvUiLIA18DoAMj1qoHFqczLykqaBMYhwBa1Mtc0aQKFkdQEyxEWjrIIHQa9rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797959241;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
 	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
 	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=nQwLqmtQ4dTgkUuXpaVe9m2p4t2lJfRtuKlNsgFFu/s=;
-	b=Y+G3i4KD2rgIOydBy94GELUhHh2QFL1bHYZQswIQ/uVcyk6U8wnTB0LSm9UMuqVOLWyH
-	 wobIg97+tcojzvRX/DhRBtz/4rQV88wd9R4ejgYDT2Y4dWGaaz/Ab5mczb7OPyr7aDB+v
-	 qhw80SaNh7WOBEwt8zf+CUp0HcuAHhOkWD3NnOZuAvyGee5Xfh3uxGUyLgd1t6zPkKg/Q
-	 3zgieX9M17da32WxxJGTm0wbbL6tFP9ejoXHTswQBXuU0FuijclnnpO8WmyLlnQB3kB/W
-	 0b5hKylTgsTgMyFyYzaFvwO6XtExSoySOmzRFAUcmbon2dGlHbcegZmn//9S4kiJFpg==
+	bh=SXoDVqS83EpVqO4QldVAjDVwnZ6qQhsNEGRpqEVLZYc=;
+	b=2lZbJoD6OhXCfqhZNIPfvWzSI2+uk2VALeQ21bUO8APy784iAX7G1rCm8hYfloGoWzEP
+	 xqBBAkKgqHrPqFzCiWmfvekJ8X76KlgiFhp2m/RskMUcEsjFcdzUfePvvMKkM5vpzDBxb
+	 9xsW5H69vmmQKQDCSD0uJPZK/QPVclAPPWq8IdsPsZ9Q8+FmXYqwZVlQL0vcY4Yng19Dm
+	 N7X4iwIVWWORxi7RX9CeoT5Be/PYxsdiwRrrSWeG/zrHjrl0kRHZSe5DJDv7UdlNRhjTj
+	 eDFDrInxlO9+n6xGVYGGUv3U0WSedyMohoMVIitPX5mw7LD0/gGQvmrsEUQsYw1GgzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="JWXu2i/+";
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uuPvakFT;
 	arc=none smtp.remote-ip=210.118.77.11
 Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17782606A334
-	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 17:07:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17782606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16601606A681
+	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 17:07:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16601606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=JWXu2i/+
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uuPvakFT
 Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261222170718euoutp01dc37a7b5e9e8b2dd9d7de044d6363505~zoman2FxK0405404054euoutp01Y
-	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 17:07:18 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261222170718euoutp01dc37a7b5e9e8b2dd9d7de044d6363505~zoman2FxK0405404054euoutp01Y
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261222170719euoutp01361096c5238009649ad07353e2794f9c~zomb2b9b31448014480euoutp01B
+	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 17:07:19 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261222170719euoutp01361096c5238009649ad07353e2794f9c~zomb2b9b31448014480euoutp01B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797959238;
-	bh=nQwLqmtQ4dTgkUuXpaVe9m2p4t2lJfRtuKlNsgFFu/s=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=JWXu2i/+BbLqxE5ac8qwg9UhCPuQrZS8KKH+niBNI+PnhgU9hmVoH7T2mdS/E4Mwh
-	 3QB1hsV2r1HSt7TvCRFDisyOUSBDYE5XJycCTq3iNJKbtTdWpGYczNxVf4NpHfQzJD
-	 ZBHvz/m5D9mMnAtMBTWTjdlq9Pws/xVYwTVr6D90=
+	s=mail20170921; t=1797959239;
+	bh=SXoDVqS83EpVqO4QldVAjDVwnZ6qQhsNEGRpqEVLZYc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=uuPvakFT2TBjrgpOvplIz2iUp4mAgLld5UGI5Wm2PeqrqteLz7GOY0wIWGuxL5q7x
+	 vc8eJqWzLYgQfeWKc7YVuYLrect4h9/QQIwrirGVquS4uV1jgIo+X/cofChMHD5uoO
+	 ZC/ktIcV8IjWkkJ4ooK5t2l9QU6nwzeifpWXLQGI=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261222170717eucas1p1bba52a5a888199fa1008c769cf08ae7e~zomZ3NWZ12005820058eucas1p1K;
-	Tue, 22 Dec 2026 17:07:17 +0000 (GMT)
+	20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c~zombbfKzS1827618276eucas1p1g;
+	Tue, 22 Dec 2026 17:07:18 +0000 (GMT)
 Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
 	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261222170716eusmtip20d9d9555d24bf3dc58db7a46a41d918e~zomZLdsoN0397503975eusmtip2W;
-	Tue, 22 Dec 2026 17:07:16 +0000 (GMT)
+	20261222170718eusmtip262794a9f681cf06f08f82ab90a42256d~zomau5dnB2007720077eusmtip2U;
+	Tue, 22 Dec 2026 17:07:18 +0000 (GMT)
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 To: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
 	linux-gpio@vger.kernel.org
@@ -62,10 +62,12 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Srinivas Kandagatla
 	Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai
 	<tiwai@suse.com>, Bartosz Golaszewski <brgl@kernel.org>, Bjorn Andersson
 	<andersson@kernel.org>, Linus Walleij <linusw@kernel.org>
-Subject: [PATCH v1 0/4] ASoC: qcom: Handle restarting the audio DSP
-Date: Tue, 22 Dec 2026 18:07:06 +0100
-Message-ID: <cover.1797612032.git.m.szyprowski@samsung.com>
+Subject: [PATCH v1 2/4] ASoC: qcom: q6dsp: Re-probe clock consumers after
+ registering the controller
+Date: Tue, 22 Dec 2026 18:07:08 +0100
+Message-ID: <d7863a4f62096fe5dc3e0ed63f680f4590193213.1797612032.git.m.szyprowski@samsung.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797612032.git.m.szyprowski@samsung.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -76,91 +78,115 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261222170717eucas1p1bba52a5a888199fa1008c769cf08ae7e
+X-CMS-MailID: 20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261222170717eucas1p1bba52a5a888199fa1008c769cf08ae7e
+X-RootMTR: 20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c
 X-EPHeader: CA
-X-CMS-RootMailID: 20261222170717eucas1p1bba52a5a888199fa1008c769cf08ae7e
-References: <CGME20261222170717eucas1p1bba52a5a888199fa1008c769cf08ae7e@eucas1p1.samsung.com>
+X-CMS-RootMailID: 20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c
+References: <cover.1797612032.git.m.szyprowski@samsung.com>
+	<CGME20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c@eucas1p1.samsung.com>
 
-Hi,
+The clock controller is a child of the APR service device, so it is
+removed and registered again each time the audio DSP is restarted. The
+device links to the removed device are deleted with it, hence nothing
+probes the consumers of its clocks which the driver core unbound when it
+went away.
 
-On the Arduino UnoQ (QRB2210/QCM2290) the audio DSP is sometimes not
-functional after the first start and the userspace restarts it through
-the remoteproc sysfs interface. If this happens after the LPASS macros
-(va, tx, rx), the LPI pin controller and the soundwire controllers have
-probed, the audio stack breaks. The q6afe clock controller is a child of
-the APR service device, so it is destroyed together with it and the
-consumers keep using clocks of a removed provider:
+Once the clock provider is registered, attach drivers to all platform
+devices without a driver from a work item. Do not use
+bus_rescan_devices(), as it stops at the first device which defers its
+probe, and do not probe the consumers from the probe of their supplier.
 
-  clk_unregister: unregistering prepared clock: LPASS_CLK_ID_TX_CORE_NPL_MCLK
-  WARNING: drivers/clk/clk.c:1269 at clk_core_disable+0x318/0x320
-  LPASS_CLK_ID_TX_CORE_NPL_MCLK already disabled
-  WARNING: drivers/clk/clk.c:4598 at clk_nodrv_disable_unprepare+0x4/0xc
-  qcom-sm6115-lpass-lpi-pinctrl a7c0000.pinctrl: __pm_clk_enable: failed to enable clk ..., error -6
+Nothing changes when there are no unbound devices.
 
-The sound card is not created afterwards and a few devices stay in
-deferred probe.
-
-fw_devlink does not help here. The DT nodes between the remoteproc and
-the clock controller (glink-edge, apr, service@4) are not devices, so
-the consumers get a link to the remoteproc device, which is never
-unbound when the DSP is stopped. Patches 3 and 4 add device links from
-the pin controller and the macros to the platform devices providing their
-clocks, so the driver core unbinds them (and everything depending on
-them) before the clock controller goes away. The links to the removed
-device are deleted with it, so patch 2 attaches drivers to the unbound
-devices once the new clock controller is registered. Patch 1 fixes a
-problem found on the way: the soundwire controllers could not be probed
-again after being unbound, because the driver requested the irq with
-IRQF_TRIGGER_RISING, while DT describes it as level high (as all the
-Qualcomm DTs and the binding do). The forced type was kept after the irq
-was freed, so of_irq_get() failed with a type mismatch on the next
-probe. Patch 1 simply honours the type from DT. It is independent of the
-rest and can be applied separately.
-
-All patches were tested on the Arduino UnoQ: 10 consecutive boots with
-"aplay -l" (8 of them went through the DSP restart) always showed the
-sound card and no clock warnings, deferred devices or probe failures
-were left after the restart. The first, still broken DSP start prints a
-number of "AFE failed to vote" and "__pm_clk_enable ... error -22"
-messages before the restart; they are expected and are not changed by
-this series.
-
-Patch 1 was additionally tested with audio playback on the RB5 (SM8250) and
-the Rubik Pi 3 (QCS6490). I don't know why the driver requested a rising
-edge originally, so a comment from someone who does is welcome.
-
-Based on next-20261217.
-
-LLM assisted with the analysis of the mentioned issues as well as it
-helped to develop this code and the description of this patchset.
-
-Best regards
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
-
-Patch summary:
-
-Marek Szyprowski (4):
-  soundwire: qcom: Honour the irq trigger type from DT
-  ASoC: qcom: q6dsp: Re-probe clock consumers after registering the
-    controller
-  pinctrl: qcom: lpass-lpi: Link to the clock providers
-  ASoC: codecs: lpass-macro: Link to the clock providers
-
- drivers/pinctrl/qcom/pinctrl-lpass-lpi.c  | 34 +++++++++++++++
- drivers/soundwire/qcom.c                  |  1 -
- sound/soc/codecs/lpass-macro-common.c     | 40 ++++++++++++++++++
- sound/soc/codecs/lpass-macro-common.h     |  3 ++
- sound/soc/codecs/lpass-rx-macro.c         |  2 +
- sound/soc/codecs/lpass-tx-macro.c         |  2 +
- sound/soc/codecs/lpass-va-macro.c         |  2 +
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+---
  sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c | 51 ++++++++++++++++++++++-
- 8 files changed, 133 insertions(+), 2 deletions(-)
+ 1 file changed, 50 insertions(+), 1 deletion(-)
 
+diff --git a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+index c3628f90fdb2..de203a655754 100644
+--- a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
++++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
+@@ -9,6 +9,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/of.h>
+ #include <linux/slab.h>
++#include <linux/workqueue.h>
+ #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+ #include "q6dsp-lpass-clocks.h"
+ 
+@@ -31,6 +32,7 @@ struct q6dsp_cc {
+ 	struct device *dev;
+ 	struct q6dsp_clk *clks[Q6DSP_MAX_CLK_ID];
+ 	const struct q6dsp_clk_desc *desc;
++	struct work_struct rescan_work;
+ };
+ 
+ static int clk_q6dsp_prepare(struct clk_hw *hw)
+@@ -126,6 +128,42 @@ static struct clk_hw *q6dsp_of_clk_hw_get(struct of_phandle_args *clkspec,
+ 	return ERR_PTR(-ENOENT);
+ }
+ 
++static int q6dsp_attach_dev(struct device *dev, void *data)
++{
++	int ret;
++
++	/*
++	 * Unlike bus_rescan_devices() don't stop on the first device, which
++	 * defers its probe: the other ones may be able to probe.
++	 */
++	if (!dev->driver) {
++		ret = device_attach(dev);
++		if (ret < 0 && ret != -EPROBE_DEFER)
++			dev_dbg(dev, "re-probe failed: %d\n", ret);
++	}
++
++	return 0;
++}
++
++/*
++ * Consumers of these clocks (LPASS macros, LPI pinctrl) get unbound by the
++ * driver core when this device goes away together with the APR service, i.e.
++ * when the ADSP is stopped. Device links to the removed device are gone with
++ * it, so nothing would probe those consumers again once the new instance of
++ * the clock controller is registered. Do it here.
++ */
++static void q6dsp_rescan_consumers(struct work_struct *work)
++{
++	bus_for_each_dev(&platform_bus_type, NULL, NULL, q6dsp_attach_dev);
++}
++
++static void q6dsp_cancel_rescan(void *data)
++{
++	struct q6dsp_cc *cc = data;
++
++	cancel_work_sync(&cc->rescan_work);
++}
++
+ int q6dsp_clock_dev_probe(struct platform_device *pdev)
+ {
+ 	struct q6dsp_cc *cc;
+@@ -180,6 +218,17 @@ int q6dsp_clock_dev_probe(struct platform_device *pdev)
+ 			return ret;
+ 	}
+ 
+-	return devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
++	ret = devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
++	if (ret)
++		return ret;
++
++	INIT_WORK(&cc->rescan_work, q6dsp_rescan_consumers);
++	ret = devm_add_action_or_reset(dev, q6dsp_cancel_rescan, cc);
++	if (ret)
++		return ret;
++
++	schedule_work(&cc->rescan_work);
++
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(q6dsp_clock_dev_probe);
 -- 
 2.43.0
 
