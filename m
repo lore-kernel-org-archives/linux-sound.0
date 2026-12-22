@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797989698;
-	b=S6kxubHkzmWGCHRjkRfuMhjGWgLT9673Grr85abCNFJW5SjWkvCIPN78fbN6LPc6rSUz
-	 sNnyjc6Elu0OkuVUfSkd2mNJLITTYDia14VGTMUILNB2XnW9ws1rJlxp6yR9ayANDjKIt
-	 WMJRGqkQSSfY/Tqbsi6fV7FZVcmxEeREty+WS1RJBk+GJIiewjA0GL5CoKtoqK/lJiBOE
-	 X02wy9wXOk+rMcr9Q7dSi+xPSuObf7jYsv2VffjtOYWCVE1j6qJ6jQUUKtsXVOr8VKhdN
-	 Si3f0RhJyHkzc2L1EYdAadmAr6lqsxFrEV5M1CGHqAosfVak5tRFYipxXUYJwqZl4oQ==
+	t=1797989699;
+	b=2I3uyplq/q1d9GqKS80BdabFl+St1Ruuh5ik8s6iVDgZk7yf9PC3kXsVJHfUU/0xEeU6
+	 Bh4xJrLa0S7OyfisvNiAA1bJnMPk656sgX+vFbrqc5IcufgFeFHyPKhC+qtJsl3lREtXr
+	 GbAbf//2FWmf+dZh5svuAK2wZYjS0xiCK+Mt9TtktZPdp8M1gGsYy1RaEkG8hS+B3bnun
+	 2rDE7VTRL6r8bWS+9TNK1va6oAv7latdgUXxeXepQ9/K4DIUsyEncyJNL/qGUd0iVE3tO
+	 lJ2fiGT9bWBV/Vs9gX+kuMymLeOn13dcU8f/jDPWp8x+Rdy7YZhcXRErleydtl6lfYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797989698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797989699;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=T6Sc9S+9Li1cxnZRtzqLedIMUX1WIhaaWfCspBkdiws=;
-	b=eJpwT7Omjmi1FRvHuKtuB3COONmwi7gQD3cYTNRrMInlwY65+Siq4CBFyqRadjTRDUO4
-	 gUVVFCqgXMydUTPFPidm1VgFpiGTSEu0DP6xwn7iCr21fzL98LrZC0WZW5ZxZryvSN2/3
-	 AtgIFMpB8bV3IQr7I74btMAqK0eFbq7fB9Ofp1TdaFug5X9Pa3h8Ju80LkcFaI46EhLNN
-	 21i1yGfXTktSH7pPIHzOmdjS52fkfEej7PC/GsuDKy4xtnsQOtWVzLLz0FuNdsuR9Ztf4
-	 sNj5VDN/MwPEnDDJbGtfKlZaR+3YUNab7GM9md2ede+NysHt4dT9/hn73NpK/mdzLLQ==
+	bh=wSflZYptNF86I3IPAJTq78Ek7TJ87mS6VkHZapLJ6ps=;
+	b=afN5ia7zSYpCGwBqNS3+a9Iw+/gL3yI5WCfgQWM5M+1gLdrpKJSBYErt2xr5Jgxd9hrP
+	 Pv/6WHMvmegXZl/5B/64BlfgUV9T+tYMMjWZ+ApZHmOEHotxQgCTVus5OvVM/caia47Ev
+	 d5TI6zODVrw6yRR3g8z9aL+Y7cFYmQETo4EFyfEH4pK3lkC07eUsAyumU84FaB3tkgj0X
+	 8NV6ynRLIjvBIZIVPagdq+NOUAdGOkCyZOjoOLrR/UWZLiqjdH5oJcOAZ0lp2bWNFtaiS
+	 e0jfCvwpg2e2O7pOKTNOT42EQ2z7GxwebCAw67+3yVaCsSemFGBhZC3DmAZCCtEWDIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qb2bmVyw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSoG6fFJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A33606A31A;
-	Wed, 23 Dec 2026 01:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE29606A338
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 01:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qb2bmVyw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AE281F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSoG6fFJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DD531F000D9;
 	Wed, 23 Dec 2026 01:34:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797989698;
-	bh=T6Sc9S+9Li1cxnZRtzqLedIMUX1WIhaaWfCspBkdiws=;
+	bh=wSflZYptNF86I3IPAJTq78Ek7TJ87mS6VkHZapLJ6ps=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Qb2bmVywP8YQfWC2An6nuQFFydrGCq2bApM6QZmU1JF1lSa0kWX7jo/+ln89Ul1rD
-	 b41+oNSGM28VeZ5OIbGtdqcaSCLLhX0WvxLGGQfGYNR4B2uYsXFG7BO4FDVURLt5At
-	 G3W6L8oPe3uO7U+ECptNPO7qSyKWoX3sWHKXdU1h67tsZi9HP7aRJWD4Gt4o2T2IAO
-	 t3oqX4GvAywW5M1q/1OD/Fi4x+2IwObMfYnXSGeOtn+lv6SiS1wV/0e0XChb/zECds
-	 q/Z0sZSZVJzxV2CNN5SSPJk7MTYV77xdeIw+py5HFai1lYcDYra+18k4GpM8KkR607
-	 Hj5c53o8DL5mQ==
+	b=KSoG6fFJ2bNn5XiSEZH34oQAh+T3R17BBRxuKY///0/fM3xgzaQGJGbj9BSME7lxD
+	 HrDM0Jp2ip+v0nBWH0qwm9ZJMeEKsUcKFyQ3T3ucEThxqMx7KflEiQh9CfUrQCkcd5
+	 0+U6zhEl1oib66jv4lgFoJ0S8g4erzX3DXlFNXqjaIzsURJVPMe4+CA2z7sdIkxFKR
+	 I0dAK2yUXTlfWOGBoxC1PWUVj6RIwyMwqDyv2aIwBcFdY/YKTcCl+oFnh4Wpe7RqQj
+	 6wBBlW4Peq0DtsfxbYFbRv24zCZeciwyl0B9Jyu2QgpnlBk/iYFdbiggwYzIam8KXa
+	 wwSu7sPr5oFFA==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 51EE83AE1751;
+	by traversing.sirena.org.uk (Postfix) with ESMTP id AEE2B3AE175D;
 	Wed, 23 Dec 2026 01:34:56 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: linux-sound@vger.kernel.org, Niranjan H Y <niranjan.hy@ti.com>
-Cc: linux-kernel@vger.kernel.org, ckeepax@opensource.cirrus.com, 
- lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- cezary.rojewski@intel.com, peter.ujfalusi@linux.intel.com, 
- yung-chuan.liao@linux.intel.com, kai.vehmanen@linux.intel.com, 
- pierre-louis.bossart@linux.dev, baojun.xu@ti.com, shenghao-ding@ti.com, 
- sandeepk@ti.com, v-hampiholi@ti.com
-In-Reply-To: <20261218105833.11325-1-niranjan.hy@ti.com>
-References: <20261218105833.11325-1-niranjan.hy@ti.com>
-Subject: Re: [PATCH v1] ASoC: tac5xx2-sdw: fix vol down button detection
-Message-Id: <179794978365.962067.9219932062404553164.b4-ty@b4>
-Date: Tue, 22 Dec 2026 14:29:43 +0000
+To: David Rhodes <david.rhodes@cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Devon Openheim <devopenm@proton.me>
+Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com
+In-Reply-To: <20261218-b4-cs35l35-static-rates-v1-1-ea7192ad91aa@proton.me>
+References: <20261218-b4-cs35l35-static-rates-v1-1-ea7192ad91aa@proton.me>
+Subject: Re: [PATCH] ASoC: cs35l35: Replace static rate constraint with
+ SNDRV_PCM_RATE_* mask
+Message-Id: <179795001434.962067.13098333539195412882.b4-ty@b4>
+Date: Tue, 22 Dec 2026 14:33:34 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,17 +68,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1114; i=broonie@kernel.org;
- h=from:subject:message-id; bh=jsgeOnyWYshOIEC0khRH4rey+qsNujlzlr2jEyW0Kzs=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK1VR1aN6xm/91QzPnu2MG8gDP3xb88+Rgdnphl+1CST
- fXm/xOuHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIpTfDL6YPgYUH7bOKHsi/
- dz311eCr+LRtG4060w4qWjRcPL8t6ivDPwX1ipVJb+yW6jaLbzY0rbmuG/Brz+WrFbLHxCYtE1A
- XYAQA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1164; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=rTCX1+giOWBTyD3j5Cfr4As+MYmW0xw6OnGrg0hFbaE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK1VR22GBbbfJ36OSRvz9KAoNA5q/t82SZHVylMe5Nlf
+ nGH0/4JHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhISQgjwwqH/6tKmZ1OSUa0
+ t8z9OItxidGW/fNZJY5XHbufuJttwkJGhiP6Tdk9wvdfa262KK96yBvNZ/382caX5aKlfPPO18Z
+ sYwAA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 18 Dec 2026 16:28:33 +0530, Niranjan H Y wrote:
-> ASoC: tac5xx2-sdw: fix vol down button detection
+On Fri, 18 Dec 2026 08:02:01 +0100, Devon Openheim wrote:
+> ASoC: cs35l35: Replace static rate constraint with SNDRV_PCM_RATE_* mask
 
 Applied to
 
@@ -87,8 +86,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: tac5xx2-sdw: fix vol down button detection
-      https://git.kernel.org/broonie/sound/c/94986461ceca
+[1/1] ASoC: cs35l35: Replace static rate constraint with SNDRV_PCM_RATE_* mask
+      https://git.kernel.org/broonie/sound/c/4cf81cb4bdef
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
