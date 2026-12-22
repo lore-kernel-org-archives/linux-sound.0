@@ -1,47 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952170;
-	b=wEcBYoD5ptWFX5ZA5z1AimlS1dMOV4AVUJthDs9dHq3JxyocNUosYBi3/2BM7abPfEU1
-	 vdjmNZrj3xJ/l3BgAllDfn9Z2FUsC7v5H8KbDzFU7n6JSIZDGYgBTiiNFSK5qrrAdzK2/
-	 YJU5ue39GDihuqumU2mEa/NqYdDgiQgFv6yZrGpBgfOohtRDCHIXq9rftmKwtB39rRJ9F
-	 keG9IO0TCJRHy1nLMxv0W6u3g0mVh0xPIftRof/glmmueY8UJea3yeOmjRU0Hs7IVLnQC
-	 l5I16Y8f5q6MqFFCed6b5vVBjJXR1qYmCW0oMt/xe6WsHvTw7wP10+C7lWAGyjOJgHQ==
+	t=1797956255;
+	b=zu9s/ZNTAk12tJN3qpMcB89V06AfrzLEMPfCN8whJGIGXNda1usukAm4GPk4afs06oK3
+	 9kDh7IhyvOMrKSFEVzkw3/pC4eep5E2shXULzuAD6CtqgHcBB8/Fv7zLB6dOTkCW/X91m
+	 OxEA6DqbK9imgKhOPA5IzMOSwgmVb54VJH7Wc+CxZ7jjzbc3eaT2ox9GtprJvbsNX3tnT
+	 t7ns8p4tJMT1mi0K/gW5nmqa8RONJN0PBf9NQpHv+iAbtQQntIPqOuattbmNQsAcSoUv5
+	 8DQ97qWMUmJdGvCjQIZ7VLeHQ9YGsZC+tRY/qeulwKIToOHCyHeaF8rfYmW3HI9ziQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952170;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=N81nUsewdAhgNtlMUCir4Ex2OFwvMo5sYhj1bACVxQ8=;
-	b=ONEIcGBdiyAdeNJzhqGgejXzo4e09ad3ZrPmshBbVMS3/hJJKA2NbIe7s4Fi+3jd6LOQ
-	 wHB2HMXEoOc1YGmOxZ+8eu0fmu/Vzw9hMwnu8AFb5VkPrj8D8oT5OMfRZNGA7tYfGqYcJ
-	 PuJwBsls5aj1772mpyvwZv+kRTw7Zh9gJ4XPb3MpBrnHmJ8L5DGdKEyaEFJOVVNkzgFPR
-	 nj6DLLfvf1ZkG4rxD7JW16dvQLIcR5xKq0UQlJD2Oc9+vlYE9hTBQuCddxetHCpRF+F/j
-	 6hhyEuDuFKA7YRdHvqmCiZ+rvFnnN0dAqThykayoXbWOO9CNNyiGgxSIsmjw572fucA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956255;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SA2rQ83gOoY0oKlNbL40paxHswwsl4ZOywQmtlQZwAc=;
+	b=BPX/i41CCiXqep2K5+2BsN37ZIBE4yKPvah+AsvKbn5zBSlLIzHo2+R2npyGH0ppQV7M
+	 DSEspy2iyabzQsxTsgNANruTaQhHontqz0IEJ/kgG/aFLNH2ysp2hxNY8UhsF2c2ftI7k
+	 oGmPmTPle3bMv6Zn/VPr3o/WwN2BIQdYGwd5uycAcTjhE/1pCn/7XBEzT+iqSItqLKlml
+	 OkVvVg4021TcNtmVl2xBdNPpaaxxAYknKarj0+jSDMr4o4dEwtJax+r3woA5J0VX9pEse
+	 Toh4qxVmuFRt+vGkPbnzCb72qO8s5ly2LJyxVk7fGAhk/TyFBT9EWoWgGCn4YbhL94w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE9dG2f5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XQFDjXkS;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D585606A31A;
-	Tue, 22 Dec 2026 15:09:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3AC4606A31A
+	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 16:17:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3AC4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE9dG2f5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E02C1F000D9;
-	Tue, 22 Dec 2026 15:09:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797952170;
-	bh=N81nUsewdAhgNtlMUCir4Ex2OFwvMo5sYhj1bACVxQ8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hE9dG2f5QtmRJuhwMxUFs/4f6VD8vWhh60Dw7xSDWXDIZX/Po2Rntj58RkxW8+y2m
-	 4MKZZRFsWJK775Z+SZPfZx/zio0H6+HN/CGZ2L33AjRWCU9lAjGQlv+GiBO1sMTKX+
-	 4iUZWkaNBS9dYRLggdH1Vt0cez8UEODXAs+7xoCwwDHdUcRjQlJ8gQRzjG8GHJ/mm5
-	 y5q+RcqujBdPrHEInKyZc+K+sjJtoJ61T2N/AL6Iah9yVIIokcW3PeMPMKA833+ABJ
-	 Ev0L+vmip/zsYmaPJai0s1diigUf3nL9HIS811cD+9EhzwTrIWjKsGcKzYecmd4ifh
-	 3z4T6IP0UU+1Q==
-Message-ID: <7228ccc9-9009-47d7-a297-372f0369dcd4@kernel.org>
-Date: Tue, 22 Dec 2026 16:09:24 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XQFDjXkS
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ffcf1681so1280595c88.1
+        for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 08:17:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797956254; x=1798561054; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SA2rQ83gOoY0oKlNbL40paxHswwsl4ZOywQmtlQZwAc=;
+        b=XQFDjXkSXYtQMdGGN5o6PtND0vaSJBrPMBarAcNLtL6ZsAytsNTIH3bXH8LMVbzi6f
+         MdWrXdARFkEPcKu0v8bfbMzFmneFG9WbWMGQnLfCveEP6tljTSkLaM7DXTtBypw4hE8G
+         IWGnqj4mCOegJGVkZBS1nR2r5w1feKtyetNLKpyAFe7uhN1eXlQ7L/ngmN7kFVccyuoZ
+         o27RYB1uXdWOI9pPrzq7Sxx/BGkIQ8MG/gfN9Mah4cCDhUnrGNcxod6efMpFZeS5X7XQ
+         pWn/HN5jwSukUt9adqOSMWEq8Ygfur4Zp4jDjyLBVNvwq1l8r91iHeFFhZQIuY0WPPjX
+         0VlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797956254; x=1798561054;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SA2rQ83gOoY0oKlNbL40paxHswwsl4ZOywQmtlQZwAc=;
+        b=sTOj/Od4XYIIsqki+QwH9cWyow/eJFDt781hi7Cj1t8qYcJPykR9b5k0Boz0NIxhnG
+         8YnwHfpnpxG5S6uN0aYU1NFsRJg78akMUcOsagHO/rDpOirwNbhV0MNdmtjmlB2vq3Qp
+         bXkethIesR77JR8HmEw+9eEYnglt8SfUBViuJab9bLnEyrQXQNmuqpzm4C+y+ObijITN
+         fEoN4XO6tcRu2FOw5ICPlfyTxvS8yQYW4PzQ1A0Kz91MgqoNKHeGdytozv+kFQ2lMISE
+         e3+Wxvr2mKe1BFCyJV3a/mFV5CdxfdrCUgdPeCxiXJuGTFMcMPt7y+uNa4MZ8JmKomYb
+         KTZg==
+X-Gm-Message-State: AB4q+uGwvR3xSMlcCoeYgDdkEbfEfG7xkeLyZt6LVguMJduZd2B7JGHs
+	Ua14xJy+u01Sv3ul/vtGjUE1Td1iNjBZeevrW63F9VDICoFytOQWhHcY
+X-Gm-Gg: AZFdTZcu2X1n/dFbkgKBvA/p99UUWzkW3Pj56DeencpfvsQnhNzqfqwVdHrNkDRa50U
+	a5+n5EA9aSLNlpOF8r9dS05/sckN/y7I1eXOn/K89R6+3BEBw/50B/ULBOo63laNMXSZN4O6tmx
+	EtK3gVIhRf9s1MweMdGTbEEtoWXLTOOTOEffo9Hb9k6yLH5Yv9l9f3D/FHFoPbzEqn+wBIeG7VQ
+	DcIreQObHT/Wyp7+t0arAyJj1JpTR4NCOsHzjID1jRqRo/zjmXrPd3Yj9vi3SPsEqvuPKIJB1/I
+	pGAhs1z7oKdm77EukY26mDxjgC1P6Ed8Ncb6iAVOcj8JEyj6XwslZyOT8atlOeKU4em4tVqwfet
+	FPOFwIUR1jZZlBCmMxjb5th/aGAvYbdi7uK75pMYPIqEosQnIXaZz+6WL34Zzzuny6IVRo0YvSG
+	cXx3d4m8t6OHbgKtpbXvNTkq09T7KYA+/g3k1jITOisrsDy9qwrUkKJ0eYN00tV22j2OyyQ1YT2
+	MGoej6m7u7TudSeYikgchhiYufeU2//F7U4rPeBBK78bTi/AiGLwau5+Ndy62vO/wUqVwrD0ajY
+	oH5+sZ9/5Ab9UcmoEOi3SUysl1QaR9m3tVUEPlE+Ec6s01GVIKV+ZxI4I7TwBjNG4UxtuVea9w1
+	Itw==
+X-Received: by 2002:a05:7300:d0e:b0:38a:4b1b:19e with SMTP id 5a478bee46e88-38b27839b8cmr3412163eec.24.1797956253435;
+        Tue, 22 Dec 2026 08:17:33 -0800 (PST)
+Received: from omen ([2402:a00:152:504f:dc53:4bc6:c949:55f9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm43342454eec.24.2026.12.22.08.17.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 08:17:33 -0800 (PST)
+From: Megh Rana <meghrana2007@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org,
+	Megh Rana <meghrana2007@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: hda/realtek: Fix speaker mute LED on HP OMEN 16-am0xxx
+Date: Tue, 22 Dec 2026 21:47:14 +0530
+Message-ID: <20261222161714.4158-1-meghrana2007@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -51,73 +95,54 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 01/11] ASoC: dt-bindings: awinic,aw88395: drop unneeded
- AW88461 constraints
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: broonie@kernel.org, marco_giunta@outlook.it, lgirdwood@gmail.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, perex@perex.cz,
- tiwai@suse.com, linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261220030550.1032198-2-xiaqinghuan@mail.ustc.edu.cn>
- <20261222-gay-tarsier-of-effort-6d988b@quoll>
- <179794277741.1339814.2491305399970651067@mail.ustc.edu.cn>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <179794277741.1339814.2491305399970651067@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 22/12/2026 13:32, Qianhui Xu wrote:
-> *** AI-assistance disclosure ***
-> This reply was prepared with an LLM coding assistant; I checked the cited
-> driver and binding files in the tree, and the decisions and any errors are mine.
+The F5 speaker mute LED on the HP OMEN Gaming Laptop 16-am0xxx (DMI
+board 8D2F, BIOS F.13, Realtek ALC245, PCI and codec SSID 103c:8d2f,
+using sof-audio-pci-intel-mtl) does not light up because no entry in
+alc269_fixup_tbl[] matches 103c:8d2f. Fixup lookup falls through to
+SND_PCI_QUIRK_VENDOR(0x103c, "HP", ALC269_FIXUP_HP_MUTE_LED), and the
+firmware exposes no HP_Mute_LED DMI OEM string, so no mute LED class
+device is registered.
 
-So I am not talking with human. All your patches will be marked accordingly.
+Probing vendor node 0x20 COEF 0x0b via hda-verb shows:
+- 0x7774 (boot default, bits 3:2 = 01): LED off
+- 0x7770 (bits 3:2 = 00): LED off
+- 0x7778 (bits 3:2 = 10): LED on
 
-Best regards,
-Krzysztof
+This matches ALC245_FIXUP_HP_MUTE_LED_COEFBIT (idx 0x0b, mask 3 << 2,
+on 2 << 2, off 1 << 2, polarity 0), the same quirk used by 103c:8d07
+and 103c:8dcd. Add the SSID entry in sorted order.
+
+Tested on an HP OMEN Gaming Laptop 16-am0xxx (board 8D2F, BIOS F.13,
+EC 75.54) running 7.4-rc2 (plus the GCC 16 rtd->num_components = 0 fix
+from tiwai/sound.git for-linus in sound/soc/soc-core.c): ALC245 picks
+the fixup for PCI SSID 103c:8d2f, registers hda::mute with trigger
+[audio-mute], attaches Master Playback Switch (numid=10) to
+ctl-led/speaker/card1, and the F5 speaker mute LED toggles properly
+with mute/unmute.
+
+AI tooling assisted with debugging and drafting the changelog; I
+reviewed the change and verified it on the hardware.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Megh Rana <meghrana2007@gmail.com>
+---
+ sound/hda/codecs/realtek/alc269.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a756e0076..414878a37 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8032,6 +8032,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8d01, "HP ZBook Power 14 G12", ALC285_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8d07, "HP Victus 15-fb2xxx (MB 8D07)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8d18, "HP EliteStudio 8 AIO", ALC274_FIXUP_HP_AIO_BIND_DACS),
++	SND_PCI_QUIRK(0x103c, 0x8d2f, "HP OMEN Gaming Laptop 16-am0xxx",
++		      ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8d84, "HP EliteBook X G1i", ALC285_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8d85, "HP EliteBook 14 G12", ALC285_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8d86, "HP Elite X360 14 G12", ALC285_FIXUP_HP_GPIO_LED),
+-- 
+2.56.1
