@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938638;
-	b=HOPvvpika9vuD6zIHJSAfaZr+7MnI87MJqoOq+sG10ejr3Y1vquWcE+aHVAQzxsI+2sH
-	 iMCXkNbL1szllPO6Z6NScFmKyJVkHbBZuMtWKz3bc4sV4ZUL7l3wvfoAuvtN3ZjOA91Iw
-	 T3XqDPNr5lb2PGZI6Ffl+97XEsJThBIGMMS5xszjjM7XLy4xuBSIzh6tpFVjfCKHax9BP
-	 y9lvCimbZdzo79bfMc2G0vEbtjg1HSK1NVTyUxAJZk8VYIBoXaYc+MrFtoG8OvvlID6sc
-	 v27WoTJPbTe2HC+VgCkkHAKjgro8GbyhGfyEiyydMJdNvD6Lody9OaJFslaPY8qzHyw==
+	t=1797938915;
+	b=xKsUOdpdVJ9ya83YZHoHNW7aC38mXQm++dvMhPNzEkA2+1DG08IjkMILIiiWvpSL+siV
+	 i7Ux+uEezSLDEuEwdLzpsTv7KV/MQC08vZUcoLTBhKS+BVNzzH6r9B3jUL8mFqMTboa1v
+	 ndzSkIKX7q95aW1PlPLk6XiJj8Q9/AHi4zjQ58077lEIvcQlZusClIQI9o4syrDeq7M+j
+	 kaTmQ7Y/7NDbEJCKJk+xk5VI8mMPex95GvJesUgmsFYOJopenKDtGwY6lCt5IlCy9MZN1
+	 JtvrgtNHmBKX84WsOb8mxOJZrITthl2bTyjM2vt9I8Z092Ve9sTn5H+6BLgv4Lh7lfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938915;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jEnhqZCbaZbM1gLfvgPjLVYZPqlS+ClbwD4krlaR+tM=;
-	b=PdEx76WJKA3vnnnhN3Z/0msum+fF6Ku590W6K1qd729FMlkyQNU/zj1HuFw7eXMyLapF
-	 dytzSj72AWGsdjJN2YT+GaWxot2bB69aq043KO4rTMEllkAySszbjRLCGKSUkyy9cMO0C
-	 X6OrMlMD1f+UnR4RBzYitm2or5QoMmhroYh89JOo5lkpjiyzM3KEsk7II+bhirLPZB0Fc
-	 v+gVC8s1ZvYFecKy0n4RRmtHGLGW7FbXJn7VW4jbDgRGqabUybvMQjTzG4I+g+KwhJieP
-	 pW15obruZqbDLmDD5O/5Okc2AEJYrELFqef4PnVOc0TyeQprUWfa77Mijy3g7bCueiw==
+	bh=xAOQO7B95Yo1xdFa4X557sC6+fDkRw00al6iRanj/AA=;
+	b=WPjJDxpqoluezzjm8YtNe2gz4I8wDFmW+uPvTSofY8s6DcHOCzbJIKeBgYvOATd/BTg3
+	 aBe1ZdDcB0/YnQL+XU8zgnS9Y9v/XPlUaGoZoOdFVSyQ7oijBNacFW0zggewfhEMuvtbn
+	 Ljbyxu9fW80RKxeTdZDV9uPPSOUb34XxaU5j6s8qzxwF3gGmwsDSaQiig3RFlx0P5zbTe
+	 B7ii3vY1aJMu+ABkJIJAn0XF/zXWMQPDD9YlyXeI++YsPqVTkHQrN37EZpCYkAl4GglzL
+	 xdOLm9Bpbc7GSnCrm4sqp5AxDttdwrqVA8Ai7Y3C21Eues31XABXoAKY2v7SIF3W0xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahBfrMqR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ll0CD5A3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96D8606A337;
-	Tue, 22 Dec 2026 11:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC588606A31A;
+	Tue, 22 Dec 2026 11:28:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahBfrMqR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1E491F000D9;
-	Tue, 22 Dec 2026 11:23:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ll0CD5A3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00AA61F000DA;
+	Tue, 22 Dec 2026 11:28:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797938638;
-	bh=jEnhqZCbaZbM1gLfvgPjLVYZPqlS+ClbwD4krlaR+tM=;
+	s=k20260515; t=1797938914;
+	bh=xAOQO7B95Yo1xdFa4X557sC6+fDkRw00al6iRanj/AA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ahBfrMqRjADYUFR67O/sky86qZ0ncoylmWMVIZMNorXp0ZdXepyzrm429whG4DoHS
-	 2FB5/WjAgpQ9us0TFMBi4iutN+HYTH2CsIg8sf0je8nPHqI/qeh/SlZHxqLcQXx5N8
-	 TdXL/Eye36g6YOJ+qpO75jabRkmRn9ZXWunL97WrBXMEBxE6y1dg0MO31vlzFB3zO1
-	 5r2cH63cHZwdNgPaL4ghYMWUTzUsc0rSVZz+A5DBVI1oz93OSgaRG5W/UntSUykUlQ
-	 5xnAWRYv6THcvl7KrFIQ+UNeCijIckFaxxz29KwIGS2+hjxn0NTQKfiOFhmDMisgrO
-	 KESYAFkcQuphg==
-Date: Tue, 22 Dec 2026 12:23:55 +0100
+	b=Ll0CD5A37xtfSkFgJ7vjj5FDYC3qQZRZS/hgPzabtlbX9CHnQ8Z71sWxZDy8b4PnQ
+	 rAK1mkWwJUsOLc6fF/64AfkiYspttd9jq33oh3ktT9tSMrCrYbpOwkLjNWPKxwP2ld
+	 s6aLQuEO1iwFOf4Exvw2HZRvId4haHLKAu8FOSOfF/TryfJQhhcnV0bo7R8f7tJKg4
+	 x3asvTgMIgwpSq+4+WvQVfoKb+2GFk8Ye8P9CJ7KZjUA0Xy6Le7YjdisClqlht26xG
+	 AR87ZYN9w5vD1bHaM10Dbt1GJ7fZPTBZC5cQ/aARB0HMQvNwWno2dzPCywomTXWPs+
+	 EtHAV0zLC52mg==
+Date: Tue, 22 Dec 2026 12:28:31 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Shenghao Ding <shenghao-ding@ti.com>
-Cc: 13916275206@139.com, lgirdwood@gmail.com, devicetree@vger.kernel.org, 
-	baojun.xu@ti.com, krzk+dt@kernel.org, broonie@kernel.org, k-lu@ti.com, 
-	conor+dt@kernel.org, robh@kernel.org, linux-sound@vger.kernel.org
-Subject: Re: [PATCH v1] ASoC: dt-bindings: ti,tas2781: TAS2573 product link
-Message-ID: <20261222-curvy-lyrebird-of-management-8ccdda@quoll>
-References: <20261218232048.1318-1-shenghao-ding@ti.com>
+To: Alexander Sverdlin <alexander.sverdlin@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/6] ASoC: dt-bindings: Add Allwinner A100 audio codec
+Message-ID: <20261222-huge-tidy-chinchilla-9d4c6d@quoll>
+References: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
+ <20261219203215.343285-2-alexander.sverdlin@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,25 +63,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218232048.1318-1-shenghao-ding@ti.com>
+In-Reply-To: <20261219203215.343285-2-alexander.sverdlin@gmail.com>
 
+On Sat, Dec 19, 2026 at 09:32:04PM +0100, Alexander Sverdlin wrote:
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/sun50i-a100-ccu.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/sun50i-a100-ccu.h>
+> +
+> +    codec: codec@5096000 {
+> +        compatible = "allwinner,sun50i-a100-codec";
+> +        reg = <0x05096000 0x330>;
+> +        interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
+> +        clocks = <&ccu CLK_BUS_AUDIO_CODEC>,
+> +                 <&ccu CLK_AUDIO_DAC>,
+> +                 <&ccu CLK_AUDIO_ADC>;
+> +        clock-names = "bus", "dac", "adc";
+> +        resets = <&ccu RST_BUS_AUDIO_CODEC>;
+> +        dmas = <&dma 7>, <&dma 7>;
+> +        dma-names = "rx", "tx";
+> +        #sound-dai-cells = <1>;
+> +        avcc-supply = <&reg_aldo1>;
+> +        cpvin-supply = <&reg_eldo1>;
+> +    };
+> +
+> +    sound {
+> +        compatible = "simple-audio-card";
 
-On Sat, 19 Dec 2026 07:20:48 +0800, Shenghao Ding wrote:
-> Add the TAS2573 product page to the list of device links in the
-> tas2781 binding description, so the documented family covers
-> TAS2573 as well.
-> 
-> Signed-off-by: Shenghao Ding <shenghao-ding@ti.com>
-> ---
->  Documentation/devicetree/bindings/sound/ti,tas2781.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Drop node, not relevant here.
 
 Best regards,
 Krzysztof
-
-
-
 
