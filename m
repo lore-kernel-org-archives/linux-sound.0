@@ -1,103 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945402;
-	b=e1TbMq4/LMwY2WtdlCbVMe5gwA/t5uwdrvQtBuox7sgIrj5DHubKm5nMIGgqWPpX/fF+
-	 rm4ht2ujv9Jy9j8DMwvIRJJrSo2rAKltfCGiWQSHETUhCXswbxvyIq3jhI5o42adSjG8T
-	 oI6XvHQQTlHL7SdDU0rspWwf3kloN7hD40OwTe0OFINfc1CfnjMH0p5qXJL/3JAj/kxwt
-	 hYco3HqcnGTFdsUVf+5y+NFPpsrDSwYVCMg54S2bqocHXUMROGK/qSHeaN9BW67LtV+Rf
-	 XrpWBlHUxt0hQHg+TABax9mLbpRVLj7d72qmlyxUwfYobI0MtoRToux+y3P1nYw9XsA==
+	t=1797945463;
+	b=Vf+/RzhZLaw4+af2obRI6H777p1V/TtFAAByG6c+4W0ydj2nI/Vi1d6pHTbAhieoWmVY
+	 BNXNOFiT1+QT34p4m/YOUMDF8DsGvxqyVbdzn6d/xL26/Ys5Vov2rsBYBEllCqEQGmGcr
+	 3G9fyp8lxI/ePopT3Smn70OFB6cB42IQBa0iPwsUqShggB8gaYx2FDBWpYr8MOS62vvzH
+	 1LQA0m0sMFawuo/ahTSZyu883PmgtSXPtJTT5sRgElJwoNIB1vjRW5mbXyxB7BxpOS5YW
+	 zo79zu672ISlqDq6l4nLG6MzTao7nHoF6B0nBqjXBJNAvIOdJTmUkc7Dxqk+1vd33Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945402;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/lWOnFg0Ifou0k3tQsjxJSqGZ47svGwjRN36pqLM89A=;
-	b=APHqhENOzOjemiy4HyCsGEPldSvCOU6aZqVjpIeIkvvm4280KAr2GtlCdieaoN3tcgOZ
-	 5kjhAd4QLCda0WT4Ic6u8d7s5Q7x/wRHehO1SGuyxXzvNp333JDuuWoEM+YAVj7Czzi0r
-	 2xuowjotcKNHCPO1zX4iGMEIFnrgBJScHiVn1Df57PE9h7irQ3XjwRM0aoS0S5iEanmA8
-	 t5cRGPTsEi4GiSs8QS4oQTqvUEsTIEZRMM7sgmFSh+yRO9D7U6NQbCIxttaNaNxNkV8b2
-	 Pi8HXy7zSQf56lRmvGXYf4mMHctQObwfMwGf9u8DspXx3w3TWnUpXi4e9aOob0HwL0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945463;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bVRtQA2qVpIsgtLfe6Cv7Sxeo3I/OVXdmqLDZQVNWNQ=;
+	b=eYz4AoSZwaMr5q4OF234ljYTBInq4vEs4qRXrsCXV3f6kixsmWv/+YZBtxZ7pIuVBE+j
+	 jR2IacG03xrxDExIM1fmehZVlkbEnPyBjRMkpQzCaAxotZNWSGyW3Bmqt40pV1NpesKAY
+	 cRKcOY2aeP2USb34+vJxBAV8pUUD1EwRIqOkCtA188bmJBB0WdAJaC9Py7uIdOHmcFcZm
+	 lxyTVw2YAgk31CXRWuX84IY2nYxwYTGb19kH4d/858LUS3xsnDNjGApG8J0WGG3+nf7t/
+	 qNrWwfc2QNYFftlQNMedRiopXxpxs/NvFZfaAu9efE1ZQrczF3dhpu1B5OVV8HZqHZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6eNLo1o;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKgiQSdX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C122E606A334
-	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 13:16:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C122E606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FB3606A337
+	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 13:17:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6eNLo1o
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f5a03b2257so5543485ad.2
-        for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 05:16:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797945401; x=1798550201; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/lWOnFg0Ifou0k3tQsjxJSqGZ47svGwjRN36pqLM89A=;
-        b=h6eNLo1o1hSYzPYHDlAlavfT1ue/tGgz47RJCBn1wBCsrhwJQGjtq86nfnyypMd93L
-         TGotMPmwKtcq4aFrJRmVqzk+DbxzFSXilq8ihb1uWM+xfNKyhdZhP1SpBvnF+aLeD/1b
-         eIkkQwqm3E6iYOPGtshwturL+1jHKZWo8kIpSgL2mJ0H2ngH3A2nN35Io4/Xmg4mNF0w
-         SNOE8+8cJN9G812wWwJBWTVTxSFXfVYY9pqNJPB5SYLMBTJecdJ/11dWvF1Bi5jwv+Q3
-         1CE+Cjb5R9PBHA6+Nhz5KMtJwPGLZq0HjAkwFHDjK77H2k22CnU7hhmPJl3yF6Kr1ob3
-         NyAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797945401; x=1798550201;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/lWOnFg0Ifou0k3tQsjxJSqGZ47svGwjRN36pqLM89A=;
-        b=tv2+q0BWopd1sBDkkk/xvrJH8qopnBHJphkr6P5bA4rb9spdhzYWIpJCDjxqP9wdwH
-         uBozfmEVaIm2brfdR+nNLw0JDG9I/SGfyHRJh+e/C4gKqAOq70UZLZNwdIMAWP1lJ+GU
-         xAQwZaLfu0YUnxDMxJl4cbDAiNYiH7baczA5iFYeN1UOII31StuO1vwyQqgyERzkankz
-         OTcF0+aVtqmzSA7/C93kFSNtrfg95TC5z4o6aR3Vfw1kaO6sJFjeiMoOf/0ix5oTd4Ix
-         dj7Urm8PxQxI2/Qwr/unxIA4ShQDOziKmyQU6EUTLKoqd7rq/zEcO+SboPt/4EU0+TLF
-         K24w==
-X-Forwarded-Encrypted: i=1; AL+hErFulosiwBY1YlOHpA8E+70VPqDl01MmSQBG6lcmK078YiPXeOdDOZkFMI6wKqnctsydgZdzyQUiEdb7wA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHg0D67OZyz2y4SCiz2ulT60hRpm1myATbevDfzLIuvCo+W4+AR
-	Sxo8lM1fax9VhgZi8S2390YATZj+iLTAKorx7afKuQpgwXvyIrhtd4o=
-X-Gm-Gg: AZFdTZdd9ZzinBGSIqHH+PZYcy2resy291fw08qIN+hTiajy5I/1a6d7GHEa28gfC9e
-	XVIPPbRr2//7BPpkPZh3KV0PlhsLlv3ETyr4hzT2WCjsSXQoH4CauH7CwQ4R2LtyVHAHEL4Jn7F
-	67aucagWPl1Fbsrruti7OtnuFBe+tXF3iCKLrkgKzvtPtrW+Xitt8HRKNRAzG9ZSW3X5xusWEHv
-	WeuTCALhbSGSczPPBNS/6wWgZ5Gei0UTqCjOFDjQ3vVg9Q8kIM7teoarvNOinaVoQN6zLu9dX66
-	6lxwqjHF+w/PwJCJMdqcRj4gULDkNZ8g6huBjBRr/Fs2bE8CpEKP/H62njASyiKsR2zTSjfqxTb
-	fNJdarB9zDXwJTrSVkeV1jP2MmQbtg5N3I+6EPEulfPqWKG6z05A7q+NHBi7UQFoGTRd3aIK7BL
-	t8Aso8cFacjfsqsFjUXVp42L0XvqBN0UCAaRMCNVwZdOMX2Zxr0SxU8bCfAmM1rgVaCdSccOZjY
-	HRJfVdyLGD2X5YY0+48jJYE6U8DQr9O6IqK8Omy4P2BhDnWnl2f/McRkyjuNbd1G/1ZNFgykZp0
-	myk9A8PqP/AVet8gLEN9RXWWeOYZy8x2Pvg6DXf2ktRNVVjMqh4loMWe9xnvv1WOJmwPcJTn7za
-	GUN/K1gMx55AKsw==
-X-Received: by 2002:a17:902:cf42:b0:2f7:2723:667d with SMTP id d9443c01a7336-2f77237525cmr17093515ad.38.1797945400913;
-        Tue, 22 Dec 2026 05:16:40 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:2dc7:b03b:1671:e534])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51a6e5sm70197225ad.55.2026.12.22.05.16.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:16:40 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	sound-open-firmware@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ASoC: SOF: Intel: hda: Remove devices on SoundWire startup failure
-Date: Tue, 22 Dec 2026 21:16:33 +0800
-Message-ID: <rc-300c-20261202-vc-329-30c4eb035f82@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKgiQSdX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1201F000DC
+	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 13:17:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797945463;
+	bh=bVRtQA2qVpIsgtLfe6Cv7Sxeo3I/OVXdmqLDZQVNWNQ=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=BKgiQSdXEAS2pDy0jySGc6b2Wo0QmFd3PnoyX+9SOvFu8atN6GCbR4wYxZ6Bvckll
+	 3KzRBPSswN0W2Sjk/2xupYRloZDkF2/o4tZNb7Mf1ROKQrnqc/ZSRNUHPKiT+PZYHx
+	 8me4bCnKiV7GbYKBzxn+Fn4WEQNyBmZEnV/WwcFY5RrIczhM8IWp2Ygr5BydV/ODeS
+	 b5nVVpJc0OCr0ZDBOzOYGFZ0Fe5znyU2p+KCis6A6k4OmGCCE6y60M2DTs/uIiWxLG
+	 ltiRbzEJT0UDoFMNxeIYCTi9PwaZ2JPOI2NOVgGwi54TspRea6f94TBrnmw40Vguop
+	 Ryhb8XYwYuOKw==
+Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7cc81984fceso225690137.0
+        for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 05:17:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGeuR04WIw2k6ELMVEoWg3JN0nArExa9P99uY2HqRtR4JR76m47e4UIBeIFe4eWW/fsKzN1aukcQxeEKw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEU0Us5QGIpcaWO1Phd2Fh6j2YM1+z6tMRPxP0FTko8gJP1+8dZ
+	AycZdM94Kanl1bhcjaQDyoptzM5fr6mIKag2DbwXPpYEpNWfmrQL1CoM0k+ohwWiPZtrXHXTH2G
+	u797qStSefGPeJNf5YE4dPs+Vo5OzRH0=
+X-Received: by 2002:a05:6102:919:b0:7db:58dd:b9cc with SMTP id
+ ada2fe7eead31-7ddc00f7dc9mr536229137.31.1797945462295; Tue, 22 Dec 2026
+ 05:17:42 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -107,70 +59,195 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261219203215.343285-1-alexander.sverdlin@gmail.com> <20261219203215.343285-2-alexander.sverdlin@gmail.com>
+In-Reply-To: <20261219203215.343285-2-alexander.sverdlin@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Tue, 22 Dec 2026 21:17:30 +0800
+X-Gmail-Original-Message-ID: <CAGb2v67KxcvjwX7t09qL24gO5owmhp6nKA04usqpTqeBu+XhGA@mail.gmail.com>
+X-Gm-Features: Aa3M54pNFVgRE0Pkq4HPEqdc5M195H_na6_Nhf8vqZKTGf6nqpaR-jZwK33OtSU
+Message-ID: <CAGb2v67KxcvjwX7t09qL24gO5owmhp6nKA04usqpTqeBu+XhGA@mail.gmail.com>
+Subject: Re: [PATCH 1/6] ASoC: dt-bindings: Add Allwinner A100 audio codec
+To: Alexander Sverdlin <alexander.sverdlin@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On ACE2+ platforms, hda_dsp_probe() calls hda_sdw_startup() after
-hda_init_caps() has created the SoundWire link devices, registered the
-HDA codec devices and allocated the multi-link list. When
-hda_sdw_startup() fails, for instance because the BIOS reports more
-SoundWire masters than the hardware has, the error path removes none
-of them, and the SOF core does not call snd_sof_remove() after a failed
-snd_sof_probe(). The devices and the list are leaked, and
-snd_hdac_bus_exit() and snd_hdac_ext_bus_exit() warn about the
-leftover codecs and multi-link entries. The codec devices also keep
-pointing into the bus that is freed when the PCI device is unbound, so
-if root then unbinds a codec, hda_codec_driver_remove() reads freed
-memory.
+On Sun, Dec 20, 2026 at 4:32=E2=80=AFAM Alexander Sverdlin
+<alexander.sverdlin@gmail.com> wrote:
+>
+> The audio codec embedded in the Allwinner A100 and A133 SoCs contains its
+> own playback and capture FIFOs, serviced by the DMA controller, two DACs
+> feeding a stereo headphone amplifier and a mono line output, and two ADCs
+> with differential microphone inputs.
+>
+> Expose the FIFO interface as DAI 0 and the analog codec as DAI 1. The lin=
+e
+> output can be wired single-ended or as a differential pair, which is
+> described by a property.
 
-Remove the codec and SoundWire devices before the rest of the unwind,
-in the same order as hda_dsp_remove(), and free the multi-link list
-after the IRQ has been released, as hda_dsp_remove() does.
-hda_bus_ml_free() does nothing when the list is empty; it now also
-frees the list when hda_init_caps() fails.
+It's one contained block, and the DAI's don't go anywhere outside the block=
+.
+There's no need for this. Please see
 
-Fixes: 67bde2e8c0e4 ("ASoC: SOF: Intel: start SoundWire links earlier for LNL+ devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_SND_SOC_SOF_LUNARLAKE=m, CONFIG_SND_SOC_SOF_HDA_LINK=y, CONFIG_SND_SOC_SOF_HDA_AUDIO_CODEC=y, CONFIG_SND_SOC_SOF_INTEL_SOUNDWIRE=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: an ACE2+ (Lunar Lake or later) BIOS whose DSDT reports more SoundWire masters than the hardware has, with only links that exist in hardware enabled (if an extra link is enabled, probe already fails in hda_init_caps() and only the multi-link list leaks); the BIOS controls this, and only root can then unbind the PCI device and a codec to reach the freed bus.
-Found by our LLM-integrated static analysis tool under development.
+> Signed-off-by: Alexander Sverdlin <alexander.sverdlin@gmail.com>
+> ---
+>  .../sound/allwinner,sun50i-a100-codec.yaml    | 125 ++++++++++++++++++
+>  1 file changed, 125 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/sound/allwinner,sun=
+50i-a100-codec.yaml
+>
+> diff --git a/Documentation/devicetree/bindings/sound/allwinner,sun50i-a10=
+0-codec.yaml b/Documentation/devicetree/bindings/sound/allwinner,sun50i-a10=
+0-codec.yaml
+> new file mode 100644
+> index 0000000000000..a4e0aa56a3eb5
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/sound/allwinner,sun50i-a100-codec=
+.yaml
+> @@ -0,0 +1,125 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/sound/allwinner,sun50i-a100-codec.yam=
+l#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Allwinner A100 Audio Codec
+> +
+> +maintainers:
+> +  - Alexander Sverdlin <alexander.sverdlin@gmail.com>
+> +
+> +description:
+> +  The audio codec embedded in the Allwinner A100 and A133 SoCs. It conta=
+ins
+> +  the playback and capture FIFOs as well as two DACs, two ADCs, a headph=
+one
+> +  amplifier, a line output and two microphone inputs.
+> +
+> +allOf:
+> +  - $ref: dai-common.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: allwinner,sun50i-a100-codec
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: Bus clock
+> +      - description: DAC module clock
+> +      - description: ADC module clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: bus
+> +      - const: dac
+> +      - const: adc
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  dmas:
+> +    items:
+> +      - description: RX DMA channel
+> +      - description: TX DMA channel
+> +
+> +  dma-names:
+> +    items:
+> +      - const: rx
+> +      - const: tx
+> +
+> +  "#sound-dai-cells":
+> +    const: 1
+> +    description:
+> +      The cell selects the DAI, 0 for the FIFO interface and 1 for the
+> +      analog codec.
+> +
+> +  avcc-supply:
+> +    description: Analog supply
+> +
+> +  cpvin-supply:
+> +    description: Headphone amplifier charge pump supply
+> +
+> +  allwinner,lineout-differential:
+> +    type: boolean
+> +    description:
+> +      The line output is wired as a differential pair (LINEOUTLP and
+> +      LINEOUTLN) instead of single-ended.
 
- sound/soc/sof/intel/hda.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+I believe this is a toggle in the registers. You could model it as
+a mixer control, or even expose it as separate pins for the routing,
+and set the register value based on how the routes go.
 
-diff --git a/sound/soc/sof/intel/hda.c b/sound/soc/sof/intel/hda.c
-index 9fc95806697e..8f00bd0fce43 100644
---- a/sound/soc/sof/intel/hda.c
-+++ b/sound/soc/sof/intel/hda.c
-@@ -923,7 +923,7 @@ int hda_dsp_probe(struct snd_sof_dev *sdev)
- 		ret = hda_sdw_startup(sdev);
- 		if (ret < 0) {
- 			dev_err(sdev->dev, "could not startup SoundWire links\n");
--			goto disable_pp_cap;
-+			goto remove_devices;
- 		}
- 	}
- 
-@@ -933,7 +933,9 @@ int hda_dsp_probe(struct snd_sof_dev *sdev)
- 
- 	return 0;
- 
--disable_pp_cap:
-+remove_devices:
-+	hda_codec_device_remove(sdev);
-+	hda_sdw_exit(sdev);
- 	if (!sdev->dspless_mode_selected) {
- 		hda_dsp_ctrl_ppcap_int_enable(sdev, false);
- 		hda_dsp_ctrl_ppcap_enable(sdev, false);
-@@ -946,6 +948,7 @@ int hda_dsp_probe(struct snd_sof_dev *sdev)
- 		pci_free_irq_vectors(pci);
- free_streams:
- 	hda_dsp_stream_free(sdev);
-+	hda_bus_ml_free(sof_to_bus(sdev));
- /* dsp_unmap: not currently used */
- 	if (!sdev->dspless_mode_selected)
- 		iounmap(sdev->bar[HDA_DSP_BAR]);
+I don't think there is a reason to have a separate property.
 
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - clocks
+> +  - clock-names
+> +  - resets
+> +  - dmas
+> +  - dma-names
+> +  - "#sound-dai-cells"
+> +  - avcc-supply
+> +  - cpvin-supply
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/sun50i-a100-ccu.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/sun50i-a100-ccu.h>
+> +
+> +    codec: codec@5096000 {
+> +        compatible =3D "allwinner,sun50i-a100-codec";
+> +        reg =3D <0x05096000 0x330>;
+> +        interrupts =3D <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
+> +        clocks =3D <&ccu CLK_BUS_AUDIO_CODEC>,
+> +                 <&ccu CLK_AUDIO_DAC>,
+> +                 <&ccu CLK_AUDIO_ADC>;
+> +        clock-names =3D "bus", "dac", "adc";
+> +        resets =3D <&ccu RST_BUS_AUDIO_CODEC>;
+> +        dmas =3D <&dma 7>, <&dma 7>;
+> +        dma-names =3D "rx", "tx";
+> +        #sound-dai-cells =3D <1>;
+> +        avcc-supply =3D <&reg_aldo1>;
+> +        cpvin-supply =3D <&reg_eldo1>;
+> +    };
+> +
+> +    sound {
+> +        compatible =3D "simple-audio-card";
+> +        simple-audio-card,name =3D "sun50i-a100-audio";
+> +        simple-audio-card,widgets =3D "Headphone", "Headphone Jack";
+> +        simple-audio-card,routing =3D "Headphone Jack", "HPOUTL",
+> +                                    "Headphone Jack", "HPOUTR";
+> +
+> +        simple-audio-card,cpu {
+> +            sound-dai =3D <&codec 0>;
+> +        };
+> +
+> +        simple-audio-card,codec {
+> +            sound-dai =3D <&codec 1>;
+> +        };
+> +    };
+
+It's one contained block, and the DAI's don't go anywhere outside the block=
+.
+There's no need to use simple-audio-card.
+
+ChenYu
