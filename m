@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923263;
-	b=44JJyDsfBsaWU+nBho/obWaKTodQqHKPHKxRWZulKGcA8V4dNC/A9CKqHpc3iZCNmF5z
-	 FDwsd8VSSzF5ywGcotfCJ1xigYsFwWNFEmoh1dP77ZMJHe+GM4bPnE54MXLFYJswdy3rg
-	 I24irvpIzFF3WGCWIVfn/4Nk6Wkm1wIW3JOpLAtVZrf0N8e0wJa1nlhaB6NR3BNI46yUO
-	 F/N81gFf9D2GH9KKuGuE9zIg1hBHnkOn4APROPr2BCqGxjtOfY8Elc2RH0TYK/scrpTD1
-	 atNyYa6RbGkxO9vRpUl6+jDWjhCeEszJ6V6PZz7j4iTbPb/ZT9hhQiVsyKckOaSTAiw==
+	t=1797923316;
+	b=TGE9Gx9/HkHFlICnZP7/t1XoKSzLphgq3IoQG1/VB5DIUwimMCR3ODE5R0d4zj23pWlu
+	 I2gKmJIM6oYZn8NxEx07xyt43dZFzkpQt9tT85Gz4eaK+Vqkt0+BWWSnKLVYAEHWu+Fgj
+	 8YCiC6Ar1AdaqQPh3V4+sRwFMUoF9KFFpJz0AxEg6sYLunqcP51BCUNwzg7vFrEg5vb3K
+	 GVqzN3HduXVwurZ2hVz4IiIf47D2XPJnRwYh3dVNmviO/gp7hcIxd/TouG8WShXy645sC
+	 eTAWRcpm2YsSpf5pnkxDAwoh4YlOuibiVsT3xQW4ODvGKFyTeWTler9cK5DxA7MRBtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923263;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=Rz+HOb0BsWwlEV0aLhd5NQgz7Pq5UXZmCq821RIOiEQ=;
-	b=ThYq/dRnk7ePrvceLS94IN907oIWb9aBxDJUs5mIZQcmEqhAo3b4UTkVa87z8WvJPFrt
-	 5YHFPSSBgrYKRCIf11OD9kmDIKdy4YU9lCfMwdey3rJuFMX1+ICKdN2MxLY/K7CYADbY9
-	 vcJgOg1d+J2tevWnEmBqUSnWkF+9uQ+Xloc3594kj7iUZsAF/7USK7ue8bPArwSXbFRHw
-	 4f9AAxzgNfJOi1G9UQ2Vfyes0iTPTJIjbS47S6Y/IcIW3LK5YZTf362dXh1FYELDhU2Ut
-	 c7Z4Lo7n7QPqkvlS2v5SPhy+6zPAkPbgToBgRpYWogwEFxF1h+jqyaseItmLMVsRRYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923316;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6+RYUR6slUasbJIQdJtQDKj36iODrPORw+cE34O9Uuc=;
+	b=D2mGcBI6aqB5IkPf0vRAzeyvAz5VDkcDbQWEuYmgfueDG+PVt0t4+vRSMvIQdKcBuFaH
+	 eKn5cF8Etcff1xFW45ycHnhKG+f41eKqW1VplHbhQa9DfpGtOveCnHom5bmYbZJ6X+4r6
+	 A+YtPotspV/C5uhsGNP5ClCewCd8wMSKnyUc2TORd5xfYP3kRqImdVYXZf3If20IYNUF5
+	 1rUNkSoiAXpHIWY6KSf1m99RsOWfNgzh/4Qj8KvzYs9zq937Tkxgq5ALACjWP/DHIG94T
+	 U48s6vmGe8rKDXNrTwJoYh5UyVEByeLue2Xqy5C+Kxs4cHTNsdTcRiWFI2bIN8b36mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=YW8wy5lj;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm2jZwxh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A16606A336
-	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 07:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A16606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4EA606A31A
+	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 07:08:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=YW8wy5lj
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BM77T5T01499116, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797923249; bh=Rz+HOb0BsWwlEV0aLhd5NQgz7Pq5UXZmCq821RIOiEQ=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=YW8wy5ljVtXSYsVtYCNMdDjDNUust7UkR0XO9SFI2gu5d7JN+6xKV47iZMpMnm19U
-	 ViYSPzxReYpcoxiUtyzdriHdeZlm5qPxWCDR5ysNsGDleB5NHe33q0biGACe7fr2Mw
-	 GYTn6tHpxd7wMjfRjgtWMzF50wejt1276gpxJst+Pkik98PAliUFcUohrVU558ehTq
-	 C7vQ7Uxq8PKRpwljvoXcpIkGMq1JjB7zzYre541o1bUNiLsAfsDJMoK7uW9IkhsqYX
-	 A3M8cLu79mUxhAK1QpYbcIMy1CJnPgx1zfnNB4dUkNqPC8mWlXqkxo5NW1014ehz4h
-	 UdLP4vq9JBaZA==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BM77T5T01499116
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 22 Dec 2026 15:07:29 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 15:07:30 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Tue, 22 Dec 2026 15:07:30 +0800
-From: Kailang <kailang@realtek.com>
-To: Ibrahim Vatansever <ibrahimvatansever@gmail.com>,
-	"linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>
-CC: Takashi Iwai <tiwai@suse.com>
-Subject: RE: ALSA: hda/realtek: no speaker output on HP Pavilion Power
- 15-cb0xx (ALC295, 103c:836b)
-Thread-Topic: ALSA: hda/realtek: no speaker output on HP Pavilion Power
- 15-cb0xx (ALC295, 103c:836b)
-Thread-Index: AQHdkEuAcDq/nrK8r0+IS9H0qhNk9rdopFjQ
-Date: Tue, 22 Dec 2026 07:07:30 +0000
-Message-ID: <c8d4292118074482a12022720c309c6b@realtek.com>
-References: <CAOpBUqjpyRfofyg6o6=EG1xCx+EnWQY+JRsYXPEJ21NtLwCi9A@mail.gmail.com>
-In-Reply-To: <CAOpBUqjpyRfofyg6o6=EG1xCx+EnWQY+JRsYXPEJ21NtLwCi9A@mail.gmail.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm2jZwxh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33BC31F000D9;
+	Tue, 22 Dec 2026 07:08:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797923316;
+	bh=6+RYUR6slUasbJIQdJtQDKj36iODrPORw+cE34O9Uuc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Hm2jZwxhKFqnUoaXO1CGrMyzWqB65K9PeLSZRpnPQMx1jXyR10tFRlFxiXiREtq25
+	 rL/JFqfGxRhRDtwhB+YPqNFD3f0j/B6uNFCaZ9cCvwPhN1kuiisPQG/YG3XU3tKfUM
+	 4TTk+9o8Ih3+JL32jb9tcKGIbG6MlwZPkW8wdgVX2LuxRLfdEsjl+qrVaxb9+peLgA
+	 s4K9b9i9ISgqzVyh2CNznc6JIo1FiHEJeRnYYGusSnkGI9t1pTA7PJCtNbYTAsI9qC
+	 1fxeUj+N6aJ7n80iJbIMV9QK0v+HKxkodWaLhgEciq5jIXDTdI1LIqfYh5ZxeIKWlD
+	 5M6QyssKOvhUw==
+Message-ID: <sashiko-outbox-283916@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ALSA: usb-audio: us144mkii: Verify interface 0 driver
+ on probe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dave Tian" <3474749622@qq.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <tencent_AC1AB2DD6441651A3BCC3FE70422381A4608@qq.com>
+References: <tencent_AC1AB2DD6441651A3BCC3FE70422381A4608@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -82,48 +60,70 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Tue, 22 Dec 2026 07:08:35 +0000
 
-SGksDQoNClRoaXMgdW5pdCBkaWRuJ3QgdXNlIGFsYzI5NS1ocC14MzYwIG1vZGVsLiBCZWNhdXNl
-IHRoaXMgdW5pdCBkb24ndCBoYXZlIGkyUyBzcGVha2VyLg0KVGhpcyB1bml0IG9ubHkgc3VwcG9y
-dGVkIGludGVybmFsIGNsYXNzLUQgc3BlYWtlci4NCg0KLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0t
-LS0NCkZyb206IElicmFoaW0gVmF0YW5zZXZlciA8aWJyYWhpbXZhdGFuc2V2ZXJAZ21haWwuY29t
-PiANClNlbnQ6IFN1bmRheSwgRGVjZW1iZXIgMjAsIDIwMjYgMjoyOSBQTQ0KVG86IGxpbnV4LXNv
-dW5kQHZnZXIua2VybmVsLm9yZw0KQ2M6IFRha2FzaGkgSXdhaSA8dGl3YWlAc3VzZS5jb20+OyBL
-YWlsYW5nIDxrYWlsYW5nQHJlYWx0ZWsuY29tPg0KU3ViamVjdDogQUxTQTogaGRhL3JlYWx0ZWs6
-IG5vIHNwZWFrZXIgb3V0cHV0IG9uIEhQIFBhdmlsaW9uIFBvd2VyIDE1LWNiMHh4IChBTEMyOTUs
-IDEwM2M6ODM2YikNCg0KDQpFeHRlcm5hbCBtYWlsIDogVGhpcyBlbWFpbCBvcmlnaW5hdGVkIGZy
-b20gb3V0c2lkZSB0aGUgb3JnYW5pemF0aW9uLiBEbyBub3QgcmVwbHksIGNsaWNrIGxpbmtzLCBv
-ciBvcGVuIGF0dGFjaG1lbnRzIHVubGVzcyB5b3UgcmVjb2duaXplIHRoZSBzZW5kZXIgYW5kIGtu
-b3cgdGhlIGNvbnRlbnQgaXMgc2FmZS4NCg0KDQoNCkhlbGxvLA0KDQpUaGUgaW50ZXJuYWwgc3Bl
-YWtlcnMgb24gdGhlIEhQIFBhdmlsaW9uIFBvd2VyIExhcHRvcCAxNS1jYjB4eCBwcm9kdWNlIG5v
-IHNvdW5kIHVuZGVyIExpbnV4LiBUaGUgc3RyZWFtIHBsYXlzIG5vcm1hbGx5IChQQ00gaXMgUlVO
-TklORyBhbmQgdGhlIG1peGVyIHdvcmtzKSwgYnV0IG5vdGhpbmcgY29tZXMgb3V0IG9mIHRoZSBz
-cGVha2Vycy4gVGhleSB3b3JrIHVuZGVyIFdpbmRvd3Mgd2l0aCB0aGUgSFAvUmVhbHRlayBkcml2
-ZXIuDQoNCkhhcmR3YXJlOg0KICBTeXN0ZW06ICAgICBIUCBQYXZpbGlvbiBQb3dlciBMYXB0b3Ag
-MTUtY2IweHggKFNLVSAyQ1I3NEVBI0FCOCwgYm9hcmQgODM2QikNCiAgQklPUzogICAgICAgSW5z
-eWRlIEYuNDIgKDA4LzE2LzIwMjEpDQogIENvbnRyb2xsZXI6IEludGVsIENNMjM4IEhEIEF1ZGlv
-IFs4MDg2OmExNzFdLCBzdWJzeXN0ZW0gWzEwM2M6ODM2Yl0NCiAgQ29kZWM6ICAgICAgUmVhbHRl
-ayBBTEMyOTUsIHZlbmRvcl9pZCAweDEwZWMwMjk1LA0KICAgICAgICAgICAgICBzdWJzeXN0ZW1f
-aWQgMHgxMDNjODM2YiwgcmV2aXNpb25faWQgMHgxMDAwMDINCiAgS2VybmVsOiAgICAgNy4wLjAt
-NDQtZ2VuZXJpYyAoVWJ1bnR1IDI0LjA0IEhXRSkNCg0KVGhlIHF1aXJrIHRhYmxlIGhhcyBubyBl
-bnRyeSBmb3IgMTAzYzo4MzZiLCBzbyBvbmx5IHRoZSBnZW5lcmljIEhQIHZlbmRvciBmYWxsYmFj
-ayBpcyBhcHBsaWVkOg0KDQogIHNuZF9oZGFfY29kZWNfYWxjMjY5IGhkYXVkaW9DMUQwOiBBTEMy
-OTU6IHBpY2tlZCBmaXh1cCAgZm9yIFBDSSBTU0lEIDEwM2M6MDAwMA0KDQpXb3JrYXJvdW5kIHRo
-YXQgcmVzdG9yZXMgdGhlIHNwZWFrZXJzICh0ZXN0ZWQsIHBlcnNpc3RlbnQgYWNyb3NzIHJlYm9v
-dHMgYW5kIFMzIHN1c3BlbmQvcmVzdW1lKSwgbG9hZGVkIHdpdGggIm9wdGlvbnMgc25kLWhkYS1p
-bnRlbCBwYXRjaD0uLi4iOg0KDQogIFtjb2RlY10NCiAgMHgxMGVjMDI5NSAweDEwM2M4MzZiIDAN
-CiAgW21vZGVsXQ0KICBhbGMyOTUtaHAteDM2MA0KICBbdmVyYl0NCiAgMHgyMCAweDUwMCAweDA3
-DQogIDB4MjAgMHg0MDAgMHg3NzcwDQogIDB4MjAgMHg1MDAgMHgwZA0KICAweDIwIDB4NDAwIDB4
-MzAwMA0KDQpUaGF0IGlzLCBBTEMyOTVfRklYVVBfSFBfWDM2MCBwbHVzIHRoZSBwcm9jZXNzaW5n
-IGNvZWZmaWNpZW50cyBDT0VGIDB4MDcgPSAweDc3NzAgYW5kIENPRUYgMHgwZCA9IDB4MzAwMCBv
-biBub2RlIDB4MjAuIEFwcGx5aW5nIHRoZSAiYWxjMjk1LWhwLXgzNjAiIG1vZGVsIGFsb25lIHdh
-cyBub3QgZW5vdWdoOyB0aGUgc3BlYWtlcnMgb25seSBzdGFydGVkIHdvcmtpbmcgb25jZSB0aGUg
-dHdvIENPRUYgd3JpdGVzIHdlcmUgYWRkZWQgKHRlc3RlZCBhdCBydW50aW1lIHdpdGggaGRhLXZl
-cmIsIHRoZW4gY29uZmlybWVkIHZpYSB0aGUgcGF0Y2ggZmlsZSkuIFRoZSBDT0VGIHZhbHVlcyBs
-b29rIGxpa2UgYW4gZXh0ZXJuYWwgc3BlYWtlciBhbXBsaWZpZXIgZW5hYmxlLg0KDQpXaXRoIHRo
-ZSB3b3JrYXJvdW5kIHRoZSBjb2RlYyBpcyBjb25maWd1cmVkIGFzOg0KICBsaW5lX291dHM9MiAo
-MHgxNy8weDE0KSB0eXBlOnNwZWFrZXIsIGhwX291dHM9MSAoMHgyMSksDQogIEludGVybmFsIE1p
-Yz0weDEyDQoNCkNvdWxkIGEgcXVpcmsgZW50cnkgZm9yIFNORF9QQ0lfUVVJUksoMHgxMDNjLCAw
-eDgzNmIsIC4uLikgYmUgYWRkZWQgdGhhdCBhcHBsaWVzIHRoaXM/IEkgYW0gaGFwcHkgdG8gdGVz
-dCBhIHBhdGNoIGFuZCBjYW4gcHJvdmlkZSBhbHNhLWluZm8gb3V0cHV0Lg0KDQpUaGFua3MsDQpJ
-YnJhaGltIFZhdGFuc2V2ZXINCg==
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: us144mkii: tascam_probe() breaks non-sequential
+  interface 1 binding
+--
+
+commit 3e4edf234b436a81a620d319aa5115d8c849efbe
+Author: Dave Tian <3474749622@qq.com>
+
+ALSA: usb-audio: us144mkii: Verify interface 0 driver on probe
+
+This commit checks that interface 0 is bound to tascam_alsa_driver and
+has non-NULL intfdata before attaching interface 1 to it in
+tascam_probe().
+
+> diff --git a/sound/usb/usx2y/us144mkii.c b/sound/usb/usx2y/us144mkii.c
+> index 58ef23146f209..36f94bdc37471 100644
+> --- a/sound/usb/usx2y/us144mkii.c
+> +++ b/sound/usb/usx2y/us144mkii.c
+
+[ ... ]
+
+> @@ -422,13 +424,14 @@ static int tascam_probe(struct usb_interface *intf,
+>  	if (intf->cur_altsetting->desc.bInterfaceNumber =3D=3D 1) {
+>  		struct usb_interface *intf_zero =3D usb_ifnum_to_if(dev, 0);
+> =20
+> -		if (!intf_zero)
+> +		if (!intf_zero ||
+> +		    intf_zero->dev.driver !=3D &tascam_alsa_driver.driver)
+>  			return -ENODEV;
+>  		tascam =3D usb_get_intfdata(intf_zero);
+> -		if (tascam) {
+> -			usb_set_intfdata(intf, tascam);
+> -			tascam->iface1 =3D intf;
+> -		}
+> +		if (!tascam)
+> +			return -ENODEV;
+> +		usb_set_intfdata(intf, tascam);
+> +		tascam->iface1 =3D intf;
+>  		return 0; /* Let the core handle this interface */
+>  	}
+
+[Severity: Medium]
+Can returning -ENODEV here leave interface 1 unclaimed if interface 1 is
+probed before interface 0?
+
+usb_parse_configuration() records interfaces in descriptor order rather than
+by bInterfaceNumber, and usb_set_configuration() probes them in that order.
+Previously, tascam_probe() still returned 0 when interface 0 had no intfdata
+yet, keeping interface 1 bound.
+
+With this change, interface 1 stays unbound and another driver can claim it.
+The subsequent interface 0 probe then calls usb_set_interface(dev, 1, 1) on
+an interface it does not own and uses interface 1 MIDI endpoints with
+tascam->iface1 unset.
+
+Instead of relying on a separate probe, could tascam_probe() reject
+bInterfaceNumber !=3D 0 with -ENODEV, claim interface 1 via
+usb_driver_claim_interface() during interface 0 probe, and release it with
+usb_driver_release_interface() on error and disconnect (as in ua101_probe()=
+)?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_AC1AB2DD644=
+1651A3BCC3FE70422381A4608@qq.com?part=3D1
