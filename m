@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911464;
-	b=3+bQ5EkEkYhhGr7sIdAEjZEXnDopTuo+C80Q1xhOiew3dxL8xmA0z4rcthsV4XuQEkd5
-	 v8wSpJdOp14SY0QLZV9ff/8oO3qciHKidm7lDnWpERHjn8Gr9L37kZspXz91twraEvzaT
-	 hzfKfxicOw+mVr2fNFyK5Vj7xwdRl5LvZ82pwWXx/9Apsgm9DLwzCQA9mnh6dOPQY2PAy
-	 2IYaYivBnsG8V6/Cup1uSydelCZV7NxXfSqsC9zyUETRtrBthR2y+N+QkMuSYHoTLY+Vd
-	 B1CVK0zFW+66nUHXz9t0Drb3oQj7Qn6VcV6egIWQNmSvv960150OQguzIoAXeqPjN/w==
+	t=1797916092;
+	b=WZz2I6hK10Xc7J0fIEvL9unX9GNBCHn6t4UVRJxY/150WTJvf1RdFjVQjTMAEw9CUGiN
+	 UKyrJ7+tfFQDpinxFm2n07PhWe9ieIM+Gh72XO352kFU9Fp2PqpohTl4gK2mgQ0RtRVMh
+	 a7XyREi5dEtf8TYDdP2AeJSlGqtzMAmq71t0aPHgnU7fjtiks6fC1f9Xa9zcTkJyojVQp
+	 oOVTct0CJ0qT/VLE2LOFJ75njDo0GAoZzTVnMG/ZZOCoyjgZPssKM0uU25THyV6xh3Ms2
+	 +p5HH1mm+1JW8VpED/HuxdpHKU859xwfXkvQMuShf333iJ3o/O1urW89SbgmUr+zvqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911464;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ExifE+fcvMVVGML7P3YYLDelNiWkYKF7NvtQC9waENk=;
-	b=odGL80kWbV+X3l7+rvXRf98pt6BpCaxdj7tuOwldnk9I7ZZ2toSsLY/cKXFpfodjdgty
-	 EG65SWd+vcMZ9z8TAGyMSuuTE01OneC/TXBeD0asjY2hz1RngvogQNl0UTY1UGqV1KK+0
-	 HSB4ynvmYNh7rvKeRiTkfoqNGh80meW0qTIrhu+GzAHJQPlXUwniuQ2xAhnTqxw71uJmI
-	 vnJD4zTruCkpS1JboCiiIYwBiHF+L+FbnQUD6h3u/SVqAvma8tFdE26lNfe4wy5KNp+Gg
-	 Su2rKy0It/UYQplDg97fMC5kKwS+Uzj28ujrXtA2hf4c1eNg7USKuysHbPyosZEo84w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916092;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wnxGha+qENb6uHrSpLeI+Tm+bq7LzjwxhSX6lReHLUQ=;
+	b=bp9T0AnwLemGsUVIlYRRymdCP8nxaefEm3HS0q/CYpcbyiOuEx0aEe97GlKSZImrSZgD
+	 cp6GXXqsOMW6sNnFJjrDHcFYrHwY2+5hgeDCaemzgUHsJ9Zhmn+Wuzsg6tLsTnPjKSMzA
+	 fEqYL043YQDIzuFHAVVNWazKrC5QflcI099czsqKn9fMs0qmJZLkGbQwIVIiA2rIh2D9W
+	 eKSIBLCAIFETZiKdLIe+td9ziFgZQGFCa0QW5XrQNEP44hnRSO/eatdyygWB26UhVdB9+
+	 McukTcCqXTKvZrZlbk5GfSXvSAzH/efYOD6gRZCHZGNE6C0YyNRWhlcZ+8PXTNnbzBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VA53g49Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3a7ouUe;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA270606A31A
-	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 03:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B35606A31A
+	for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 05:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74B35606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VA53g49Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704311F000D9;
-	Tue, 22 Dec 2026 03:51:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797911463;
-	bh=ExifE+fcvMVVGML7P3YYLDelNiWkYKF7NvtQC9waENk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VA53g49QQ/z/Z3rsmFyHhzfqfK6QVQkgUYKNc7GL9ctpcEGBdPNF+bAOraftwAc8h
-	 s7NcpLbXM+NBXYqpQJBgbalzQEw6hyzNu2l+H7KaK1hKriEHsTzHSuFI3aK+2uChLV
-	 Du6izn4SN2pC5408Lslha/Mj/zLBhAQUMcevh5IsjMwSyWybHKzl64LojP9VrXbZnO
-	 wsHy5VdzczeOlmHqx8srYct0g7X5cerGgKnEHj/oWXD9QBxto+PI62gEC/BKfPyo3A
-	 RRCsMM6sBCxSsD7SruZP59gW5pmWirH+QyGM8x2fXTEhckeInvwofQMbR9hAeiVM+9
-	 kv8fDI13XlkTg==
-Message-ID: <sashiko-outbox-283724@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: ump: Validate group bounds in
- fill_legacy_mapping()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dave Tian" <3474749622@qq.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <tencent_F43F8E041C383446AEB2666474655F3B7308@qq.com>
-References: <tencent_F43F8E041C383446AEB2666474655F3B7308@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3a7ouUe
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f59c999af7so3429305ad.2
+        for <linux-sound@vger.kernel.org>; Mon, 21 Dec 2026 21:08:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797916092; x=1798520892; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wnxGha+qENb6uHrSpLeI+Tm+bq7LzjwxhSX6lReHLUQ=;
+        b=e3a7ouUe8YUDkjyU3uJgaF+KZ5MDB0K7LJBk/yVK+QkaceW9Zr6XenTOn9l2+Y7bNi
+         z75avB28ehPFpPKwVjq6TstS+N790eKlSjHh+sxNbdkIeqhR6N3/ob3fh7AIqBPFrHSJ
+         YLagufHspu42HAkzEWeZU2s9UrC8hcQ9ML3yxy4vXo+FeIJnnykeSHHAIHn7xyGRO8iu
+         OQrgbGRd7B4MLHtt3rrAyZIQmOtHKkF4lI01z6bafLXvhAGleAEeA0k00Ew+K6jqCSw9
+         LFQz0HeTnMMT0vquHPfvyzGFoRDNiQwSiricES/ixFjm+qbaleg6aqtf22XQPHffBE+q
+         AsPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797916092; x=1798520892;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wnxGha+qENb6uHrSpLeI+Tm+bq7LzjwxhSX6lReHLUQ=;
+        b=egQuvoE0Z6dPu+BfBFZKjje8zsqtWUsxk8Z4aMJ6Yk3Ga08qAadSAtPU972/edBX06
+         NudRMereidDhXwfy47oZSeO3UelfL1DuzqoYoctY4XJ8OnxnkZMnnQUFeV3DjJdT3ZLd
+         vEJjnBOJYdwge7JSSBsC4DUlcoPAZY1IBsCoVdHM/foVJdnO380Vt1A9btaQjA+cibr8
+         7qC3V+MgWoX8p5Se2z0lv/w/OdgAkVQzmIhdbnworma7cglydO+7IEStHneKmoRXju7/
+         3p0PN8eL/+QBZJwcKx8hnMyKda8YDXKNzRAxKeQAlnt5WPGgun+OwnYZRqcW/TsphxO3
+         Xc5w==
+X-Forwarded-Encrypted: i=1; AL+hErFASaNNpNiTs+tTCsSY7A9vbX0cYjoXMmyI6WXODeBTjn+0ZmonGOKPT3oFum1UcYrV2Qth5YqMMWLoNw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUII//iCDiS/sm48RG+eTjo+EeKgUhE3628d0rMsh6KJK2TH5r
+	Et0lqrFcqeXfQCviutStI3IPXNb8rSlLDUbQ8MC4sFZR82jHQrZ5Iz8x
+X-Gm-Gg: AZFdTZc45P+bGnx4O9uwTX59qTkl5E/UMrH1fTRuVMkh7chlAZjckSYHjHl2FSdYE9t
+	nFm6vB/NjQpURnmoS8fDwEu0bOzoJpKN4pMU5M0lBwOVsIIa7M63B5hD9IkcErAPpRtUNILO94K
+	8t2pCotMrIWe2EJjS2N9tQJC/QKfqhBjppZeeR0uI7vjPErTRtod0wzJsuDKKG3ZmebEaHrnUnB
+	wkkO6BOwUnehRemoaFLU+QcuZNnzF8IemuDdh6DAyhKzfCkPPreLPyKwRmnCmKEfnPCN2IgYmYK
+	pG7Tfz/eIQLFGW4LbEWymCGSBdpyv4zJ7dhSHQYGk7jgzGd7PcaI4AuiAmZ8mHKtGzAwdEBWM0w
+	IPofwkrdsXBp7AaVccXid1d2Kdl7AEjcggJWZt46Nt1mu9UFwJ9I1TQrumJqnaTsT4oTiAP2uC9
+	/7/eu24DPnz+Umg4pT+bwNJ3DX1TO/IebgGItIE5AON2kfV51TpqOnOaWk9/uB5qSyK1/10vEo0
+	2QCzfytwriCjP7rO3uXjR3qZF5tS3GzR3JhjYBbdXUHtV4+LhO6SMD3IeeKvudfa+2o0wDPSXPX
+	61hXhI6hL0QxPYpWsIkg9GqO/MLHO42JIW8IVTbzucjfwEykDiz7kuqN/DYd2ErfrET2A5b9/ek
+	yQ7z4fLbjmSVVs4ijfGcPkgQcfsbexE44hh7sCTFinBhW7QxEW9KQOJUmagkkTy/E6o86ekxjOq
+	3TU2RmgcWjliI=
+X-Received: by 2002:a17:902:fda3:b0:2e9:5ed2:c3a3 with SMTP id d9443c01a7336-2f772334770mr7575115ad.37.1797916091665;
+        Mon, 21 Dec 2026 21:08:11 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm27892765ad.35.2026.12.21.21.08.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 21:08:11 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH] ASoC: rockchip: rockchip_pdm: Gate hclk while runtime suspended
+Date: Tue, 22 Dec 2026 12:07:55 +0700
+Message-ID: <20261222050755.42282-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,71 +102,53 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 03:51:03 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: ump: TOCTOU race in fill_legacy_mapping() bypasses
-  group bounds check
---
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-commit 7446d11f4ca211b0335406cb657abd4e85fe4eeb
-Author: Dave Tian <3474749622@qq.com>
+hclk is acquired with devm_clk_get_enabled(), so it stays enabled until
+the driver is unbound, even while the device is runtime suspended. This
+wastes power.
 
-ALSA: ump: Validate group bounds in fill_legacy_mapping()
+Use devm_regmap_init_mmio_clk() to enable hclk only during register
+accesses, allowing runtime PM to disable it while the device is idle.
 
-This commit adds a bounds check in fill_legacy_mapping() to skip UMP
-function blocks whose group range exceeds SNDRV_UMP_MAX_GROUPS before
-shifting into group_maps.
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+---
 
-> diff --git a/sound/core/ump.c b/sound/core/ump.c
-> index d5a5322082f1a..786572cd24ce9 100644
-> --- a/sound/core/ump.c
-> +++ b/sound/core/ump.c
-> @@ -1338,6 +1338,9 @@ static int fill_legacy_mapping(struct snd_ump_endpo=
-int *ump)
-> =20
->  	if (ump->info.flags & SNDRV_UMP_EP_INFO_STATIC_BLOCKS) {
->  		list_for_each_entry(fb, &ump->block_list, list) {
-> +			if (fb->info.first_group + fb->info.num_groups >
-> +			    SNDRV_UMP_MAX_GROUPS)
-> +				continue;
->  			for (i =3D 0; i < fb->info.num_groups; i++)
->  				group_maps |=3D 1U << (fb->info.first_group + i);
->  		}
+Compile-tested only.
 
-[Severity: Medium]
-Can a concurrent fill_fb_info() update still bypass this bounds check on
-fb->info.first_group and fb->info.num_groups?
+I also considered managing hclk entirely through runtime PM, with the
+regmap in cache-only mode while suspended. That is a larger change which
+I can't validate without a board, so I went with the smaller one here.
 
-In snd_usb_midi_v2_create(), start_input_streams() submits input URBs
-before create_blocks_from_gtb() and attach_legacy_rawmidi() run.  For a
-unidirectional input endpoint, parse_ump_endpoints() skips
-snd_ump_parse_endpoint(), leaving ump->parsed false.
+ sound/soc/rockchip/rockchip_pdm.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-While fill_legacy_mapping() runs unlocked, an incoming FB info packet in
-input_urb_complete() reaches ump_handle_fb_info_msg().  With ump->parsed
-false, is_fb_info_updated() and its static-block check are skipped, so
-fill_fb_info() overwrites first_group and num_groups without validation:
+diff --git a/sound/soc/rockchip/rockchip_pdm.c b/sound/soc/rockchip/rockchip_pdm.c
+index e60cd99a7905..ad9fd2fa5ac6 100644
+--- a/sound/soc/rockchip/rockchip_pdm.c
++++ b/sound/soc/rockchip/rockchip_pdm.c
+@@ -601,8 +601,8 @@ static int rockchip_pdm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(regs))
+ 		return PTR_ERR(regs);
+ 
+-	pdm->regmap = devm_regmap_init_mmio(&pdev->dev, regs,
+-					    &rockchip_pdm_regmap_config);
++	pdm->regmap = devm_regmap_init_mmio_clk(&pdev->dev, "pdm_hclk", regs,
++						&rockchip_pdm_regmap_config);
+ 	if (IS_ERR(pdm->regmap))
+ 		return PTR_ERR(pdm->regmap);
+ 
+@@ -617,7 +617,7 @@ static int rockchip_pdm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(pdm->clk))
+ 		return PTR_ERR(pdm->clk);
+ 
+-	pdm->hclk = devm_clk_get_enabled(&pdev->dev, "pdm_hclk");
++	pdm->hclk = devm_clk_get(&pdev->dev, "pdm_hclk");
+ 	if (IS_ERR(pdm->hclk))
+ 		return PTR_ERR(pdm->hclk);
+ 
+-- 
+2.43.0
 
-CPU0                                CPU1
-fill_legacy_mapping()
-  check first_group + num_groups
-                                    input_urb_complete()
-                                      ...
-                                      ump_handle_fb_info_msg()
-                                        fill_fb_info()
-                                          writes first_group, num_groups
-  1U << (fb->info.first_group + i)  <-- shift-out-of-bounds
-
-Because fb->info.first_group and fb->info.num_groups are re-read in the
-loop and shift after the check, a concurrent update between them can
-still trigger shift-out-of-bounds or produce an incorrect legacy group
-mapping.
-
-Snapshotting first_group and num_groups into local variables with
-READ_ONCE() before checking and shifting would close this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_F43F8E041C3=
-83446AEB2666474655F3B7308@qq.com?part=3D1
