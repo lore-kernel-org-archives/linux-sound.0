@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031674;
-	b=VIAu62Ow3cV16NZxDNqpr7RKiNgvG+10MQ51jzAeGgvV319vDrBSsnAPrZ/WadneZL4v
-	 FbMg4mg21A6TPiWOe1fcV3aFN5+ZS+e/9pXJWZyo2E1z+qOkeSacw0OWXv5uVN4M6ZXe9
-	 pqkj40GUZ87egjDJNPWg6+C+pHoyfJwN+QTK/QdBx53PzOC188AMqL6xg7VNYb9TSoaL8
-	 1XINRhQUx2nd3AmflFEAh5DyyKWBfWoEhQ2zZFz7KNNIub7bjISIv43FJB/f0Luc/sE+J
-	 X2Oyus7aTmssUZp+7St8aH9biHzfwHcT+BJyGLCMHV6t7zVevu0CBHTkCjTB5/XlTpA==
+	t=1798031676;
+	b=ICBs47f5p0HuIBTE67NCKWVpNr0gNAwsqqA3HdpILIvsxQsoDbKTaNlawj3++EUJcVSZ
+	 lk2q8gpNFwBvUSRcs032gjD8pKoYZ+1WIMNtlzvOZsASKMwcHMSZfbF6B9+wV7Q7+S3um
+	 fxWN2m7QJxlv342QJxj3ZGu+wpXaUDY1STeGWC1waE07vS1UZPuzFh81sxQgeFHYkhsYW
+	 sMLQOLmSYsU9hJ3BmRPGOX5IPat1VwH5Yu8myGHxDn2WGVx5nl+FxekUZtLmMULWCYAef
+	 1S1TJWt4k9fTU2TNY/kvBZiK7V6ANLdWdtnWAMNBpT+zOexaJaVu0NMB858dx6S0AyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031676;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QmLdNePH7cHAtUpQHTWDMhYgOJBIw/OhvgJN621+Gds=;
-	b=r7ox1UUDCXhdLHFl5YnJJa37PFeCIyiKUqPxb+9Z6VZSayzY0seqBZcV+mOuJMqG1Ttf
-	 iulvow6dywvocRnIA7Ee4gB4OSkrJJvnH/jWd4xxhjp/TePYHRSLrYenuF1j6WGzio8rV
-	 VZOl4FQpWt3278JpKwPshPCQjazQmflLl0VxUUrWzqF9IOEzBkO2QGq08Gi0ip3NWu13o
-	 QZ527cUZt4+4HmLFu1DE0ry6y72dotUp0ka9B00rvYFXWAsHgXIrfSpAqd0vTMkB+yevR
-	 zFXBG8j5DrhV4fKTrx4HhsRkiZ0rCdEv3QOWBpgk9AOSMmppuF172NS1Ulu92ZZunfQ==
+	bh=ztkqyd/4OndQC/u8Yff1FGGTGpFNNNbr8M6QEGYK0ms=;
+	b=yPs3rXcOHNmB6mD1uEzNr70Fkeu5yCOcSAS5WFhJ2j2P9AlojjgcJQ3gGy8JBRyDtOzo
+	 1hgFmF34tBkk34yJlrSyk+0W3gxPxTKxHOx0IDMvrbyOcBIKtTJD80YQVuOYgeILHta5Y
+	 4CDRo7xpko10Uj5WenUelT5RKVmowApZu3AaOe0s1hOL8iqyg6HRjgGRbB2w3t2YVmhpt
+	 /vkURscOaxl6FUtTeD/FvFQb62TO5Zvzdl2P/VF0hRGAsBltL5gtWMglBuuZNdUKhVXh6
+	 DhD4dWfs/RLEYtKfCQ2lRGzu1z/IyOOvYXV9gFxrqic6iw1qwfIsTTHHprEtd7n7Pww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lpgxr8D0;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQYaQ58L;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382B3606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:14:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382B3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8315606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:14:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8315606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lpgxr8D0
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso13928415e9.1
-        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 05:14:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQYaQ58L
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso15628185e9.1
+        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 05:14:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798031672; x=1798636472; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798031674; x=1798636474; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QmLdNePH7cHAtUpQHTWDMhYgOJBIw/OhvgJN621+Gds=;
-        b=Lpgxr8D0ls3kHT4LG8HBjOpYebM6Nrm8ERwc39XIaIanP0ZS4MRCbuLR63Yl78OBGb
-         gM3J56Md1Wv/Gz4pzwv3inpbVj1mX/XNj2y1pg6AsS4nAxVVIMOGbmX0kSkaYH3qKORZ
-         WYPKbB34My8q+RQ9t9ckTNVShOtQpsDpDXj3RLgfKovLIiZjYAAqEOU4Kla2YvSZ7RDO
-         z0KYbTJaD7B+8o1H6yTrSvj+cVAf+fKVztw73jojjPHoW6gE4C9G98kQWIlFYuO/lhhj
-         DdY2hAgWvMGQp+ZHSRL/6Gku6pcKVK4WJC32ncxgO0CXGgH9BraH6ypwycnv5rIKsdAL
-         AQGA==
+        bh=ztkqyd/4OndQC/u8Yff1FGGTGpFNNNbr8M6QEGYK0ms=;
+        b=aQYaQ58L477+4EqPn8TnU++nfWKF1cgSrDKmpUdQW4C8tYvgR1Y0jz15hgVTNiWAud
+         PGqYXsl2Yeo7Ulilng5bG/OpDat1aOV73kz2cQsbtj+tLAVO36OBNfjauS5E8JQ6fBRN
+         xA6JI/lsYZqlkrjkehv6j782O4av342Vh6kGsQNWBk+4d2n8YKKo6H+pHzAHd123wYeQ
+         6gwcjK6GsR1v1dd/irHytE0IDfKorNVd07A3KkNt+dNUlVjh9y5wn0+WxL8sO9xyxtu6
+         Jv1BnJwpNP9F80OfBOw+Dop2jOlCXHYRvxLK6B9wigzh3ACSIxVbcyTEvG5tJ0Ta1FwA
+         nEug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031672; x=1798636472;
+        d=1e100.net; s=20260707; t=1798031674; x=1798636474;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QmLdNePH7cHAtUpQHTWDMhYgOJBIw/OhvgJN621+Gds=;
-        b=itObKXwQdgM7r5unZo9Yf1uu79IxkgVVqpeMp2YYx9ypGUswTTlcnVINo//Ik7teAI
-         daZskqBK5Bjy6aIR2QuRyUyRCDNO+b8q160c3WQC4Hp/YxX0A2hQ5ZRe9K7NL5VHljNA
-         u9u+G4395tSoc8Y34HRR9tnlYXnE2Pxiad1wV/YjmVuz+cyKkNkSIAmysp9NO7MwzIxU
-         MW76o3E74iMeSE7zNxT+yhd4/0NI8te4VFwcB0kYxYYxnUP3ifpHfR2Xux5/U+5+3gic
-         WpwvpQnPcPy5L1i1ddoUdFZLKI296RSpIVq//5uNAfynydRvbyoJp8M4qtdTXFwgDS+K
-         IqPA==
-X-Forwarded-Encrypted: i=1; AL+hErHjWeBu7H7ABFJ3/SNYsQb1VtZlLjkpI/8sJJY2PZsvBCmsypYz7YTkzTpzJI/Th2Hedk8pDQ35bUM+XA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuEPqgOfnDH41pneNZH0rFmbG1gXOo7r7Qq7nB6iTMlGP4Ptac
-	uDa8OvyME+ZnYYFsty0Eqsv8udnJU7T/hszIVlm5xwFSnDHLK3atvm9b
-X-Gm-Gg: AZFdTZdE8RyjayWaeEbjqEV30uvIC5eO8EGxZNFsD87A4/EwAb0XTWZdpgAaq8gS1JR
-	0SJIekSpm4ltMUa8MU1u3tYDlt+cifjdv72sbfXuJ/dFrZl9E1c9JH8QOqjzJMy9ByVOnEVv3+z
-	CuPvlE5oQUH8S4A7rh/9w9MmayLgXTeuO6EbA5GBMIXYS60cz5urH0YEvjaKbSx/BEv5dqgwY3x
-	MXMpuPrnOKIcdqo8O7HZ+usxpYZrAEicD+TGA/rxGlwf1bj+QOfJF+HW3no5u/3OFIiBNAEV52w
-	TVm6RDHGfgD4LW9TgTPUS99VjJigqtLZA06jsNvZbZ9z7sY9epy5a4SHF0WGtnxQRO2qz/+yc8U
-	rJTCYukClNvVXt4O4Ictq6YRErqI60hNxYZ9aOUnERuNxW0nGhr5Mt5LMKuWucRYn3krrBhPl0U
-	1VEemaJ1ZePHXbIMLuSg3pWFfyDTICxQRx768pfnrIKpcz374sVN9pwBdiMO9xgcyX+Vh4/gU0i
-	2xysEq47j9r/Qt/vYSl/PwlbAozDjzei+ouutfhnS/kqXUHaALIYkd8X3BtvOIdYkcgwQ8i69oy
-	v2x+uTv7CZV777W5/6SFupmIoyORfhcT8cdn108y0kYaJVBhImTHJXOQlNgt6P0v6qxZUQ94CdA
-	t+4lFLChm3XkvceKXes+VS/MdsDuRvzpEeaQ=
-X-Received: by 2002:a05:600c:1989:b0:4bd:ca2d:63fe with SMTP id 5b1f17b1804b1-4bdcf8b782cmr97694445e9.7.1798031672464;
-        Wed, 23 Dec 2026 05:14:32 -0800 (PST)
+        bh=ztkqyd/4OndQC/u8Yff1FGGTGpFNNNbr8M6QEGYK0ms=;
+        b=cJCzMVHNOP2u74OrvbGa90MapL8AdDvZ5pCoCTgPteQcUmkUQWX7K6dUiFFJYi27AX
+         +1xeHCrR65Pr13N6KtG7BMAU/Q9UAM5s7qe/cHQWO5MHyxYQbS0farxruYD593VKF9kG
+         QqJwUjHzylW2rtWtDop7bOabMK+3nJx9/LO9j6M/Igf7hKVrlcsFWdhOlQF4Nrw/z8Fp
+         oJxpnmUhqRG0bY/WBkcTTFvemYJKl+FDcWFgU0hV9BEiUW1hgm5ZEAFT08sHv2QTbv1J
+         AWIb4YWZQ7/+PQJwblk0i5IPyOV34wjlMJ2KU0WhyqoNUjW36mZo9FD/KwwKjgGbQszi
+         64Ww==
+X-Forwarded-Encrypted: i=1; AL+hErG6vvRQPcNBIp/FPrUfRyy29n1hKkdykcgdc7tu/sFQ8DeBK+KUOEI1AfGBcMESZhbvDcqhExSAfJCnoA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAzX2EIt8W9sgr6iBTNK7jp5ifyE1oc/jrcULqHk88+vbmUj3/
+	iGKy8id95fxvOkfCGSfzixyUSJRx7C1vPZVpre/EtJaCMZ6q5S0oPyJM
+X-Gm-Gg: AZFdTZfbsVCyTFNgu/A6TW7FzgrYydl+oFqr8oZiDXwfwda0CfwVe+Lc+V38RoFJ4iW
+	ax8ldMwVubilUhmohh9+jCbw2avZkZzFePEB+/gSW0pEK8XIUbORhJOg2wC+azsOXW8SZubzA6Q
+	gEO8NDVAkAN/LX3krKuEeWyO9bX2vNPShvk9X8Ph4GL2WmxH7z/HHoIuwiBkBqRVE7GdtVjKrPW
+	jT7Xmk1fMmeotYJ0plw4PvUKdzUgLdjXwxEdDPM481d4Xs9VV2Ua9d2eNGqpZkGsJekWezFpKIt
+	ttolhOM7LF7xNxMRk9e/S6F9CdwckntHtzTj9YNFio0kgWckjVifq57xQONINRpW7peyBF2RGaF
+	ZDbRbOKGLaUmyfAuvJGT5VlddrO94vhTgebj4bSTqcG7Z2FPSRPOm8GnoXliBS4IVOzxQ1Qaobr
+	UDKyOatUmGDcT40Yx5B5gH/vvMzQaQlnvf7pFMAdmqBNTnhW64cISxXw5rY9sUZhbJiCQIxKM0Q
+	6bWtU8kfxiE8bZyYe3mkBiaSVW2gADuMsIFlPh3g91wYfIDHvdzsVzuXOMcQ7OL1BWkbnu3U8zU
+	DnYo1HdXo8Vo1mw8lF7tI2nUzfea/T8Etl/2sd2wc5lL8DZ4SM6GYovheJpr+Pt+9mvrhYU3CKM
+	mPnkmrbjg5zPxxKSYdRHYYNWP3tAIY0ai8BPkA2NkebLtOAUUKoBXDVR4
+X-Received: by 2002:a05:600c:c167:b0:4bd:81fa:b086 with SMTP id 5b1f17b1804b1-4bdcf8d6318mr110611395e9.20.1798031674120;
+        Wed, 23 Dec 2026 05:14:34 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8013:be98:7419:996e:39c0:c980])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm342495005e9.14.2026.12.23.05.14.30
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm342495005e9.14.2026.12.23.05.14.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:14:32 -0800 (PST)
+        Wed, 23 Dec 2026 05:14:33 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: broonie@kernel.org,
 	linux-sound@vger.kernel.org
@@ -92,9 +92,9 @@ Cc: lgirdwood@gmail.com,
 	pierre-louis.bossart@linux.dev,
 	oder_chiou@realtek.com,
 	jekhor@gmail.com
-Subject: [PATCH v2 4/5] ASoC: rt5677: Provide a bias path for headset buttons
-Date: Wed, 23 Dec 2026 14:14:12 +0100
-Message-ID: <20261223131413.3654591-5-mauriziocasciano7@gmail.com>
+Subject: [PATCH v2 5/5] ASoC: Intel: cht_rt5677: Sequence headset keys with codec bias
+Date: Wed, 23 Dec 2026 14:14:13 +0100
+Message-ID: <20261223131413.3654591-6-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261223131413.3654591-1-mauriziocasciano7@gmail.com>
 References: <20261223131413.3654591-1-mauriziocasciano7@gmail.com>
@@ -109,65 +109,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A headset button ladder needs MICBIAS1 even when capture is idle.
-Provide an optional path that a machine driver can register and
-control with a jack pin.
+On the Yoga Book YB1-X91L the TS3A227E needs microphone bias
+from the RT5677 for reliable headset button detection. Map the
+button supply to microphone presence and allow 50 ms for the
+bias to settle before the switch samples the button ladder.
 
-A jack update can power the codec without a stream start. Run the
-existing reference settling callback on the new endpoint as well
-so this transition can leave fast charge mode.
+The switch can resume before the codec. Disconnect the jack
+before card suspend and reconnect after the card resumes so
+the switch cannot report against a suspended supplier. Detach
+on link exit before the codec widgets disappear.
 
-Sashiko pointed out the missing reference transition. OpenAI Codex
-assisted with the code, tests and message.
+Sashiko identified resume and teardown ordering issues. OpenAI
+Codex assisted with the code, tests and message.
 
 Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 ---
- sound/soc/codecs/rt5677.c | 22 ++++++++++++++++++++++
- sound/soc/codecs/rt5677.h |  1 +
- 2 files changed, 23 insertions(+)
+ sound/soc/intel/boards/cht_rt5677.c | 45 ++++++++++++++++++++++++++++-
+ 1 file changed, 44 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
-index 847d2f4c2..13bac9e1a 100644
---- a/sound/soc/codecs/rt5677.c
-+++ b/sound/soc/codecs/rt5677.c
-@@ -2750,6 +2750,28 @@ static int rt5677_vref_event(struct snd_soc_dapm_widget *w,
- 	return 0;
+diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards/cht_rt5677.c
+index 48b563046..5eac3017b 100644
+--- a/sound/soc/intel/boards/cht_rt5677.c
++++ b/sound/soc/intel/boards/cht_rt5677.c
+@@ -34,6 +34,8 @@
+ #define CHT_CODEC_DAI	"rt5677-aif1"
+ 
+ struct cht_rt5677_private {
++	struct snd_soc_component *headset;
++	struct snd_soc_jack *jack;
+ 	char codec_name[SND_ACPI_I2C_ID_LEN];
+ 	struct clk *mclk;
+ 	struct gpio_desc *gpio_spk_en1;
+@@ -319,6 +321,10 @@ static int cht_rt5677_codec_fixup(struct snd_soc_pcm_runtime *rtd,
  }
  
-+/* A jack-only power up does not run the stream POST widget. */
-+int rt5677_add_headset_bias(struct snd_soc_component *component)
-+{
-+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
-+	static const struct snd_soc_dapm_widget widgets[] = {
-+		SND_SOC_DAPM_SIGGEN("Headset Ladder"),
-+		SND_SOC_DAPM_LINE("Headset Buttons", rt5677_vref_event),
-+	};
-+	static const struct snd_soc_dapm_route routes[] = {
-+		{ "Headset Buttons", NULL, "Headset Ladder" },
-+		{ "Headset Buttons", NULL, "MICBIAS1" },
-+	};
-+	int ret;
+ static struct snd_soc_jack_pin cht_rt5677_jack_pins[] = {
++	{
++		.pin = "Headset Buttons",
++		.mask = SND_JACK_MICROPHONE,
++	},
+ 	{
+ 		.pin = "Headphone",
+ 		.mask = SND_JACK_HEADPHONE,
+@@ -332,10 +338,20 @@ static struct snd_soc_jack_pin cht_rt5677_jack_pins[] = {
+ static int cht_rt5677_headset_init(struct snd_soc_component *component)
+ {
+ 	struct snd_soc_card *card = component->card;
++	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
++	struct snd_soc_dai *codec_dai;
+ 	struct snd_soc_jack *jack;
+ 	int jack_type;
+ 	int ret;
+ 
++	codec_dai = snd_soc_card_get_codec_dai(card, CHT_CODEC_DAI);
++	if (!codec_dai)
++		return -ENODEV;
 +
-+	ret = snd_soc_dapm_new_controls(dapm, widgets, ARRAY_SIZE(widgets));
++	ret = rt5677_add_headset_bias(codec_dai->component);
 +	if (ret)
 +		return ret;
 +
-+	return snd_soc_dapm_add_routes(dapm, routes, ARRAY_SIZE(routes));
-+}
-+EXPORT_SYMBOL_GPL(rt5677_add_headset_bias);
+ 	jack = devm_kzalloc_obj(card->dev, *jack);
+ 	if (!jack)
+ 		return -ENOMEM;
+@@ -359,7 +375,30 @@ static int cht_rt5677_headset_init(struct snd_soc_component *component)
+ 		return ret;
+ 	}
+ 
+-	return ts3a227e_enable_jack_detect(component, jack);
++	ctx->headset = component;
++	ctx->jack = jack;
 +
- static int rt5677_filter_power_event(struct snd_soc_dapm_widget *w,
- 	struct snd_kcontrol *kcontrol, int event)
- {
-diff --git a/sound/soc/codecs/rt5677.h b/sound/soc/codecs/rt5677.h
-index e6e915453..a62c2fb12 100644
---- a/sound/soc/codecs/rt5677.h
-+++ b/sound/soc/codecs/rt5677.h
-@@ -1804,6 +1804,7 @@ struct rt5677_priv {
- 	int (*set_dsp_vad)(struct snd_soc_component *component, bool on);
- };
++	return 0;
++}
++
++static int cht_rt5677_connect_jack(struct snd_soc_card *card)
++{
++	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
++
++	/* Let MICBIAS1 settle before the switch samples MICP. */
++	return ts3a227e_set_bias_jack(ctx->headset, ctx->jack, 50);
++}
++
++static int cht_rt5677_disconnect_jack(struct snd_soc_card *card)
++{
++	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
++
++	return ts3a227e_set_bias_jack(ctx->headset, NULL, 0);
++}
++
++static void cht_rt5677_codec_exit(struct snd_soc_pcm_runtime *rtd)
++{
++	cht_rt5677_disconnect_jack(rtd->card);
+ }
  
-+int rt5677_add_headset_bias(struct snd_soc_component *component);
- int rt5677_sel_asrc_clk_src(struct snd_soc_component *component,
- 		unsigned int filter_mask, unsigned int clk_src);
- 
+ static int cht_rt5677_aif1_startup(struct snd_pcm_substream *substream)
+@@ -416,6 +455,7 @@ static const struct snd_soc_dai_link cht_rt5677_dailink[] = {
+ 		.no_pcm = 1,
+ 		.nonatomic = true,
+ 		.init = cht_rt5677_codec_init,
++		.exit = cht_rt5677_codec_exit,
+ 		.be_hw_params_fixup = cht_rt5677_codec_fixup,
+ 		.ops = &cht_rt5677_be_ssp2_ops,
+ 		SND_SOC_DAILINK_REG(ssp2_port, ssp2_codec, platform),
+@@ -426,6 +466,9 @@ static const struct snd_soc_card cht_rt5677_card = {
+ 	.owner = THIS_MODULE,
+ 	.num_links = ARRAY_SIZE(cht_rt5677_dailink),
+ 	.num_aux_devs = 1,
++	.late_probe = cht_rt5677_connect_jack,
++	.suspend_pre = cht_rt5677_disconnect_jack,
++	.resume_post = cht_rt5677_connect_jack,
+ 	.dapm_widgets = cht_rt5677_widgets,
+ 	.num_dapm_widgets = ARRAY_SIZE(cht_rt5677_widgets),
+ 	.dapm_routes = cht_rt5677_map,
