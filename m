@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032287;
-	b=RqYERfvj9KJxMWdX85wYvkpHgAmkrihouhPnfExAXtYOsiXynCYgVZWswi3PJ0u4ewJa
-	 3HEovTHdKUFj1gvF+9df4MdStvIS9mU8THNWbO8x0nT690OMafYWKTbg9Mj0FeElm1r++
-	 +QbVQOB4OHcNt1MAlSogatAWbYlYURIL92pzyzqmdIwGxekUb27c3kgj55lOENoFkI1kb
-	 P7E3Auinjo1vhTi5rGulQ4mUjQT7rJEVRJEDCZxWJkT5sOnSICO8OhoXCuV62XsAP5UsP
-	 +uerKLect1VymEQez9qhoq0KwJUgNiygUITWTQd1kf0hwdBpDJbC4fnkCgpnaBnX/7Q==
+	t=1798032319;
+	b=JckgmjRfrwyjJ5Jh5tifIoZKV/xSIFs68cv4Pc2yUR/mHfIBvuRKoQszVCAf+y2OrmYk
+	 GsaGfprBYhq2arXWf4MJht0Ij8zgwyXNhRm6pIllXC7RaZs56+DzGAoEA2s5KQAB/lYXu
+	 gQvWm4ENaFj4Uj6sUsR46ov24UOfRhtqlG5BcFBViOVc2VRDLFU6tzOm0IARO+TBJfHOd
+	 fX68/AwTj+TKicoUMiFOBSauRfaDWO13jNXO/yR5NYu51tW2iLoU6GTgYQomhmHUu1ZyU
+	 4vmhpDBFVD1jvAPvbuPiaWJNJ/FGMTdxkhwFRyjSu80Zam0rVFq2DN/fPJVbRh5XwxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032319;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aFXAAhdkwmg57dFzaGIgC0A7yWgeuH6TkCxmq4mt+aI=;
-	b=NV+4FXNwEuMuzrT3n7EdLhiB4hRf1GHizQP1AOHVjoVwXcZyyZJ+c8Il99JgdoiHUTTx
-	 K3C3slDsmR+yMxdaZw88RBfg5BP7bfDW6wckqS1B/CWRuBeECFHOkNSiZYrlCipp91A5l
-	 PObTjINpCZFjOPESbSbpjQpHkLnSOr6OOz9ROtuYzBBeMTnfPsm94f0iiSFnx5C9zlGZE
-	 KSCAaPgcSzHhYGvr4F8exg6mdo4Nhx1ayymoRWAI/EtpueacM8gVOYpEtAr5cb0OD++l0
-	 zLLNq0mSvkv/8Q765mt2epVYIfMAtGD38w6XO0qf90TkCtwuKEEjeFXp7ixuJ5UhzcA==
+	bh=bafnDtRKp3weT2VX+SZfjn02EeN8taw2XVSBMrQJkws=;
+	b=zSghstXDF2M2DWfJikV9+AlMi3WMMKjuVcIHLFhaDDrVr4BrKs/DhAbo2Vn3DzsUyhO0
+	 nmng2rqXZEqKxc4MkzjnbKW5fadmVgLwKRC3vsCRKX5L6CmUaHU/tkqsVoHgKfZg6z/30
+	 0UFMI52UHkYz9laQJkhicnzqYZMIgcaaDPQ/cXTcH3eXSka183w3P+++V8x8QbsKgN9o+
+	 ODoB8uL7iDT4e1TrJexPEOacvu6bAl344zJzlKS8ztwnVl4YerJyH/kzjX+OJs6b3n1EM
+	 HhbaWpja8AALWL9X5Ua/CnCn16sLtQCHDYVP7NhXpJK1OhydJX6h+wNeULcueNUniFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvAj1jK8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IetQM7Pl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 496DD606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:24:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0212606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:25:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvAj1jK8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08CA01F000D9;
-	Wed, 23 Dec 2026 13:24:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IetQM7Pl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87A281F000D9;
+	Wed, 23 Dec 2026 13:25:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798032287;
-	bh=aFXAAhdkwmg57dFzaGIgC0A7yWgeuH6TkCxmq4mt+aI=;
+	s=k20260515; t=1798032318;
+	bh=bafnDtRKp3weT2VX+SZfjn02EeN8taw2XVSBMrQJkws=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=SvAj1jK8FWJrM4+iSwiIkmxfQJUST6u6n3n0/p1rrLZw7oYZ2FqYdAFj1uaGu1dkk
-	 IKkIIuZzxNQluFYMN2m1RUe42whDe6kEbIRhsOwiJDmyYjMPr6vx119MCZC4IihSW5
-	 a3YUUxowhYwguFl2+bbt/lwE/jap1Irh2Oo65rnyVjpI0Fa2kVordsNzB94xxibUK3
-	 W1AcbUfcF7LaC+wO5Wo1aeH6QxhINrHygo56avQHLLQYO3NgY+5WXpJQku9x5VRbBN
-	 UHXZrL+eL2sVBDDTVN74MM/KD1cc6npGxlNAV+eAFXPGy5MnvY2rUNVbPrs23iwAYc
-	 ew+rHnWVQdrBg==
-Message-ID: <sashiko-outbox-286221@kernel.org>
+	b=IetQM7PlyXUDYlkrq5UEjuqCGJ2p/gtRwx0Xu7N90u/EsFkaJvRjjnHWPCe37CYeT
+	 k6p+lZ96UOzFd3s1xijrN6KdeB31BueiEgTVHoBJg0e9x0ytGri3oyLZ1dczVr3qyU
+	 ied/J3Qg/e6U9AyWceu0hPtFr+pcn3NTRg7ngBQZBHLLzdSclVANntegGHQKEe6L9Z
+	 pRkfk36OLqaxNno7jn1t7wr/aK0WqoeknC97rgtdxZKKr6F2RSIfw/4ZlGUTccGZqP
+	 gAEYOTF0pXQUFjpGB5buEWTx9MrhxMto1Ux+wbzQXOCQWf+uqP+jIRNFl4NehoFDKG
+	 XPGBDhg1KbEow==
+Message-ID: <sashiko-outbox-286222@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/5] ASoC: ts3a227e: Restore button detection after a
- headset swap
+Subject: Re: [PATCH v2 1/5] ASoC: ts3a227e: Check accessory reads before
+ reporting jack state
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
-In-Reply-To: <20261223131413.3654591-3-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261223131413.3654591-2-mauriziocasciano7@gmail.com>
 References: <20261223131413.3654591-1-mauriziocasciano7@gmail.com>
- <20261223131413.3654591-3-mauriziocasciano7@gmail.com>
+ <20261223131413.3654591-2-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,82 +60,109 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 13:24:46 +0000
+Date: Wed, 23 Dec 2026 13:25:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: ts3a227e: recheck cannot trigger after KP_ENABLE update
-  failure
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: ts3a227e: recheck flag cannot recover failed accessory
+  read
+- [Medium] ASoC: ts3a227e: IRQ_HANDLED on key read failure breaks IRQ
+  throttling
 --
 
-commit b317898a5098f443bf0379cd46b8e680fca6778b
+commit 0c902d0d32250a385da00c89f7018191458e033e
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: ts3a227e: Restore button detection after a headset swap
+ASoC: ts3a227e: Check accessory reads before reporting jack state
 
-This commit checks KP_ENABLE in TS3A227E_REG_SETTING_2 when a microphone
-is still present after an insertion or detection interrupt, re-enables
-key press detection while discarding stale button events, and sets
-recheck on I2C errors.
-
-Link: https://www.ti.com/lit/ds/symlink/ts3a227e.pdf
+This commit checks TS3A227E_REG_ACCESSORY_STATUS read errors during probe
+and interrupt handling, retrying failed accessory reads once and deferring
+recovery via a recheck flag.  It also continues through ts3a227e_interrupt()
+after a failed TS3A227E_REG_KP_INTERRUPT read so accessory state changes are
+still reported.
 
 > diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
-> index c65b84f492735..108cf95c6b6e7 100644
+> index dfd16ac19469f..c65b84f492735 100644
 > --- a/sound/soc/codecs/ts3a227e.c
 > +++ b/sound/soc/codecs/ts3a227e.c
 
 [ ... ]
 
-> +	ts->mic_present =3D mic;
-> +	ts->buttons_held =3D 0;
-> +	if (mic) {
-> +		ret =3D regmap_update_bits(ts->regmap, TS3A227E_REG_SETTING_2,
-> +					 KP_ENABLE, KP_ENABLE);
-> +		if (ret)
-> +			return ret;
->  	}
-> +
-> +	return 1;
->  }
-> =20
->  static irqreturn_t ts3a227e_interrupt(int irq, void *data)
-> @@ -224,14 +240,16 @@ static irqreturn_t ts3a227e_interrupt(int irq, void=
+> @@ -205,18 +220,35 @@ static irqreturn_t ts3a227e_interrupt(int irq, void=
  *data)
->  		ts3a227e->recheck =3D false;
->  		ret =3D ts3a227e_read_state(ts3a227e, TS3A227E_REG_ACCESSORY_STATUS,
->  					  &acc_reg);
-> -		if (ret) {
-> -			dev_err(dev, "failed to read accessory status: %d\n", ret);
-> +		if (!ret)
-> +			ret =3D ts3a227e_new_jack_state(ts3a227e, acc_reg);
-> +		if (ret > 0)
+>  		return IRQ_NONE;
+>  	}
+> =20
+> -	if (int_reg & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT)) {
+> -		regmap_read(regmap, TS3A227E_REG_ACCESSORY_STATUS, &acc_reg);
+> -		ts3a227e_new_jack_state(ts3a227e, acc_reg);
+> +	if (discard || (int_reg & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT))) {
+> +		ts3a227e->recheck =3D false;
+> +		ret =3D ts3a227e_read_state(ts3a227e, TS3A227E_REG_ACCESSORY_STATUS,
+> +					  &acc_reg);
+> +		if (ret) {
+> +			dev_err(dev, "failed to read accessory status: %d\n", ret);
+> +			/* Release stale buttons without guessing the jack type. */
+> +			ts3a227e->buttons_held =3D 0;
+> +			ts3a227e->recheck =3D true;
 > +			discard =3D true;
-> +		if (ret < 0) {
-> +			dev_err(dev, "failed to update jack state: %d\n", ret);
->  			/* Release stale buttons without guessing the jack type. */
->  			ts3a227e->buttons_held =3D 0;
->  			ts3a227e->recheck =3D true;
->  			discard =3D true;
-> -		} else {
-> -			ts3a227e_new_jack_state(ts3a227e, acc_reg);
->  		}
+> +		} else {
+> +			ts3a227e_new_jack_state(ts3a227e, acc_reg);
+> +		}
 >  	}
 
 [Severity: Medium]
-Can setting ts3a227e->recheck recover if regmap_update_bits() fails to
-set KP_ENABLE?
+Can setting ts3a227e->recheck actually recover a failed accessory read?
 
-By this point ts3a227e_interrupt() has already cleared
-TS3A227E_REG_INTERRUPT, and it goes on to clear TS3A227E_REG_KP_INTERRUPT.
-With ADC_COMPLETE_INT_DISABLE set in ts3a227e_i2c_probe() and KP_ENABLE
-still clear in hardware, button presses will not assert another interrupt.
+TS3A227E_REG_INTERRUPT is read-to-clear, so the interrupt is already
+acknowledged and INTB deasserted before ts3a227e_read_state() performs its
+two back-to-back reads with no delay.  Waiting passively for a later
+interrupt cannot recover across normal transitions: unplug and 3-pole
+insertion generate no key interrupts, and on 4-pole insertion skipping
+ts3a227e_new_jack_state() leaves KP_ENABLE disabled in
+TS3A227E_REG_SETTING_2 so headset buttons cannot fire an interrupt either.
 
-As a result, recheck never runs and headset button detection stays
-disabled until the headset is physically unplugged and reinserted.
-Retrying the TS3A227E_REG_SETTING_2 update or scheduling delayed recovery
-work would avoid leaving button detection dead on a transient I2C error.
+As a result, jack state remains stuck until the user physically unplugs or
+replugs the headset.  In addition, setting ts3a227e->recheck when reading
+TS3A227E_REG_KP_INTERRUPT fails leaves it armed if no key was latched,
+silently discarding the next legitimate button press long after the fault.
+
+Scheduling a bounded delayed_work (cancelled on suspend and remove) to
+re-poll TS3A227E_REG_ACCESSORY_STATUS would allow recovery without waiting
+for another physical event.
+
+> =20
+>  	/* Report any key events. */
+>  	ret =3D regmap_read(regmap, TS3A227E_REG_KP_INTERRUPT, &kp_int_reg);
+>  	if (ret) {
+>  		dev_err(dev, "failed to clear key interrupt ret=3D%d\n", ret);
+> -		return IRQ_NONE;
+> +		/* The latch may still contain events from this interrupt. */
+> +		ts3a227e->recheck =3D true;
+> +		ts3a227e->buttons_held =3D 0;
+> +		kp_int_reg =3D 0;
+>  	}
+
+[Severity: Medium]
+Does falling through to IRQ_HANDLED after a failed TS3A227E_REG_KP_INTERRUPT
+read defeat spurious-IRQ throttling?
+
+ts3a227e_i2c_probe() requests the interrupt with IRQF_TRIGGER_LOW |
+IRQF_ONESHOT, and TS3A227E_REG_KP_INTERRUPT is read-to-clear, so a failed
+read leaves INTB asserted low and immediately re-triggers the IRQ thread
+when unmasked.  Returning IRQ_HANDLED increments desc->threads_handled, so
+note_interrupt() never disables the stuck level-triggered IRQ.
+
+When TS3A227E_REG_INTERRUPT reads 0 while TS3A227E_REG_KP_INTERRUPT keeps
+failing, this regression creates an unbounded IRQ storm that saturates the
+I2C bus with repeated TS3A227E_REG_ACCESSORY_STATUS reads via recheck,
+floods the kernel log with unratelimited dev_err() messages, and repeatedly
+runs ts3a227e_jack_report().
+
+Returning IRQ_NONE when reading TS3A227E_REG_KP_INTERRUPT fails and int_reg
+is 0 would preserve spurious-IRQ shutdown while still reporting an
+acknowledged accessory change.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223131413.3654=
-591-1-mauriziocasciano7@gmail.com?part=3D2
+591-1-mauriziocasciano7@gmail.com?part=3D1
