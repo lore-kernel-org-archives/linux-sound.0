@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798071456;
-	b=wDlkiGtIVCfZb7owiyMwylUrlEwWHHc3MrUVJHn2v8SaX/5fS1VWX2A5gojwP7zMebSh
-	 A9kXJZj2MnLctAMuiM08qUtUQsNoD2OIt15M2euSBg6aL7zU/skU8a5lWyTUbYBItBTVN
-	 m3I+wDRurhdx8f7WGPdnml6fSYBSV25KtAcRyt3Uch5AR2Lijxh5c07fsGEHv+wgSckSj
-	 USbFQv5Uaw0Ppn7agjciURuvqXkxUdEJWdhLCr79PbCXfluVpTIExKFVP6uiIMy4R5Xu9
-	 nQNEiXI7ITmi6/xT6nyRzJatRLqOhpCe9JfGhl1giL9o4RjCK+XvsTzNXkSdWwj+U3A==
+	t=1798072058;
+	b=c/y7VbNLTnrZwJuGXRdRhgENhhlP6MWSWoseycIoUqN/pPHNK2VFYHX9+sl5XWn2zZ7Z
+	 zwNEedqi1iqXfI4vQaxRugq22TK/7j2g55gy2D1D9/8N7dj8hF/09wPtahbfHVzE6BghG
+	 McWcPR5lI+ky8oGy8/+TVi2VtmBXGRwxbWi4QC5Atz3Zr1YCojB3Lq5aZ++Nsbn+nZNqY
+	 P+m97VVSeaVBuVUgl/fWn5KEtk8Vt/UU0qwg9oXSIbZpeyUQcX2GLbKrZ83BbRFGTOI8H
+	 x7/oKRHn5LLCLqP+pmY/TvWBE34JFgwfkOpHXB0298q1cr21KntfvizRx5nYS58GECA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798071456;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vkcVi7VjeksJA5qYo98xw9jV4PdBRDOvQBQNfRAbtOw=;
-	b=5dfVs6pYByQ58xVwW/2WXgvnYoWx3RGhqWJvJqMmSpZOjSQ1K7UrJSXRvHLmx4HzSsT5
-	 iUx2bKE6Wksdqy0oFAMWzEyQ+yDx/vDrE8dQ7xWNqeNtVxLiJZPRwhtpS+y1x+1M7t1Ss
-	 hD/qIS4DTf/CwwwYUDLjUUnAPojouREo1C1PMe4uGpG5TtENrbmbcurn/hCkdv+ZxDi2X
-	 3Bt3ZcUWd/XL5klcQMKu4OGD/LHw8va8QJzZy6xQD5svEVKZm11Qhj+IVfNCVQR8Lg7bv
-	 X2sHOJ8/JlmXnIAKIq/B2NGUsK8NcaKhHqebMgMHmIU6CUp4gtf8cF1dvQsjMf3W7iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798072058;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=lPi3qblIIyIzz6ST8tzbatBX/uu6qqs9nCKxjfe4rdw=;
+	b=nUbgScc3CAgiskCHmQZqpZs1X1efIWBbAci9YtylvbO6sCEGD2OFWgd8E1Ln1IzJN/YK
+	 N26JW3IZiaD3eiferOmxFmnzj1qd3DpAbncJKpnQhTynx2MIPZkMe+Rzir5LBCbbeIcp8
+	 J4BBk7TW7nWYu/E5dv65zBoQMVL+gpISXsUJ2UYZeLHsfooULytcIC0nCo5suUK5+lP3g
+	 tinYD+B3NdwhaPKcgflwluKIuZ96FdPcHNs84579G1MtkotlaYOKw4Y3Wg5mzCoHH/KqZ
+	 2D5NFbKJezxPwV4Kle+3j4yVI0tLdHYmMmdkat6/7PmjVYILw2L6KVzc1TabfkJdpPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Fqb2Nb3m;
-	arc=none smtp.remote-ip=203.205.221.153
-Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com [203.205.221.153])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htraQ9iR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03761606A31A;
-	Thu, 24 Dec 2026 00:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03761606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551C8606A31F;
+	Thu, 24 Dec 2026 00:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Fqb2Nb3m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798071451; bh=vkcVi7VjeksJA5qYo98xw9jV4PdBRDOvQBQNfRAbtOw=;
-	h=From:To:Cc:Subject:Date;
-	b=Fqb2Nb3mBnNAm1NIYXWRljJtoo7/1e1ohdX7LLeZZPtspFJPlyBwmYaX+z3ON/dTo
-	 KPtXqlbAzaI1WsFX6F4MRshfg0sqQ9STVzEHd6mjRX4vp0j0GDCtShyR58VCupZytm
-	 p2G9wWyG4RO5fiHdR1XI3LPsrIV4Z1nPc3xq3M3c=
-Received: from martis.localdomain ([101.7.148.253])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 458B8A9C; Thu, 24 Dec 2026 08:17:24 +0800
-X-QQ-mid: xmsmtpt1798071444tyo999rlc
-Message-ID: <tencent_EAFD2FC856A3D439BE24B96211C643195305@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5F5Bz2MWsMS9Z87+I0ocmOXPelRlj2sW8hZCyugL3/vAwXA+yrX
-	 OBVqcFW2Yn5pQ9UlEzYied2/z49w//h2qqEekRu3NEet36hf/zrjaMqzy4faEXtHO3UuBaRkJ8L4
-	 Hn82UeWT+G2ft/iobX2wYKbKA7XkQO2Cm6M4sY1gxi34MptJV2bvGT8v8uB1oZhIA7W3ZTQgGV+2
-	 Scj9MxlSW0dMwzSnZin/ob0/DNke0Ugqgavat5giD2CRRaHqxwkFaxrtL0SSjumCbP2wTXwbw6i2
-	 AtXBacmIGLaGPrIBvSXL3h+xKtHw6I4t0uVXwoEIXGJAoa006vuUFDUw3vhgy2HR6E840r6279j5
-	 1+2cvhQOg2Ak3HeNUcmKLKF+cJejxbSiIltMzKeXFuqpF9SaDIUFBOdJH86qrpbCJs31yMn6d36U
-	 9+tkq4Q70lG4thpSlp1e3cbBHZFIlWHc9DcSD64iAWtSrpp5lZ6YTsY1XBhsXPCP3b/xmKTgAvft
-	 aaIDcQqpuIz6sf9yVTh/Qm4pc4s9Ko2kFyPEoOZEeuNbhcsp5P89O8jO5YXly5vFm5xEXJgzE+6B
-	 x/QiWDMoT0SUQezcssJotXXhO85IbvHdNSIj5CJIaKNoRDhK4FwM+nUTCFUN59gFZhkLxKFIq5M2
-	 zvpGCacH6OlBcsMOIWsFLsyaLdtZeghOJIWNa9Ne8Pesn/rzNQ6fxsxX7Pd594qihs76/pJbqlUY
-	 l7rV8tOI3uxEUusCTfvxZygATKFUsa3zHxVUFPD6rZgW8mlw2XLK0fMJjYNZhlTsJFNKkRzdySG5
-	 PuaVidiD3BS+lUvGJ3pcPZt51iKtC/6eGH8X2QAYQzuc4IcBrIIiwbkBiRXHh/MnbyAcFBQm/x5M
-	 3G96vZXT/u+856WcLaQN6xhHNMWAf1yrvziIbeJHQQI/WSMZAwTtNLZ+4+KgIPtKQb0oRgQ+8hiw
-	 U4yowEF8222qURtH9mOmNpRSOWseJDBUGNUTYDCyllttSSL+YBZwvjeFnpelx6E7RG0+bVDn/RbE
-	 VptyZWQ9o/FU7KsTazW3QBatwljbo1rcku2GhKvpq16W7zqQ5VRE/AOhUaT6M=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: G1en-114 <1328216639@qq.com>
-To: tiwai@suse.com
-Cc: perex@perex.cz,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: usb-audio: Add sample rate quirk for XIBERIA T10
-Date: Wed, 23 Dec 2026 19:17:22 -0500
-X-OQ-MSGID: <20261224001722.43201-1-1328216639@qq.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htraQ9iR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C96F51F000D9;
+	Thu, 24 Dec 2026 00:27:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798072058;
+	bh=lPi3qblIIyIzz6ST8tzbatBX/uu6qqs9nCKxjfe4rdw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=htraQ9iRzfnktc0HTo/SH3DOCPQCNOOe9cjidcpyFSmhAgAb2udJSfqqdrZk490ku
+	 A6TYdD7oyAAMhM4eRVe/KlNLpGDCdZLrhFbY4a7Vl8uNHe1cJtbcYXnITpwILdXcN4
+	 eIiYaAKnC5Lq7KsliYmhnkYBpAl4YrCclUxRreXqSjRN6iUwUvHgKWmj6nhw2ZCscz
+	 8Az112BR+42v2AzDwbUrcla3bVo0OJM95sSaL7g/cjWRjAB447OMdmpRhihEWEEKtx
+	 oxrhuxY+4Ke6SoEozFsi3bof4pWwB7yeSZ0j3NkZTq8vhspHlE6S/xjZYTy97tXYD9
+	 BOAjxRRzgKjzQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id D80583C1C970;
+	Thu, 24 Dec 2026 00:27:35 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Mehmet Fide <mehmet.fide@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ mehmet.fide@screeningeagle.com
+In-Reply-To: <20261210132317.3605139-1-mehmet.fide@gmail.com>
+References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
+Subject: Re: [PATCH 0/3] ASoC: nau8810: PLL fixes on top of the MCLK series
+Message-Id: <179805627275.962067.4389286799122502840.b4-ty@b4>
+Date: Wed, 23 Dec 2026 20:04:32 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -77,41 +66,60 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1814; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=A/hnNWlcnOAfYj4tf3gH5H2QgVeEQ0m/goGbgB3HoWE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ10r6buYX3t12cfmi+sw9/1yKl44dvnN93XC5tpn1Z8
+ 16u5+8UO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRKQ8Y/tefMcm+f6if+bKc
+ est5pU3bFLomCgYs1+TcxFDzvvc4929Ghp0zspztdcvXFqV9FAzo3Vq7OfHLgS8hmi33+wTtdm3
+ awg4A
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-The XIBERIA T10 USB headset (36f9:d003) advertises a sampling frequency
-control on its streaming endpoints, but it does not support reading the
-rate back. Every time the device is probed, the kernel logs:
+On Thu, 10 Dec 2026 14:23:14 +0100, Mehmet Fide wrote:
+> ASoC: nau8810: PLL fixes on top of the MCLK series
+> 
+> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+> 
+> I did not send v2 of the MCLK series in time, so v1 is now in for-7.5
+> [1]. These patches bring the v2 changes on top of it. The PLL is now
+> turned on when it is programmed and off when the system clock goes to
+> zero, as in nau8822. This fixes the MCLK-to-PLL switch that Sashiko
+> found in 7/7 [2]. The binding example gets the usual property order.
+> 
+> [...]
 
-  usb 1-1: 1:1: cannot get freq at ep 0x83
-  usb 1-1: 1:2: cannot get freq at ep 0x83
-  usb 1-1: 2:1: cannot get freq at ep 0x3
+Applied to
 
-Add QUIRK_FLAG_GET_SAMPLE_RATE to skip the readback.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-The issue was located and the fix prepared with the help of an AI tool.
-I reviewed the change and tested the flag on the device through the
-quirk_flags module parameter: the messages are gone and the headset is
-still detected and can record.
+Thanks!
 
-Signed-off-by: G1en-114 <1328216639@qq.com>
----
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+[1/3] ASoC: nau8810: Turn the PLL on when it is programmed
+      https://git.kernel.org/broonie/sound/c/af084d8372fe
+[2/3] ASoC: nau8810: Turn the PLL off when freq_out is zero
+      https://git.kernel.org/broonie/sound/c/fcf8a69f53a8
+[3/3] ASoC: dt-bindings: nau8810: List compatible and reg first in the example
+      https://git.kernel.org/broonie/sound/c/2b41b6ca21d5
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c6dbe54..352d9e9 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2889,6 +2889,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_IFACE_DELAY),
- 	DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
-+	DEVICE_FLG(0x36f9, 0xd003, /* XIBERIA T10 */
-+		   QUIRK_FLAG_GET_SAMPLE_RATE),
- 	DEVICE_FLG(0x3703, 0x2000, /* NUX NAI-24 */
- 		   QUIRK_FLAG_SWAP_RATES),
- 	DEVICE_FLG(0x3c20, 0x3d21, /* AB13X USB Audio */
--- 
-2.56.1
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
