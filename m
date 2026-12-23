@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798072061;
-	b=QrNCN43Uj3losX8jod6nOBsa5KU0GqBiBHn6jamb4kZ7plvsCJxp5zFADjXIqxUobWA/
-	 nZb9x1lIpq9GtLU+2GRjNCEDJ+grUJa7yQUEp5/rvekJ1OpcYJLonWFXhpOpdiADGKW1d
-	 yhJDh+Evl/WB6h9TCb4KfkpE37UmFyxzpwfkTbP/x+9j+OZgCNlY+z7q/41XGbh+dM3rP
-	 q4ECPMOUSfzk8vxrAfNxXErWfe92/t/QukEpSxtoT6+X/vFMqtTzyk0cn4ZmlELvNeMfh
-	 2gCUmI7MGJVa01VWrAYSFFLfo07q2A3clrIvnEZ8K7iAEfa/spOMPalKoyehc4vD4PQ==
+	t=1798072058;
+	b=dPq2sytYeREibiQ4hSClwa4sN+bIeWa5ICda0LyWVdVL5kCvWvXU93x5gw470KHpxNwM
+	 swFuKh3GDCLpRHfuscDf5xIkXsdiG/HvKvmj6yovjUMKsg8OwGs3+/3Eqop3br+T06rxP
+	 Osv28SWSu5aniyMhMIcE3vPXjt2QrwrMiq2tnhbROOiSwfmElGoWw94J6UaEd8WrTCG7z
+	 l/hVaQSxWpHjPihFGIvr3PWdg96SNUvw98XuK35mPn/FhcLS8yy6kal2I+DOekqZriXqQ
+	 zViUgzeDdsHcjmMNOhqf0Gmr/DjMiTMoFGlclnX0qgjwl+tQnn3WD3FcRtBM9Q5sxgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798072061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798072058;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=tXZUReTEaf90WIovg+NlLYfnHY6wFjUyegLcYv9tgFs=;
-	b=IrmvcE03s/s9JxLSJDxRepQnVqLU7S0UP37As6w1zdT6KQt2nwX7c0aBLKuuTL5ULQxQ
-	 BWFiF3FL9+YYpWIFjGgbMauV+hFuStqz8vHlBvNl2yVp7N/r9ef4xGP+rr9Ze8jHZXftt
-	 DwkjKyoIkJ/CssfBL7VGzOTMNJTWtcNwEzMn0FS9gV/w9oCdGGS0lKI3kLhPnSECSSwBU
-	 8rqIuS0X/VfAqse6meRod5y2PPVYx95ocu2xQr8jcGbpucXyBCEBedAX3uGVZ0Cfo4Ai2
-	 lW6SzmXI/GDMasgc7r2NEMKwEBPvVLZc/CZU3FlK1m+Uy/M0DlgxH+HrvFd486MgAWw==
+	bh=toPGActG5atCT5btclrctshjdD+M0ERMH4qR80i07vg=;
+	b=SfPvInBs8GI/kVKWKPDv7WS0UYNeVkZgT2hgTNsUKM0H3k7LTNjnsz7JDhIywnL0loKM
+	 TJnzX9ufyNC3kQq/aokDNioeZ7BP3iFmhpnrchHwxCoKloxKqiwmYetD5UPt9UB+nn84E
+	 SpD8+bmuyEOfRux8UyJU7aUzhBrRtUNlPhxcVhcKEObs7NRwzjrhw3Mp1vZykK+0immd7
+	 Uj5rSzxtfi4jHmVtqbsgezk28InBWRELiZ+8qwBagyAe5bF8lay7+Qv5OjwIr1i2b1ynR
+	 APNsiAqWaZAJYEIPN7KtqlkzBPC/92Oa5fXb1+4HEkXbG8FwiceD78I2VVzxYJQDGBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwvU6KUp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbYYpqcB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D31B606A6A0
-	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 00:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41341606A31A;
+	Thu, 24 Dec 2026 00:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwvU6KUp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21CE1F000D9;
-	Thu, 24 Dec 2026 00:27:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbYYpqcB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80F01F000DA;
+	Thu, 24 Dec 2026 00:27:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798072061;
-	bh=tXZUReTEaf90WIovg+NlLYfnHY6wFjUyegLcYv9tgFs=;
+	s=k20260515; t=1798072058;
+	bh=toPGActG5atCT5btclrctshjdD+M0ERMH4qR80i07vg=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=lwvU6KUpZfnxr70VbtEOCNl3cfvXSLY6+fLNde2PTqUOGffxRCP7v3ow7Wd/bV9Hj
-	 oCwMyAT9rh0ZY3OqDhWtSo+7pGpeR9Z50nJW4OiiAbS8BbWQolo6p+F/hY76pj+CGE
-	 NTmIuV6MwmFA7xl7YPSlZ2RNSnV1irD7wFj6L7xG/vGW931uniVjO5kP8zAYqMNq76
-	 zlW4cwfhROBjwyfu2gH+x1GOMKaNycaSnDGDsT3c8063hM3og8pNm/pcL4DV6XTCRO
-	 /hG/xy9nPbmsFrgRiIUc2hTmBpnl1j1h4oDD/Evz30TSHEUj8oLhaZQ5ChA15UYLxD
-	 Bsx4iqYF6ZgfQ==
+	b=NbYYpqcBtEJhmnO2dbIPK20fZ3SoLJ7Jq2CIJ/NqfKID+l43QdDD+IQvlkRdp6YVk
+	 LipbhLkQRysG6J0FAsRzCJ9vQjwrL+tR4kWmR12xzUQUaboUoqFqyNXLuRtx2CtP/4
+	 8b8hAe9icJqynKTR9h2f4jjmZwKfgpTYMsq2PlisSVXP/J/5ALDOP4VJos8saebIOu
+	 iQUeeaIVFzxlf9iRrs0rp4qIPXA+8lT55VaMO1dQdKKRHaucstqfCiIs0snMAiwEi5
+	 cPxxfs6aT1bRlhyrItF7f4f7EJYoZWyAQNY5eUpzzrsUt2VH5PRCAcjTxePeEgN1jn
+	 szpXK/veOr+Jg==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id ACCD03C1C99C;
-	Thu, 24 Dec 2026 00:27:38 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 48BE13C1C97C;
+	Thu, 24 Dec 2026 00:27:36 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Vijendar.Mukunda@amd.com, Freny Kansagra <frenypatel2007@gmail.com>
-Cc: venkataprasad.potturu@amd.com, lgirdwood@gmail.com, perex@perex.cz, 
- tiwai@suse.com, linux-sound@vger.kernel.org
-In-Reply-To: <20261223111240.88171-1-frenypatel2007@gmail.com>
-References: <20261223111240.88171-1-frenypatel2007@gmail.com>
-Subject: Re: [PATCH] ASoC: amd: yc: Add DMI quirk for HP Laptop 15-fc1xxx
-Message-Id: <179805967275.962067.18179233989454857338.b4-ty@b4>
-Date: Wed, 23 Dec 2026 21:01:12 +0000
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: marco_giunta@outlook.it, lgirdwood@gmail.com, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH v3 00/11] ASoC: aw88461: fixes and cleanups on top of
+ the applied series
+Message-Id: <179806086636.962067.6921525443764573493.b4-ty@b4>
+Date: Wed, 23 Dec 2026 21:21:06 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,17 +68,25 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1124; i=broonie@kernel.org;
- h=from:subject:message-id; bh=vNubComyO30DiObN6WXigA2ff9trURiuyJAhjQ1qXGI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ10n7NdvVhfPjKduqN2tLiH/+C3L4ma+atYU34z8y7r
- m5m+ZbVHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiI9V6G/17M/4oipuy8PEOQ
- 07fpdD8P+zXLdWGT12YkXHBamzKXv5yR4aiwju0J+0k/AnbuWfhg8Yo739NWCXzz6Lghcv+8nHf
- GawYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2787; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=zki0T7XptgOrESE1QWsgn6bzG0gZWhGl8NM/dy4WWNI=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ10n6kr3t5ZUVsoMbB8BOOV6/6mjvckuF3eTcleKIPL
+ /vRd84rOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRFeUM/+xuVIhuep3ZKKbn
+ qyy96e+0zDCzLIbOJO3dxpV5F4P2fQWqUHH8zdJZxvloR0XY2jLr/H1VCseClwhNb7u63bCxKpY
+ ZAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 23 Dec 2026 16:42:40 +0530, Freny Kansagra wrote:
-> ASoC: amd: yc: Add DMI quirk for HP Laptop 15-fc1xxx
+On Tue, 22 Dec 2026 20:32:02 +0800, Qianhui Xu wrote:
+> ASoC: aw88461: fixes and cleanups on top of the applied series
+> 
+> Board test: same tree and .config as the running kernel, booted from RAM
+> so nothing is written to storage.  Both amplifiers probe, and with no
+> dvdd-supply node the log says "supply dvdd not found, using dummy
+> regulator" instead of failing.  Two playbacks over hw:0,0 returned 0;
+> dmesg had no start, PLL-lock or fault messages.
+> 
+> [...]
 
 Applied to
 
@@ -83,8 +94,28 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: amd: yc: Add DMI quirk for HP Laptop 15-fc1xxx
-      https://git.kernel.org/broonie/sound/c/c3b376ca7fea
+[01/11] ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+        https://git.kernel.org/broonie/sound/c/9227a99cd9ba
+[02/11] ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
+        https://git.kernel.org/broonie/sound/c/7124882b2c83
+[03/11] ASoC: codecs: aw88461: support boards without an RSTN line
+        https://git.kernel.org/broonie/sound/c/c3638c80c06f
+[04/11] ASoC: codecs: aw88461: fall back to a default ACF file name
+        https://git.kernel.org/broonie/sound/c/3ea4da9b8ea7
+[05/11] ASoC: codecs: aw88461: enable the DVDD supply
+        https://git.kernel.org/broonie/sound/c/fcbcc6d0b2b1
+[06/11] ASoC: codecs: aw88461: give the volume control a TLV and the usual name
+        https://git.kernel.org/broonie/sound/c/2499731071db
+[07/11] ASoC: codecs: aw88461: use named delays and poll timeouts
+        https://git.kernel.org/broonie/sound/c/5fbffed93eaf
+[08/11] ASoC: codecs: aw88461: simplify the profile loader
+        https://git.kernel.org/broonie/sound/c/030a6c2827ee
+[09/11] ASoC: codecs: aw88461: use dev_err_probe() in the probe path
+        https://git.kernel.org/broonie/sound/c/cbbc45b94f9d
+[10/11] ASoC: codecs: aw88461: keep the stop error paths uniform
+        https://git.kernel.org/broonie/sound/c/b858a59ef794
+[11/11] ASoC: codecs: aw88461: name registers and masks consistently
+        https://git.kernel.org/broonie/sound/c/b0a1c8a5ad04
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
