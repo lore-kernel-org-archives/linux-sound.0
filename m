@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035990;
-	b=X7IW67zKM1D+MUTFgojnli6SJLX/aAZSdcpQYpJkwqRRsyp1w4tzD4th9/MwKPhsWqaq
-	 2lh7YI8Ymi55te5Tqh9uyKR6dvbEtzUECqjbQZkdjPiTPivkf4Ytpv1xIwHWAwwUAbzW9
-	 LV3jPK5ZYLVUtFYolzAGsYRcQso+jJhiraizzvGKIcsJacx9PxxlLHJEoHbtyQpi8RQKn
-	 k0NXCyD/E1xHfUG/aHlgp7Tt5kqWtQ5TyC9KeoFu9TuV62fEP4d9wOxe3ZM5xAtolDYKO
-	 TXtPZMjbiTx2Xjl/UEon+Fo0dskJGPBMvnHAV2NjJnZlPxKhy4jiUjBGLK1FbyIQGSg==
+	t=1798038401;
+	b=MeHnHNo63TiC6+U0qx2lbpwwcy8SP5VPxgeIuSb+MJibeYyGmt0q7lZ/oYEn0Je1qpKX
+	 zQdLwm9WW65aWjaYZEsqT8vegoi50KGFZqH1GDciBVtPPWaHQ+WYvgKtRiTRx357rGk+R
+	 OfI/f4OCCSDCuFhxuI1Sl+/E96Mho6unbxqhGxzsn77CWeUYnBb11wfDgcgpU6IPYqaBh
+	 rFIIxKhm4KWgjoiSrSZOuDZt8Aq3JdjzmdFBtYOSam5OW07siQ32NI2w+apNHYFo/gYXU
+	 N4KBZtAnSXCgBVKgcVzitY3S7p6zEllNq75UHgT/kt+hsMxvkELNy0TrRb7dl2Cvm9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035990;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4SRc0t0dyrTmUdJnXoOS/cIY/zhQmYSE1bXeKHvqZwY=;
-	b=NNZfhVlQr+R0F3Nues+I6H50faVbnMoXtR39WPmIhAHABWfoYA/U3gfD78k+rljztz0E
-	 2Re0SwGvgtitwwBfcbvOoUJEzW2jVr/9iySwkeAuOzYlBd5Mu+ZPnGC+bBkxWWiqCi4vy
-	 boaNr2iBOEhfZXpmAJ8P6TIlIJ+g1usqiLWBKtJQrjwKubPxp8iLdcWsncpnjIyDETWwp
-	 pwZTArtVfydu2WWKvkOIPx0kHnILGTG3wWG4RuWzfGEPffKw/s6yrwELEaBW8QSNirojf
-	 kx+Z1HlrM74gPfWdtTx1ZFAgREeZsaI0Aizf9XOeR6gI+JYxzQfsRZz8LNVmEdzN/JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038401;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
+	b=N3dYmjDf7LXLTfSByEgy85ZuqQNy0iEWSO1feHDNjBJ657hjCPqyoIwLKNDfMcRYzWpr
+	 IjTtpPPZ+mrXVarg1FUhayKawGfcaSGie/g504DXPKB5mM0kRr4g8SmRW0adjczZny2ce
+	 uBjqKZpnxU65IMpgnnZPbOCsx+qQICT+uIrolHnmVZ9qP5Fdl27WXGcZ7kAurreNDAx2J
+	 rxHMulpeWCN2l7fxCK5m11Ct6oMbKQ3TMUJ9TDjATO6ww/I+Cr/6mGFgRITCC09FtILuh
+	 m5vHI5C7UqGuFVshXrYtvLjhkQagaZHRe95Hbdf0oQDV1VSmyuuJzzQOkv5y5z8k40A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MavwsB8p;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7oxzBu+;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3480606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 14:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BB3606A31F
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 15:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5BB3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MavwsB8p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4410C1F000D9;
-	Wed, 23 Dec 2026 14:26:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798035990;
-	bh=4SRc0t0dyrTmUdJnXoOS/cIY/zhQmYSE1bXeKHvqZwY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MavwsB8pC2YhpCmG+xf+aVELmOnznQ8Nxz0ObDayaBi9WbrxZ5IFmQbKVONWcWF8H
-	 kjArrj2rBa9cbTdICyucyMoH8GNZ1yZERfQT4UsXwFw7+dCmtwFuljBaVeK++kdric
-	 S0hgcLmtwweZMSNI6a85n7EFClv/flfbHBa1ik5zbVK00MBMtYdZdR5IYRXemgPr2E
-	 ERYuwbwFrb/rWfhjXs7PqwH1KAhd+CkDQPq+SKy42i/eWflp8Yct3EX0rwuAQXZJUb
-	 Cvu6T3Kptta/oSV1HAnbGReUlmSRpQ6OUlGhxWMzugZ6ijJXHb70PF8y3a5+6cwDm8
-	 yoCnE4Cjh5/6w==
-Message-ID: <sashiko-outbox-286288@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: hda/realtek: Fix headphone detection on HP Laptop
- 15s-eq3xxx
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Mergel" <alexion4@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261223141645.22619-1-alexion4@gmail.com>
-References: <20261223141645.22619-1-alexion4@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7oxzBu+
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso1430673f8f.0
+        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 07:06:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798038399; x=1798643199; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
+        b=r7oxzBu+AcMJm62F+AGf/UiHZJDNxSUirmORUE/SQ1vnUlhYEoyQsTMQlBfX6Ap1mC
+         nE/E7R4MRcQ2nevvBFPPZrB0XnX31aBFIvPBJ3+WnLL+hoz/L6jsCzATKY+LcX5x1x3I
+         7iU7+gxlSxb0avCzY1w8Pc6gx+lciOyZLicmSccVMgLK29JVL6a+oQYfRzayW3yu/zsE
+         eJftMj/RXNebIgmdyIR8I2ml8xkHxuc8rNeI++PghldWBD+cyJ52WkYwvzBl1h/e3yuE
+         BG9q9/dT7HrV5C/SIvPQz8DLkdJuQ5atEaxThfoSJ4/9iT/2fXS1NdaSYCs3q5l+OTnw
+         /TCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798038399; x=1798643199;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=egk8M0NeD+r3GVwB/mQkFbo4Q2XKtjW761b77kxgGPM=;
+        b=15tPviK0wgeI4WwuYKSRwueNateM5ALpWR+3gyY1dLtJm5YNOxGG+A42GpZNxioyQZ
+         vzecel+J9ziPNSBJ2blv38jxr6/u7a5waFMXy7lDs/oLgr9wpIXDMFO74/egoMCU1c6D
+         OR9TSUhO7gwlFoZCKd3uAX9Vfyk9nM+j28Z8Udd9D0WLUzqpazr8SdSbpWmnGydQhYw1
+         aJ1W3qOEibotYzofQRnJoQG2UkermcvL9NMkKoo9AUeV5VO844mRtkl8d2Ohwbbf6NG4
+         l5DXS1y+JMb1UW8wsw7jw9qT9PPCgX8iXJApXL4Y4jOscW5uUKNem5kajx+kxKK52AW7
+         xS/w==
+X-Gm-Message-State: AB4q+uEgRKc+P0P+WZzsJ5CkVXZwL7OQgnGDKG/aL/14xk8abr570MHU
+	gPpUS8AXo6Tht2HGBN6psWcqetkY0GaZ/VY3qyX+wmnHWKLShW9WCpaQ
+X-Gm-Gg: AZFdTZe3BNHdyBBVeFf3dyegylc5E4Vwo7qGJJ9h6+ERsR+9D6F1oGOKHC3zy5qS7Gs
+	HY3E1JvADu5/7YfQDP4GPL2WQ68jP2CBTofKEWCWvJOCv4Q2VCbb+Ysf9RdoHB+JrJ+htyA0890
+	lXd8D5IYWQzRnWrKn4k6wzcJIg9RxYWbmzEd66q90xaUByCG1cW8A4/NqkrPrOpSMxfq8bfTnp7
+	3UllIokfXguQ/rsZHesE8DQxPkJjWss7bMi1PcVEkG8O+ypEQh/sF77Z/UE8eTVeIoK6OI664bI
+	UzmGWM4i0Ckp1WXqfrTDqw5f98+hNlKvUy3j8d5Psbj3129r1mkKElT9SRAThGQT+I2u0khBdE6
+	pOo/RnzIVgh1HyYWs25/786RlzSwsQUJ2Wr4yUsicMN9kdiL58cuh2LfMZqwPT8msM01One0AS9
+	iQaWKMXQsaPAcmxXkprdg6/rUbe3HA8e0LZYKP/FE3Yk6DndWLswJEpYOb6qdCYCe4Un+UTGbBU
+	pesMBiQ0Fl67U3FfZpQxGYyH15LG+fdkRVN7x4OegTSFij2+ie/ctHovoXcSI+HkIXKrYiAORbU
+	+M91Dbch2XOMgMf+rf5+Rfp+e+3z8IsTRgcofHNst2qfLLklXfXe
+X-Received: by 2002:a05:6000:2c0c:b0:4f1:4d3e:7df2 with SMTP id ffacd0b85a97d-4f14d3e8714mr1073182f8f.4.1798038398904;
+        Wed, 23 Dec 2026 07:06:38 -0800 (PST)
+Received: from alex-laptop ([2a00:6020:4693:df00:2947:613d:525e:d7cb])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm9857677f8f.55.2026.12.23.07.06.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 07:06:38 -0800 (PST)
+From: Alexander Mergel <alexion4@gmail.com>
+To: tiwai@suse.com,
+	perex@perex.cz
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	broonie@kernel.org,
+	arc@empyreal.works,
+	Alexander Mergel <alexion4@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ALSA: hda/realtek: Fix headphone detection on HP Laptop 15s-eq3xxx
+Date: Wed, 23 Dec 2026 16:05:07 +0100
+Message-ID: <20261223150507.19443-1-alexion4@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,75 +97,169 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 14:26:29 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: hda/realtek: alc_fill_eapd_coef() bypasses
-  spec->skip_coef36
---
+On the HP Laptop 15s-eq3xxx (board 89FC, ALC236, PCI SSID 103c:89fc),
+writing 0x5757 to COEF 0x36 in alc256_init() makes later parameter,
+amp and pin sense reads return 0xfe05. As a result, plugging in
+headphones is not detected during playback.
 
-commit eed8b6f06c28e96fcb276b84bd5efe76d198a000
-Author: Alexander Mergel <alexion4@gmail.com>
+Any write to this COEF reproduces the problem after an AFG function
+reset, independent of the value. This was checked with 0x7151 (the
+value found after boot), 0x5757, 0x3717 and every single-bit flip of
+0x7151. Another function reset recovers the codec. The root cause is
+unknown.
 
-ALSA: hda/realtek: Fix headphone detection on HP Laptop 15s-eq3xxx
+The machine already has a quirk using
+ALC236_FIXUP_HP_MUTE_LED_COEFBIT2, which does not avoid the problem.
+Add a fixup that skips the write and chain it to the existing one.
+Also move the entry so that the table stays sorted.
 
-This commit adds a skip_coef36 flag to struct alc_spec and a fixup for
-the HP Laptop 15s-eq3xxx (PCI SSID 103c:89fc) to skip writing COEF 0x36
-in alc256_init().
+alc_fill_eapd_coef() also writes COEF 0x36, via alc_pre_init(). Skip
+that write too, and call alc_pre_init() after the PRE_PROBE fixups so
+that the flag is already set during probe.
 
-> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
-/alc269.c
-> index 4c0da98cfe426..8b6a13a0a9dad 100644
-> --- a/sound/hda/codecs/realtek/alc269.c
-> +++ b/sound/hda/codecs/realtek/alc269.c
-> @@ -499,7 +499,17 @@ static void alc256_init(struct hda_codec *codec)
->  	 * Documentation/sound/hd-audio/realtek-pc-beep.rst for details of
->  	 * this register.
->  	 */
-> -	alc_write_coef_idx(codec, 0x36, 0x5757);
-> +	if (!spec->skip_coef36)
-> +		alc_write_coef_idx(codec, 0x36, 0x5757);
-> +}
-> +
-> +static void alc236_fixup_hp_skip_coef36(struct hda_codec *codec,
-> +					const struct hda_fixup *fix, int action)
-> +{
-> +	struct alc_spec *spec =3D codec->spec;
-> +
-> +	if (action =3D=3D HDA_FIXUP_ACT_PRE_PROBE)
-> +		spec->skip_coef36 =3D true;
->  }
+With the writes skipped, COEF 0x36 reads 0x7151, both before and after
+suspend. This keeps the 1Ah loopback to the speaker enabled, unlike
+0x5757. I noticed no audible side effects.
 
-[Severity: Medium]
-Does alc_fill_eapd_coef() still write COEF 0x36 even when
-spec->skip_coef36 is set?
+With both writes skipped, the mute LED driven by the existing fixup
+works as well. It stayed dark when only the write in alc256_init() was
+skipped.
 
-sound/hda/codecs/realtek/realtek.c:alc_fill_eapd_coef() {
-    ...
-	case 0x10ec0215:
-	case 0x10ec0236:
-	case 0x10ec0245:
-	case 0x10ec0256:
-	case 0x10ec0257:
-	case 0x10ec0285:
-	case 0x10ec0289:
-		alc_update_coef_idx(codec, 0x36, 1<<13, 0);
-		fallthrough;
-    ...
-}
+Tested on BIOS F.24 with the same change in patched 7.0.0-48 Ubuntu
+kernel modules: cold boot, headphone detection during playback and
+after suspend, and the mute LED. A trace of a driver reload shows no
+access to COEF 0x36. On for-next it has only been compile tested.
 
-alc_fill_eapd_coef() is reached via alc_pre_init() in two paths:
-alc269_probe() calls alc_pre_init() before snd_hda_pick_fixup() and
-HDA_FIXUP_ACT_PRE_PROBE have set spec->skip_coef36, and alc_init() calls
-alc_pre_init() again on S4 resume right before alc256_init().
+An AI assistant (Claude) was used to analyse an HDA verb trace and to
+suggest the bisection steps that identified the COEF write. It also
+wrote the code of this patch and drafted this changelog. I ran all
+tests on the affected machine.
 
-On a 0x10ec0236 codec matching this quirk (or any future user of
-spec->skip_coef36 on one of these codecs), COEF 0x36 is still written on
-probe and hibernation resume, leaving verb reads and headphone detection
-broken.  Checking spec->skip_coef36 in alc_fill_eapd_coef() and running
-HDA_FIXUP_ACT_PRE_PROBE before alc_pre_init() would close both paths.
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-sonnet-5-6
+Signed-off-by: Alexander Mergel <alexion4@gmail.com>
+---
+v2: also skip the write in alc_fill_eapd_coef() (reported by Sashiko)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223141645.2261=
-9-1-alexion4@gmail.com?part=3D1
+ sound/hda/codecs/realtek/alc269.c  | 25 +++++++++++++++++++++----
+ sound/hda/codecs/realtek/realtek.c |  4 +++-
+ sound/hda/codecs/realtek/realtek.h |  1 +
+ 3 files changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4914343ea..3cd7ebe3c 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -499,7 +499,17 @@ static void alc256_init(struct hda_codec *codec)
+ 	 * Documentation/sound/hd-audio/realtek-pc-beep.rst for details of
+ 	 * this register.
+ 	 */
+-	alc_write_coef_idx(codec, 0x36, 0x5757);
++	if (!spec->skip_coef36)
++		alc_write_coef_idx(codec, 0x36, 0x5757);
++}
++
++static void alc236_fixup_hp_skip_coef36(struct hda_codec *codec,
++					const struct hda_fixup *fix, int action)
++{
++	struct alc_spec *spec = codec->spec;
++
++	if (action == HDA_FIXUP_ACT_PRE_PROBE)
++		spec->skip_coef36 = true;
+ }
+ 
+ static void alc256_shutup(struct hda_codec *codec)
+@@ -4791,6 +4801,7 @@ enum {
+ 	ALC287_FIXUP_TAS2781_I2C_DAC,
+ 	ALC245_FIXUP_ONEXPLAYER_AMP,
+ 	ALC294_FIXUP_ASUS_GZ302_MIC,
++	ALC236_FIXUP_HP_SKIP_COEF36,
+ };
+ 
+ /* A special fixup for Lenovo C940 and Yoga Duet 7;
+@@ -4888,6 +4899,12 @@ static void alc287_fixup_legion_s7_amp(struct hda_codec *codec,
+ }
+ 
+ static const struct hda_fixup alc269_fixups[] = {
++	[ALC236_FIXUP_HP_SKIP_COEF36] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc236_fixup_hp_skip_coef36,
++		.chained = true,
++		.chain_id = ALC236_FIXUP_HP_MUTE_LED_COEFBIT2,
++	},
+ 	[ALC298_FIXUP_RAZER_BLADE16_2025_PINS] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+@@ -8116,7 +8133,6 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8870, "HP ZBook Fury 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8873, "HP ZBook Studio 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
+ 	SND_PCI_QUIRK(0x103c, 0x887a, "HP Laptop 15s-eq2xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+-	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x887c, "HP Laptop 14s-fq1xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x888a, "HP ENVY x360 Convertible 15-eu0xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
+ 	SND_PCI_QUIRK(0x103c, 0x888d, "HP ZBook Power 15.6 inch G8 Mobile Workstation PC", ALC236_FIXUP_HP_GPIO_LED),
+@@ -8170,6 +8186,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x89e7, "HP Elite x2 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x89f6, "HP Pavilion 15-eg2xxx", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x89fa, "HP Pavilion Aero Laptop 13-be1xxx", ALC287_FIXUP_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_SKIP_COEF36),
+ 	SND_PCI_QUIRK(0x103c, 0x8a05, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a06, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a0e, "HP Pavilion Laptop 15-eh2xxx", ALC287_FIXUP_HP_GPIO_LED),
+@@ -10011,8 +10028,6 @@ static int alc269_probe(struct hda_codec *codec, const struct hda_device_id *id)
+ 		spec->init_hook = alc5505_dsp_init;
+ 	}
+ 
+-	alc_pre_init(codec);
+-
+ 	snd_hda_pick_fixup(codec, alc269_fixup_models,
+ 		       alc269_fixup_tbl, alc269_fixups);
+ 	/* FIXME: both TX300 and ROG Strix G17 have the same SSID, and
+@@ -10038,6 +10053,8 @@ static int alc269_probe(struct hda_codec *codec, const struct hda_device_id *id)
+ 
+ 	snd_hda_apply_fixup(codec, HDA_FIXUP_ACT_PRE_PROBE);
+ 
++	alc_pre_init(codec);
++
+ 	alc_auto_parse_customize_define(codec);
+ 
+ 	if (has_cdefine_beep(codec))
+diff --git a/sound/hda/codecs/realtek/realtek.c b/sound/hda/codecs/realtek/realtek.c
+index bc5226fad..fff177ea7 100644
+--- a/sound/hda/codecs/realtek/realtek.c
++++ b/sound/hda/codecs/realtek/realtek.c
+@@ -223,6 +223,7 @@ EXPORT_SYMBOL_NS_GPL(alc_update_knob_master, "SND_HDA_CODEC_REALTEK");
+ /* Change EAPD to verb control */
+ void alc_fill_eapd_coef(struct hda_codec *codec)
+ {
++	struct alc_spec *spec = codec->spec;
+ 	int coef;
+ 
+ 	coef = alc_get_coef0(codec);
+@@ -261,7 +262,8 @@ void alc_fill_eapd_coef(struct hda_codec *codec)
+ 	case 0x10ec0257:
+ 	case 0x10ec0285:
+ 	case 0x10ec0289:
+-		alc_update_coef_idx(codec, 0x36, 1<<13, 0);
++		if (!spec->skip_coef36)
++			alc_update_coef_idx(codec, 0x36, 1<<13, 0);
+ 		fallthrough;
+ 	case 0x10ec0230:
+ 	case 0x10ec0233:
+diff --git a/sound/hda/codecs/realtek/realtek.h b/sound/hda/codecs/realtek/realtek.h
+index de95642bb..37edb1cfd 100644
+--- a/sound/hda/codecs/realtek/realtek.h
++++ b/sound/hda/codecs/realtek/realtek.h
+@@ -86,6 +86,7 @@ struct alc_spec {
+ 	unsigned int gpio_dir;
+ 	unsigned int gpio_data;
+ 	bool gpio_write_delay;	/* add a delay before writing gpio_data */
++	bool skip_coef36;	/* writing COEF 0x36 breaks verb reads */
+ 
+ 	/* mute LED for HP laptops, see vref_mute_led_set() */
+ 	int mute_led_polarity;
+-- 
+2.53.0
+
