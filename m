@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798021607;
-	b=pmxhC4/OxVsA7YiwbMXURQLzcMXB568OmKF0RSAA/v0i8aWvX420vpWZ3UG7QVm+e59e
-	 kytNivY+EcMzZ6upu/0nRPSsaj2sxi+zQtC8S0bmiztwE291MteDHX75K/e0XYCc0bJtb
-	 CCUyshJw5ZN1UO7I+lU8C6YKbtePaDjjomUcGyg/0pmMJecH6Q9MFs+aGrR3j4V1fIoRz
-	 ZI70EK65K1Z0siNRhw3BMpcSW/r03yagJxrqH/cmm9F4GAots8qzhUs6mgXfOmTjB+PLO
-	 tnYoCFpN6ac2bLNQ9qWX75KC/4PMR6pHSn9WEniVZgWoWT1QxSoyQPsIwzE00CrQS5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021607;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798024383;
+	b=0X88q/aX5ZHSuYuP3TmD02he8vQm6EyNH25rY3FQ+cajXUPy27DywoGi1XP+LjQw932C
+	 hzuGFGz55o5eOaLWAkyqROzsEZnO+dXmcxwk1gxrBIpG+x9bCE9n8fway0yMesqy9Vfws
+	 5ocAZaoH452CDBg/Qt/Zmestc1BDrJpefVop+iOASNwthlIRR3ZQamjTnEV+WcDTLEu6k
+	 vaRFb1YZMlQwgCPn7Aqm1Yx52KPuO5ooZK/4LNOKfnRI0e/1khV3GIB6V3LM+W55akCid
+	 c7xaowBkII+me4dUK2dPuvpb8T94eyvTxrveTs7alvevsiWqMg/RXg0TMXs+Co+gwnQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024383;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vFZAYXJ9JLGH90FtvE2pG0x76aB5PcYminFsbUqurNQ=;
-	b=vdKPUFpF/k5+969Hb4h9i3Woukeh+DGKNslFIJj2vNwU1MDZufYs46qbFipg2/YDeefI
-	 OY184JQh4jHP4k7acNMR7bWKkhdnDO6wzcXsXFLGpw5bAZ4djUdWQL0kxShDO74TQ4v6P
-	 ERWKJZyFxc4TxOP5tzSLzH6HknaifgcfBoEwdA5GCqVIHZMfIeVfpVeAk07EROrYJMgLB
-	 IpwtH7jxyaatMAOInRm0ENAsr418Vzvwl34dypSIBqD4qgLRE7IgPABJS+vEIpdv6wAiz
-	 gxfbaJCnky8nLzOPlQKYe9marlcUhWsWqvIuqBzYNFw5/qKcPERvwnvY+w8/6yzyTbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wuh6noAJryY66OCvEUrS42rvH7cgAxR5ZKDyCbU7ADk=;
+	b=gpBYWQWgGCLzuzdS7wgw9WDj1OHRWFpAAa4ESv6JSTKoy9ZWPUFMPfq9caPtTc/fDrVp
+	 gLQIn7v7Le9DJcdLRr/cb757rbktwNbJGZJrmifM0Fsi3nYM6hDEEoWpUggl1LYvHdFWy
+	 fwvYswTsHymvQor8yAmUUHBTtEZWEEL8RAmtRom92xPEvI+p+Zh13z0dLQ7lPV2Qgt/tL
+	 A+lpkFnUeplQV0LnxpnTXbP6EFS+qMCeodFDp4pgCy+Q0Kx1NDqpPKlmPVGck5wOCtZVy
+	 n2JBUvWC1L6Pl8fQ+VibKJEDNyfZR/ZR3A0+IK3h0Rxj6oOTahLlE+sCzivVv1XDG7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O7EFa5IT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZ9G6ZUi;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3AE606A333
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 10:26:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C3AE606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C0C0606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 11:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C0C0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O7EFa5IT
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-681efff34e1so1568433d50.3
-        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 02:26:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798021606; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Eds8WznpJcfXT+mZC+4bqN7tiK6/llmswZNJGze4xSUNsZaRnMeTShWDPWydkTAgZG
-         YxnGqwToK4hdIZ/kb0RfQL+wLsMyLgMnE6uQ2LkKCxE2R/FVTEWeLdxzztW3c8OxYE38
-         5IZNyxljaEEu3/GPVGCth6hQUwXHXBkDknGx5GbrrgVOaGncTvniFUvzQxBobcVEp0d9
-         gwYy3niXuJ4NKEzGYTILwm/HTYsiFARZ6wzQ/fj1MC6mc9zaFh1oJJiV5l7rOpLcC5Zv
-         Ok3tQS7fKhSybQB65jTTFzErkYqD6xDY/X678kQExklj6/Fm0eYlmNO/SVOFixPsLtJP
-         3xsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vFZAYXJ9JLGH90FtvE2pG0x76aB5PcYminFsbUqurNQ=;
-        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
-        b=lX81bRsLCqf7DrO9n0j0JPmWUEaM1Lkn1RpVmM6Uj8Y1DO0lM09GODwnGDDkufEmfI
-         jpE+Ujo22kow5IEytCNO/mqCRUigZIspSc0kjoHJGkg8JQ3XQXqCFJapWQVbSvHoSFV0
-         P3PUxvAZy1mi/s9KdWbanr44Lv9f5a7wkbpqQ6GXv5yf+ltStL7FmCPG3nDfeKo/nZmG
-         8zFF9seaN8VOL9JvqdeAscGUAJot0RnkcE/S0FVjK9ay37LYFCqTshEsVOUbSAQAVOlU
-         vJmI6+N0BiS7EtnVr6tqOPll5KiobKe5zdBCP1j+wdzAwW9T+BdL9h78+q5Wgvi0DCoy
-         S33g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZ9G6ZUi
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38adbe81e8dso2138745eec.1
+        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 03:13:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798021606; x=1798626406; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vFZAYXJ9JLGH90FtvE2pG0x76aB5PcYminFsbUqurNQ=;
-        b=O7EFa5ITJxTSyneEzog3blPUCDeNLF9MFb8+sK3nFaZo6J1uZHTHAdsWVM4+7ETVMu
-         8xCT1nRxh3i/TTBbJn3d+ktvZBdlKINpX3nKJvKERWmFYQ82xPlXPOLKvCVS/igtuTjc
-         GlZ6rIRwaz9X2yxYrLvgIecdpfTQZLtY/3VviBVfp5QY5gOnnuSFdjRnsFmyQc3dkhPQ
-         9gDa/7MnqK15jb5YQ0OHYhwd0d5gph3cf/2H5lrs05r3WJhGQDv5nZMBcQtNMwrcGHjI
-         pDaYahCvpm3t1dTIa6ghIIq4F8YmzDiQSBPtB0nxdmGgAcLMoITXWt+gKi9xoeGPm93U
-         852Q==
+        d=gmail.com; s=20260707; t=1798024382; x=1798629182; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wuh6noAJryY66OCvEUrS42rvH7cgAxR5ZKDyCbU7ADk=;
+        b=zZ9G6ZUipeog41zDJ9bdsD8OXfqwWCrZfudz0W8TBpn9OpJVRimPUUxSdfQmAOXiPO
+         uzBOF4PkBrlZkwfND47r3IysIyedxsQjIrViVKp8766YjtUa1hIxPEWZQ0RDPXaQWc8k
+         g4Xrv95RwreIYmG5Vv3iqhvcMOLxn6ODRoq7Uae1szsElI9RYJ+ASM5SgWra8t2gPzXQ
+         WA9mrDV9sWjakBjNbQLWcQ/Dfjnu7RT+v5MsqUVxF17hOMga4jGS35FCeDGT8E+GhPSJ
+         evkaAETVfev01qOVz09zzIDkG+BHJoD+ldID7s+Jauvns7PdeLxoL+CugVFaJ+fFJD0f
+         tTWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798021606; x=1798626406;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vFZAYXJ9JLGH90FtvE2pG0x76aB5PcYminFsbUqurNQ=;
-        b=WQe3085dyOFiqN3rSDEkVViaPCqxHM9+nAv3P+f+DvvpvgiKmEoT/OytuRe6MIM2GI
-         XkBPLDVJmGSKtmwcWWy1EfnqVrs5tCwPvxT3EwXXD4iFiEirzTyxEbBsQ8KxnYC3UPHC
-         KQ/MHKhXzdtL+0hlvC1I0jsZeMll+i4rwME3SVFeIgRF4WiviCSi85/O7dQN++w857k1
-         SRM2mU1APqVMviy+Us43Bv5j6N/wtj5SKxFqPSE+lxo4BsrTYkDFu5hO4vW6FtjIPNYE
-         CtAo1WyQbz0+8g+45QHSrRK1euCkmviqsgud1wkyw0duVs9Y2LNXlq+WnZs1U7K5ths0
-         JuiA==
-X-Gm-Message-State: AB4q+uHPkZT0G+xFKRyMq1NIFytPN6q7naLT9BEt8TZp2/dHB26tD2Pe
-	N8mmw/4NMhIMfJYKYndUpxBT11Nz/t26RX1UXvf0RgtKa1pWfEWUa6TLORZJjELWaUq4OwUU0LW
-	WqxZCxI2MVHoseMLD9t6Hv6sMm9CNcpcr20i+zPI=
-X-Gm-Gg: AZFdTZeYRch527qa+MEDnYCr9OeZVDejZD9uQH+DFQBPB8PIs1gYKkHEmN55gAne+h4
-	Z6FdC/TIeIUXjjyKQC8re7JCWHaapd83UUB85f8WViWnyUAOwMLRtGYJEv7amWaSqCXdxlMJXrW
-	027qbljWGvua8po3sgzCvHMhAGwJjRbzv+vyfDGaZmJrKSIkY6hQm7Z2RxGkINh4XlIJaTCG5n9
-	5EJPleO17gIpwmYlWhbY7nx06a6q+VKeJKWhINqIg7w/b1awzkKf78e2IhWOX0zVISSqoiEW42N
-	HPHZ/e/UbLwEh7NZ3zunofGsoI2sYdpT0JJc1uFTjqJ2qUK995V4bnurX6I4NbyqMIzuRb6peRS
-	EZAUPigFSCoobWHOVwq+m946rHlY1YKjs6D7ovIopbkybhAnDGjp3CFgLLAX8a2nWarDU4tZITM
-	BGbMyHzZi78nwUDm8XJcPPCNv2lq0Ut/Y9Z1iA77E=
-X-Received: by 2002:a05:690e:408c:b0:682:27f4:a806 with SMTP id
- 956f58d0204a3-68227f4b01bmr86604d50.33.1798021606373; Wed, 23 Dec 2026
- 02:26:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798024382; x=1798629182;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wuh6noAJryY66OCvEUrS42rvH7cgAxR5ZKDyCbU7ADk=;
+        b=UN3fxX/vGk6AUBmON4Sh+augVrGxTYcWgjTEgHk4bcAtmI3HxLyMIOkQW8bu6VXVIn
+         JHUXVclf3PQAHM92VzoeYvGTu3HvY9m/FtJ54rl86VJ/NnUnanECh5OJMi4FPVt47yRG
+         vvLWRSxP+oBmzCq6vdEJTJTzfieFCaH/K0A6H+MPtydVnNWuCeUbCUfl+ypVRFymbSUC
+         NCR7tKA7Lieg7ag8MjRHI3O6x08W+OGujrjoQ1Z/wM/5XbXkDc2ROktCIkvTtQOad44o
+         +HTDEP0RzjvNZOWkma9WB1jmgzS2L8rSbeEmrZu6Rmbb5OGF2XYHGGiMDqLnLgveMPLO
+         UIsQ==
+X-Forwarded-Encrypted: i=1; AL+hErH6pmf9WCkuFkQGb9rPj7VgCCkv2UyxmFwmJeNjQ2nrbmpHr1uHhLGbWbXwc3MXRyhg7N5HDQOIEl1Wiw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/X0jIq+VF+17i+0yPAH9N+yi8kCiD68BssBiHGovHyA7mNnvF
+	0VqmQnXscarT51ZFxlsGwu9bLJfo+7NkB/JJdf3gBD82tjrp9t3GSXc=
+X-Gm-Gg: AZFdTZcmEfxIXjKGpB4j6FKp7GsS5SsQuJ1sHj8l+CQ+fqALzKvS+277bs9CLqDAPbB
+	zobiy9ZYIWOybujZE9H2lRfOLUe6Bmt1tD4Fd988gsPqei/SriZG5QLh0AsJoDJ4V2vUTYg7SQ4
+	/EYmT6SmKML3Kl9OL12Z96bgEu/NHm+Bvl2wB55URs6bmSy2OEmNsYdQ1HkLn5/dd+Y39uFr6O8
+	eZoTrdn22mor6ZtikXBW6dQNo/jHW1Hl4So52KH85DLY9XrkzVAlYO2ZytygRgFJtn2J/lWF7tn
+	WDpRtfFINXsPMmBfG8Uq+e0l6ACwc3wW6sNXpF3l+NyeSKHbpR119oYrmU/bUpc05qesSgCoLKd
+	jFnOu8Tj+lIx6+aGCZnJsBktOdP+IxcdhA0pZudtCewFOCKFfWh4aF6QDoPnm1WU9OTDNJfx0gd
+	Zc5UQiNRcbnN3+GlOnAsUbstag45W0W6rZV+o/3NzUi913oQLyUF2mBeC8ki81Vh+mXk6U2MWAe
+	cO8bTpcCW4acSfG/U2fWLyjpADnL7Jp4YhKN9GDlzGSrydbWz/st7htmms02ZgKs5vd//vfhV3i
+	M4OEYYfdLI+rR7X85nfuVfjO0s3wKmnciOuwID1Zcgw2ipxAGJkgbgt0ZQ==
+X-Received: by 2002:a05:7300:f692:b0:38a:ac63:84a with SMTP id 5a478bee46e88-38b27881c71mr7222051eec.30.1798024381642;
+        Wed, 23 Dec 2026 03:13:01 -0800 (PST)
+Received: from dragonforge ([2401:4900:8fc6:d59b:ad81:55e3:4369:2567])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm44424135eec.6.2026.12.23.03.12.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 03:13:01 -0800 (PST)
+From: Freny Kansagra <frenypatel2007@gmail.com>
+To: Vijendar.Mukunda@amd.com,
+	broonie@kernel.org
+Cc: venkataprasad.potturu@amd.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org
+Subject: [PATCH] ASoC: amd: yc: Add DMI quirk for HP Laptop 15-fc1xxx
+Date: Wed, 23 Dec 2026 16:42:40 +0530
+Message-ID: <20261223111240.88171-1-frenypatel2007@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,113 +98,58 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223092938.134632-1-gunther.muller2008@gmail.com> <sashiko-outbox-285876@kernel.org>
-In-Reply-To: <sashiko-outbox-285876@kernel.org>
-From: Gunther Muller <gunther.muller2008@gmail.com>
-Date: Wed, 23 Dec 2026 12:26:35 +0200
-X-Gm-Features: Aa3M54o0AHP8vBS2y_5gJQOsXYNqb33efcG7MeZvqM_kmsBvLXKD5c6eVCDBFMw
-Message-ID: <CAGtMPRGm70pbfm5UFT8mjfQicy0rZhgiXBM6L7VDQZ-sOtqZUA@mail.gmail.com>
-Subject: Re: [PATCH] slimbus: messaging: validate response length before copying
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, 23 Dec 2026 at 11:43, <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] slimbus: msg->num_bytes check conflates TX length with RX
->   buffer size in NGD
-> - [Low] slimbus: data race on msg->num_bytes between NGD setup and
->   slim_msg_response()
-> - [Low] slimbus: unratelimited dev_err() in slim_msg_response() RX
->   callback path
-> --
->
-> commit 44d45b406e34b25636f357a1b0f80419c31ee706
-> Author: G=C3=BCnther Muller <gunther.muller2008@gmail.com>
->
-> slimbus: messaging: validate response length before copying
->
-> This commit adds a length check in slim_msg_response() to reject replies
-> whose length exceeds msg->num_bytes before copying them into msg->rbuf.
->
-> > diff --git a/drivers/slimbus/messaging.c b/drivers/slimbus/messaging.c
-> > index 28a029623059c..cc9eef7a4dbfd 100644
-> > --- a/drivers/slimbus/messaging.c
-> > +++ b/drivers/slimbus/messaging.c
-> > @@ -42,6 +42,14 @@ void slim_msg_response(struct slim_controller *ctrl,=
- u8 *reply, u8 tid, u8 len)
-> >               return;
-> >       }
-> >
-> > +     if (len > msg->num_bytes) {
->
-> [Severity: Medium]
-> Can this reject valid replies from the Qualcomm NGD controller?
->
-> In drivers/slimbus/qcom-ngd-ctrl.c, qcom_slim_ngd_xfer_msg() uses
-> txn->msg->num_bytes as the outgoing TX payload length copied from
-> txn->msg->wbuf, while callers allocate a larger RX buffer (such as a
-> 40-byte rbuf in qcom_slim_ngd_enable_stream() with num_bytes set to 2 for
-> SLIM_USR_MC_RECONFIG_NOW).  qcom_slim_ngd_rx() delivers the resulting
-> SLIM_USR_MC_GENERIC_ACK and SLIM_USR_MC_ADDR_REPLY messages through
-> slim_msg_response().
->
-> Because callers cannot increase num_bytes to match sizeof(rbuf) without
-> corrupting the TX payload, any valid firmware reply longer than the TX
-> request will be dropped and cause stream setup or address queries to time
-> out with -ETIMEDOUT.
+The HP Laptop 15-fc1xxx (board name 8CFA) has an internal digital
+microphone that is connected to the AMD ACP6x audio co-processor.
 
-qcom_slim_ngd_rx() strips the 4-byte header/TID (len - 4) before calling
-slim_msg_response(), leaving 1 byte of payload for GENERIC_ACK (<=3D 2)
-and 7 bytes for ADDR_REPLY (<=3D 7), so no valid Qualcomm NGD replies
-exceed msg->num_bytes.
+Although the firmware does return 1 for _WOV, the AcpDmicConnected
+property check does not enable DMIC support. Without a matching DMI
+entry the acp6x_probe() returns -ENODEV and no ACP6x capture device
+is registered.
 
->
-> [Severity: Low]
-> Does reading msg->num_bytes here race with unlocked updates in
-> qcom-ngd-ctrl.c?
->
-> qcom_slim_ngd_enable_stream(), qcom_slim_ngd_disable_stream(), and
-> qcom_slim_ngd_xfer_msg() publish txn into ctrl->tid_idr via
-> slim_alloc_txn_tid() and then update txn->msg->num_bytes without holding
-> ctrl->txn_lock:
->
-> CPU0                              CPU1
-> qcom_slim_ngd_enable_stream()
->   slim_alloc_txn_tid(ctrl, &txn)
->                                   qcom_slim_ngd_rx_msgq_cb()
->                                     slim_msg_response()
->                                       spin_lock_irqsave(&ctrl->txn_lock)
->   wbuf[txn.msg->num_bytes++] =3D ...
->                                       if (len > msg->num_bytes)
->                                         <-- data race
->
-> If a delayed or spurious RX response arrives for that TID before the TX
-> setup finishes, slim_msg_response() can read a stale num_bytes value and
-> trigger a KCSAN data race.  Finalizing num_bytes before calling
-> slim_alloc_txn_tid() (or updating it under ctrl->txn_lock) would avoid
-> this.
->
-> > +             spin_unlock_irqrestore(&ctrl->txn_lock, flags);
-> > +             dev_err(ctrl->dev,
-> > +                     "Got response with invalid length:%d for TID:%d\n=
-",
-> > +                     len, tid);
-> > +             return;
-> > +     }
->
-> [Severity: Low]
-> Should this use dev_err_ratelimited()?
->
-> slim_msg_response() runs from the RX DMA completion callback
-> (qcom_slim_ngd_rx_msgq_cb() -> qcom_slim_ngd_rx()), and this path leaves
-> the TID in ctrl->tid_idr until the transaction times out.  Repeated
-> oversized replies for that TID can flood the kernel log while the
-> transaction is pending.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223092938.13=
-4632-1-gunther.muller2008@gmail.com?part=3D1
+Add a board-specific DMI quirk to enable the internal microphone.
+
+DMI information:
+  sys_vendor:   HP
+  product_name: HP Laptop 15-fc1xxx
+  board_vendor: HP
+  board_name:   8CFA
+  bios_version: F.11
+
+The ACP is PCI 1022:15e2 rev 0x60, subsystem 103c:8cfa.
+
+It has been tested on HP Laptop 15-fc1004AU (AMD Ryzen 5 7535HS)
+running Kali Linux 7.3.7+kali.3-amd64. The audio capture works
+through ALSA and PipeWire and persists across reboots.
+
+AI (ChatGPT) assisted with diagnostic log analysis and patch preparation.
+I identified the missing DMI quirk, reviewed and implemented the
+patch fix and then performed the testing.
+
+Signed-off-by: Freny Kansagra <frenypatel2007@gmail.com>
+---
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 13703f6fc..aed2ed15f 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -816,6 +816,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "8BD6"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8CFA"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
+-- 
+2.53.0
+
