@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798059773;
-	b=OZwwJFdiBkSL5OPMR0p5RQzr153/wjyAkW3ibf3nr+C9AcQzO9dYhnaYRGKOXRWFwOwf
-	 tbr5ghwqT0BJulp9OI6o/iUw2qui5HdCQERkOzRuhbl3ffm/jBeDI/Ri//EewUnxVGHrb
-	 77AajDLMMWZACjYDt371MxW1k733gIYieckl53z4q4uhifRetzYwLmhL6YmFYTQStvbtV
-	 wRHfyJ+1BBrYaeggQyIeVBWjvbVT5hHMpP1kANNEP8DEAGRY/nnTkK+KE5KKdOjOOmT/l
-	 pv9+KAqjZTvjOhoFxjpWOxXOinFi5+2EJ5Ea7FNCK3miICta7eMidFzl0C27kOdDQpw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798059773;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=edbJ/zIY/YtByRS7dpHXNcWhtEUhwjbyCj/dX/KZMnI=;
-	b=D0yhazRKSuOaCKZZcSwYiy1W3vWOT7Sn+ToJhG1Qq2gfUTHVXEN74qG3ZQWo8BZKc+st
-	 9Wl8ttETgrGOKCI4Yy+Am8DvGM0+sZwu5u3ovZJEdBdeWAYnDXImI0kIjyqBhdLlFsOdG
-	 /TYUdIVLiQqZuEWxAPnC8C4Ioh5NeBltE6xYCbaNMJRWt4vRDXVMRpIOxjXyZMCrP+Nxn
-	 d6NIK/6LqaIRb2QeFMCMgWe75B4tfJLzk0NcZO9vm9cCUHEyUO/MKUGgLWgKQEKqS+2Tf
-	 2L9rS8Kl4N9735pSNlgAEG1vwJaIFbv/0GEjeNnIFryp1/NAca9DHRVmJsdrMg9sGww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KrtIWJdF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798061058;
+	b=YaVArPQoIZ3fjFncMj5lA5QKmF7Rnz9+8mMSz3eAmXEnzM7XI3Mu55PSOhZMclPVCCsz
+	 Eo9MzEcvljxwUlL56W2b+TQCPy2bSzdtcBlvNiuY/GbJNd8P0RDanxWuUvbtw5QsmYWSX
+	 u0PkQd8w71a3DR99j05HgTJ3YE2UY1Okq9aItC9Ggj8++Jd1xpoQRq38YlyDoiF+CznWf
+	 jlUi3AOJTGF922duUE7yZ89qSwX5ApiSFmihysmtrHy0YxzU8eqj8KUUoXkzYuIY2eCzI
+	 2aAE3GID3IflgHUlE3B2f6VROZQ8flNKCRS3ctT3W27tXMbVBiyCm7nWr5B4Ji207DQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798061058;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=myZJ1rrr1mjB4ItXqatGwZKE2t+Iy5dFstFnxlXtY+o=;
+	b=zcGB7undlnl+aZUsohYJbg6uLzhxMNMbh7vHploVzvZaX4tVRCYojIx7ocS01JxhWgPf
+	 lpnX4OAz53hFbXMHQDcLtmdxkTSOcP7G2NBxJEIrLhIR+ivTl6XMNI4iUz7Mn2h95TW/f
+	 slpYOmywV90VZGY2KIOPgv0gZDpFlkc1vOX7v33ZQ2W/wq/d1c0i07eifQgErvUrX5L8H
+	 OFOgIdE63Ox9xfe1K1wDqYs6vLpP+P2jbLj9KoQDmjBZDipZVcHydf5lUY1eSN5/CSNeA
+	 zz/cEBLuFW5cc8i820A1kJdm6ix7LzmJhoqiJiYW73L8QYDDaHvDbYDPyw18RqRA41A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dOxtF84h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205B0606A334
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 21:02:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205B0606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC57606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 21:24:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KrtIWJdF
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86649c36fa0so2002240a34.0
-        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:02:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798059772; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q9xXJ0lcKEBh/UDS34GTug4kTmCULmV+j1mr5pZZvy3dl4Wb1jdHEJkcmnG+AQ14Oz
-         fbM9avv4f/RASiiA6GJ9kbJuiPH6m6e5ST9HjhXA8PV+3hRJHKUpVoZvLk5Rf/Nv5u7D
-         Fj9YGNKMLt/bxmG0zqK9S07UuAd1MxYLccWAPpEB7GwGnqvoORKnRlvFt0yOkakrfcGh
-         +cq7Giajjz3ABVJusc2VrYKXSXbLGieDb3yRBHRF83DbY1q2Orc9krsjhZtDkzQ6j/id
-         cSHXW9sHL7DG4/jb/bB2hF3PLJavh5bH1FARwbPy2sa4+0BOsn9kYtIYI+GD1ca14cjS
-         AxzA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=edbJ/zIY/YtByRS7dpHXNcWhtEUhwjbyCj/dX/KZMnI=;
-        fh=T3B7PQ2TfGFZT8T5bHc42j+UrWi3MDJDZpjp3glENhY=;
-        b=RE2et5xk6jbao8+8N1+DuLhMLDa10NNEZvYwU18TcYRKSh2SZU3ZkD46TD6RBMbfoO
-         BNNLUdgjfUgcpqJYizzzR6jtDtF602Y4CfDbTecyxHJnNlqvZLskUXCj5GbTOM+aBzZ1
-         j06r2qudxmc3/mTdqkT4ek/hdH5j91iEAhZDZ4OZzlTjKDV95S8sasCmXSoYRtGEAYxN
-         OpqVEk/J6dIsSedb3YO0RCA/L1ZzBM1DtFmZ6FSD486IqSfgRyhPKpBkewI6WCITAVJa
-         bA2L92lX6WUStoftKIs7wQpNC0GRKS5qrDKbzQ4Ibz6+GPUUwAQLwbYiEHR68YgPyjCA
-         ZuRw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798059772; x=1798664572; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=edbJ/zIY/YtByRS7dpHXNcWhtEUhwjbyCj/dX/KZMnI=;
-        b=KrtIWJdFiN9DJIGjLNOIIR5DG5AMzIPszd7ajAm1J5uWmZgLCrv1YtFqPBMyLZT6IB
-         yTrFZQlUdC296hng0PIucO6fTKOhXHhSvS1Vuk7wAzzg6/tm9Ql4iMylHtmVaOzVO8Cw
-         LSIY5nA2V9Icr0mzpcWue0Gczi/S2cTIvUyMkqcxHqoy9QVzz0UT12Wy1l3+A7lUMpGq
-         a8dhQmX2e8HFt9QWHVbJ65fLfFlYhTEWYPLOBRFTWzeFg2iZjVnMHoDYohvk8ce57vrH
-         /JeENQRExVllarWHoF3xlA5qf9DFfldH6bzg80FcZakN83Og8ccGTESQyudUVXCMnUQh
-         ASFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798059772; x=1798664572;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=edbJ/zIY/YtByRS7dpHXNcWhtEUhwjbyCj/dX/KZMnI=;
-        b=0hoZpiF/2x6v7HQR4xL+J74aIejB+76iyo5aMmQ9tKvqAbU9ZmXy6yKkpSxaJeTMvn
-         RDgrRatNpMjGPeh0sn62OC/yWfTtAnVqVUUg87gF3dVO6X9aZpti+p2HuxM7Escee7df
-         OdXhl2mY5unZ+T5NK18Vwwfo8dbAKpGtRkHgOY6zdQwBj0k/yAUKCouAXB/A5j0x1Z/B
-         hMhUEInVpn6P1buyEWxH6XVr/WXY1gnwZjm3/lW6LQdIWyHmzGhmLsQm8iX1ZqOk0BHL
-         W/futW3KXLK/4ri5xtfCHRjs9RKi+J2ni9FQvohYyO8BTzC1/Qare0QzfdMhwSUgdnE7
-         LpLg==
-X-Forwarded-Encrypted: i=1; AL+hErGy8rpVFPMEBB/WB3x2NDyORpvs25/d8HqnLizu3GLnoBB42v9l3qAaBjnow6xVzxhlbSI0WLqG2j0tQg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHsaCAh5ix+oudV+aaadK5y78rWtQeh20vJJwGbo+CqwZBSZPl
-	Qnm7KhuE6hpXAJtLoMEa/wtTlFTTyCR1Uzq4A1C7Ocf44bMbTKA9J1UD2rMDsrqDqROD63WTuil
-	UrM9dqqMw/xNlV1CY19Ld86Yt/dX/EPE=
-X-Gm-Gg: AZFdTZfIJ9IfmilplenLncC0n+7J73EP3crsb9vpHUBI7BowORYXQ0hbtbx5dav0cUC
-	kg+TvANxEF3uNkigYzv7+fGg+5OoQ/nk67KUooRy3DWOkrw5ngCe5R6YCjA5NrgVFE8rIZMGR/J
-	gyx7D8jLMQg56MhzWnWa5bWSoAhol0Jvsqma8YbOzQXRSQHw+++SCx+nnjr3ePSukdBJhb/jjpR
-	3d6oZ+EHqK+CzxWrjqNNymgEMk5yFmRiRB+vljYCa7xHwSrFvr3qw3fD6i3LCqhHQlN1Gz0gCl1
-	WSYPIvzlvzIukip9isLw5xpX0w4sIRHBv8kI9Xgq3JWBa4uLEII7G9mlUYccx3bdlDWdzt8WpUI
-	V/a2KTDbZyUPnwQzs4XZERG8vMV1Fq80a5ZBl/BRnIApNaz0XQ0x9EziSk3Y5
-X-Received: by 2002:a05:6830:2304:b0:866:6de4:e98b with SMTP id
- 46e09a7af769-8667b641f7cmr5133573a34.31.1798059772017; Wed, 23 Dec 2026
- 13:02:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dOxtF84h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37ABC1F000D9;
+	Wed, 23 Dec 2026 21:24:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798061058;
+	bh=myZJ1rrr1mjB4ItXqatGwZKE2t+Iy5dFstFnxlXtY+o=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=dOxtF84hhU2DMIuq8dypvq+gTGwaNAt7N2ZCjbR/y70Fj9j6WPMvEuCEN1GSAwKUW
+	 v/jxWKfbLhA26Wqs2FED8Y4hJEAe2JrhVLLV3mA9T8bH0ereiPlio4F5izOvBszRZ/
+	 WIgWaIBzXKwRw3gCPBGwifjtG9PJTgtHl+sL7sFzO00iyVWT/8YUFFZo7/lrbYGV7U
+	 wT9cfaco+sUGj1ym6jsXWu1N/u0Nw8USwzsECaAk+YW7tEUvES1u2gbhLE3wjAs2Gn
+	 BWGv1cSdeAj004VNKniZ7ge9lu/qPZcW+0po9uordUm8tstIjQnu/GRnOU61+V2Nxm
+	 qw4/eH5IuU9eg==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 6876B3C1C21F;
+	Wed, 23 Dec 2026 21:24:16 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Rayen Elafrit <rayenelafrit2004@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261220-ux3480ka-link0-v1-1-bdfd0b2bf78c@gmail.com>
+References: <20261220-ux3480ka-link0-v1-1-bdfd0b2bf78c@gmail.com>
+Subject: Re: [PATCH] ASoC: amd: acp: add ACP70 SoundWire machine entry for
+ ASUS UX3480KA
+Message-Id: <179805190787.962067.5967719536823711488.b4-ty@b4>
+Date: Wed, 23 Dec 2026 18:51:47 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -103,27 +65,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118-324f82bd41-slimbus-qcom-0@mail.sdu.edu.cn>
- <20261212105538.1061143-1-fabricioakio@gmail.com> <20261221133116.1013170-1-liguangshuo@mail.sdu.edu.cn>
-In-Reply-To: <20261221133116.1013170-1-liguangshuo@mail.sdu.edu.cn>
-From: Fabricio Akio <fabricioakio@gmail.com>
-Date: Wed, 23 Dec 2026 18:02:15 -0300
-X-Gm-Features: Aa3M54pAoPm9PwtsEuGJgRsn6ABzccertgNtVOonjfiHJH5iaMpVQtB5lUMJgDg
-Message-ID: <CANxzQdGH1rj4zJcEDrD3p9wLvYyjO12bOE50g9CeAXxcbMa9BQ@mail.gmail.com>
-Subject: Re: [PATCH] slimbus: qcom-ngd-ctrl: Fix potential DMA buffer leaks on teardown
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: srini@kernel.org, gregkh@linuxfoundation.org, 
-	bjorn.andersson@oss.qualcomm.com, linux-arm-msm@vger.kernel.org, 
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, dinghao.liu@sdu.edu.cn, guoshanqing@sdu.edu.cn
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1153; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=eaRh7AcFU4k1J83ksNU7PBLzr5+yO2iCMAajqe2rl5I=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1bBiOx9hqXv9raBgwc8+74Ce9S79cum+p8Tivw0z5o
+ FF8tpZxRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACaS2MDIMOf67nMb3To2LZ21
+ e7L28x3yu+ewqD1Kf/NuyTqlV5+1J9Uw/FM/9N/xi7zE9jMxqw0+yR9Z3Mr+wbZYLGyfmZTfrWX
+ n7rEBAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hi Guangshuo,
+On Sun, 20 Dec 2026 22:18:44 +0100, Rayen Elafrit wrote:
+> ASoC: amd: acp: add ACP70 SoundWire machine entry for ASUS UX3480KA
 
-Thanks for the quick fix! I tested the same path that crashed before on
-my Moto X4, an ADSP crash during playback, and now it works: the ADSP
-recovers and sound plays again.
+Applied to
 
-Tested-by: Fabricio Akio <fabricioakio@gmail.com>
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Fabricio
+Thanks!
+
+[1/1] ASoC: amd: acp: add ACP70 SoundWire machine entry for ASUS UX3480KA
+      https://git.kernel.org/broonie/sound/c/914359942afe
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
