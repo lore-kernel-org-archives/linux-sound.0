@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031038;
-	b=D6oxqtAZia9II86Xn3ydAkYHhOuD3c94DjXqpHDzyZfAteEPADAYBJAVx3dujb13OrYQ
-	 LSmpX3dxK8ny6/yNcH/kl36g0Kw7Chy9vtDH6+lFaovheH8JVPTq+wOTidGRB2ERrJ3OV
-	 v6AyXC9LZCIWiqIgU/oR2A5MOh/LfGP8378xxlQW21wJ3ZIrk5PDEgCBqC/D31oNTewzb
-	 VO47ECYSaWXWYOaQKiRvCTH6PKLHAJxWeNwOjoxbOGiW4nMtP4yhGfK6bhQ64U3Z6wYOo
-	 3HAHkBk8e/NOo3XCE5L4JNibaWLoRtLmDQfjWW6FXnkFXSOLweVcaF73tKe5QJKo5dw==
+	t=1798031667;
+	b=quCFBvhD4Z0ROs0USmvGYKoXD4v2Q0+Vlufqx4IMJ/w6/kmq9GTHgscLXGKmZb4FtWGZ
+	 el5HmOfwgpiLPjlgtkGYoRxVdfi/g+gWkiUw1gsDTCKChjYPAt3rRdiHrFogPkJvneNQ9
+	 M8PrBDemybCcixl2Guhr4byrgFE4qxHrMX2uDjP6zrUn0BbG5PlOtnlAEKimgTtkhtyq/
+	 4vnS7Jf/kNhDtZCJqPa0uQo6SXnZq7p1RiKAqRnGPBm9w8jvw8Q8RnEmAjKdQ1AFWJWaO
+	 7XPx1eEAddIAHik5D+vbYSiphalv6hbuOZ9eCKRgFMgdVM+QCQPdqmAmj87HiCLXnnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031038;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BSCgpxQ6Al7W5Jn77+XlckPJv121VbUbEOX4aJxmXa0=;
-	b=elrV6o2C+m68DbjEQ4aNOMGGWV3y7DaCCeKIPe0UD6II0IL7dGIMKUOvLZpnAaaszAfw
-	 Vd7j7m7K8/s8p9BoINa6CQgWfkdnN7SEoDoMIeOH8jbTtEpdVukl8FSNmHWREwm8+b26H
-	 mSYiWMv+CWQ7ECngo4bUowdV+0cwUj0KiHyGfc5XAvLTQJTCfm3HdPZVovosjoXtAz0be
-	 jO+hGi+bWUzYbtcJO8cS4tIw3KatWPJxJf+rjbN1xbWChpZpDDHVo5ffXqf185etoIGET
-	 3T2c/xGMnEzwoMb2/vnqVrt3yrxbNEOWWG0joRJpgHKNRBEU2CuPWmRrJkSetsOc9hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031667;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QYtb+hfDpQp6ezRIabLjc4rxUkAzoJtzR8DbD5b0euM=;
+	b=GQzcd5Sex6NjhwSIvJLvDMR9d86zKujkzRQ5NHK7rPECLAIByfsr/0+RW8iKFpWOQQDb
+	 NSnGG48hv5gaFvobpXnqXQpJ5csGuWEVg0pN6W6xwusJjy5LkkSfEjQCna6u0O3i5Rrrs
+	 59b2GbgQYGEMKTZVgEIs3kd2fB/ApZrkeYCEWAR2uF4+oeI7H4UafEcZRoN65AOko6GGq
+	 yx6k0xeAal0udIkjOQI5MtINWVP82eXi0AnILSgu1CVRkVCQP+E+Urj9vT823feDXFqPk
+	 I97taUXVBVrf8NBa/7HnFJ8GGrCG/MpQpTYRslJD8W0JAifjVWPdGl2gxdKWnBfueqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgyIookC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylh3VpXx;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26111606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DED1606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DED1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgyIookC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E49721F000D9;
-	Wed, 23 Dec 2026 13:03:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031038;
-	bh=BSCgpxQ6Al7W5Jn77+XlckPJv121VbUbEOX4aJxmXa0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=XgyIookCZZOpXbpCXbhgu/OFAb7ctrmZpWccBeTZpp7AnVxCTX6Np6Q0YZY78ZbCm
-	 CFtcA4iQYEwV70Y0b1n+EY0eCJvpOt7CYeO+JMIygMNcxa2SYNbzhJHe47W5rIx9EM
-	 35BQ+gLyKgGhkNwMHjK5lLoWbsWzBYg3ceEDEopXkSHRIeqdCdj+wPj/uxVuxrUh5G
-	 g3L5krWQ7OAjrsYNLu7XYdapC8RX+oWPw8u3U7K7riJSeC2VYpzbzhStlyEfJ0fM+H
-	 jbWchGUdqJNg3dfMRXVVwEmzOKfJXMCIRLnr1N/9AND4ifdJN6Ng0VvX/OJh97f5L9
-	 BOjAzTVENMtkQ==
-Message-ID: <sashiko-outbox-286203@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: usb-audio: wake the remote control hwdep reader
- on disconnect
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhenwen Liang" <zhenwenliang@google.com>, linux-sound@vger.kernel.org
-In-Reply-To: <20261223125312.812404-1-zhenwenliang@google.com>
-References: <20261223125312.812404-1-zhenwenliang@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylh3VpXx
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so17290515e9.0
+        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 05:14:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798031666; x=1798636466; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QYtb+hfDpQp6ezRIabLjc4rxUkAzoJtzR8DbD5b0euM=;
+        b=ylh3VpXxg/YiW0sPHogYBz3AjcWtcRPpH4Zsano7zmP17KNEo4gfcabtFSaLH1FQJM
+         Rbg/T3C0xcta3F0ZxpzY9Sd7OcIGU+j3jtwn6XlUJAgCjT/4UeG0TtpFAiVDPZotynDS
+         gj063LaSP3M4i/ldsX9Ayecf50Q//XeV5XN+q9mnGHhYaMOjvBY/cZHhpNfz8QuxGXAy
+         T1GkxQtjFBO7VZ08XrDDOyzaqTSWeffgGLdGp+8eHKXl0HFvYQpCLQqTB9gB6FZjahQ0
+         sDPWyUMewiGMZfdSlTbUSFx08+9QI5ZJdAw+KcmiSsCHrZP+on1qVw1SS/Dwzt0NnUFR
+         //tA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798031666; x=1798636466;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QYtb+hfDpQp6ezRIabLjc4rxUkAzoJtzR8DbD5b0euM=;
+        b=Z/8E87EOT5wTY3/8eBbrhTLtWCsgbfZJgcyHe/0mawTTGzvcT0HXOmthvU4k41c1i3
+         kxRoOsya8f4enREll2uiJjZMpkbv5JCihs4mc0p44i9H7LYsxUvygZS2S+9ArVH2tEKO
+         OwX9xYtyPHi9zHl0i3zF84eKQendi06zHeky0YzjoCLXG2pg+bSu6vtxfOXB1TFkE7IV
+         L0hsCKzK5DhFdG6gtxTruMZ296bQVOO6nO5l5y5Vja5NvrEe3V/BXWBhsEj8VRli2+ny
+         Cq81yuZTz3Ew8uCSeyT8rtp5hn/2VUAJA5lG9/JHzDsMua4WZn+HNcb9xT2J3zfj/y5y
+         N+tg==
+X-Forwarded-Encrypted: i=1; AL+hErGGYDNUAw4309qa8hFKKdrRHZocDdnb8dim5RGy+eKkDIrZrUzGsONwO+S/1/KbI2W5VErKHpZX9+BaUQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0QX5HYaydjVZBSOsJ5d1xIMBf9Up66AblPlmBr+i4h1d4bVcY
+	IC5SBNyX3V3sSpPmH/PwYT8BhgKj8ftV7QMRuzRSHeySb12xyx4/r7t8
+X-Gm-Gg: AZFdTZepbfPVb/fCmcPjNFwlUUIJlxwt0O7vJ5Zc9j5cnQLtzvZ2WErL0LRjtc1kFmL
+	ICuqkiipLrXfKoEtQX6PJE/EzrFwWERTqhmEGu5fkjhze83I4WJeNal/NMyBsLRDW6OcSHnRcBD
+	haDp9TTTs8qBRfdulVYItz8Ca4nPvwyI5W9bqOn61XEu2yWQZNacRIwYbfZz01T+TPnBEpNzTt1
+	/YsBpp6S0ngxKvto9wWDWEfMS9VUrblwL/gL/Kxqj9/jaTs3TlmEuazARMkdulwi+powwbpe68a
+	tcXr9w40w3R3gF6INAAvH3hUJyR0N7FOShcx70jOfiqUE/ZCVszijouon8qhVJJT5MFoCC9BKCp
+	3E5KycL3s+akA5xcjl5oF2Lq2zPzeGq4p2MY3dIt8H7OPbaPHAuahhD96MQY47xQjoLLkiGBtGO
+	f+b0eHp4hNBjXXyDUj/CKSYmsBKEESMK8sSvtPSh0lCDEkxcf51UwzcKruHvXgpBnnhvzHV2HOx
+	WxrZtZ7mm8q8UorihlFgo8ZjNi3Tmc4Kt9S/dlbdVkJK9n4PP0y5IcjmcXyGUG3cade4JSubwGH
+	qdtmH7WpIGxHy+QcJy/+CrGMzVNgqlxSrnYTIKIrmD/IHGn2EKb4BC9C1papNWVm2E6qS97GKQZ
+	WHCrx+blysSCZs+aYQyBUbMGkMPRgJycd6hoU
+X-Received: by 2002:a05:600c:a06:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bdcf8b5dc6mr94407235e9.24.1798031665551;
+        Wed, 23 Dec 2026 05:14:25 -0800 (PST)
+Received: from 1Z10 ([2a02:b123:8013:be98:7419:996e:39c0:c980])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm342495005e9.14.2026.12.23.05.14.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:14:25 -0800 (PST)
+From: Maurizio Casciano <mauriziocasciano7@gmail.com>
+To: broonie@kernel.org,
+	linux-sound@vger.kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	cezary.rojewski@intel.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	kai.vehmanen@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	oder_chiou@realtek.com,
+	jekhor@gmail.com
+Subject: [PATCH v2 0/5] ASoC: ts3a227e: Recover headset buttons and sequence microphone bias
+Date: Wed, 23 Dec 2026 14:14:08 +0100
+Message-ID: <20261223131413.3654591-1-mauriziocasciano7@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,91 +104,73 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 13:03:57 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: usb-audio: wake_up() misses extra EPOLLEXCLUSIVE
-  waiters on disconnect
-- [Low] ALSA: usb-audio: unmarked data race on mixer->disconnected in
-  sbrc hwdep
---
+Hi,
 
-commit 757fcc647f9d26268f87a1fa2e274011de57a007
-Author: Zhenwen Liang <zhenwenliang@google.com>
+Please use this series in place of v1. It fixes TS3A227E jack state
+handling after register errors and headset replacement, then adds
+an opt-in bias path for the Yoga Book YB1-X91L. Patches 1 and 2 can
+be taken together independently of the bias changes.
 
-ALSA: usb-audio: wake the remote control hwdep reader on disconnect
+Changes since v1, following Sashiko's review and further testing:
 
-This commit wakes mixer->rc_waitq in snd_usb_mixer_disconnect() so that
-tasks blocked in read() or poll() on the Sound Blaster remote control
-hwdep device return -ENODEV or EPOLLERR | EPOLLHUP when the device is
-unplugged.
+- Read initial accessory status before publishing the IRQ and
+  component. Persist the need to recheck state across interrupts.
+- Drop stale key bits when restoring detection after a swap.
+- Replace direct access to the supplying DAPM context and jack pin
+  list with a jack pin and a separate RT5677 bias path. Run the
+  existing VREF callback on jack-only power-up.
+- Disconnect before card suspend and on link exit. Cancel pending
+  work and release held keys. Reconnect after codec resume.
+- Move the wait out of the jack and DAPM locks. Recheck after the
+  card reaches D0 so the final endpoint sync cannot consume part
+  of the settling interval.
 
-> diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
-> index 7c89c24c491d8..d7c8cddb49458 100644
-> --- a/sound/usb/mixer.c
-> +++ b/sound/usb/mixer.c
-> @@ -4161,6 +4161,9 @@ void snd_usb_mixer_disconnect(struct usb_mixer_inte=
-rface *mixer)
->  	if (mixer->private_free)
->  		mixer->private_free(mixer);
->  	mixer->disconnected =3D true;
-> +	/* wake up a blocked remote-control hwdep reader */
-> +	if (mixer->rc_urb)
-> +		wake_up(&mixer->rc_waitq);
->  }
+During development, a timer started in resume_post() enabled keys
+as little as 14 ms after the endpoint powered up. The machine
+driver requests 50 ms. With this revision, the interval from the
+Headset Buttons POST_PMU callback completing to KP_ENABLE was
+70 to 84 ms across five s2idle resumes, including two swaps from
+a JBL headset to a Blukar. All four play/pause presses produced
+one press and release each. No extra keys appeared in this run.
 
-[Severity: Medium]
-Should this be wake_up_all(&mixer->rc_waitq) instead of wake_up()?
+Testing used a local Linux 7.4 build on the X91L with the reviewed
+RT5677 sources, an external TS3A227E module and local platform
+prerequisites. A separate board change sets the switch reference
+to 2.7 V. One swap used a temporary 1 s insertion debounce and the
+other used the default 90 ms. This series changes neither setting.
 
-Although hwdep->exclusive rejects a second open(), one file descriptor
-can still be added to multiple epoll instances with EPOLLEXCLUSIVE.
-Because wake_up() passes nr_exclusive =3D 1, __wake_up_common() wakes
-only the first EPOLLEXCLUSIVE waiter.
+Earlier tests showed intermittent headset misclassification and
+spurious volume events, including on awake insertion. These remain
+unexplained. The headsets had no dedicated volume buttons. Playback
+was disabled and the idle power cost has not been established.
 
-Since the URBs are already killed and disconnect runs once, any
-remaining epoll waiters stay blocked until a timeout or signal.
+I checked the shared driver with W=1 on x86, arm and arm64 and
+Sparse on x86. Tests included injected register errors and a QEMU
+ASoC card with mocked hardware. Persistent I/O faults can require
+a later interrupt for recovery.
 
-[ ... ]
+OpenAI Codex assisted with analysis, code, tests and patch text.
 
-> diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
-> index 6ab868182ff5d..4377744924dd8 100644
-> --- a/sound/usb/mixer_quirks.c
-> +++ b/sound/usb/mixer_quirks.c
-> @@ -229,7 +229,10 @@ static long snd_usb_sbrc_hwdep_read(struct snd_hwdep=
- *hw, char __user *buf,
->  	if (count !=3D 1 && count !=3D 4)
->  		return -EINVAL;
->  	err =3D wait_event_interruptible(mixer->rc_waitq,
-> -				       (rc_code =3D xchg(&mixer->rc_code, 0)) !=3D 0);
-> +				       (rc_code =3D xchg(&mixer->rc_code, 0)) !=3D 0 ||
-> +				       mixer->disconnected);
-> +	if (err =3D=3D 0 && !rc_code)
-> +		return -ENODEV;
->  	if (err =3D=3D 0) {
->  		if (count =3D=3D 1)
->  			err =3D put_user(rc_code, buf);
-> @@ -245,6 +248,8 @@ static __poll_t snd_usb_sbrc_hwdep_poll(struct snd_hw=
-dep *hw, struct file *file,
->  	struct usb_mixer_interface *mixer =3D hw->private_data;
-> =20
->  	poll_wait(file, &mixer->rc_waitq, wait);
-> +	if (mixer->disconnected)
-> +		return EPOLLERR | EPOLLHUP;
->  	return mixer->rc_code ? EPOLLIN | EPOLLRDNORM : 0;
->  }
+v1: https://lore.kernel.org/r/20261223023842.1652671-1-mauriziocasciano7@gmail.com
 
-[Severity: Low]
-Is this an unmarked data race on mixer->disconnected?
+Maurizio Casciano (5):
+  ASoC: ts3a227e: Check accessory reads before reporting jack state
+  ASoC: ts3a227e: Restore button detection after a headset swap
+  ASoC: ts3a227e: Defer key detection for jack-powered bias
+  ASoC: rt5677: Provide a bias path for headset buttons
+  ASoC: Intel: cht_rt5677: Sequence headset keys with codec bias
 
-snd_usb_mixer_disconnect() writes mixer->disconnected =3D true without
-holding mixer->rc_waitq.lock, while snd_usb_sbrc_hwdep_read() and
-snd_usb_sbrc_hwdep_poll() now read it locklessly, triggering KCSAN
-warnings.
+ sound/soc/codecs/rt5677.c           |  22 +++
+ sound/soc/codecs/rt5677.h           |   1 +
+ sound/soc/codecs/ts3a227e.c         | 253 ++++++++++++++++++++++++----
+ sound/soc/codecs/ts3a227e.h         |   3 +
+ sound/soc/intel/boards/cht_rt5677.c |  45 ++++-
+ 5 files changed, 291 insertions(+), 33 deletions(-)
 
-Using WRITE_ONCE() in snd_usb_mixer_disconnect() and READ_ONCE() in
-both hwdep callbacks would annotate the concurrent access.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223125312.8124=
-04-1-zhenwenliang@google.com?part=3D1
+base-commit: fb77217c25b3dac0d19830c2841c17f2b5287e2a
+
+With Best Regards,
+Maurizio Casciano
