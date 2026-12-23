@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031670;
-	b=SHKyQTf9RuaBFd4vDniitgc2IfYRL3MuCZYPSOa3bqoahvHn52De9LCCT5GDAU7KARcZ
-	 jZJ0KxQd7+Pn+SiXmTMqaaAqegUmu4RtY4hcNMW+Lxc2RNpYQ+kfrKrfSx+SvtdLWzH1+
-	 +kHSGvCTArIirQqU4wzyrf5hoeRbnf1aoUQff20rO4QM8OVHSVQB+G3NOUBumK2VuYZrF
-	 fcEWYDAb6y7zH1OsWOegNlMam1SdTvyNtTR5sbGJMjhrDYnGvZ91VRUoJoShNjWTeok/3
-	 r4eGrDxYpE22M3MDAxZrwmGO4HRLLfzjZsnu4xDd2L1WQfHn0Xfwtovnercgbf6phPA==
+	t=1798031671;
+	b=sOCqSZq868K/Nhv0mrwOX0o5F6L6mcQlYptYBQa1CDPHpUm68HTCIhPo3LCBPNAQM0cz
+	 Z6GZEdp0hrXN0IqAXaeT0pedTpv4qqVtMTv51KXIimjx+8Dkx47K1swKdIvWSzvmzKlRa
+	 mZBTgo/korTVVjqljTfuqmSjV9BXR8VZ5nNa3RUK1um/gIlteW9aXsjhxNwDfwBoecWp+
+	 xsVzrYVwG4zszXPAZlh+Skr0evKzS9+j64z36bHohypGpL/dp7VDaObZ2l+gFCKdi2MkK
+	 CtnYsqPHF7LAYGlsQYY+xCyewUaK9OJDWZZ3JkB0GCjljxxiDX5gj3vGjWfvajb4O3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031671;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e7JewgrV2tvDhxZXXBCkRjAvB0hF7FxOGzII7Kunn8U=;
-	b=j94Z13quOmsDauCp5m/YQis3SUpykNLkZ0ykoxC5uNDr8gc6h1jHaVHewB1D50Mr1vtF
-	 bckBjF/7/YnA8gFvo8ZLicPJfTdtqHdDG9EE/lAh3dawTVO8SMqYr3bb5A8I1eusoiM4o
-	 9SZQ1ECtFcK6HkvyLbjhJKb3QuSxGaAF8Tkdy/Q7MO+wdMjxhkVDeKbCbi6YNYZZPoFi/
-	 /EdR12abY4Ds8KnxaAQ8H2R3Gi+/m3CowPKJorzSZEVF+nPFEGf0ZLtXu/WrKngD9G7tL
-	 58Ylj9ROjsH+HvPPW7H+Rn+FDvVGbBr88xsbtZbDtvVHLJ19saOsM+sJP7kEKZ3FTRA==
+	bh=yPskleEvqoJDQy7BDzloEZpwgw3O/iMgwDaWKTZQdZ0=;
+	b=z408eVdbi9qhKtjfCKWJSc61emKDG5b02yIRF1gQbs9Ho6nDMzvQsMFGTBJqhV//NTgW
+	 89IIpp0UeYfLFGEkYuBFr+FsbLC+BSI84edCtiah5E6FlDJxNNcwR1yIu8u7iNNSJN6B/
+	 T2vaYpEJorG8kIwSfkIzzXe20Yma2jI2wSSQDvgNEjhsBkUlQTQfr3LZISViYrEKmZLzI
+	 xZUUtUOkU1jf4rmhYnPykvqua3+Z2ze+VFha5YtK0LnXTkWvlvlhO/3HyxVuaJRV0cJcb
+	 GbZWZp6PQvlgT5qD0/3unrWYzTheczK3bKZ51D1jE+JZBW/tDmunIbyQgljVi6oK6YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aSF5qp0V;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SM0prIBL;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924E9606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:14:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 924E9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FB0606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FB0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aSF5qp0V
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so17165855e9.3
-        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 05:14:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SM0prIBL
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso13928125e9.1
+        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 05:14:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798031668; x=1798636468; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798031669; x=1798636469; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e7JewgrV2tvDhxZXXBCkRjAvB0hF7FxOGzII7Kunn8U=;
-        b=aSF5qp0VftqCPtpYjkv1ZJA64/hwOz5X0aQhmY5/Bt9oTGFQFmGsZsAMWnvkxaNP9Z
-         w/ig3Kwok3fDXSGxmQGD9vwTBowSQHFPw9IJMAUSZkvHzXrqYrfB85U8v3qX4NJT0N+c
-         e55lnKpQbw82r4w9xsjleQ7i39pw6ckX3mxsBkcD1SgemBG0aq7Sdb8UZi0NShUfEZOG
-         43jum9dxiNUsKIEDoSoH4cDXrSjcSA+aD1DHXB/2Fs6Fk4wpJPPYn06VVBm5FYIEdaKV
-         LQ3rK2K+ULxmwDA4X4LBU4Ynvdka6iN7XZYL06HXDuplPCD1vgsrtt6ytHjBXqJl5CQT
-         WEvw==
+        bh=yPskleEvqoJDQy7BDzloEZpwgw3O/iMgwDaWKTZQdZ0=;
+        b=SM0prIBLNjOQXrnF81CLrzQlAaY0f2VIy0akQTXMTf1rf6XscYD3g4YA89oMk59cJ2
+         7Zjwz4mJVTUEanw3Sp8VJauMnNEV7/FpP7H8C1t6Cc9U2vS0IhyI97E10K1VBhOc8/Bm
+         rShwZSwqUybNw5/OsimkiXR5hvzpOLGEssvcaP4S5xPWaO1G5lIBfOw3PJljCvG5rpR6
+         /T1yi2XEZe6HbnaUcKKHGK+1+dWZYpS+ybbgKAxcC3bl62WT+/JC6X9CqNqiZzL6NfdE
+         ZPRdP87UpnuISeWLNHYbMnSyBbWw+Wn1zPnlyYVZFXuLQ3cKj3OvbOz69FzupaNJCalw
+         k2Fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031668; x=1798636468;
+        d=1e100.net; s=20260707; t=1798031669; x=1798636469;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e7JewgrV2tvDhxZXXBCkRjAvB0hF7FxOGzII7Kunn8U=;
-        b=ydJh9tiB+h+Gee6NGHvNI0zevp+enx/Re0gTravVHwmwmdJUU41YgYgotXLlp9Hk+U
-         nyaJYKqBQ4JPrTJ8M1m9F/740LtrqefNRflo++lPhiEs8vkOsHfULBSREcpG/DJpOt6q
-         IF13cOL3m4qGBPIimu2ky4dDoJTQHmnTJ1dJdhml5BA7wDAlRenfZnTW2kZC2FS8LrwM
-         zb1Lhp++ZBkXZABuKGXS5Wk276jLggD7wSs/TCjCHvltbL0NsmJW0NrUoSd+Xd4TI9mr
-         1esoO7IYOMRvRK/evdaNHvLKrQjw+HfOnaexUKkg9asavFEfVa/73L0ITo3S3n7I4R1m
-         Oi9Q==
-X-Forwarded-Encrypted: i=1; AL+hErH+ikB4I5XNO5h4M69kKo5Rjen4U+BJqYOzc3IFMi4x7THHK/Im9aK5b21nGP9ypaoZZIX2Ibu6xu4Tdw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7EJcR9LI4iuxFcAfoczFaozRqIqh5bO+suptCJ3qcS8EoP85Q
-	Dw3cJp0agb+y0oH1evjADxnkNtuWgeM/NPx/E+iEbQ22vXIFmAcqStuI
-X-Gm-Gg: AZFdTZfh0wCSZuG8cSlUSgBiKeczFxiKPhTFMO50d/dXC8oVMAghXiZ9yCy7XTDZssC
-	gcjer+duXbwkX+4pEbNYMkFPTH0UOvU0IyjH1DHnEgjj/+VWwPUo4S7ho0XwesKzzaYy1AZpgZl
-	d63FRjp8X8UR2DWNHFqOGngR7sUyJCU1MGiZxrsLiIkGKj59Td99kBXa8QIpWzDFV+eoHBZbCmP
-	dsA0TOrkTqZi8ZFCwVy/5ctthDGQmey8TDvUlXg0HhICKJYDBVuADEfXUYdhGSxygkKAVr5EFt5
-	xITCax7QdyKXxKtxuue32lDBHYFlpRwY/ALJ3Ef7Xdvt6Ck+n+cvc2fABtmW4QvWodAE74qVmsx
-	y/fxguA6s3h7wpHmpKD4BCCH49I+Raa3aLUE11cBUDZl70LYEuwR7AG/tJOrjZ40f1nXAGWw9aQ
-	BLdJ/OwNu+lOsuYHTabM3TULTNlfel9ZPSxk8/DJ7dL1nIs+Q054QAQJg8GeJWb8WJzwarRU8l0
-	oADP1zmniz45dvPMij9Xvf+3HijZnS4uHd5ak7l7w6iVKOEhi+LRzKJfrClyvR5R4tzTEE3KPxM
-	jwv7FA8pDIoEYFGYsDfZZl3ot/CuxZ7ZWt9G0m6CoH/lYegQLMHAg3e21D6r7RaUMW/gtZdwDgf
-	nI9FXdeudFcSiwaQE5jBSeaHm+VT8spiH/O0=
-X-Received: by 2002:a05:600d:2:b0:4bd:d38b:41f5 with SMTP id 5b1f17b1804b1-4bdd38b44c4mr68487115e9.35.1798031667394;
-        Wed, 23 Dec 2026 05:14:27 -0800 (PST)
+        bh=yPskleEvqoJDQy7BDzloEZpwgw3O/iMgwDaWKTZQdZ0=;
+        b=JimOdGf8y0zvfpfbHmdY0bVbMWyThPGTNP8o+nUHseCUXTCqv55Oh9sttewVFjYl/o
+         GB6kH+eA9kpMpDP60GxN9JfYIUPY3eKrMH+ZhxBovmmlpcR2fgnEN5k/8bx1ht8k3z7o
+         MsMpWLrsHkw0KmdipPKEXcRgSP58wmfxykvyG2sZ1rnvqNDdvAA0ys9e5pwBblde3fVI
+         UMZTxghZ1PJiNvNOAPWXZQCjjzF4PkwlEwIq37pzy/OYYw3w3xU4psdOu2zw6sh3XZKE
+         9SH61PNW3JmskGUoVPGfB5ijufnewoaiiZMqisy4tKdQ9qmScNJ/ap/+27vbPYyUqVlQ
+         q1HQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYywjDSrIURqC6t/rzUhYxSC/XdcigTOYVWoaQvDGT1BpTflPEoUNKjOfXS0SJK4obiewDSAqp02KKTw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8F5mm2SuEDJa9pfNgDekQ8vBVeZVjmdZqK/+Qu+RGOwVp6gBO
+	tcCHKgnyPTcuTxfvCbggJXPzg0cr5nAP80uumra1dbcOon75X5ReaIsF
+X-Gm-Gg: AZFdTZdGTTeZd/81N+/aBdvgmOjws0F9l6tL38IVWo8BihH4OVs9hDZN6FlPbC4ZKYR
+	/mksc7cmYxnJwGfPDUqftP85KbIpn0N1HlcCFH/EGEvf0VkPfRbgcBzyIt/F3KHBuVjlo9kgL04
+	EMblXV3Xn8LQy6vpx+34vCTl8s2jXrlsYFOyZn4P/CGgBl812RkON6LdCWYhxB6PqIGSwxHSjwV
+	/fjjwAuCimOnFFrBpA3Sat25doNK4a1oiSvOpZMdvZXOyHhM7ns9LgA/1HqXdp+zXFjwfg3X+5u
+	3JR2plvPhZLEk6LhvWWcc9KvK2N3pEOyAHKBYH3yozI78NLSYlZqsDt0lX8eG9h0gEecF0ezZtm
+	PnOJsa4QZ1d8EZnpLUL3NrXprcThKpEy0sTvG3i08vfd7mRYMIbVwUlPy3TrF2gLabuE69eAkxn
+	DnCYnnakA8PSGWrxuZDGWbeBbxQdE7DdE+V+9weHxR/Q7dQQF1/nuGckVUnL4cs5U/A0m74qf3g
+	wgIGqRrY42FufU5sgPHnBl37Gf+wxRG3RhVZAAtJ18Vew9QHLbVVWRRrhS5QVP3h96Fm8gAhw7K
+	ydxpyZLhzbzTlVc0terXyruOh2HhiV71tIDnWqz6QdzFiXem7N8e14EPwJ9Nia2yWc09Wa9zxKm
+	pCEz6bWQ/b4lxZ8j8mdVvP8MIJzwA5aRl+hw=
+X-Received: by 2002:a05:600c:e41a:b0:4bc:33bf:4a0 with SMTP id 5b1f17b1804b1-4bdcf85be78mr88676805e9.2.1798031669016;
+        Wed, 23 Dec 2026 05:14:29 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8013:be98:7419:996e:39c0:c980])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm342495005e9.14.2026.12.23.05.14.25
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm342495005e9.14.2026.12.23.05.14.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:14:26 -0800 (PST)
+        Wed, 23 Dec 2026 05:14:28 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: broonie@kernel.org,
 	linux-sound@vger.kernel.org
@@ -92,9 +92,9 @@ Cc: lgirdwood@gmail.com,
 	pierre-louis.bossart@linux.dev,
 	oder_chiou@realtek.com,
 	jekhor@gmail.com
-Subject: [PATCH v2 1/5] ASoC: ts3a227e: Check accessory reads before reporting jack state
-Date: Wed, 23 Dec 2026 14:14:09 +0100
-Message-ID: <20261223131413.3654591-2-mauriziocasciano7@gmail.com>
+Subject: [PATCH v2 2/5] ASoC: ts3a227e: Restore button detection after a headset swap
+Date: Wed, 23 Dec 2026 14:14:10 +0100
+Message-ID: <20261223131413.3654591-3-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261223131413.3654591-1-mauriziocasciano7@gmail.com>
 References: <20261223131413.3654591-1-mauriziocasciano7@gmail.com>
@@ -109,132 +109,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A failed accessory read leaves an undefined value for the jack
-state handler. Read the initial state before requesting the IRQ,
-registering the component or unmasking the interrupt so a failed
-read can stop probe before publishing a jack.
+Removal clears KP_ENABLE. If a replacement is detected before
+the interrupt is serviced, both accessories can have microphones.
+Checking microphone presence alone then leaves detection disabled.
 
-The interrupt register acknowledges the accessory change on read.
-Retry the non-destructive state read once. On failure release held
-keys and remember to recheck the accessory on the next interrupt,
-even if only the key latch is pending. Drain and discard uncertain
-events on recovery. This can drop a real key during an I/O fault.
+Check the volatile enable bit on repeated microphone detection.
+Keep held buttons on an unchanged headset. When restoring detection,
+clear the old button state and discard pending key bits that may
+belong to the previous headset. Recheck on the next interrupt if
+reading or updating the enable bit fails.
 
-If the key latch read fails, still report any accessory change.
-Avoid retrying read-to-clear registers in the same interrupt.
+On a Yoga Book YB1-X91L with additional bias handling, a swap in
+s2idle left accessory status at 0x0a and KP_ENABLE clear. The
+stale key and I/O error cases were exercised in software.
 
-Sashiko flagged the probe ordering and lost state across interrupts.
-OpenAI Codex assisted with the code, tests and commit message.
+Sashiko flagged the pending key latch after a swap. OpenAI Codex
+assisted with the code, regression tests and commit message.
 
 Fixes: 2880fc877971 ("ASoC: add TI ts3a227e headset chip driver")
-Fixes: 8e3e36e87c9e ("ASoC: ts3a227e: Check and report jack status at probe")
+Link: https://www.ti.com/lit/ds/symlink/ts3a227e.pdf
 Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 ---
- sound/soc/codecs/ts3a227e.c | 51 ++++++++++++++++++++++++++++++-------
- 1 file changed, 42 insertions(+), 9 deletions(-)
+ sound/soc/codecs/ts3a227e.c | 60 ++++++++++++++++++++++++-------------
+ 1 file changed, 40 insertions(+), 20 deletions(-)
 
 diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
-index dfd16ac19..c65b84f49 100644
+index c65b84f49..108cf95c6 100644
 --- a/sound/soc/codecs/ts3a227e.c
 +++ b/sound/soc/codecs/ts3a227e.c
-@@ -24,6 +24,7 @@ struct ts3a227e {
- 	struct snd_soc_jack *jack;
- 	bool plugged;
- 	bool mic_present;
-+	bool recheck;
- 	unsigned int buttons_held;
- 	int irq;
- };
-@@ -169,6 +170,19 @@ static void ts3a227e_jack_report(struct ts3a227e *ts3a227e)
- 	snd_soc_jack_report(ts3a227e->jack, report, TS3A227E_JACK_MASK);
+@@ -183,25 +183,41 @@ static int ts3a227e_read_state(struct ts3a227e *ts, unsigned int reg,
+ 	return ret;
  }
  
-+/* Only retry non-destructive reads after acknowledging a jack interrupt. */
-+static int ts3a227e_read_state(struct ts3a227e *ts, unsigned int reg,
-+			       unsigned int *val)
-+{
-+	int ret;
-+
-+	ret = regmap_read(ts->regmap, reg, val);
-+	if (ret)
-+		ret = regmap_read(ts->regmap, reg, val);
-+
-+	return ret;
-+}
-+
- static void ts3a227e_new_jack_state(struct ts3a227e *ts3a227e, unsigned acc_reg)
+-static void ts3a227e_new_jack_state(struct ts3a227e *ts3a227e, unsigned acc_reg)
++/* A positive result invalidates any pending key events. */
++static int ts3a227e_new_jack_state(struct ts3a227e *ts, unsigned int acc)
  {
- 	bool plugged, mic_present;
-@@ -195,6 +209,7 @@ static irqreturn_t ts3a227e_interrupt(int irq, void *data)
- 	struct ts3a227e *ts3a227e = (struct ts3a227e *)data;
- 	struct regmap *regmap = ts3a227e->regmap;
- 	unsigned int int_reg, kp_int_reg, acc_reg, i;
-+	bool discard = ts3a227e->recheck;
- 	struct device *dev = ts3a227e->dev;
- 	int ret;
+-	bool plugged, mic_present;
+-
+-	plugged = !!(acc_reg & JACK_INSERTED);
+-	mic_present = plugged && !!(acc_reg & EITHER_MIC_MASK);
++	unsigned int setting;
++	bool mic;
++	int ret;
  
-@@ -205,18 +220,35 @@ static irqreturn_t ts3a227e_interrupt(int irq, void *data)
- 		return IRQ_NONE;
+-	ts3a227e->plugged = plugged;
++	ts->plugged = acc & JACK_INSERTED;
++	mic = ts->plugged && (acc & EITHER_MIC_MASK);
++	if (mic == ts->mic_present) {
++		if (!mic)
++			return 0;
++
++		/*
++		 * Removal clears KP_ENABLE. If a replacement headset was
++		 * detected before the IRQ ran, both states have a mic but
++		 * the old button state is invalid.
++		 */
++		ret = ts3a227e_read_state(ts, TS3A227E_REG_SETTING_2, &setting);
++		if (ret)
++			return ret;
++		if (setting & KP_ENABLE)
++			return 0;
++	}
+ 
+-	if (mic_present != ts3a227e->mic_present) {
+-		ts3a227e->mic_present = mic_present;
+-		ts3a227e->buttons_held = 0;
+-		if (mic_present) {
+-			/* Enable key press detection. */
+-			regmap_update_bits(ts3a227e->regmap,
+-					   TS3A227E_REG_SETTING_2,
+-					   KP_ENABLE, KP_ENABLE);
+-		}
++	ts->mic_present = mic;
++	ts->buttons_held = 0;
++	if (mic) {
++		ret = regmap_update_bits(ts->regmap, TS3A227E_REG_SETTING_2,
++					 KP_ENABLE, KP_ENABLE);
++		if (ret)
++			return ret;
  	}
++
++	return 1;
+ }
  
--	if (int_reg & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT)) {
--		regmap_read(regmap, TS3A227E_REG_ACCESSORY_STATUS, &acc_reg);
--		ts3a227e_new_jack_state(ts3a227e, acc_reg);
-+	if (discard || (int_reg & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT))) {
-+		ts3a227e->recheck = false;
-+		ret = ts3a227e_read_state(ts3a227e, TS3A227E_REG_ACCESSORY_STATUS,
-+					  &acc_reg);
-+		if (ret) {
-+			dev_err(dev, "failed to read accessory status: %d\n", ret);
-+			/* Release stale buttons without guessing the jack type. */
-+			ts3a227e->buttons_held = 0;
-+			ts3a227e->recheck = true;
+ static irqreturn_t ts3a227e_interrupt(int irq, void *data)
+@@ -224,14 +240,16 @@ static irqreturn_t ts3a227e_interrupt(int irq, void *data)
+ 		ts3a227e->recheck = false;
+ 		ret = ts3a227e_read_state(ts3a227e, TS3A227E_REG_ACCESSORY_STATUS,
+ 					  &acc_reg);
+-		if (ret) {
+-			dev_err(dev, "failed to read accessory status: %d\n", ret);
++		if (!ret)
++			ret = ts3a227e_new_jack_state(ts3a227e, acc_reg);
++		if (ret > 0)
 +			discard = true;
-+		} else {
-+			ts3a227e_new_jack_state(ts3a227e, acc_reg);
-+		}
++		if (ret < 0) {
++			dev_err(dev, "failed to update jack state: %d\n", ret);
+ 			/* Release stale buttons without guessing the jack type. */
+ 			ts3a227e->buttons_held = 0;
+ 			ts3a227e->recheck = true;
+ 			discard = true;
+-		} else {
+-			ts3a227e_new_jack_state(ts3a227e, acc_reg);
+ 		}
  	}
  
- 	/* Report any key events. */
- 	ret = regmap_read(regmap, TS3A227E_REG_KP_INTERRUPT, &kp_int_reg);
- 	if (ret) {
- 		dev_err(dev, "failed to clear key interrupt ret=%d\n", ret);
--		return IRQ_NONE;
-+		/* The latch may still contain events from this interrupt. */
-+		ts3a227e->recheck = true;
-+		ts3a227e->buttons_held = 0;
-+		kp_int_reg = 0;
- 	}
- 
-+	/* Drain old events before accepting keys on a recovered jack. */
-+	if (discard || !ts3a227e->mic_present)
-+		kp_int_reg = 0;
-+
- 	for (i = 0; i < TS3A227E_NUM_BUTTONS; i++) {
- 		if (kp_int_reg & PRESS_MASK(i))
- 			ts3a227e->buttons_held |= (1 << i);
-@@ -372,6 +404,12 @@ static int ts3a227e_i2c_probe(struct i2c_client *i2c)
+@@ -408,7 +426,9 @@ static int ts3a227e_i2c_probe(struct i2c_client *i2c)
+ 	ret = regmap_read(ts3a227e->regmap, TS3A227E_REG_ACCESSORY_STATUS, &acc_reg);
+ 	if (ret)
  		return ret;
- 	}
- 
-+	/* Read jack status because chip might not trigger interrupt at boot. */
-+	ret = regmap_read(ts3a227e->regmap, TS3A227E_REG_ACCESSORY_STATUS, &acc_reg);
-+	if (ret)
+-	ts3a227e_new_jack_state(ts3a227e, acc_reg);
++	ret = ts3a227e_new_jack_state(ts3a227e, acc_reg);
++	if (ret < 0)
 +		return ret;
-+	ts3a227e_new_jack_state(ts3a227e, acc_reg);
-+
+ 
  	ret = devm_request_threaded_irq(dev, i2c->irq, NULL, ts3a227e_interrupt,
  					IRQF_TRIGGER_LOW | IRQF_ONESHOT,
- 					"TS3A227E", ts3a227e);
-@@ -390,11 +428,6 @@ static int ts3a227e_i2c_probe(struct i2c_client *i2c)
- 			   INTB_DISABLE | ADC_COMPLETE_INT_DISABLE,
- 			   ADC_COMPLETE_INT_DISABLE);
- 
--	/* Read jack status because chip might not trigger interrupt at boot. */
--	regmap_read(ts3a227e->regmap, TS3A227E_REG_ACCESSORY_STATUS, &acc_reg);
--	ts3a227e_new_jack_state(ts3a227e, acc_reg);
--	ts3a227e_jack_report(ts3a227e);
--
- 	return 0;
- }
- 
