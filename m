@@ -1,103 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031676;
-	b=ICBs47f5p0HuIBTE67NCKWVpNr0gNAwsqqA3HdpILIvsxQsoDbKTaNlawj3++EUJcVSZ
-	 lk2q8gpNFwBvUSRcs032gjD8pKoYZ+1WIMNtlzvOZsASKMwcHMSZfbF6B9+wV7Q7+S3um
-	 fxWN2m7QJxlv342QJxj3ZGu+wpXaUDY1STeGWC1waE07vS1UZPuzFh81sxQgeFHYkhsYW
-	 sMLQOLmSYsU9hJ3BmRPGOX5IPat1VwH5Yu8myGHxDn2WGVx5nl+FxekUZtLmMULWCYAef
-	 1S1TJWt4k9fTU2TNY/kvBZiK7V6ANLdWdtnWAMNBpT+zOexaJaVu0NMB858dx6S0AyQ==
+	t=1798031812;
+	b=Me1IEYAvvV57CipQfB3Ztr9lNrx3ubWLMy0/jaNRZ6jb9kK8VqQlxPO2nSZp7yU/tFRT
+	 0oHk8qEwhic+fveUIbXaIBJ05L/+XnjDdijjusbYuXklorf3Qy5Mo1RU7/SJQO0zwPmZe
+	 g99rJO5o3NtO8KjvwvdSb2XiMjeNHEY9yIsWYGfQC2+MPqreez964KoP+bPrzAMjlpCZV
+	 ZCXttZbmeByqhBy4hYsdLnjMwosq4GvIaeC7fctuoRW076vuB13e0YnZWKicX1pvSnMhg
+	 5OdMDxJnJCP0gQ7ctp29pMTZFJR5cfW+CPWhoQ3nT/is5rpYTzmO460eVDguFY71uxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ztkqyd/4OndQC/u8Yff1FGGTGpFNNNbr8M6QEGYK0ms=;
-	b=yPs3rXcOHNmB6mD1uEzNr70Fkeu5yCOcSAS5WFhJ2j2P9AlojjgcJQ3gGy8JBRyDtOzo
-	 1hgFmF34tBkk34yJlrSyk+0W3gxPxTKxHOx0IDMvrbyOcBIKtTJD80YQVuOYgeILHta5Y
-	 4CDRo7xpko10Uj5WenUelT5RKVmowApZu3AaOe0s1hOL8iqyg6HRjgGRbB2w3t2YVmhpt
-	 /vkURscOaxl6FUtTeD/FvFQb62TO5Zvzdl2P/VF0hRGAsBltL5gtWMglBuuZNdUKhVXh6
-	 DhD4dWfs/RLEYtKfCQ2lRGzu1z/IyOOvYXV9gFxrqic6iw1qwfIsTTHHprEtd7n7Pww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031812;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qOz+Fpj0APxawgS7xtgGW61ewvBVMtNszjcr2Ql6oPc=;
+	b=vwf1adMW33y+1SYzUfKUSCziQtkZvG5O8KfCj3HIHkJIpfb7lhFrT78wEc2ACo53mIhn
+	 /VIM11+pgrXskKHCXg6PlklfF2wZLkouP5zCsdlSKJx4Il3Z+tPGstxJbGKD1ciCIEyoU
+	 aswu5u3j3H4WmXyzFNZHiGvOzaqRYF+meJonVN60Gfuc6hWS1SFtEC+vvSm64fDOyY4SN
+	 +sG5MqqXVo+nkzHzT7PEIOuXWMyG64m4s+bZ4KaYAJrJoL62n1hUlxRT1nItOZ1DQ6ppy
+	 IbnriulVglLWMzDG4uDobhmiNdm/+9M0GBuGn6ajnRkZ+DllWL1tr/yey8grFF4w+tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQYaQ58L;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=k6o1SuuN;
+	arc=none smtp.remote-ip=203.205.221.209
+Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8315606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8315606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872DD606A31A;
+	Wed, 23 Dec 2026 13:16:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 872DD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQYaQ58L
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso15628185e9.1
-        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 05:14:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798031674; x=1798636474; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ztkqyd/4OndQC/u8Yff1FGGTGpFNNNbr8M6QEGYK0ms=;
-        b=aQYaQ58L477+4EqPn8TnU++nfWKF1cgSrDKmpUdQW4C8tYvgR1Y0jz15hgVTNiWAud
-         PGqYXsl2Yeo7Ulilng5bG/OpDat1aOV73kz2cQsbtj+tLAVO36OBNfjauS5E8JQ6fBRN
-         xA6JI/lsYZqlkrjkehv6j782O4av342Vh6kGsQNWBk+4d2n8YKKo6H+pHzAHd123wYeQ
-         6gwcjK6GsR1v1dd/irHytE0IDfKorNVd07A3KkNt+dNUlVjh9y5wn0+WxL8sO9xyxtu6
-         Jv1BnJwpNP9F80OfBOw+Dop2jOlCXHYRvxLK6B9wigzh3ACSIxVbcyTEvG5tJ0Ta1FwA
-         nEug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031674; x=1798636474;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ztkqyd/4OndQC/u8Yff1FGGTGpFNNNbr8M6QEGYK0ms=;
-        b=cJCzMVHNOP2u74OrvbGa90MapL8AdDvZ5pCoCTgPteQcUmkUQWX7K6dUiFFJYi27AX
-         +1xeHCrR65Pr13N6KtG7BMAU/Q9UAM5s7qe/cHQWO5MHyxYQbS0farxruYD593VKF9kG
-         QqJwUjHzylW2rtWtDop7bOabMK+3nJx9/LO9j6M/Igf7hKVrlcsFWdhOlQF4Nrw/z8Fp
-         oJxpnmUhqRG0bY/WBkcTTFvemYJKl+FDcWFgU0hV9BEiUW1hgm5ZEAFT08sHv2QTbv1J
-         AWIb4YWZQ7/+PQJwblk0i5IPyOV34wjlMJ2KU0WhyqoNUjW36mZo9FD/KwwKjgGbQszi
-         64Ww==
-X-Forwarded-Encrypted: i=1; AL+hErG6vvRQPcNBIp/FPrUfRyy29n1hKkdykcgdc7tu/sFQ8DeBK+KUOEI1AfGBcMESZhbvDcqhExSAfJCnoA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAzX2EIt8W9sgr6iBTNK7jp5ifyE1oc/jrcULqHk88+vbmUj3/
-	iGKy8id95fxvOkfCGSfzixyUSJRx7C1vPZVpre/EtJaCMZ6q5S0oPyJM
-X-Gm-Gg: AZFdTZfbsVCyTFNgu/A6TW7FzgrYydl+oFqr8oZiDXwfwda0CfwVe+Lc+V38RoFJ4iW
-	ax8ldMwVubilUhmohh9+jCbw2avZkZzFePEB+/gSW0pEK8XIUbORhJOg2wC+azsOXW8SZubzA6Q
-	gEO8NDVAkAN/LX3krKuEeWyO9bX2vNPShvk9X8Ph4GL2WmxH7z/HHoIuwiBkBqRVE7GdtVjKrPW
-	jT7Xmk1fMmeotYJ0plw4PvUKdzUgLdjXwxEdDPM481d4Xs9VV2Ua9d2eNGqpZkGsJekWezFpKIt
-	ttolhOM7LF7xNxMRk9e/S6F9CdwckntHtzTj9YNFio0kgWckjVifq57xQONINRpW7peyBF2RGaF
-	ZDbRbOKGLaUmyfAuvJGT5VlddrO94vhTgebj4bSTqcG7Z2FPSRPOm8GnoXliBS4IVOzxQ1Qaobr
-	UDKyOatUmGDcT40Yx5B5gH/vvMzQaQlnvf7pFMAdmqBNTnhW64cISxXw5rY9sUZhbJiCQIxKM0Q
-	6bWtU8kfxiE8bZyYe3mkBiaSVW2gADuMsIFlPh3g91wYfIDHvdzsVzuXOMcQ7OL1BWkbnu3U8zU
-	DnYo1HdXo8Vo1mw8lF7tI2nUzfea/T8Etl/2sd2wc5lL8DZ4SM6GYovheJpr+Pt+9mvrhYU3CKM
-	mPnkmrbjg5zPxxKSYdRHYYNWP3tAIY0ai8BPkA2NkebLtOAUUKoBXDVR4
-X-Received: by 2002:a05:600c:c167:b0:4bd:81fa:b086 with SMTP id 5b1f17b1804b1-4bdcf8d6318mr110611395e9.20.1798031674120;
-        Wed, 23 Dec 2026 05:14:34 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8013:be98:7419:996e:39c0:c980])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm342495005e9.14.2026.12.23.05.14.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:14:33 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: broonie@kernel.org,
-	linux-sound@vger.kernel.org
-Cc: lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	cezary.rojewski@intel.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	oder_chiou@realtek.com,
-	jekhor@gmail.com
-Subject: [PATCH v2 5/5] ASoC: Intel: cht_rt5677: Sequence headset keys with codec bias
-Date: Wed, 23 Dec 2026 14:14:13 +0100
-Message-ID: <20261223131413.3654591-6-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223131413.3654591-1-mauriziocasciano7@gmail.com>
-References: <20261223131413.3654591-1-mauriziocasciano7@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=k6o1SuuN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798031807;
+	bh=qOz+Fpj0APxawgS7xtgGW61ewvBVMtNszjcr2Ql6oPc=;
+	h=From:To:Cc:Subject:Date;
+	b=k6o1SuuNo7GrDvdapDXgXPmLVqLL7gP7KFFbUmO9Y7fov1wTViWiEuuj7sRDGo/j/
+	 kYRF0ym5/YguyaDn/3btEh3Q5Lg9E7eUDQsl/DOvmp3THxeqnCVTn6iGMbGnN1unUm
+	 FtIIjx7uW5nKBosZKIhijkb/lTtr0HA0srOyGBuo=
+Received: from lab420-MS-7D42 ([240e:604:761::646:697f])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 42CA540B; Wed, 23 Dec 2026 21:16:44 +0800
+X-QQ-mid: xmsmtpt1798031804t4zqvhef7
+Message-ID: <tencent_B121139B701C70C59A9D1282D15EF51E6B06@qq.com>
+X-QQ-XMAILINFO: NMiAo2azIaDA9mGnAfYU/BwbYI0TWbnrZFN2ipclGfVDXWDKarpjLjyLasADYn
+	 Azp8EpRZPb2ER7vmWfl2RIEwJKE/2wcT3dAb8Y7AOWrOAgVxa7E1PwlFsOcp+jjOfekaMlBFPhXU
+	 di/dXBiuK+S8Jpgem+u0Ko2KMSoi1YMGKWvcOp00ZuyW2VlAsTGm3CboViODb4RJJSzfqCR2+VOi
+	 1DVs3gwvmlrHCNAi/bSL0EdamJ6L+KQPlSss6OBimsRzwFTFMxA9KBCZI1jYt+yvVPv1YtWlz+Tq
+	 sbhidv6nf9NDEHKxPecFJhH0ssBJQouV7/6YbnILpxl0Vri1RY3lOmSYnKrhHleWvCd00fvte+xd
+	 F3494uzsQ+RzrELZurHg3YOXnTYN4QFOalZ+zJisWwiM/gzaO+wARTGMNQYOmUmx6CaQ9MCJ1w15
+	 TS1b5m5ON9snxSX97BPckex2B4dw029BuCicUtYbqK5e5wFo4GNjOA6IGMhnblsNpX2iq8FrBfR1
+	 rVYWyQitsKxpjZ3TkvpMsdUvDW3SIQD7P/m4OPG++pvyrP4eZRGaBf9JI/60DX9sO1svWXbR9+uL
+	 NTL0lexoweAlpsgS3vfjQPo2PIU/fuEhDDykwlASTDrG4Ku6LgIpYe3PAs0GHPKV7zGdOFqrRfh5
+	 E6NtMuSkxPBSWnHj465tRsfpKgQELymffFedlGPeQU8Ek0gd9Wnp9zRM8OYaKlXlQNGuBeiG8Thy
+	 9phLwdEtTT0cDUG63tTs3HqVCx+xPoskc++7Yc+x3uiUaVcPlp9eu6A92OksIwi+cpN1UFI9Re71
+	 xk9iefH4K6OmNmZt+aXY51Dnhzc3puMT3/MCNLOjM2up81UHauktbVVMXWccQ+3/PcK63BRJPJLi
+	 0WJITG256AyqFsax0bmJ4PDtHLY41ZbRotkrrGWCMDXhFrAq4yRSfcDrvzae1sFak9LprOr/2bwg
+	 yutKrBRIjSbg8qK5qcbLkopzfJTXV0EiSKDwxsu4wdEo832buU3rTHoNv1SFXj/GzAqWDX8H8b0a
+	 jBNfo0SgFkx9SO6blsLqf9+X0Nyjjhn92cQfXg9uoRn/rss1Va1IiJb3ps+hGS3gHJR9uLR40OEJ
+	 00a3olAo8XhfVxYnsBIAzsDrTtI1b3vBvgSysax+HtzI+NDBjhTR77J05NbA==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Wencong Xu <xuwencong2003@foxmail.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>,
+	linux-sound@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ALSA: usb-audio: shut down chip on unbind of unused interface
+Date: Wed, 23 Dec 2026 21:16:39 +0800
+X-OQ-MSGID: <20261223131639.1755227-1-xuwencong2003@foxmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -109,116 +84,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the Yoga Book YB1-X91L the TS3A227E needs microphone bias
-from the RT5677 for reliable headset button detection. Map the
-button supply to microphone presence and allow 50 ms for the
-bias to settle before the switch samples the button ladder.
+Secondary AudioStreaming and MIDI interfaces claimed via
+usb_driver_claim_interface() store USB_AUDIO_IFACE_UNUSED in their
+intfdata.
 
-The switch can resume before the codec. Disconnect the jack
-before card suspend and reconnect after the card resumes so
-the switch cannot report against a suspended supplier. Detach
-on link exit before the codec widgets disappear.
+Currently usb_audio_disconnect() returns immediately when the interface
+data is USB_AUDIO_IFACE_UNUSED, without setting chip->shutdown or waiting
+for in-flight snd_usb_lock_shutdown() users to finish.  If a claimed
+AudioStreaming interface is unbound via sysfs while an ALSA PCM substream
+is closing (SNDRV_PCM_IOCTL_HW_FREE), usb_unbind_interface() proceeds to
+usb_set_interface(udev, iface, 0) concurrently with
+snd_usb_endpoint_close() -> endpoint_set_interface() ->
+usb_set_interface(chip->dev, iface, 0) for the same interface, without
+holding any common lock.
 
-Sashiko identified resume and teardown ordering issues. OpenAI
-Codex assisted with the code, tests and message.
+Both threads can then enter remove_intf_ep_devs() -> usb_remove_ep_devs()
+and invoke device_unregister(&ep_dev->dev) twice on the same ep_dev,
+triggering a KASAN null-ptr-deref in klist_del() or slab-use-after-free
+in sysfs_unmerge_group().
 
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Fix this by extracting usb_audio_shutdown_chip() and invoking it under
+register_mutex for the snd_usb_audio instance bound to the parent
+usb_device when usb_audio_disconnect() is called on a
+USB_AUDIO_IFACE_UNUSED interface.  This sets chip->shutdown, waits for
+in-flight users (chip->usage_count) to drain via snd_refcount_sync(),
+and disconnects the card components before usb_unbind_interface() calls
+usb_set_interface().  chip->num_interfaces is left unchanged so card
+release still happens when the primary probed interface(s) disconnect.
+
+Tested with an equivalent backport on v6.18.68 (wait_event() on
+chip->usage_count, KASAN + LOCKDEP): the race reproduces within ~15
+attempts before the patch, and 90s of continuous race testing shows no
+crashes or lockdep warnings after it.
+
+Link: https://lore.kernel.org/all/tencent_751F019FAC9D28B51911574FB1D632210B0A@qq.com/
+Signed-off-by: Wencong Xu <xuwencong2003@foxmail.com>
 ---
- sound/soc/intel/boards/cht_rt5677.c | 45 ++++++++++++++++++++++++++++-
- 1 file changed, 44 insertions(+), 1 deletion(-)
+Note: based on torvalds/linux master (snd_refcount_sync()); the v6.18.68
+test used the equivalent wait_event() form.
 
-diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards/cht_rt5677.c
-index 48b563046..5eac3017b 100644
---- a/sound/soc/intel/boards/cht_rt5677.c
-+++ b/sound/soc/intel/boards/cht_rt5677.c
-@@ -34,6 +34,8 @@
- #define CHT_CODEC_DAI	"rt5677-aif1"
+ sound/usb/card.c | 37 ++++++++++++++++++++++++++++++-------
+ 1 file changed, 30 insertions(+), 7 deletions(-)
+
+diff --git a/sound/usb/card.c b/sound/usb/card.c
+--- a/sound/usb/card.c
++++ b/sound/usb/card.c
+@@ -1138,6 +1138,18 @@ static int usb_audio_probe(struct usb_in
+  * we need to take care of counter, since disconnection can be called also
+  * many times as well as usb_audio_probe().
+  */
++static void usb_audio_shutdown_chip(struct snd_usb_audio *chip)
++{
++	if (atomic_inc_return(&chip->shutdown) == 1) {
++		/* wait until all pending tasks done;
++		 * they are protected by snd_usb_lock_shutdown()
++		 */
++		snd_refcount_sync(&chip->usage_count);
++		snd_card_disconnect(chip->card);
++		usb_audio_disconnect_components(chip);
++	}
++}
++
+ static bool __usb_audio_disconnect(struct usb_interface *intf,
+ 				   struct snd_usb_audio *chip,
+ 				   struct snd_card *card)
+@@ -1147,14 +1159,7 @@ static bool __usb_audio_disconnect(struc
+ 	if (platform_ops && platform_ops->disconnect_cb)
+ 		platform_ops->disconnect_cb(chip);
  
- struct cht_rt5677_private {
-+	struct snd_soc_component *headset;
-+	struct snd_soc_jack *jack;
- 	char codec_name[SND_ACPI_I2C_ID_LEN];
- 	struct clk *mclk;
- 	struct gpio_desc *gpio_spk_en1;
-@@ -319,6 +321,10 @@ static int cht_rt5677_codec_fixup(struct snd_soc_pcm_runtime *rtd,
+-	if (atomic_inc_return(&chip->shutdown) == 1) {
+-		/* wait until all pending tasks done;
+-		 * they are protected by snd_usb_lock_shutdown()
+-		 */
+-		snd_refcount_sync(&chip->usage_count);
+-		snd_card_disconnect(card);
+-		usb_audio_disconnect_components(chip);
+-	}
++	usb_audio_shutdown_chip(chip);
+ 
+ 	if (chip->quirk_flags & QUIRK_FLAG_DISABLE_AUTOSUSPEND)
+ 		usb_enable_autosuspend(interface_to_usbdev(intf));
+@@ -1167,13 +1172,29 @@ static bool __usb_audio_disconnect(struc
+ 	return true;
  }
  
- static struct snd_soc_jack_pin cht_rt5677_jack_pins[] = {
-+	{
-+		.pin = "Headset Buttons",
-+		.mask = SND_JACK_MICROPHONE,
-+	},
- 	{
- 		.pin = "Headphone",
- 		.mask = SND_JACK_HEADPHONE,
-@@ -332,10 +338,20 @@ static struct snd_soc_jack_pin cht_rt5677_jack_pins[] = {
- static int cht_rt5677_headset_init(struct snd_soc_component *component)
++static void usb_audio_disconnect_unused(struct usb_interface *intf)
++{
++	struct usb_device *dev = interface_to_usbdev(intf);
++	int i;
++
++	guard(mutex)(&register_mutex);
++	for (i = 0; i < SNDRV_CARDS; i++) {
++		struct snd_usb_audio *chip = usb_chip[i];
++
++		if (chip && chip->dev == dev)
++			usb_audio_shutdown_chip(chip);
++	}
++}
++
+ static void usb_audio_disconnect(struct usb_interface *intf)
  {
- 	struct snd_soc_card *card = component->card;
-+	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
-+	struct snd_soc_dai *codec_dai;
- 	struct snd_soc_jack *jack;
- 	int jack_type;
- 	int ret;
+ 	struct snd_usb_audio *chip = usb_get_intfdata(intf);
+ 	struct snd_card *card;
  
-+	codec_dai = snd_soc_card_get_codec_dai(card, CHT_CODEC_DAI);
-+	if (!codec_dai)
-+		return -ENODEV;
-+
-+	ret = rt5677_add_headset_bias(codec_dai->component);
-+	if (ret)
-+		return ret;
-+
- 	jack = devm_kzalloc_obj(card->dev, *jack);
- 	if (!jack)
- 		return -ENOMEM;
-@@ -359,7 +375,30 @@ static int cht_rt5677_headset_init(struct snd_soc_component *component)
- 		return ret;
- 	}
+-	if (chip == USB_AUDIO_IFACE_UNUSED)
++	if (chip == USB_AUDIO_IFACE_UNUSED) {
++		usb_audio_disconnect_unused(intf);
+ 		return;
++	}
  
--	return ts3a227e_enable_jack_detect(component, jack);
-+	ctx->headset = component;
-+	ctx->jack = jack;
-+
-+	return 0;
-+}
-+
-+static int cht_rt5677_connect_jack(struct snd_soc_card *card)
-+{
-+	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
-+
-+	/* Let MICBIAS1 settle before the switch samples MICP. */
-+	return ts3a227e_set_bias_jack(ctx->headset, ctx->jack, 50);
-+}
-+
-+static int cht_rt5677_disconnect_jack(struct snd_soc_card *card)
-+{
-+	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
-+
-+	return ts3a227e_set_bias_jack(ctx->headset, NULL, 0);
-+}
-+
-+static void cht_rt5677_codec_exit(struct snd_soc_pcm_runtime *rtd)
-+{
-+	cht_rt5677_disconnect_jack(rtd->card);
- }
- 
- static int cht_rt5677_aif1_startup(struct snd_pcm_substream *substream)
-@@ -416,6 +455,7 @@ static const struct snd_soc_dai_link cht_rt5677_dailink[] = {
- 		.no_pcm = 1,
- 		.nonatomic = true,
- 		.init = cht_rt5677_codec_init,
-+		.exit = cht_rt5677_codec_exit,
- 		.be_hw_params_fixup = cht_rt5677_codec_fixup,
- 		.ops = &cht_rt5677_be_ssp2_ops,
- 		SND_SOC_DAILINK_REG(ssp2_port, ssp2_codec, platform),
-@@ -426,6 +466,9 @@ static const struct snd_soc_card cht_rt5677_card = {
- 	.owner = THIS_MODULE,
- 	.num_links = ARRAY_SIZE(cht_rt5677_dailink),
- 	.num_aux_devs = 1,
-+	.late_probe = cht_rt5677_connect_jack,
-+	.suspend_pre = cht_rt5677_disconnect_jack,
-+	.resume_post = cht_rt5677_connect_jack,
- 	.dapm_widgets = cht_rt5677_widgets,
- 	.num_dapm_widgets = ARRAY_SIZE(cht_rt5677_widgets),
- 	.dapm_routes = cht_rt5677_map,
+ 	card = chip->card;
+ 	if (__usb_audio_disconnect(intf, chip, card))
+
