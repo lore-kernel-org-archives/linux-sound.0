@@ -1,56 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042647;
-	b=RUkNeaSJsngsn2ic/mEbzNn7P1r1euqYRrdZyvKjQmIyZfOaMkSai0TLHFN/tiOXZQ+g
-	 sVtoyVllokGKHeaoTiQmenSVQinnll1M5pX+Fye47AcgWREM61HtQ/qaQpCb+Eqy8GKXW
-	 9qS6EgRK/QoXBfU/16rGzHskzysKGewYSIFeXY6/FnNGbXHfMQwajpFXSRhVXY4CBlNxk
-	 muriOtuxvLPvC+VW7t30gGDyrh1WWFb0AUy/tuhq3jTN/EZrRr73ZCaGzLCC7IbA4SC8p
-	 vLwe2z9lukU1aqJ0JKH2npmdPEjkDJExg+s8jFvbFnGM7GnovHL28JYKO1MPYRNg6Tw==
+	t=1798042831;
+	b=dZBfVCQqcrgSNi/PRvY1dBcyT5zLbvYwEtmeGp6lgZis2bXD6b2Heq3qNlQZ5+uWVeuK
+	 EU7VRPAb6KBaDBa36uzuMfb9gfXt29q9H5ov5uUbc5Ng4JBJGzCH/RNQk4gQlXps1nAWZ
+	 tv/iYeliES4UM9Rh/ylF7WGxK6k52pFNHVpeY5/FrYC/VxZExmWa/gA8goNYcCi6NvrAp
+	 0Y03IKr6K492HvmkO4bggd9jFiYeNI2u6vxHu3ua4v9cfU4wxo+ncxp+InBISxIugFHSN
+	 2OCKNJOgOMRK3qD83pWieQUDm0bjH7gLqfp6HyiHeYSDcKL2twz4lRHXqJBODDmdr9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042647;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3lqHJxnp60umpfyVk6v0KcPH18y5AkK2sDumduq897w=;
-	b=XiQNHeoxg/MD6CziYQJeqYG9obmYbGyUp6wFi/tjLSjzPxRIYSyKVTxxu/o1UhfLQ+yw
-	 AfEnQgaXNeY3rOs2h9i+GWzo2f3cFRLLjIQKV/zhSRH86VN+Qc2orsjQ2PXJqybzLFcZN
-	 tBmmVl/XVcaMvufv1go9/j+BQy3AxUQso8PDc9HDvD3iNqq5WGhw4LzBPzAvieV/CB3R3
-	 0W8wV/shyrmBW8B1dxBZGEiGTfIGDGQHEG/P8dS2Ypu2Ks6VCI6JDHtmZNXohd3nEdHgH
-	 kCGm7c99fbwdiDvVPn/PISFU/K1O5aIOwsgJJlfaoHVEW/NOnNJpug+gr3Z/f25ylmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042831;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zmX0H74gvq/a28s8ukq7Gpo5HzKeftXV/s1F+I7FMgE=;
+	b=rA1o6ToQRrz1bfWyRI7pP0cd2d10kkP/JIfxIZG4RmyjFF/dUgy+J23Qgr9Fv1Lqz4JJ
+	 mbzh6iKhNE57XoAn/Ssh2+FxpYE7UDRjfiAxVdDP5usj9LXz1ojxbUGEWyDZOihJfM7Hf
+	 QWMJOVqfeUEOc9Ry8vVtOpd0nNgLvxgimcjQAbqf56HVcqFGeNQc+tdTsbG8fSPem7Dj3
+	 Si/8u1kfMnrue7AQv/PBM1EN3BX6c9LkUQqVd5C3/zfD21NZ2nuR93B4IrdOqBxtxFEf+
+	 QouZkwbUZ5ez475IwqtYDYz5EGi3Xo5sWxaHJnsnndHKhawGapfxFtpY8YfjObCI8wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIXdO3qO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ZpDLonuC;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WwDHwPPP;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 516BD606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 16:17:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A520606A689
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 16:20:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A520606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIXdO3qO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52E11F000D9;
-	Wed, 23 Dec 2026 16:17:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798042647;
-	bh=3lqHJxnp60umpfyVk6v0KcPH18y5AkK2sDumduq897w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nIXdO3qOqWGTefXQOTLpDycE9PLNBF79fYlMnV1LSi9NTnH5niE/ThtrzNKVeMPPt
-	 p0+A20R9TfVZbA3STwLLQSjBiNrKEkvX7yCTcp4sT1buRINoV64ZpVrxzMJUkdmFe6
-	 qSlpgvGnwSta3t+KZzdP+U6C6brnyq18KtvyurupImM1fEHv7GipMZQiAD9h5MXSwv
-	 ivHk/IwL2Pupn9uYe7cjjmBH8dTr3Vq0GSYQphMnBUgOfKZ0A0sMn5wvuhNJlNqTVa
-	 Xv6ga2GYgGHOk/bTbwYm/oC39rn/fNJ+8l8TV13VIBAPTVNkXflzJExqaGldEpNKGh
-	 WpgXKN1cMcTXQ==
-Message-ID: <sashiko-outbox-286367@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: hda/realtek: Enable the subwoofers on Lenovo Yoga
- C930
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marco Lents" <lentsmarco@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261223160304.13588-1-lentsmarco@gmail.com>
-References: <20261223160304.13588-1-lentsmarco@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ZpDLonuC;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WwDHwPPP
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id D1AC71D0021B
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 11:20:29 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Wed, 23 Dec 2026 11:20:29 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1798042829; x=1798129229; bh=zmX0H74gvq
+	/a28s8ukq7Gpo5HzKeftXV/s1F+I7FMgE=; b=ZpDLonuCPiI0h5Zc1cChF2lPZD
+	GD6+pjnOjnG8SGmpmbPkAwyp8MhxwI5DC0bkkBczp8JiSjt53uo5RBuWPdbnRN+i
+	XcIX0Q1pVtN+bweTwSHpFhfUB7FR1eRoSFa9No8zJ7upmnpUW0NFb1ST1h/FtHVo
+	SjJla8hV3Tjy9uQIy6cUUmpgh/KNojajkpzn8j3fbu8e6QgTalb4Oobea0/io/oO
+	0p7qkRA7JzHdwo+VmANHpctZa7kfQWPnfLpDwbEVruFUDnPRUNW4Go7BmedKL5vY
+	Q81xUi7uZmylykBsmKCKVlNq3ydva1LjVVkhqwU3HoXzPfGXpCkPZHtOajEA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798042829; x=1798129229; bh=zmX0H74gvq/a28s8ukq7Gpo5HzKeftXV/s1
+	F+I7FMgE=; b=WwDHwPPPgRkqgZijZL5Y4tkoN/esRgn+0+zWa+fUafTKMDL08Ex
+	o9CdjcpHX53JPAtO9gEHmPn0UR/c+DvtVRdLH0TrPop7KUxebnMzVYNhRQpYDkLI
+	jozKELp1WM9v4cJjjj5erRpWylUqJQ8apk8PdycJI0VKq80bKJK9I7Ts1UnDjFrR
+	1MWC9jkQYSJoAgZMuosRaGxOS42nMwblEye8FKoKBK69dxL/jq//wIkxLJO3ej6B
+	KQdrME1HixfFv/v0nbqBP98ShBZHjjqU84XLw+/OMnSyAlPxzi2mX6U6A02D21zt
+	u1SUC1xnyv6KcxxkJ5sNCaYHFpuXCFTEy1A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798042829; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:HSgkZkRYmn8l5XMhbXWRZJJzoa+m2B71+0F8CIjZjzOwJFm
+	cBDdXUVggiWC4SOeZ+CcEnxi0WgBAcVTvr//3JVE9TKqt6fI4YrFr7MrcPPcKmso
+	y4p4nOc+XV8ghg2YCm15O5NqzablC7bOuSSFy08B71oIkxQjnpcx30p8eVvHfFi4
+	0lotGL5kbAt6lCj/IlrJKF5dILYixnbG1TJAsOYT8CIaV5doXJzyZNiUUtOCGE33
+	qAiqiHNdloR7J44n125ZpxZsf4fV5/a3aAorCfQCLno/obQhd9Ngdkfm7h+5Nkds
+	dsryc1cU2jSSINqO/l1kStJDZD0VVnTR71My1+g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Is+zeB1cB+tbZHQpQNaA2t48l53JE4/XTinNszrw3sw=:HEMrYxYT9txrhRqhcEF0Atc4T0RPIm9msaHGl80dnGk=;
+X-ME-Sender: <xms:zfQra4euHEVvlSh0IJQyHV5I7CPyJjmdo-bUdcZm6WuqqV5vLy3bcQ>
+    <xme:zfQra6pPGToMEzuLnCslGVp0plAAx_L698ueCyxJejXlQdcj6kj6XE17mFA2zT4pH
+    IVsMauLMF4cCeTu5bd3hnMs6gM6anPIerC-9h6WBGxYkXk>
+X-ME-Received: <xmr:zfQra6OjGCB42u8qSOA8ZeChQxp-TlcRFDQtKjxLamWWimzC7C1oiZizNpjHpf8B2wMZPHL0ziOyVO-jFzwto02ZzNhdyGU>
+X-ME-Proxy-Cause: dmFkZTFIQtMC+M1U9cpl8mwGQiirQsDMH9g56J1CNDyNn8A0w3I9+pbsDQwHjG2Lmam3nV
+    r0kgIgEjCTIpyVln8Fgeq7/ZYD/wKEHw7prkZHUNaHsjn8dBfyJqjoVmOcrnfpphIL1SRK
+    +5I1ntsHMKgfSHw7QNosYPWYEQ8PHZKnQGCs4sVMGIDCo7KorxLnv3Bj/r0dWXxX2snwdr
+    1+RCFl8sYMCzNg9FSJAVFVfXZoY2u3WpMksLaBmGrdxdRBIn1soH7ijIX6nvXM9Cec8Mna
+    IN7BuL5JfTNXcMazaaI1/uWuBiQBV2UNIbmCKX9iZgPmFvbXYPWM/dALPf3tQU2cMKvUnx
+    GI2I56LTiopiTGoPuB4kTKZtzYgH5wySVvaCBhdUCHuigNaXG8xMAMhC1UPW3h8GJKkwW8
+    7E7sbBFcvj97qpObt4PiWzI+vuXT1eA6w+/UKsBOXfcoWSxvBZozXXNqNMDbK5/8gqdjND
+    J9gypQ2KK4rVR4l5s9pGK6TZ7Z4fDKbfGuoS3Kw5lsIO6EcJytD6Gy1eTXYZ64YOsVtJxj
+    gpdTHo6Kamj6D3ca2hRQ2tlNP/6O+Cz/lPrNCA+UF28v4j86AXrJL4ozlqmRn4Wwzmvji2
+    UplvkEaTMz7VR+j3vqU1WgwP9DdyfhXuaYZFOPLsdd4uIhfvZCYWaxB0Mb9Q
+X-ME-Proxy: <xmx:zfQra1gFknlLpfiA-wYXRw-n4zFf1y1PaavphvSkaFQVSOBQKCYemA>
+    <xmx:zfQra1uPv6RY3X5o0LDyClvgAv-ujBKmo9qZSK7e5m_kGkCYpTadCA>
+    <xmx:zfQraxjNtIKzT1-IZCLpWX_Zoquyh8VVOA-bFpJ_TVG5loS4yAeHZA>
+    <xmx:zfQraza7fFUcBBvcjk1xVRpG708_5aB6_ZxCP6U1NlNpy4HQpziCbg>
+    <xmx:zfQra17yjOoUdlPPEA0sZE-F3V725bvSo2e8l0YH9InDppw3IIq-vTDu>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 23 Dec 2026 11:20:28 -0500 (EST)
+Date: Wed, 23 Dec 2026 17:21:05 +0100
+From: Greg KH <greg@kroah.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Wencong Xu <xuwencong2003@foxmail.com>, linux-sound@vger.kernel.org,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH v2] ALSA: usb-audio: shut down chip on unbind of unused
+ interface
+Message-ID: <2026122330-overload-mystified-311b@gregkh>
+References: <tencent_A28549421819D87CED4049CF88A17A825505@qq.com>
+ <sashiko-outbox-286360@kernel.org>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,166 +123,23 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 16:17:26 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-286360@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] ALSA: hda/realtek: Yoga C930 quirk bypasses Lenovo XPAD ACPI
-  vendor fixup
-- [Medium] ALSA: hda/realtek: Yoga C930 MAX98373 amps stay enabled on
-  idle and suspend
-- [Low] ALSA: hda/realtek: broken COEF poll and error handling in Yoga
-  C930 amp write
-- [Low] ALSA: hda/realtek: live SW_RESET on enabled Yoga C930 MAX98373
-  amps on resume
-- [Low] ALSA: hda/realtek: full amp reset and I2C init runs on every
-  runtime resume
---
+On Wed, Dec 23, 2026 at 04:11:00PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] ALSA: usb-audio: binary chip->autopm_active flag leaks
+>   runtime PM refs
+> - [Medium] ALSA: usb-audio: partial disconnect leaks autopm refs in
+>   chip->intf[]
+> - [Medium] ALSA: usb-audio: unused disconnect races with offload
+>   snd_usb_autoresume()
 
-commit b6597cd89f422286f3add7ed8a19d8ed38f9987c
-Author: Marco Lents <lentsmarco@gmail.com>
+Please slow down, there is no rush here, take at least a few days
+between versions.
 
-ALSA: hda/realtek: Enable the subwoofers on Lenovo Yoga C930
+thanks,
 
-This commit adds an ALC298 fixup for the Lenovo Yoga C930 (codec SSID
-17aa:3812) to configure pin 0x17 as a built-in speaker, route the
-subwoofers to DAC 0x02, and initialize the two MAX98373 smart amplifiers
-behind the codec's I2C master.
-
-> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
-/alc269.c
-> index 4c0da98cfe426..7a4e839845089 100644
-> --- a/sound/hda/codecs/realtek/alc269.c
-> +++ b/sound/hda/codecs/realtek/alc269.c
-> @@ -2289,6 +2289,120 @@ static void alc298_lg_gram_style_init_amps(struct=
- hda_codec *codec)
-
-[ ... ]
-
-> +static void alc298_yoga_c930_write_amp(struct hda_codec *codec,
-> +				       unsigned short reg, unsigned short val)
-> +{
-> +	int i;
-> +
-> +	alc_write_coef_idx(codec, 0x23, reg);
-> +	alc_write_coef_idx(codec, 0x24, 0);
-> +	alc_write_coef_idx(codec, 0x25, val);
-> +	alc_write_coef_idx(codec, 0x26, 0xb011);
-> +
-> +	/* reads back 0xf011 while the transfer is running */
-> +	for (i =3D 0; i < 20; i++) {
-> +		if (alc_read_coef_idx(codec, 0x26) !=3D 0xf011)
-> +			return;
-> +		usleep_range(100, 200);
-> +	}
-> +	codec_dbg(codec, "yoga_c930: amp write 0x%04x timed out\n", reg);
-> +}
-
-[Severity: Low]
-Can alc_read_coef_idx() returning -1 on a codec read error be mistaken for
-a completed I2C transfer here?
-
-__alc_read_coefex_idx() returns -1 when snd_hda_codec_read() fails, which
-satisfies !=3D 0xf011 and returns silently without logging an error.  On the
-last iteration, the loop also sleeps before timing out without re-reading
-COEF 0x26.
-
-In addition, because alc298_yoga_c930_write_amp() returns void,
-alc298_yoga_c930_init_amps() ignores reset or configuration failures and
-still proceeds to enable the speaker amp (0x2043) and chip (0x20ff).
-
-[ ... ]
-
-> +		{ 0x2047, 0x03 }, /* I/V sense on */
-> +		{ 0x2052, 0x10 }, /* supply voltage measurement: filter */
-> +		{ 0x2056, 0x01 }, /* supply voltage measurement: on */
-> +		{ 0x20d1, 0x0a }, /* dynamic headroom tracking: config */
-> +		{ 0x20d3, 0x0b }, /* dynamic headroom tracking: release */
-> +		{ 0x20d4, 0x01 }, /* dynamic headroom tracking: on */
-> +		{ 0x2043, 0x01 }, /* speaker amp on */
-> +		{ 0x20ff, 0x01 }, /* chip on */
-> +	};
-
-[Severity: Medium]
-Do both MAX98373 amplifiers stay powered on permanently when idle or
-suspended?
-
-alc298_yoga_c930_init_amps() enables the I/V sense and PVDD ADCs, speaker
-amp (0x2043), and global enable (0x20ff), while
-alc298_fixup_lenovo_yoga_c930() registers neither
-spec->gen.pcm_playback_hook nor spec->power_hook/spec->shutup.
-
-On ALC298, alc_suspend() only shuts up codec pins, so the amps stay active
-during idle, headphone playback, and runtime D3 or s2idle suspend, causing a
-power regression.  Gating 0x20ff via spec->gen.pcm_playback_hook, as
-alc298_lg_gram_style_init_amps() does, would keep them in shutdown when idl=
-e.
-
-[ ... ]
-
-> +	for (i =3D 0; i < ARRAY_SIZE(amps); i++) {
-> +		alc_write_coef_idx(codec, 0x22, amps[i].addr);
-> +		alc298_yoga_c930_write_amp(codec, 0x2000, 0x01); /* reset */
-> +	}
-> +	usleep_range(10000, 11000);
-
-[Severity: Low]
-Is it safe to issue a software reset (0x2000 =3D 0x01) while both MAX98373
-amplifiers are still enabled?
-
-Because the amps are never disabled on suspend, every runtime PM or s2idle
-resume resets them live while 0x2043 and 0x20ff are set, risking pops or
-output stage stress.  For comparison, max98373_dac_event() clears
-MAX98373_R20FF_GLOBAL_SHDN with a 30-31 ms ramp-down first.
-
-[ ... ]
-
-> +	case HDA_FIXUP_ACT_INIT:
-> +		/* the codec feeds the amps only if 0x17 is a built-in speaker
-> +		 * in its own config register, not just in the driver's
-> +		 */
-> +		snd_hda_codec_write(codec, 0x17, 0,
-> +				    AC_VERB_SET_CONFIG_DEFAULT_BYTES_3, 0x90);
-> +		alc298_yoga_c930_init_amps(codec);
-> +		break;
-
-[Severity: Low]
-Does alc298_yoga_c930_init_amps() need to run on every runtime PM resume?
-
-Every runtime wakeup goes through hda_codec_runtime_resume() ->
-alc269_resume() -> alc_init() -> HDA_FIXUP_ACT_INIT, unconditionally running
-the 10-11 ms reset sleep and 42 polled I2C writes even for mixer queries or
-headphone playback.
-
-This adds roughly 15-30 ms of synchronous blocking latency per runtime resu=
-me
-(and up to 94-179 ms if an amp times out).  Gating the external amp init on
-first boot and S3/S4 resume, as alc225_init() does, would avoid the delay on
-runtime wakeups.
-
-[ ... ]
-
-> @@ -7077,6 +7192,10 @@ static const struct hda_fixup alc269_fixups[] =3D {
->  		.chained =3D true,
->  		.chain_id =3D ALC269_FIXUP_HEADSET_MODE,
->  	},
-> +	[ALC298_FIXUP_LENOVO_YOGA_C930] =3D {
-> +		.type =3D HDA_FIXUP_FUNC,
-> +		.v.func =3D alc298_fixup_lenovo_yoga_c930,
-> +	},
-
-[Severity: Medium]
-Should ALC298_FIXUP_LENOVO_YOGA_C930 chain ALC269_FIXUP_LENOVO_XPAD_ACPI?
-
-Adding 17aa:3812 to alc269_fixup_tbl sets codec->fixup_id before
-alc269_probe() consults alc269_fixup_vendor_tbl, so the Lenovo vendor
-fallback (ALC269_FIXUP_LENOVO_XPAD_ACPI) is now skipped.
-
-Without chaining it, the Yoga C930 loses IdeaPad/Yoga ACPI mute and mic-mute
-LED registration via hda_fixup_ideapad_acpi(), no-shutup click suppression,
-and ALC269_FIXUP_SKU_IGNORE.  Setting .chained =3D true and
-.chain_id =3D ALC269_FIXUP_LENOVO_XPAD_ACPI would preserve those fixups.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223160304.1358=
-8-1-lentsmarco@gmail.com?part=3D1
+greg k-h
