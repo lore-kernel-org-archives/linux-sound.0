@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798065951;
-	b=RQZdykAQ0zkh40XhaAgpgaECvYZGsAbPRgUeVESjGqHk3Y0USsj5Bs6WGNV5mYXpoZuE
-	 LgozY+SRJf59Gmi7S8OvUSygE/5Y3jqPt2/4FKm1DDve5YmW5ENY09mbbYMfkjGIbJKzb
-	 QHH9Bp6QX3fD+Ww5yu81N03R4Ev+yFeiBiBO55v7WIwiv0b9aiI0mqAt7e9ur/hiYy0TL
-	 3LcPL0iXTNX7Z+yS4gDlrGSySKAJLlSW4TDwCvskOV47kj3eTkNfWuzfnh5a/5sZaOF3K
-	 eGnEhT3E/Yc6OkmP7dsXKBXc8sIuqBfivFagpLwVcrU28XqzGCKddvCgL1haODfTLSQ==
+	t=1798065949;
+	b=tCPWCQE6jVxEOzXlDd6X3eu7NpDg7UczK/e5t49CH94ExS3OudkbfWs0pOmJ7netLRii
+	 lOMbJJU+QvqNoL4gjmNCeBYBOnQ3lgtKFDuxT9T9dbFjdjG+BCbN6ucVnm9AnxzEiGduk
+	 HSgXsBRQw0Jnss9AcHTkbLzXeSfQQB51yV6h8OLE37WG/rgVf/8cU79retjRZiUVF4kUv
+	 aKessj6kfWnz9tey/xQZ6QQDzr/Eu2mlIcmHTod1/VDyyZUezlCysz1foNEW7s806aVQj
+	 EpAo+jimaJWwUW3EPfmiPAHZV4mn9/Pl7YEcZFS1Lsz0nI8hb4U+z0Uu8Ws+GMmUR5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798065951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798065949;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=OWu4KvExG+T1SbftPqgCSjEMYztJF3NfQ4F8RoPqkAw=;
-	b=hyu3XweerMkaugtFXvrfysGwL+AbpJQh3HQldsZLI/AZXcJDe6ClKLusJDMC1oVO1bt1
-	 ayBqKShnPAkquApFQv/CG/pB8CMascN0RfB0V6nhGD6vLvNX4+IGxkgTtqgT0j2+R+nly
-	 ECnkUr8ikEKrcaYKwrdycFioppVqOjAH57Q7ew27B9bUMueUvlDWt9dlc7n1EqwXPktMf
-	 q7lgwuEreO3XF0Dha0iU4/La6jRmAU+9V2i+LO8PxaH79Ag4JXP9HQB680GGI0VY+pxO/
-	 qZq85R+MstNeCVSQt/gBuiYg64mhUghQ34JAuPCRAZzM5CFiNF4e/+D+UT2j0TLke3g==
+	bh=DC9dIusR7ALLiPPosuWiKQX+oo+ZGNWinOKCkv92aKU=;
+	b=w2rm8n5Vod6U0Up8TSjUoh7PSeWkB/rQye8tmMdws6sMjGfZdtbYBIHPGSwNJ4Shspih
+	 81/AmzqtYxphfSF6v1aA4s5vgx72a2SPEboprMUBqZxJFpntt99du3dy+ng+u906dF+Hx
+	 MZ+ywCfvsBMbC4VTMviG2pAePvMkZIFhy51W7zAA6H9FdxirfsKtuUmIMsZCBzKyq8F0p
+	 StPFk4qiL62ZXY2QOdkwdbxz1BrasWFJzk16De+++xv4PMyXf/OhR341y8eBXlO795Kz1
+	 pt7x5E6bOAOK8RGUuYouA+e467qdI4bAZmM0U+x9NT9KM5VH37D2+bT1EjjAyKZXY+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARMi03F0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKGQ7aTR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1378606A33A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 22:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA569606A339;
+	Wed, 23 Dec 2026 22:45:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARMi03F0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77A9C1F000DB;
-	Wed, 23 Dec 2026 22:45:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKGQ7aTR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74CD21F000D9;
+	Wed, 23 Dec 2026 22:45:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798065950;
-	bh=OWu4KvExG+T1SbftPqgCSjEMYztJF3NfQ4F8RoPqkAw=;
+	s=k20260515; t=1798065949;
+	bh=DC9dIusR7ALLiPPosuWiKQX+oo+ZGNWinOKCkv92aKU=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ARMi03F0xldi3Fiy6VZSdzLWggaDXdcfZXrCr1QjItwGJ72sE1d14I8EDIn6wTo41
-	 in4+uB1k5kG0oi8XW7BlWGKXSA9uCV8xFZoB9pVh/fkD2TDfCa7ojwAIUa3p+5DfYk
-	 2GPwuyDxR+5vHghxYXGj2r1bivBv8FKC+axubs2sIRq8Ze1TmhnRwWVUpnEAump6kY
-	 Klpyqfc5MeNO3iLrv1uHlg2jdEGzVsJ2r+TxhQdDnkGe5mFVOof+h7hUJ21P+evSXF
-	 fiMkfg+fjz9IMRF8ltjK7tzrOnMgbsaScuWZOmayIany6gMYvgklm4HxFXiBU68U6d
-	 p2ZKmjTbbtV/A==
+	b=hKGQ7aTRtCdm+62NEDJ3S9aTkmA/dS1xkcfPhRhuJXH2CxZq3aEe8bF6CkDm/raA4
+	 bkoDTlQe5B5d4GSyXoSw6xAQoZgj7UZazGp/Cc1mz17/KtOzbGDaY/i78HNbWjpGzZ
+	 kKq8eS2hp7v5QTcXiZ5ZrnVF6/TvXZzmkpKF1ID1WqRBWpUFKasEnNtC2HNPcaAbe8
+	 UG1pJgq7jC/Ac0PjP2U2fQc2lUoHtpdgvkSGoVu6IykY1iQ+W11m8+WNEp1RJ/VuXZ
+	 esw6/dtCofl4fhpxItVPr9BVUh/v/iLOCTNn7Jra4HkSF0Dtgc2UOLRhtljv3r02cI
+	 IbmXIlbHyPEFQ==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 7CE873C1C559;
-	Wed, 23 Dec 2026 22:45:47 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 52AE53C1C54F;
+	Wed, 23 Dec 2026 22:45:46 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
- suoyu <suoyusuoyu223@gmail.com>
-Cc: linux-sound@vger.kernel.org, 
- Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, 
- =?utf-8?q?Bu=C4=9Frahan_T=C3=BCrk?= <bugrahanturk55@gmail.com>
-In-Reply-To: <CADSKtn8E7zJ46=T4OJsShW4XQ32LeSKgN2s11jx=an6neXgnJg@mail.gmail.com>
-References: <CADSKtn8E7zJ46=T4OJsShW4XQ32LeSKgN2s11jx=an6neXgnJg@mail.gmail.com>
-Subject: Re: [PATCH v2] ASoC: amd: yc: Enable the internal mic on MSI
- Cyborg A15 C1WE
-Message-Id: <179805193993.962067.13556786257870963435.b4-ty@b4>
-Date: Wed, 23 Dec 2026 18:52:19 +0000
+To: linux-sound@vger.kernel.org, Quan Sun <m202672221@hust.edu.cn>
+Cc: briannorris@chromium.org, linux-pm@vger.kernel.org, srini@kernel.org, 
+ linux-arm-msm@vger.kernel.org, lgirdwood@gmail.com, perex@perex.cz, 
+ tiwai@suse.com, cy_huang@richtek.com, rafael@kernel.org, ulfh@kernel.org, 
+ dianders@chromium.org, M202572300@hust.edu.cn
+In-Reply-To: <20261221033806.102-1-m202672221@hust.edu.cn>
+References: <20261221033806.102-1-m202672221@hust.edu.cn>
+Subject: Re: [PATCH v3 0/6] ASoC: codecs: Use cached regmaps in runtime PM
+ callbacks
+Message-Id: <179805202032.962067.3873757446755798239.b4-ty@b4>
+Date: Wed, 23 Dec 2026 18:53:40 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -70,17 +68,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
- h=from:subject:message-id; bh=uMckr1neETyctCM3lGun+waMrFu/MEKLbnpDcArYDuM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1/KXPqfyf6avtI72n87V24ZWVIRZPt2zdF/o8JrJA/
- dV/DtubHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIzw2MDKuvbV10/FbY7JYd
- nbEyW54/mRC/qs5ox0z+azO8Dk0N+p7G8M9M9mnQKYZJjoLt/XX85U8W/rB7UsaQf4JZUL1/47V
- tP7gB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2104; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=xt7OAxLpAunHJXvTDzHniPAttLEy1Jru4Kc33Gg0FbY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1/KVC0zWtp5/pSc9SO2bzQDriPa/UErZ83+i7jVv0L
+ 9UVtb7oKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwET8khn+5wqrHOqzMpUrfcMx
+ r0cxYKPAPvtY6eWPQq0/By+Zmbh0GcP/RPHiyUd7RV+Y3ub6aHSOwbHJLm/aN2WZagdhV4mcsHx
+ WAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 21 Dec 2026 06:23:30 -0500, suoyu wrote:
-> ASoC: amd: yc: Enable the internal mic on MSI Cyborg A15 C1WE
+On Mon, 21 Dec 2026 11:38:00 +0800, Quan Sun wrote:
+> ASoC: codecs: Use cached regmaps in runtime PM callbacks
+> 
+> When a codec is unbound, devres detaches the regmap entry before it
+> runs the cleanup action registered by devm_pm_runtime_enable(). That
+> action can trigger runtime suspend. A call to dev_get_regmap() then
+> returns NULL even though the regmap is still valid.
+> 
+> [...]
 
 Applied to
 
@@ -88,8 +93,18 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: amd: yc: Enable the internal mic on MSI Cyborg A15 C1WE
-      https://git.kernel.org/broonie/sound/c/f9e5dd0e75fe
+[1/6] ASoC: codecs: wsa884x: Avoid dev_get_regmap() in runtime PM callbacks
+      https://git.kernel.org/broonie/sound/c/b1320d63d9d8
+[2/6] ASoC: codecs: wsa883x: Avoid dev_get_regmap() in runtime PM callbacks
+      https://git.kernel.org/broonie/sound/c/4928e35edf8b
+[3/6] ASoC: codecs: wsa881x: Avoid dev_get_regmap() in runtime PM callbacks
+      https://git.kernel.org/broonie/sound/c/58b40b0ea466
+[4/6] ASoC: codecs: rt9123: Avoid dev_get_regmap() in runtime PM callbacks
+      https://git.kernel.org/broonie/sound/c/538c1a6e6e20
+[5/6] ASoC: codecs: rtq9124: Avoid dev_get_regmap() in runtime PM callbacks
+      https://git.kernel.org/broonie/sound/c/f4bd92ef1e47
+[6/6] ASoC: codecs: rtq9128: Avoid dev_get_regmap() in runtime PM callbacks
+      https://git.kernel.org/broonie/sound/c/ad5a1cebfd2e
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
