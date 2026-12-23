@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798005889;
-	b=Vs2mvEqCByoZV93DuTNqZR3ZQvOvhe80kTTMEtNB+NniZYpZsc36imOnDBtmqn+3Yn2z
-	 4lSrJ42ZKgb97lTbVxxPy6OGmj5pYaVbskazKGIYuIKcGw9O19d0jtk50xAWr+Rh6RRt0
-	 OZxPo5KIAXWOk3VkxqftmIVEgIHR1hm+Lv7JVlfgwcNrtkNj0XPqzQ2eP2CC5worUn60I
-	 +W59g58iou5GEowjEpk6lXW9f0Ssg8NRv7Vbrzoa71TLRonkWagoVaXIIAG9ajM6bvVNr
-	 CgI7IWOxOal1HtSk+w/HAS65nU+HY0TsL3ptCiA5RTtunP65qah8XAfo+Z6P7KdErig==
+	t=1798005894;
+	b=S5OiSzwwBCmXHoZtSVFZSwv2Az8YIwRnJJZubWjbLPKkIHmjtKGCWIroqM/2gbW37aou
+	 2MKr16UIwp/Ddgf4iFNA113xN9SiSG6fuo1xlndtmhvh80ZNzGlIuTKTKFoJDcmpgMTzE
+	 eesazXwgGARspQ3rLjafARSSlCKWqp2pa2f4VxHwOpQm5t+bTMdccshmC0weSQbzfetqM
+	 4G4J4z0n7tRQU6MeQ5P8oq+1AKw+7UpMM0FV6i0RoyF/SSLao40MoPkMVq3kEv+AhMlzA
+	 m/3clKqi70i/IcHH/iAJwz36cA/yryrgoYiAkEZcSAQLKNldk8vs/o4o1D9XZV9PjEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798005889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798005894;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8roNMk5qSbtw9XmUvlrgMCVgrBNeihGnB1OfIWiQwRI=;
-	b=nR36tslolA8dhvkD4jxo3nFp7KFfWXk9c/Galo0NgaCmKoNwOQ8tS4iXltNjJxaIJUQs
-	 Z3IR5QOzDPnna8o3WbPd+CLvr1tB6hWZTKr5J/ChLpRflgoJVgqbiwk3Q1gxy6QDLf61S
-	 aYFppJOQqKbLlg+B1TQj5f50JTJx5QiV9SEYMApHSNymEyBdQWbi3MumJAzZUdkah6A/F
-	 8l5d9oWgfZ5Qz21biJZSsrQPrfD4XCP8HpMLnxuO5XwlgP4qjz0IptayQzmVnsmYsv0ep
-	 s8uXKJkQjcJja0bf6k2fBU8ZaPOdFpDrHgmJkFNV+oaGtrVsriracgRaP/L9QP35SbQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kRdX4cXjc6JcNdgkMP/S79ShZCp/DysiYeZpN3BcD+U=;
+	b=ie363ROUjLEBpVP9A6M/TFvHDtlzXH6tIsqwkcQLRcpK9dbqaoKHaLFT6ji8XlaWEMjc
+	 xXQQkg1PqjJfSNXEB0YT9Pzs0ReUjAC/aJ3VcKYv5w0+hZhMdd1Nn6j0V5xXUqrMXlxUn
+	 bbCiJdXp2XBqnNwwEfIJsLiTTEtCpwQtzPsF/WsqWDKPD9Ux+9iTsRKAJOt5hoQKrHWOG
+	 rE2tTm3S1UGoBGjYNfirIDoS2nTpKc/C/5oe5BCLWZxOvC985wohB00W8NRKBePbbZpCj
+	 3tNORVNFaTdXlSiuYNYuWVsYVjGxUXnIDdwlQlk3WmCz4twJMzL063M/7ij2r/oVpMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lfm94v5D;
-	arc=none smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LJw2+mL+;
+	arc=none smtp.remote-ip=209.85.167.175
+Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA120606A333
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 06:04:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA120606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FDF606A33E
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 06:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76FDF606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lfm94v5D
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-49429181ce9so879146fac.0
-        for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 22:04:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LJw2+mL+
+Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-586bb7835deso666460b6e.3
+        for <linux-sound@vger.kernel.org>; Tue, 22 Dec 2026 22:04:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798005888; x=1798610688; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8roNMk5qSbtw9XmUvlrgMCVgrBNeihGnB1OfIWiQwRI=;
-        b=Lfm94v5D2AInj+LWHl81w6tHWp3hF/llTD6pM2QPr5ukP7NHbShW4A+z/h5rmwWD9T
-         YR0fYmEtqhmQVeIToFLdQOeipNXYwLEQVHaOgEme9TRh8W9mi57RcmjEqOXWQpAyNSVm
-         YIBygbGAtBVwmX92P5tIbm/olPJBZQO4rh8+tYVHc9MsV/re2VbVx9U4eROSzZ3H+i9C
-         YnAAGA+A1zoGpXvJs4kABF7UHIxNzOErua+R9tOUMyxyok2Ft5Or3PZTM8JosMpV5z55
-         ezhBAEHA/Z2KGrzX9CG43EmOUK64uW1MNVW43mtkj2zs5LzicQ/mERNiFg5Dn7D22RIW
-         zUkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798005888; x=1798610688;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798005893; x=1798610693; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8roNMk5qSbtw9XmUvlrgMCVgrBNeihGnB1OfIWiQwRI=;
-        b=YEiL1ZkA4YnKDTvk03x/61Cosxd7ZApi44HIgiXO7zNYTu505v1X5bLfYQ4iTevkqn
-         36pa019zCvQtHmmTqi8nGIw+5d67VcXr9YfyOZa2r4GOboy8UMifWsM4bFK0edQTFE7g
-         wiTqHDj/LhfpIuOfrrLN67XnqPAtNuMRG+CBx5wVT4TkXAKL4ycEhjPMl+VBzEsnKf3e
-         /9R7jvyp3DwkOj6j5xnMZvsFs4F0QATXw1cu3JOACDAw6D941zm085/HRJxwRpsKLtPX
-         /V9x0mq4CXUW6MfLBSlDEKvq3sGzlWOe3FDmTCuEdk0487YOm+teS6CsJBpPHdiwMsK7
-         LK+w==
-X-Forwarded-Encrypted: i=1; AL+hErEyp3mosqhnDc86Ubqlc4nduGgKI8iG+xNnqdneLhIf4P8rTejw0k6eyvxxrZGffyztaYHZOWJVIxeLuQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTGawn/2UxKnHwxor4mYpc8y0HXT1PxWCJk2NX1qhN4XNKDxxp
-	tfwwDQcW9JD7rQKPvl66gsQ0V3mOgQJGeQEyp2u1afBZUrPTYa44cRRW
-X-Gm-Gg: AZFdTZezLzjbIAQtPNFEMXnD+xRfTxFSt1FSZY4zdohcjlhval0D2JQconybYYqFcUR
-	U02jnyjUe6KWFcIR55pubsrESppBwKEYbhmjO7jx3g3tcltY5TqsVkBvt3he3r6xEVCwER0J25D
-	ljHVLnJHAYhspL1Mlx+IsQuffL4PIBZmlWQOnXeAqPReuD3LZAHjO8ZmnaV26woJxrEVRnJLKzC
-	DyeWJNtm2Wp4CzjkD1L/fhipMrv1kZNRIQL18YJexNmAcvJ9WwWy3M/BsDYgYtXYfm0NtWX/zMV
-	9ElVID5yFVBq/62Iz5KYJwSKAEzp9/M2XLs6jbpb+V/3K3ENnW2VbluG9rWDB/y5TtqULQ4Rz8I
-	Mbpukm2a0dPZg+WX0loey48i1oEw4mhtGHrg6nvXt3zF6Z8c0BXKDWwiVSbwhLtm2/hfWMjEjlA
-	I6XNdfAV+r+QVT4OAetxfgwHdKwAJ0M8rvDgTKROeG+GnfZEdaY28J5t/u4dkgNuHDX9AUJz3b+
-	dKtX8hyHDa+Aobvq5Go5hNH9KxBrU5QSwz0Zlq/0WfMEADBQcMtZpKSEnw4Maazpd+bCKZZS1IJ
-	ItDN4PfWbm7rQK0/WC4OE7AaYfEO9pguZShJKwzDUvbZe9PpToeKMIAKr37K8rV2WjPUHO73vsf
-	qg4zM+PvrUasiYBu2bNXoZa84qwiDr7NBd/raPJvhDnxzFkoMZ9FJ8BGt1+jRvRUiP8H7uO9s/C
-	LrLqiYEwT+tJqBZUwUNblvoabIcdKWiTh4Zg==
-X-Received: by 2002:a05:6808:5395:b0:586:be71:4deb with SMTP id 5614622812f47-589a2a29970mr4122287b6e.20.1798005887848;
-        Tue, 22 Dec 2026 22:04:47 -0800 (PST)
+        bh=kRdX4cXjc6JcNdgkMP/S79ShZCp/DysiYeZpN3BcD+U=;
+        b=LJw2+mL+a3VOfTEKRqSvWTICrKIwtYyO0VtXjc/LaclfSEZrpi71C84tsDixVkd4MA
+         nskphXDnco9XUwqVyJYyW8kE3o5xOuiqcOIHB87Q+nf2lshMjGvQf7BX2S6L9nbbcfgK
+         XWdRQIcCK9BFq8UmFV2NtqSsfLHS6ZJxK2MKCN1tJfbQ+h7I9QGoe4p7VkgC9iTyF/yq
+         8Ni4ShvOrdyzQ3k27j5uqd2RpavRMemmCj7xk6Urgl4O96sIN7gjVZfkUVeaOz6NfQSH
+         41KjbxCdPHtTgLsFqKvZ75fztVjj5YYt42bE/5O+wzQGbfPI0ULR4nvsfDYDc2PLjLf8
+         J6bA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798005893; x=1798610693;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kRdX4cXjc6JcNdgkMP/S79ShZCp/DysiYeZpN3BcD+U=;
+        b=eJSWru5GF2OYISUIRz/mc0I0nsXt2YH7SRd21LYsMRdmnwszAUBfNLwqONJBY/kjvK
+         zPNNuwzCA6qcoxPfiJ7hknisN3c3ygFkTDAx8XyEyTPF9Rl3lRPuNzawmSZKJqI9tNuc
+         g8hLRnFNMw9YkpxnQoK/9J4AdZeDdmirB5Cts1sDMVxA18V+tGTZoeN2UEcrVfx7xDmH
+         a5VEl20e5bVZWGVydie1SJ4DMa8R9ka5rrTeWN3wuETKkQmWJW1r0UJZ0GYO8OiPadrM
+         a46QbLhJ9lr1wZJlUjoysVXCiNwkbtOUzJsKAC28dTQHIxQbh50VoBwghoi6JoD0Iuv0
+         Jqrw==
+X-Forwarded-Encrypted: i=1; AL+hErGTr0gnZAAxzXpZQvxmDLsru+7dz/aCmnoNS/5RXOIkqeaVSffGz+urkq07xqbfEspjWON78ntkJ2jDWg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4Hq29rOh/XztcFLZl7x9Gdvh/zymNUkIOQkK8oIHx1HxjRfsZ
+	zXuYRaCl/PQ2S6MSbkQ3IObZPI+IZO/pHtXzWYi4MUhPIRXZowiem75ezx0yOA==
+X-Gm-Gg: AZFdTZdEU/cqG1030P84rNXqCzpmh81URLNhNAfaPLbiABVqON9heR81WmQBpSQZOXL
+	8A6LmhjO398A8uf2sH53UFuPYPaHuf+Ow7Bwzh2HNQ3drHAE5SmYNb610PdzCUjz7670mX+MydO
+	lmS0el4zaXVFsa07R9+bSfFUYd1gcDT+1g7QWLBKCNEpoprpWsjqocsX+GUpRyOE0MjHjNdNmdv
+	c3ZVh4gYXpALNpcoxFtTYTDca6bvViV7FdFIfAVa9lDHyFZ5hwW/xqe0pqiV/aebOKoqkopXH4T
+	/nPifyDV3u5KPoIpsI+yBxG/5Zc035qSyk9mQLlMLnPQ4VJ1S1Xt7UVspAYcMN/OJaR9grDFiQ4
+	t/jVLDy1rK3TojqWNKoB9GBNTGZAubJ3hcYj+0LUMAbzQwGNBZVkr7Mr8gZQ6Sr3JrmMnqtUxDa
+	rXX8hOlBzNKq9g9hYpJwuniE+1XY2JyYlGrVg1mgoV8GgDdCxREOvZGgSQtuN1X05pYlH4bSng3
+	9VldoICVWTohtje0P/ApenFZfGpTSzf+ed8x7zhLDtePa2iCrElHHp2t9fxTrzYDhm3d0Gk3VMq
+	QIb6iwZDmnnkKE61+/1LL0do62alWL3RyWrcuOhGTBLXXdVyPx4Jm/5rMLe9BkJ0tZLmhCXKETz
+	8eFZHSvERRSTlnaMbZE3JeJkxGBG+WIaEcy082uMh3b+wcoyoRyajh8N5gebUcjkX6/EMR0DcY4
+	rznOZhwg/6yx1hsOq+KsJdXrkKPCDT4nUWFA==
+X-Received: by 2002:a05:6808:4f2c:b0:587:5941:b38e with SMTP id 5614622812f47-5899ddc5b87mr4006738b6e.28.1798005893461;
+        Tue, 22 Dec 2026 22:04:53 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-5855fce4002sm8851113b6e.0.2026.12.22.22.04.47
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-5855fce4002sm8851113b6e.0.2026.12.22.22.04.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:04:47 -0800 (PST)
+        Tue, 22 Dec 2026 22:04:53 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>
@@ -91,10 +92,12 @@ Cc: Gary Yang <gary.yang@cixtech.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 0/3] ALSA: hda: cix-ipbloq: Fix teardown and runtime PM
-Date: Wed, 23 Dec 2026 06:04:18 +0000
-Message-ID: <20261223060443.2802765-5-oss.patchbox@gmail.com>
+Subject: [PATCH 3/3] ALSA: hda: cix-ipbloq: Balance runtime PM on teardown
+Date: Wed, 23 Dec 2026 06:04:21 +0000
+Message-ID: <20261223060443.2802765-8-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223060443.2802765-5-oss.patchbox@gmail.com>
+References: <20261223060443.2802765-5-oss.patchbox@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -106,40 +109,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the CIX HDA controller, codecs can outlive the controller buffers,
-and the probe and remove paths can leave runtime PM in the wrong
-state. This series lets ALSA free the codecs first, rolls back the
-clocks on reset errors, and keeps the controller powered until ALSA
-teardown is complete.
+Failed probe leaves runtime PM enabled and can leak a usage reference
+and the controller clocks. On remove, freeing the card before
+disabling PM leaves callbacks able to access it after teardown, or
+leaves the clocks on when a pending suspend is cancelled.
+
+Hold a PM reference and disable callbacks before freeing the card.
+Stop codec and IRQ register accesses if resume failed, and release
+the IRQ before the controller buffers. Drop the PM reference and
+the clocks after ALSA cleanup, releasing clocks only when the
+device was powered by runtime PM.
+
+Fixes: d91e9bd10125 ("ALSA: hda: add CIX IPBLOQ HDA controller support")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
-An LLM helped write and run the tests.
+ sound/hda/controllers/cix-ipbloq.c | 52 ++++++++++++++++++++++++------
+ 1 file changed, 43 insertions(+), 9 deletions(-)
 
-Tested on this base with KASAN in a QEMU/KVM x86 guest. No Sky1 system
-is available, so the driver was bound to the registers of QEMU's
-intel-hda, with test-only changes to the register offset, the access
-width and the interrupt setup.
-
-- Unbind with a codec: 44 KASAN reports (use-after-free in
-  snd_hdac_bus_send_cmd) before the series, none with it.
-- Reset failures forced in probe: the clocks stay on before, not after.
-- Probe without a codec: runtime PM stays enabled and the clocks on
-  before, not after.
-- 24 unbinds with only patches 1 and 2: 3 clock enables are left. With
-  patch 3 there are none.
-
-Built with W=1 on arm64 and x86-64 with CONFIG_PM=y and CONFIG_PM=n.
-CONFIG_PM=n was otherwise only run in a userspace test with stubs.
-
-Yuho Choi (3):
-  ALSA: hda: cix-ipbloq: Free the codecs before the controller
-  ALSA: hda: cix-ipbloq: Disable clocks when reset fails
-  ALSA: hda: cix-ipbloq: Balance runtime PM on teardown
-
- sound/hda/controllers/cix-ipbloq.c | 62 +++++++++++++++++++++++-------
- 1 file changed, 48 insertions(+), 14 deletions(-)
-
-
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+diff --git a/sound/hda/controllers/cix-ipbloq.c b/sound/hda/controllers/cix-ipbloq.c
+index a57d80e03b5c..f9eeb0fa1416 100644
+--- a/sound/hda/controllers/cix-ipbloq.c
++++ b/sound/hda/controllers/cix-ipbloq.c
+@@ -46,15 +46,19 @@ static int cix_ipbloq_hda_dev_disconnect(struct snd_device *device)
+ static int cix_ipbloq_hda_dev_free(struct snd_device *device)
+ {
+ 	struct azx *chip = device->device_data;
++	struct hdac_bus *bus = azx_bus(chip);
+ 
+-	if (azx_bus(chip)->chip_init) {
++	if (bus->chip_init) {
+ 		azx_stop_all_streams(chip);
+ 		azx_stop_chip(chip);
+ 	}
+ 
++	if (bus->irq >= 0)
++		devm_free_irq(chip->card->dev, bus->irq, chip);
++
+ 	azx_free_stream_pages(chip);
+ 	azx_free_streams(chip);
+-	snd_hdac_bus_exit(azx_bus(chip));
++	snd_hdac_bus_exit(bus);
+ 
+ 	return 0;
+ }
+@@ -231,6 +235,22 @@ static int cix_ipbloq_hda_create(struct cix_ipbloq_hda *hda,
+ 	return 0;
+ }
+ 
++/* The caller holds a runtime PM usage reference. */
++static void cix_ipbloq_hda_free_card(struct cix_ipbloq_hda *hda)
++{
++	struct device *dev = hda->dev;
++
++	pm_runtime_disable(dev);
++	snd_card_free(hda->chip.card);
++
++	if (IS_ENABLED(CONFIG_PM) && !pm_runtime_status_suspended(dev)) {
++		clk_bulk_disable_unprepare(hda->nclocks, hda->clocks);
++		pm_runtime_set_suspended(dev);
++	}
++
++	pm_runtime_put_noidle(dev);
++}
++
+ static int cix_ipbloq_hda_probe(struct platform_device *pdev)
+ {
+ 	const unsigned int driver_flags = AZX_DCAPS_PM_RUNTIME;
+@@ -281,24 +301,28 @@ static int cix_ipbloq_hda_probe(struct platform_device *pdev)
+ 	if (!azx_has_pm_runtime(chip))
+ 		pm_runtime_forbid(hda->dev);
+ 
+-	err = pm_runtime_resume_and_get(hda->dev);
++	err = pm_runtime_get_sync(hda->dev);
+ 	if (err < 0) {
+-		dev_err(hda->dev, "runtime resume and get failed, err = %d\n", err);
+-		goto out_free_card;
++		dev_err(hda->dev, "runtime resume failed, err = %d\n", err);
++		goto out_disable_pm;
+ 	}
+ 
+ 	err = cix_ipbloq_hda_init(hda, chip, pdev);
+ 	if (err < 0)
+-		goto out_free_card;
++		goto out_disable_pm;
+ 
+ 	err = cix_ipbloq_hda_probe_codec(hda);
+ 	if (err < 0)
+-		goto out_free_card;
++		goto out_disable_pm;
+ 
+ 	pm_runtime_put(hda->dev);
+ 
+ 	return 0;
+ 
++out_disable_pm:
++	cix_ipbloq_hda_free_card(hda);
++	return err;
++
+ out_free_card:
+ 	snd_card_free(card);
+ 
+@@ -308,10 +332,20 @@ static int cix_ipbloq_hda_probe(struct platform_device *pdev)
+ static void cix_ipbloq_hda_remove(struct platform_device *pdev)
+ {
+ 	struct snd_card *card = dev_get_drvdata(&pdev->dev);
++	struct azx *chip = card->private_data;
++	struct cix_ipbloq_hda *hda;
+ 
+-	snd_card_free(card);
++	hda = container_of(chip, struct cix_ipbloq_hda, chip);
++	if (pm_runtime_get_sync(hda->dev) < 0) {
++		struct hdac_bus *bus = azx_bus(chip);
++
++		/* Leave the registers alone if the controller could not resume. */
++		guard(mutex)(&bus->cmd_mutex);
++		guard(spinlock_irq)(&bus->reg_lock);
++		chip->disabled = 1;
++	}
+ 
+-	pm_runtime_disable(&pdev->dev);
++	cix_ipbloq_hda_free_card(hda);
+ }
+ 
+ static void cix_ipbloq_hda_shutdown(struct platform_device *pdev)
 -- 
 2.56.1
 
