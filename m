@@ -1,78 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.240
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798041288;
-	b=By8pYOcGB7lktU3/UDgm8NlXcS2KHlbh+znvrPlbPg7iFJJ8fbJeJ7EDHWHPS2Ahf7D0
-	 kxZaoznbaQ6ujgAxklWzpiTWV7tIVxWWuBAxEiRmfXUi61f6FLQUjTvyqPQAfLxgPYLEQ
-	 fbm7VzQlJhkKxc6YA0p3FWfv2nvG5G6+uHtuPE/GDHqiWzCP+g98n05axPuZ2fW+GR6MY
-	 9FitmDZkvBl16AoQY2FgDNZ1g/bAdfrQqjkVjcU+CiM3WfqBRcqujJeFY69OjHPXXWz24
-	 sTpiHE5jmTwUqN4cgq5oyqELVSvXOlsJ2aadyQD0lEnj1oZP5cfF9VS8iOXSG5eYFgw==
+	t=1798041862;
+	b=tWyRL9x0iA9cNghyH8NNCgtCl+5zBgBgcrLMolDWX1gSrMBvdHy7dioxrQJMyEyyj/8e
+	 VVx22dp1r15ng4rsBVg3OhlvvCTJ0mYFIDQFHPDdA/1hMjVhPMl/GjZ4oGO5BZ8IuWQZZ
+	 Bn6Rk8ac4lIzEHYPvhLOz0ZN/FdfH8i8Bl2S0Xh6AuzjzyE87JoNBJ8aybaAo8iRuQ9cG
+	 kJ0oj1d40iwlasmraSXPOi51bPomm/vYhDof38mf+bMOe+n2S7KISLjqIrepGz5kA8wBu
+	 vcGQWpEzj6LXC6zAcs5DERe45unTv1QXWG0vuIk5Qk6Qgw2u6s+WhYwQl1kKoxPYDAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798041288;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/amOJxf9XIHE1MB3aO9Dmxyaj0P0ETGKZ0zX8TC8zlY=;
-	b=15Ai1pAjWsWAPM2Hx1Ce9p2lf6cfso4dPKUcfE3asjhfwLyxZBlfOZ3l+CcaYVJUOpVM
-	 i8JO6FuHeOSkh6+IEQqJE03zUxOuM0pF4uR+LhBeDkZwzyaBntoQMSjfsrITZAzX7v43v
-	 NZQRZDaTRIrdp5Ls09Sl00GsvSGHswF6LklpBJFGiJABV1ArrRvNFVZ1y0RFzXl19DVQC
-	 wyJl6UG6H75msxY9OCuUfZSFzuefMdWG+YekjWBsGGQZwaA7pE0RI2s6EhbGU6sL1eBgM
-	 gWPBK7Tv+WZW4mjSrcdP+ucQk0jPONNpaE8OrRAxUcx6GkJ3zgIeUjp1KZjHejxHjQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798041862;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5aJ3KM5p28s8ZnwAmBhB+8h+hC9T2LM5+XGZ/GJdIBQ=;
+	b=ooia0DQtr7ACxZWh2LTyBszRC8ENQp4739Hz5UQ214DeEXIEAP1esUPqaz4JCL61jD5V
+	 GUCKXKpEqNoEMf0ZS8XMMdco52KnPgI8xUX2hHFnOHoX/Of82aiPsWeMAes9Y//P5EZNg
+	 7ZE+OyAZM8fSYcZKWUzw74YqMF04gz4QKa0h7wVMzQ3MZb4Tl5rdl7ZcrnOCaMRrf2TaR
+	 79T6Uy9zwlYCtt7AmG0h9WqetPRC3J/JlHvep39gAytb/DbZ90V37pBREu0LxkMAcZ5fk
+	 IH9re2hb24Pr6umG9kIddA476UnfcoKCWH/ZbqCdtIU7PmyiS+y/1AWj1rfqBoVQgtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=IiEPHi0R;
-	arc=none smtp.remote-ip=203.205.221.240
-Received: from out203-205-221-240.mail.qq.com (out203-205-221-240.mail.qq.com [203.205.221.240])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KHE8sp/w";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C13606A31A;
-	Wed, 23 Dec 2026 15:54:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7C13606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC30606A334
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 16:04:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC30606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=IiEPHi0R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798041276;
-	bh=/amOJxf9XIHE1MB3aO9Dmxyaj0P0ETGKZ0zX8TC8zlY=;
-	h=From:To:Cc:Subject:Date;
-	b=IiEPHi0ROITqHS/ItbPuEgtHCNDRjk2tVEGEB5hu3kmLEfJfotEiahXTm7+Hhpz1C
-	 JxRrUTNLSMwdLvWIgR988Z6BW0viHF9oDMuWOPMajK1C/EgHQgE0ZUcj0rMJv8S4jJ
-	 8hleMZQ6qtPYOVNQYROYLZUIDOcRjzrFL/5YYVGc=
-Received: from lab420-MS-7D42 ([36.110.14.157])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id DA1350CA; Wed, 23 Dec 2026 23:54:33 +0800
-X-QQ-mid: xmsmtpt1798041273t2f4ynac1
-Message-ID: <tencent_A28549421819D87CED4049CF88A17A825505@qq.com>
-X-QQ-XMAILINFO: M6YigFOjAcJuyA8BNvKj+pVemyasB0vrJoiFgDUXYPq+5KavtDmDE79JbTQSam
-	 VV6xkAvkK9n6lbQdVP5ME0M3wGvD6cImsjHqHksM8jUzlFIzMvPQ0dNmewr5cezq4sLOvgrTrrD1
-	 4Fnn/4t9eQ+P5EihgGZUt2bMk+XeuRwlhA3LtUhMo6L6tzg6dGsX/fM7dWhZXAhLxu9Ge7L+PtYb
-	 j/3fpR/3MdChRtC2YBUXpdS5SsZkvcQigHfHux1tKw0kBrsYjrhcKkZb3zNjXsNXTILea8cEWERA
-	 cUuHQf/UYnMr2mNAxNRoP7yzfUFtm6pp66IOh6AMzXRAcu0lXjfIg8hC8qhqR99DVq7IYTgK6iA0
-	 wb8s3PnkqrKdliuUAAMh2mavLQIZtSXWLtQUk2EDzmBHMLTGE7AVuWlktRECo9xXqmBv4QmLK1fD
-	 mzL+I/glKSWd5OXLwponbmC5An5QNLQIZoRMDbO2l07QfQMqB9t77qJa3SVUNvetf6tChWAaLi4q
-	 zP4Ir6JMm1CSPuYieb0jxzTwZLpNV/ZSF1BArPwRZthnvlHgz4IAH2JjPocwifdUfvYO6qeQjzKD
-	 y87LUNsTzqlwqiQJMzq1RV3819GFxDSQoBS+NhO3deTHhHF2rqoGtqE1Rko341QnDVCvKa62Piyb
-	 mQLdjoutHJDUdiEAbn16N0C8lcwk78mP8yq/7ki5mrlrMdj/TrCAI8eytMhP45NaqyjgjDwPpxHz
-	 LVYaTt1FaDUYpvThCLihCnPOZPHQ3Lj4YOOKsORZIxnkPtBvnudUKv5rPsC4q136SE+Of7ZEuirc
-	 yKCA9QzOpoSyTq9xnjyfSkv8RIpB34k5voTNkvAmIxQReXWgRu5J01m+54CQG4phe/ZjRY94ao5M
-	 c1cfmKeTvf9cqijzEpxVGYddo08kjY1/mLLvauCp/3mYX3mkyc3CDUznGq1ODxvc+ulyhIG9GAHd
-	 5TVZNM0q15ujDyntZHKCCThQTfrrBMZhJI5vjJuuz2TPCeMjiw/36zAbS9DwElB95kCX+BVyhA0+
-	 ehFSsDiI895eqsNrFTO5/9LKMoVgJR+IYE/8/RBlaS6X+UJLVmLclZmimdA/NodImoU3BCJK+zkK
-	 beQqVK
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Wencong Xu <xuwencong2003@foxmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>,
-	linux-sound@vger.kernel.org,
-	linux-usb@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KHE8sp/w
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so19626565e9.2
+        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 08:04:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798041860; x=1798646660; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5aJ3KM5p28s8ZnwAmBhB+8h+hC9T2LM5+XGZ/GJdIBQ=;
+        b=KHE8sp/wI2zRFkGbEYjt0bctthd0iBEuvGWm6fDAtsuqEL0Jcu3wMVP4+Vq4TK3ozF
+         v1bY6mukGPBdxNCsCmztRxy6brRJ9dhOItLmJMf8eFyikjyeKQ4t/horFX+zBIAdNCEb
+         Pony7bYSy8QEgNUnqY0akGjdALfF0FwWFoOdnzu4Vi1bQZKcElDw17YmUx0VrBQ1l5SY
+         cxF+T5T8uS+RzTJuCek6qF+7HUrUFQMJxkcsNE00Ckwm0FY/W/f/7zvBHM7rKBgw6hPW
+         10xoQby7IYltguqpVOnJYprwtgdfthhq+MxWpjlpfwp6UfqwO9m2UR4aNGg3Y9LZ6eeP
+         3i3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798041860; x=1798646660;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5aJ3KM5p28s8ZnwAmBhB+8h+hC9T2LM5+XGZ/GJdIBQ=;
+        b=1DwtGDBRZeXwqyab8hsd1BVA3zaXRvEou44zOU/Yktz2QADnWZKjXc4tjICswLe4UA
+         t/27z/gChQreSnfn71Vy5q6gAUaAJ5V4kd+spfjL43VOOHmDL7HQbwG66FaG/LvsOekD
+         vYr+SasHYfuxJbRBHRz7Cy15omIGQPrEWU/Jm2k1HE+hKULlqrh4gWbkcWaSQYRFypzu
+         NkW8/GrfFNbX1t8ZmoscOn3HIq8UBaSiD6eJv61TUQmi5+4y6o49D6b55PCVk+I68MxZ
+         nmlAdAc7fbs3UxMIER4LZuw0Ap0CVOe/XzRbtC0ity4r1eLOa/08wHGi7HhMCaxYzG9W
+         Gu6Q==
+X-Gm-Message-State: AB4q+uHdNwcP+CF8TDEwAJdCPrB7c3ZFn0wN5ZQjgUj9QGmUGIDvCSW9
+	Txiq/KqJuw9BCe1l961/vkHWgTotkb0HiUEqeb9HwgxqGzLpHhbTR7xq
+X-Gm-Gg: AZFdTZfTtprDfF0r2ffV8MJ8vWIwwNqWSYVgwnTUVg+Nbyyp2DNNr7QMnp0msimjLho
+	nWHmP0vVm21dVLa67u58awiXORz1CtlG8eSbY1ZQehoL0ijjDpaMQjfhw+kihQUTmMkXG5JUHh8
+	Uyd3G9ATsVoBAbDw/hqa5TOwgLaIu4wPgbxcH0ExiymzPlKBAR6Zwi3YTHDtFaSiF2xSEuauMsy
+	4CyoFzIv44yVeTcNB6jYZ7TwnUWL0HSk4iEoAJQqPp9yhJ85GCaBrsA0amJIVTjI+sudBa8V5D+
+	ubvSWMRCwf/QdhSA99m8DWuS704/2q9AEsyG+JNgcuxGF1Y77kSeapRrNqFDznaQobtFJCprjcN
+	gMGcS+b+2s5lNpjTXsM5rmXtOj6eSmL1+lnCZMOfgfpthEaLbp47auVhDobWO/5lkbtbtRT0okv
+	uLDwPj2dnuZ2PgBgRxrM6pzXLjGGWByWmdFrzpUDqlwWP8dzH0wUSH0d9Mxu6Hht2T0nRMZnudM
+	VDstfM80g/nnH5ccRqisU3dXCcWk0ChQIIDKss8dmMYK5MnqqfS07JMBEQ+yw24/NDa2IgiSayM
+	0as2ySDUsb5RPxgzB4BbZu1WGUpnoCylrXEZPA4YgJwozmiNRKZ7MwYBXOhkh5dI689BKmeTkxl
+	CaGjplsFZamlPfl9s/kt2qAozN+RmZbLzpGjspG4=
+X-Received: by 2002:a05:600c:3ba7:b0:4bd:c227:dea0 with SMTP id 5b1f17b1804b1-4bdcf8b92e8mr112788575e9.10.1798041860131;
+        Wed, 23 Dec 2026 08:04:20 -0800 (PST)
+Received: from MarcoLenovo (p200300e2671721007da7a1f123d1852f.dip0.t-ipconnect.de. [2003:e2:6717:2100:7da7:a1f1:23d1:852f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm309510485e9.11.2026.12.23.08.04.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 08:04:19 -0800 (PST)
+From: Marco Lents <lentsmarco@gmail.com>
+To: tiwai@suse.com,
+	perex@perex.cz
+Cc: linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ALSA: usb-audio: shut down chip on unbind of unused interface
-Date: Wed, 23 Dec 2026 23:54:30 +0800
-X-OQ-MSGID: <20261223155430.1790178-1-xuwencong2003@foxmail.com>
-X-Mailer: git-send-email 2.50.1
+Subject: [PATCH] ALSA: hda/realtek: Enable the subwoofers on Lenovo Yoga C930
+Date: Wed, 23 Dec 2026 17:03:04 +0100
+Message-ID: <20261223160304.13588-1-lentsmarco@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,200 +96,203 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Secondary AudioStreaming and MIDI interfaces claimed via
-usb_driver_claim_interface() store USB_AUDIO_IFACE_UNUSED in their
-intfdata.
+The Lenovo Yoga C930 (81C4, codec SSID 17aa:3812) has two subwoofers next
+to its regular speakers.  They stay silent because nothing sets up the two
+smart amps that drive them.
 
-Currently usb_audio_disconnect() returns immediately when the interface
-data is USB_AUDIO_IFACE_UNUSED, without setting chip->shutdown or waiting
-for in-flight snd_usb_lock_shutdown() users to finish.  If a claimed
-AudioStreaming interface is unbound via sysfs while an ALSA PCM substream
-is closing (SNDRV_PCM_IOCTL_HW_FREE), usb_unbind_interface() proceeds to
-usb_set_interface(udev, iface, 0) concurrently with
-snd_usb_endpoint_close() -> endpoint_set_interface() ->
-usb_set_interface(chip->dev, iface, 0) for the same interface, without
-holding any common lock.
+The amps, one per subwoofer, sit at addresses 0x31 and 0x32 behind the I2C
+master of the ALC298 codec and are programmed through coefs 0x22-0x26,
+similar to the Samsung laptops with this codec.  The audio comes from pin
+0x17, which the BIOS marks as not connected.  The codec only feeds the
+amps while the config default register of that pin, in the hardware and
+not just in the driver, says that it is a built-in speaker.
 
-Both threads can then enter remove_intf_ep_devs() -> usb_remove_ep_devs()
-and invoke device_unregister(&ep_dev->dev) twice on the same ep_dev,
-triggering a KASAN null-ptr-deref in klist_del() or slab-use-after-free
-in sysfs_unmerge_group().
+Add a fixup that corrects the pin config, programs the amps and routes the
+subwoofers to DAC 0x02 and the regular speakers and the headphones to DAC
+0x03.  The regular speakers sound muffled on DAC 0x02.  Rename the two DAC
+volumes as alc285_fixup_thinkpad_x1_gen7() does, so that sound servers
+only use the Master volume and don't turn the subwoofers down.
 
-Fix this by extracting usb_audio_shutdown_chip() and invoking it under
-register_mutex for the snd_usb_audio instance bound to the parent
-usb_device when usb_audio_disconnect() is called on a
-USB_AUDIO_IFACE_UNUSED interface (guarded by !chip->shutdown so
-disconnect_cb() is not called redundantly on subsequent unbinds).
+The amp settings were recorded from the Windows driver (Realtek
+6.0.1.8472) running in a VM with the audio device passed through, by
+logging the CORB in QEMU.  The registers fit the Maxim MAX98373: 82 of the
+84 that Windows writes are defined in sound/soc/codecs/max98373.h.  The
+chip was not identified by reading its revision ID or by opening the
+laptop.  59 of the recorded values equal the defaults listed in
+max98373-i2c.c, so reset the amps and write only the 20 settings that
+differ.  Left out are two readback registers and what looks like access to
+a test register (0x21ff, 0x2180).  The values select I2S at 48 kHz, other
+rates were not tested.
 
-Track whether snd_usb_autoresume() actually acquired autopm references in
-a dedicated chip->autopm_active flag (separate from chip->active, which
-is also bumped by usb_audio_resume() without taking an autopm reference),
-and release any remaining reference via usb_autopm_put_interface_async()
-once in-flight users have drained.  Also guard usb_audio_suspend() and
-usb_audio_resume() with chip->shutdown so PM callbacks do not touch
-disconnected components while the primary interface remains bound (if a
-device was already suspended before an unused interface unbind, the
-subsequent resume returns early since the card is already disconnected).
+Windows runs both DACs at the same level, too, but adds an equalizer in
+software.  Without it the sound is rather heavy in the low mids.
 
-Tested with an equivalent backport on v6.18.68 (wait_event() on
-chip->usage_count, KASAN + LOCKDEP): the race reproduces within ~15
-attempts before the patch, and 90s of continuous race testing shows no
-crashes or lockdep warnings after it.
+Tested on a Yoga C930 with kernel 6.18.63 and the AVS driver: cold boot,
+playback, headphone plug and unplug, suspend and resume.  Volume control
+and playback after a pause were tested with an earlier version of this
+patch that wrote all recorded registers.  Not tested with snd_hda_intel.
 
-Link: https://lore.kernel.org/all/tencent_751F019FAC9D28B51911574FB1D632210B0A@qq.com/
-Signed-off-by: Wencong Xu <xuwencong2003@foxmail.com>
+The analysis tooling, the code and this description were written with
+Claude Code (claude-opus-5-6) in a long interactive session; I ran all
+tests on the hardware and judged the results by ear.
+
+Signed-off-by: Marco Lents <lentsmarco@gmail.com>
 ---
-v2:
-- Guard usb_audio_suspend() and usb_audio_resume() with chip->shutdown so
-  PM callbacks do not touch disconnected components while the primary
-  interface remains bound.
-- Call platform_ops->disconnect_cb() once in usb_audio_disconnect_unused()
-  before tearing down card components (skipped if already shut down).
-- Track autopm references via a dedicated chip->autopm_active flag instead
-  of inferring from chip->active, and release any remaining reference via
-  usb_autopm_put_interface_async() after shutdown drain.
-- Drop the unused card parameter from __usb_audio_disconnect(), break
-  after matching the owning chip, and keep the counter comment directly
-  above __usb_audio_disconnect().
+ sound/hda/codecs/realtek/alc269.c | 120 ++++++++++++++++++++++++++++++
+ 1 file changed, 120 insertions(+)
 
- sound/usb/card.c     | 61 +++++++++++++++++++++++++++++++++++++++++++++--------------
- sound/usb/usbaudio.h |  1 +
- 2 files changed, 48 insertions(+), 14 deletions(-)
-
-diff --git a/sound/usb/card.c b/sound/usb/card.c
---- a/sound/usb/card.c
-+++ b/sound/usb/card.c
-@@ -1134,27 +1134,31 @@ static int usb_audio_probe(struct usb_in
- 	return err;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4914343..7aa5068 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -2289,6 +2289,120 @@ static void alc298_lg_gram_style_init_amps(struct hda_codec *codec)
+ 	spec->gen.pcm_playback_hook = alc298_lg_gram_style_playback_hook;
  }
  
-+static void usb_audio_shutdown_chip(struct snd_usb_audio *chip)
++/* Lenovo Yoga C930: the two subwoofers are driven by two smart amps behind the
++ * codec's I2C master, fed by pin 0x17.  They match the MAX98373, see
++ * sound/soc/codecs/max98373.h.  The values were recorded from the Windows
++ * driver; only those that differ from the chip's defaults are set here.
++ */
++static void alc298_yoga_c930_write_amp(struct hda_codec *codec,
++				       unsigned short reg, unsigned short val)
 +{
-+	if (atomic_inc_return(&chip->shutdown) == 1) {
-+		/* wait until all pending tasks done;
-+		 * they are protected by snd_usb_lock_shutdown()
-+		 */
-+		snd_refcount_sync(&chip->usage_count);
-+		snd_card_disconnect(chip->card);
-+		usb_audio_disconnect_components(chip);
++	int i;
++
++	alc_write_coef_idx(codec, 0x23, reg);
++	alc_write_coef_idx(codec, 0x24, 0);
++	alc_write_coef_idx(codec, 0x25, val);
++	alc_write_coef_idx(codec, 0x26, 0xb011);
++
++	/* reads back 0xf011 while the transfer is running */
++	for (i = 0; i < 20; i++) {
++		if (alc_read_coef_idx(codec, 0x26) != 0xf011)
++			return;
++		usleep_range(100, 200);
++	}
++	codec_dbg(codec, "yoga_c930: amp write 0x%04x timed out\n", reg);
++}
++
++static void alc298_yoga_c930_init_amps(struct hda_codec *codec)
++{
++	static const unsigned short init_seq[][2] = {
++		{ 0x2024, 0xc4 }, /* PCM format: I2S, 32 bit slots */
++		{ 0x2028, 0x85 }, /* speaker path 48 kHz, I/V sense 24 kHz */
++		{ 0x202a, 0x01 }, /* second input of the mono mix: channel 1 */
++		{ 0x202b, 0x01 }, /* PCM input on */
++		{ 0x202c, 0x01 }, /* PCM output (I/V sense) on */
++		{ 0x203d, 0x04 }, /* digital volume */
++		{ 0x203e, 0x04 }, /* speaker path gain */
++		{ 0x203f, 0x03 }, /* DSP config, DC blocker on */
++		{ 0x2046, 0xa7 }, /* I/V sense filters */
++		{ 0x2047, 0x03 }, /* I/V sense on */
++		{ 0x2052, 0x10 }, /* supply voltage measurement: filter */
++		{ 0x2056, 0x01 }, /* supply voltage measurement: on */
++		{ 0x20d1, 0x0a }, /* dynamic headroom tracking: config */
++		{ 0x20d3, 0x0b }, /* dynamic headroom tracking: release */
++		{ 0x20d4, 0x01 }, /* dynamic headroom tracking: on */
++		{ 0x2043, 0x01 }, /* speaker amp on */
++		{ 0x20ff, 0x01 }, /* chip on */
++	};
++	static const struct {
++		unsigned short addr;
++		unsigned short tx_hiz;	/* 0x2020: I/V sense slot in use */
++		unsigned short tx_src;	/* 0x2022: I/V sense source */
++		unsigned short mix;	/* 0x2029: channel to play */
++	} amps[] = {
++		{ 0x31, 0xfd, 0x11, 0x40 },
++		{ 0x32, 0xfe, 0x00, 0x00 },
++	};
++	int i, j;
++
++	for (i = 0; i < ARRAY_SIZE(amps); i++) {
++		alc_write_coef_idx(codec, 0x22, amps[i].addr);
++		alc298_yoga_c930_write_amp(codec, 0x2000, 0x01); /* reset */
++	}
++	usleep_range(10000, 11000);
++
++	for (i = 0; i < ARRAY_SIZE(amps); i++) {
++		alc_write_coef_idx(codec, 0x22, amps[i].addr);
++		alc298_yoga_c930_write_amp(codec, 0x2020, amps[i].tx_hiz);
++		alc298_yoga_c930_write_amp(codec, 0x2022, amps[i].tx_src);
++		alc298_yoga_c930_write_amp(codec, 0x2029, amps[i].mix);
++		for (j = 0; j < ARRAY_SIZE(init_seq); j++)
++			alc298_yoga_c930_write_amp(codec, init_seq[j][0],
++						   init_seq[j][1]);
 +	}
 +}
 +
- /*
-  * we need to take care of counter, since disconnection can be called also
-  * many times as well as usb_audio_probe().
-  */
- static bool __usb_audio_disconnect(struct usb_interface *intf,
--				   struct snd_usb_audio *chip,
--				   struct snd_card *card)
-+				   struct snd_usb_audio *chip)
- {
- 	guard(mutex)(&register_mutex);
- 
- 	if (platform_ops && platform_ops->disconnect_cb)
- 		platform_ops->disconnect_cb(chip);
- 
--	if (atomic_inc_return(&chip->shutdown) == 1) {
--		/* wait until all pending tasks done;
--		 * they are protected by snd_usb_lock_shutdown()
--		 */
--		snd_refcount_sync(&chip->usage_count);
--		snd_card_disconnect(card);
--		usb_audio_disconnect_components(chip);
--	}
-+	usb_audio_shutdown_chip(chip);
- 
- 	if (chip->quirk_flags & QUIRK_FLAG_DISABLE_AUTOSUSPEND)
- 		usb_enable_autosuspend(interface_to_usbdev(intf));
-@@ -1167,16 +1171,42 @@ static bool __usb_audio_disconnect(struc
- 	return true;
- }
- 
-+static void usb_audio_disconnect_unused(struct usb_interface *intf)
++static void alc298_fixup_lenovo_yoga_c930(struct hda_codec *codec,
++					  const struct hda_fixup *fix, int action)
 +{
-+	struct usb_device *dev = interface_to_usbdev(intf);
-+	int i, j;
++	static const struct hda_pintbl pincfgs[] = {
++		{ 0x17, 0x90170141 }, /* subwoofers */
++		{ }
++	};
++	static const hda_nid_t conn[] = { 0x0c, 0x0d }; /* exclude 0x06 */
++	/* The subwoofers need DAC 0x02 for themselves: the speakers sound
++	 * muffled on it.  Speakers and headphones share DAC 0x03.
++	 */
++	static const hda_nid_t preferred_pairs[] = {
++		0x14, 0x03, 0x17, 0x02, 0x21, 0x03, 0
++	};
++	struct alc_spec *spec = codec->spec;
 +
-+	guard(mutex)(&register_mutex);
-+	for (i = 0; i < SNDRV_CARDS; i++) {
-+		struct snd_usb_audio *chip = usb_chip[i];
-+
-+		if (!chip || chip->dev != dev)
-+			continue;
-+		if (!atomic_read(&chip->shutdown)) {
-+			if (platform_ops && platform_ops->disconnect_cb)
-+				platform_ops->disconnect_cb(chip);
-+			usb_audio_shutdown_chip(chip);
-+		}
-+		if (atomic_xchg(&chip->autopm_active, 0)) {
-+			for (j = 0; j < chip->num_interfaces; j++)
-+				usb_autopm_put_interface_async(chip->intf[j]);
-+		}
++	switch (action) {
++	case HDA_FIXUP_ACT_PRE_PROBE:
++		snd_hda_apply_pincfgs(codec, pincfgs);
++		snd_hda_override_conn_list(codec, 0x17, ARRAY_SIZE(conn), conn);
++		spec->gen.preferred_dacs = preferred_pairs;
++		break;
++	case HDA_FIXUP_ACT_BUILD:
++		/* Unique names, so that sound servers leave the two DACs alone
++		 * and use only the Master volume, see
++		 * alc285_fixup_thinkpad_x1_gen7()
++		 */
++		rename_ctl(codec, "Front Playback Volume", "DAC1 Playback Volume");
++		rename_ctl(codec, "Bass Speaker Playback Volume", "DAC2 Playback Volume");
++		break;
++	case HDA_FIXUP_ACT_INIT:
++		/* the codec feeds the amps only if 0x17 is a built-in speaker
++		 * in its own config register, not just in the driver's
++		 */
++		snd_hda_codec_write(codec, 0x17, 0,
++				    AC_VERB_SET_CONFIG_DEFAULT_BYTES_3, 0x90);
++		alc298_yoga_c930_init_amps(codec);
 +		break;
 +	}
 +}
 +
- static void usb_audio_disconnect(struct usb_interface *intf)
+ static void alc298_fixup_samsung_amp_v2_2_amps(struct hda_codec *codec,
+ 				const struct hda_fixup *fix, int action)
  {
- 	struct snd_usb_audio *chip = usb_get_intfdata(intf);
- 	struct snd_card *card;
- 
--	if (chip == USB_AUDIO_IFACE_UNUSED)
-+	if (chip == USB_AUDIO_IFACE_UNUSED) {
-+		usb_audio_disconnect_unused(intf);
- 		return;
-+	}
- 
- 	card = chip->card;
--	if (__usb_audio_disconnect(intf, chip, card))
-+	if (__usb_audio_disconnect(intf, chip))
- 		snd_card_free_when_closed(card);
- }
- 
-@@ -1234,6 +1264,7 @@ int snd_usb_autoresume(struct snd_usb_au
- 			return err;
- 		}
- 	}
-+	atomic_set(&chip->autopm_active, 1);
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(snd_usb_autoresume);
-@@ -1246,6 +1277,8 @@ void snd_usb_autosuspend(struct snd_usb_
- 		return;
- 	if (!atomic_dec_and_test(&chip->active))
- 		return;
-+	if (!atomic_xchg(&chip->autopm_active, 0))
-+		return;
- 
- 	for (i = 0; i < chip->num_interfaces; i++)
- 		usb_autopm_put_interface(chip->intf[i]);
-@@ -1260,7 +1293,7 @@ static int usb_audio_suspend(struct usb_
- 	struct usb_mixer_interface *mixer;
- 	struct list_head *p;
- 
--	if (chip == USB_AUDIO_IFACE_UNUSED)
-+	if (chip == USB_AUDIO_IFACE_UNUSED || atomic_read(&chip->shutdown))
- 		return 0;
- 
- 	if (!chip->num_suspended_intf++) {
-@@ -1294,7 +1327,7 @@ static int usb_audio_resume(struct usb_i
- 	struct list_head *p;
- 	int err = 0;
- 
--	if (chip == USB_AUDIO_IFACE_UNUSED)
-+	if (chip == USB_AUDIO_IFACE_UNUSED || atomic_read(&chip->shutdown))
- 		return 0;
- 
- 	atomic_inc(&chip->active); /* avoid autopm */
-diff --git a/sound/usb/usbaudio.h b/sound/usb/usbaudio.h
---- a/sound/usb/usbaudio.h
-+++ b/sound/usb/usbaudio.h
-@@ -42,6 +42,7 @@ struct snd_usb_audio {
- 	struct mutex mutex;
- 	unsigned int system_suspend;
- 	atomic_t active;
-+	atomic_t autopm_active;
- 	atomic_t shutdown;
- 	struct snd_refcount usage_count;
- 	u64 quirk_flags;
+@@ -4678,6 +4792,7 @@ enum {
+ 	ALC287_FIXUP_LEGION_S7_15IMH05_AMP,
+ 	ALC287_FIXUP_YOGA7_14ITL_SPEAKERS,
+ 	ALC298_FIXUP_LENOVO_C940_DUET7,
++	ALC298_FIXUP_LENOVO_YOGA_C930,
+ 	ALC287_FIXUP_LENOVO_YOGA_BOOK_9I,
+ 	ALC287_FIXUP_LENOVO_YOGA_PRO7,
+ 	ALC287_FIXUP_LENOVO_XPAD_HEADSET_JACK,
+@@ -7077,6 +7192,10 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC269_FIXUP_HEADSET_MODE,
+ 	},
++	[ALC298_FIXUP_LENOVO_YOGA_C930] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc298_fixup_lenovo_yoga_c930,
++	},
+ 	[ALC298_FIXUP_LENOVO_C940_DUET7] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc298_fixup_lenovo_c940_duet7,
+@@ -8870,6 +8989,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	HDA_CODEC_QUIRK(0x17aa, 0x38d6, "Lenovo Yoga Pro 9 16IMH9", ALC287_FIXUP_TAS2781_I2C),
+ 	HDA_CODEC_QUIRK(0x17aa, 0x3855, "Legion 7 16ITHG6", ALC287_FIXUP_LEGION_16ITHG6),
+ 	SND_PCI_QUIRK(0x17aa, 0x3811, "Legion S7 15IMH05", ALC287_FIXUP_LEGION_S7_15IMH05_AMP),
++	HDA_CODEC_QUIRK(0x17aa, 0x3812, "Lenovo Yoga C930", ALC298_FIXUP_LENOVO_YOGA_C930),
+ 	SND_PCI_QUIRK(0x17aa, 0x3813, "Legion 7i 15IMHG05", ALC287_FIXUP_LEGION_15IMHG05_SPEAKERS),
+ 	SND_PCI_QUIRK(0x17aa, 0x3818, "Lenovo C940 / Yoga Duet 7", ALC298_FIXUP_LENOVO_C940_DUET7),
+ 	SND_PCI_QUIRK(0x17aa, 0x3819, "Lenovo 13s Gen2 ITL", ALC287_FIXUP_13S_GEN2_SPEAKERS),
+-- 
+2.54.0
 
