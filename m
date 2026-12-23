@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032579;
-	b=obXKsz7qPjysUNu6HZcC8+qVnzyig177/AlzpGKI5g8ruU1PgTfUuBA4G6I1yggM5Laj
-	 MWcFEphLXdAAiplTUP4B/ryzPh0UzTOhQpgpntAc1vjCWdnSAJ96fK4b56HA4yfOWYNuL
-	 lhGoqMLyfabN2DIbDSTRVrfWbz9oFIS/+lL3ewT8DWbYWn1VmzSRXcscC4/ls+rKHECCR
-	 lgdshTsodfXNq+4JcOyzlYNnav6UexJKlYlN643x9/Kpq4mP2hgwjsjcCDOcmxt/4fiN1
-	 3xawH9ZbVhUJfD3/4xTIp++w99ChkP+r+oh+JN3SDumTYb7WJ0FuirHVWVb5c76Datw==
+	t=1798033052;
+	b=hhPSZpqlkNDejM8R4jdvNHhDa4KBzYPAB5RqGpD4NdSKzKdnql8t1Enjyi2GfmqJ4Mg0
+	 ORS4p/BLxW/V+WVoPLkFEYIZPRtbhuxlhpObYTakJ+5KJTRrJe7srow/KcLzUYZoG9b0k
+	 Obw61R4wsxOVzh+6pFJLXSa5v4xPxZwo0Ou9Yc/0At84I9omFvFpO/vtKrx9KUg5zYlgs
+	 7i6DtI16fA7DJelAbqY9Y1CuOpDQ+7s/GUcqNUnzcLTi4shQYOFX9dCj1AdiYcIDW2QEA
+	 1HbS/98QNSw350QgZJhe8tZKqMSmUJpEbwXbo0pHXG6xsZLbLcuduhPk4pf26wL0kEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798033052;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6yp1QL/aSqQzwSZDCsf6EKpNVUSO22R7T2HseE61e+A=;
-	b=bzWUCZ5u6IMvWep9t5+wdbpbVctbYCKqCwAov1qqMkWHP/2jf+zr+h9dpeV1WhvKBCFo
-	 vUagUezu/ax91YSVal5XedHxGD2ieQjAu9MngjYTEprjPAOVSejU+t4okjJLYk6/gvLXD
-	 OigkzdxEUyrHJyiAlqyR9qQLoZUK44xv4gt3bHErQ8RuphXGLF04kYPfEXTvEwZ3bl7s3
-	 PBA7WFGdIzMDiZTwTX5sjkZLHNtyGSOvCnNyd7+8xYeAIa6KKARlwkoXKdj4atWfCxu2N
-	 Vo0NB2YpJf7Fj7JKrxf8O6aLoIkvIUqAOYVFCrc4WPsGQYpw3QD6GFMZmWayB02OTBg==
+	bh=b0J8NCxoTavOwjIoWejsmN1xIRvOpzy4neo521LgtjE=;
+	b=AdJr0fBr4a6MQZVw3wkpgFQ4+bQuYnnQcYDVelwgj5I9onFjVM9qGojTdwmzfacl89ok
+	 hvjlOpultRJJmYwcgKHSn/U1PeMykNUWMHNY4RsSQDutvEJ3GK0wispx6EOLd9tWQZV+8
+	 0rbrqfzX462OlAgetyc53QlBg7NoeUJA4wGaSOvcYhgKuTaoUf2+mrajbWG9nbdU8WlRf
+	 EPYQnizKTWMeY/fqTfz+4GOMK0EBvK3IqYfPe7FcOld9mFnJK6FkQ2V+Xa6jFdZ4Xc99t
+	 wY0W5efwJv92yUiI5No4EsnPPJjZOefsi9qJK49FF1P2R4whLaC9x/fqMqDuIf/I17w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCfSHQs+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiFK96bc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A56C606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:29:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CEC606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 13:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCfSHQs+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86F4E1F000D9;
-	Wed, 23 Dec 2026 13:29:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiFK96bc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EE0D1F000E7;
+	Wed, 23 Dec 2026 13:37:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798032578;
-	bh=6yp1QL/aSqQzwSZDCsf6EKpNVUSO22R7T2HseE61e+A=;
+	s=k20260515; t=1798033052;
+	bh=b0J8NCxoTavOwjIoWejsmN1xIRvOpzy4neo521LgtjE=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=aCfSHQs+l4eOSv0thfY3j7D73t1i7bFV7RUJOTs1GaQZzPzjObzMmerHsLCEFM6r2
-	 s9poko8UmCpYhbTkm0ojnMjeMl2riy7uJvzuLXKB53Zz/a2IA9I/PwkeqDTISUfxV9
-	 mnX5thiXHZ+Nans8PaytVjTzZfOn4koBkvvCG3QAjQLro7NEFU4pcrz8jg4dmEtmm7
-	 Mc0VAHt6E85pgGy2vVnb5+AmfJrbH1Qj6S3p3NnfmvtxguxfZUPnmhRN06yCqXSYBC
-	 QPrmwKHg6gg6TB5GJPl2+YKLDDJv9r0gCSKXRBuH4EFdpgZITfgZkYR5AE6ha6vL2U
-	 rCKC7tKy1FG6Q==
-Message-ID: <sashiko-outbox-286226@kernel.org>
+	b=fiFK96bcCWBDjJMj+y6tvLbj/z85Zj4LD2Ss4cmlJ/kxmBVKAzYaZbmpm0TNGne0m
+	 Q8/6auTO6l9aEhMblRF0jZDOvgqQEteYwNptVEF8DpWYeGJaPUC693NGOvVBbjUcIT
+	 aSvc9dEgu5q12Q+BbNzmy/llBAAf/nLCqIS4FP5HFvfnC0DxOrGXlHUyWwbzMAkAUI
+	 x3VMIQ/yUOpU8GcoAHF7GpRtTm1atA+TGs8BG9RAjPlOOSJclDo3/VCo8xoRBv8STL
+	 +0HJjSLXNEzNVyX/40/BF/DIKYZh8dJa4Tp9fnI35uCAv6mKsv54dn12r2FYXZI2oy
+	 eDM6jgYfmhGXg==
+Message-ID: <sashiko-outbox-286232@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/5] ASoC: Intel: cht_rt5677: Sequence headset keys
- with codec bias
+Subject: Re: [PATCH v2 3/5] ASoC: ts3a227e: Defer key detection for
+ jack-powered bias
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
-In-Reply-To: <20261223131413.3654591-6-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261223131413.3654591-4-mauriziocasciano7@gmail.com>
 References: <20261223131413.3654591-1-mauriziocasciano7@gmail.com>
- <20261223131413.3654591-6-mauriziocasciano7@gmail.com>
+ <20261223131413.3654591-4-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,141 +60,337 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 13:29:38 +0000
+Date: Wed, 23 Dec 2026 13:37:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] ASoC: Intel: cht_rt5677: race between deferred_resume_work
-  and codec_exit()
-- [Medium] ASoC: Intel: cht_rt5677: hibernation poweroff leaves ts3a227e
-  key_work armed
+- [Medium] ASoC: ts3a227e: I2C errors stall key arming and hide
+  set_bias_jack() failures
+- [Medium] ASoC: ts3a227e: link exit disconnect re-enables DAPM pins
+  after shutdown
+- [Medium] ASoC: ts3a227e: ts3a227e_set_bias_jack() leaves state armed
+  on error return
+- [Medium] ASoC: ts3a227e: ts3a227e_suspend() does not cancel pending
+  key_work
+- [Medium] ASoC: ts3a227e: disable_irq() fails to serialize non-IRQ jack
+  callers
+- [Medium] ASoC: ts3a227e: TOCTOU race on delayed_work_pending() during
+  key settling
+- [Medium] ASoC: ts3a227e: KP_ENABLE can remain stuck enabled after jack
+  removal
 --
 
-commit e843d36e1f52b9de8a921371dec727450dffba94
+commit 20d16fd774ae87608c8a2b9f120e5a8bcf7d4e68
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: Intel: cht_rt5677: Sequence headset keys with codec bias
+ASoC: ts3a227e: Defer key detection for jack-powered bias
 
-This commit maps RT5677 microphone bias to headset button detection and
-sequences TS3A227E jack attachment across card probe, suspend/resume, and
-link exit.
+This commit adds ts3a227e_set_bias_jack() and delayed work to defer
+enabling keypad detection until jack-powered mic bias has settled, and
+serializes jack attachment against the threaded IRQ.
 
-> diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards=
-/cht_rt5677.c
-> index 48b5630468968..5eac3017bb676 100644
-> --- a/sound/soc/intel/boards/cht_rt5677.c
-> +++ b/sound/soc/intel/boards/cht_rt5677.c
+> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
+> index 108cf95c6b6e7..f235e94ba0d14 100644
+> --- a/sound/soc/codecs/ts3a227e.c
+> +++ b/sound/soc/codecs/ts3a227e.c
 
 [ ... ]
 
-> @@ -359,7 +375,30 @@ static int cht_rt5677_headset_init(struct snd_soc_co=
-mponent *component)
->  		return ret;
->  	}
-> =20
-> -	return ts3a227e_enable_jack_detect(component, jack);
-> +	ctx->headset =3D component;
-> +	ctx->jack =3D jack;
-> +
-> +	return 0;
-> +}
-> +
-> +static int cht_rt5677_connect_jack(struct snd_soc_card *card)
-> +{
-> +	struct cht_rt5677_private *ctx =3D snd_soc_card_get_drvdata(card);
-> +
-> +	/* Let MICBIAS1 settle before the switch samples MICP. */
-> +	return ts3a227e_set_bias_jack(ctx->headset, ctx->jack, 50);
-> +}
-> +
-> +static int cht_rt5677_disconnect_jack(struct snd_soc_card *card)
-> +{
-> +	struct cht_rt5677_private *ctx =3D snd_soc_card_get_drvdata(card);
-> +
-> +	return ts3a227e_set_bias_jack(ctx->headset, NULL, 0);
-> +}
-> +
-> +static void cht_rt5677_codec_exit(struct snd_soc_pcm_runtime *rtd)
-> +{
-> +	cht_rt5677_disconnect_jack(rtd->card);
+> @@ -220,9 +223,35 @@ static int ts3a227e_new_jack_state(struct ts3a227e *=
+ts, unsigned int acc)
+>  	return 1;
 >  }
 > =20
->  static int cht_rt5677_aif1_startup(struct snd_pcm_substream *substream)
+> -static irqreturn_t ts3a227e_interrupt(int irq, void *data)
+> +static int ts3a227e_arm_keys(struct ts3a227e *ts)
+> +{
+> +	unsigned int acc;
+> +	int ret;
+> +
+> +	ret =3D ts3a227e_read_state(ts, TS3A227E_REG_ACCESSORY_STATUS, &acc);
+> +	if (ret)
+> +		return ret;
+> +	if (!(acc & JACK_INSERTED) || !(acc & EITHER_MIC_MASK))
+> +		return 0;
+> +
+> +	return regmap_update_bits(ts->regmap, TS3A227E_REG_SETTING_2,
+> +				  KP_ENABLE, KP_ENABLE);
+> +}
 
 [Severity: Medium]
-Can cht_rt5677_connect_jack() race with cht_rt5677_codec_exit() and use a
-freed snd_jack?
+Can KP_ENABLE stay stuck enabled after the headset is unplugged?
 
-snd_soc_resume() schedules card->deferred_resume_work, which runs
-cht_rt5677_connect_jack() without client_mutex or card->mutex.  When the
-card or a component is unbound after resume, snd_soc_card_unbind() ->
-snd_soc_card_cleanup_resources() does not cancel deferred_resume_work before
-clearing card->instantiated, calling cht_rt5677_codec_exit(), and freeing
-card->snd_card (which frees jack->jack).
+If the headset is removed between reading TS3A227E_REG_ACCESSORY_STATUS
+and writing KP_ENABLE here, the chip auto-clears KP_ENABLE on removal and
+this write sets it back to 1 on the unplugged jack.  When the pending
+INS_REM_EVENT then runs ts3a227e_new_jack_state() with mic false,
+KP_ENABLE is never cleared, so it remains enabled while unplugged and
+throughout the next headset's settling window.
 
-Because ts3a227e_set_bias_jack() only calls disable_irq() with no mutex,
-deferred_resume_work can run concurrently with or after unbind:
-
-CPU0                              CPU1
-snd_soc_card_unbind()
-  card->instantiated =3D false
-  cht_rt5677_codec_exit()
-    ts3a227e_set_bias_jack()
-  snd_card_free(card->snd_card)
-                                  snd_soc_card_resume_deferred()
-                                    cht_rt5677_connect_jack()
-                                      ts3a227e_set_bias_jack()
-                                        ts3a227e_map_keys(jack)
-                                          <-- use-after-free
-
-Seeing !snd_soc_card_is_instantiated(jack->card), ts3a227e_set_bias_jack()
-calls ts3a227e_map_keys(jack) on the freed jack->jack, re-attaches ts->jack,
-and re-arms ts->key_work on the torn-down card.
+ts3a227e_enable_jack_detect() has a similar gap because it enables
+KP_ENABLE from cached mic_present without re-reading accessory status or
+draining KP_INTERRUPT, even if the card binds synchronously from
+devm_snd_soc_register_component() before interrupts are unmasked in
+ts3a227e_i2c_probe().  Clearing KP_ENABLE in ts3a227e_new_jack_state()
+when !mic (or when deferring key arming) would prevent it from staying
+stuck.
 
 [ ... ]
 
-> @@ -426,6 +466,9 @@ static const struct snd_soc_card cht_rt5677_card =3D {
->  	.owner =3D THIS_MODULE,
->  	.num_links =3D ARRAY_SIZE(cht_rt5677_dailink),
->  	.num_aux_devs =3D 1,
-> +	.late_probe =3D cht_rt5677_connect_jack,
-> +	.suspend_pre =3D cht_rt5677_disconnect_jack,
-> +	.resume_post =3D cht_rt5677_connect_jack,
->  	.dapm_widgets =3D cht_rt5677_widgets,
->  	.num_dapm_widgets =3D ARRAY_SIZE(cht_rt5677_widgets),
->  	.dapm_routes =3D cht_rt5677_map,
+> @@ -236,6 +265,19 @@ static irqreturn_t ts3a227e_interrupt(int irq, void =
+*data)
+>  		return IRQ_NONE;
+>  	}
+> =20
+> +	if (arm && !(int_reg & (DETECTION_COMPLETE_EVENT | INS_REM_EVENT)) &&
+> +	    !discard) {
+> +		/* Do not carry a latched key across an unpowered interval. */
+> +		ret =3D regmap_read(regmap, TS3A227E_REG_KP_INTERRUPT, &kp_int_reg);
+> +		if (!ret)
+> +			ret =3D ts3a227e_arm_keys(ts3a227e);
+> +		if (ret) {
+> +			dev_err(dev, "failed to arm keys: %d\n", ret);
+> +			ts3a227e->recheck =3D true;
+> +		}
+> +		return IRQ_HANDLED;
+> +	}
 
 [Severity: Medium]
-Can hibernation poweroff leave ts->key_work running after the card and codec
-shut down?
+Will a transient I2C error here leave keypad detection permanently
+disabled until the headset is replugged or the system suspends?
 
-During hibernation, .thaw runs snd_soc_resume() -> cht_rt5677_connect_jack(=
-),
-which schedules ts->key_work for 50 ms when a 4-pole headset is attached.
-Next, .poweroff calls snd_soc_poweroff() rather than card->suspend_pre,
-shutting down DAPM while leaving card->instantiated set and power_state at
-SNDRV_CTL_POWER_D0.  ts3a227e_suspend() only disables the IRQ and does not
-cancel ts->key_work:
+While KP_ENABLE is 0, button presses do not assert INTB, so setting
+recheck =3D true without rescheduling key_work leaves recovery stranded
+with nothing to trigger another check.
 
-CPU0                              kworker
-snd_soc_resume() (.thaw)
-  cht_rt5677_connect_jack()
-    mod_delayed_work(key_work)
-snd_soc_poweroff() (.poweroff)
-  snd_soc_dapm_shutdown()
-ts3a227e_suspend() (.poweroff)
+The same stall happens in three other error paths:
+ts3a227e_key_work() ignores an IRQ_NONE return from
+ts3a227e_process_events(ts, true) on a TS3A227E_REG_INTERRUPT read error;
+a failed accessory or KP_INTERRUPT read sets recheck =3D true, which causes
+the !ts3a227e->recheck check at the end of ts3a227e_process_events() to
+skip scheduling key_work; and ts3a227e_set_bias_jack() only converts
+IRQ_NONE to -EIO, silently returning 0 when those later reads fail.
+
+[ ... ]
+
+> @@ -264,7 +306,8 @@ static irqreturn_t ts3a227e_interrupt(int irq, void *=
+data)
+>  	}
+> =20
+>  	/* Drain old events before accepting keys on a recovered jack. */
+> -	if (discard || !ts3a227e->mic_present)
+> +	if (discard || !ts3a227e->mic_present || !ts3a227e->jack ||
+> +	    delayed_work_pending(&ts3a227e->key_work))
+>  		kp_int_reg =3D 0;
+
+[ ... ]
+
+> +/* Never wait for the bias with the DAPM or jack mutex held. */
+> +static void ts3a227e_key_work(struct work_struct *work)
+> +{
+> +	struct ts3a227e *ts =3D container_of(work, struct ts3a227e, key_work.wo=
+rk);
+> +
+> +	/* The IRQ may have restarted the settling interval. */
+> +	disable_irq(ts->irq);
+> +	if (ts->jack && ts->mic_present && !delayed_work_pending(&ts->key_work)=
+) {
+> +		if (!ts3a227e_card_ready(ts)) {
+> +			ts->recheck =3D true;
+> +			mod_delayed_work(system_wq, &ts->key_work,
+> +					 msecs_to_jiffies(ts->settle_ms) + 1);
+> +		} else {
+> +			ts3a227e_process_events(ts, true);
+> +		}
+> +	}
+> +	enable_irq(ts->irq);
+> +}
+
+[Severity: Medium]
+Can ts3a227e_interrupt() accept a spurious key press and leave it stuck
+down right as key_work begins to run?
+
+process_one_work() clears WORK_STRUCT_PENDING_BIT before invoking
+ts3a227e_key_work(), so delayed_work_pending(&ts->key_work) becomes false
+before disable_irq(ts->irq) runs:
+
+kworker                           irq thread
+process_one_work()
+  clear WORK_STRUCT_PENDING_BIT
+                                  ts3a227e_interrupt()
+                                    delayed_work_pending() =3D=3D false
+                                    buttons_held |=3D ... <-- spurious press
+                                    ts3a227e_jack_report()
+ts3a227e_key_work()
   disable_irq(ts->irq)
-                                  ts3a227e_key_work()
-                                    ts3a227e_process_events()
-                                      <-- I2C/DAPM after poweroff
+  ts3a227e_process_events(..., true)
+    ts3a227e_arm_keys()           <-- returns without clearing buttons_held
 
-Because system_wq is not frozen during dpm_suspend(), ts3a227e_key_work() c=
-an
-run after poweroff, see ts3a227e_card_ready() return true, perform I2C
-transfers to a suspended device, and re-power RT5677 via DAPM after
-snd_soc_dapm_shutdown().  Cancelling ts->key_work in ts3a227e_suspend()
-would prevent it from firing across hibernation poweroff.
+Tracking an explicit settling or keys_armed flag instead of
+delayed_work_pending() would close this window.
+
+[ ... ]
+
+> +/**
+> + * ts3a227e_set_bias_jack - attach a jack that powers its microphone via=
+ pins
+> + * @component: headset switch
+> + * @jack: jack, or NULL to disconnect before card suspend or link removal
+> + * @settle_ms: settling interval after reporting the microphone
+> + *
+> + * Call from late probe and resume_post. Disconnect from suspend_pre and
+> + * the DAI link exit callback, before the supplying codec goes away.
+> + */
+> +int ts3a227e_set_bias_jack(struct snd_soc_component *component,
+> +			   struct snd_soc_jack *jack, unsigned int settle_ms)
+> +{
+> +	struct ts3a227e *ts =3D snd_soc_component_get_drvdata(component);
+> +	int ret;
+> +
+> +	if (jack && !settle_ms)
+> +		return -EINVAL;
+> +
+> +	disable_irq(ts->irq);
+> +	cancel_delayed_work_sync(&ts->key_work);
+> +	ret =3D regmap_update_bits(ts->regmap, TS3A227E_REG_SETTING_2, KP_ENABL=
+E, 0);
+> +	if (ts->buttons_held) {
+> +		ts->buttons_held =3D 0;
+> +		ts3a227e_jack_report(ts);
+> +	}
+
+[Severity: Medium]
+Can disconnecting from the DAI link exit callback power mic-bias DAPM
+widgets back on after snd_soc_dapm_shutdown()?
+
+In snd_soc_card_cleanup_resources(), snd_soc_dapm_shutdown() runs before
+snd_soc_link_exit(), and is not called again before snd_soc_dapm_free():
+
+sound/soc/soc-card.c:snd_soc_card_cleanup_resources() {
+    ...
+	snd_soc_dapm_shutdown(card);
+
+	/* release machine specific resources */
+	for_each_card_rtds(card, rtd)
+		if (rtd->initialized)
+			snd_soc_link_exit(rtd);
+    ...
+}
+
+Because ts3a227e still has KP_ENABLE armed during shutdown, powering down
+mic bias can itself trigger a spurious key-press IRQ.  When link exit
+then calls ts3a227e_set_bias_jack(component, NULL, 0) with buttons_held
+non-zero, ts3a227e_jack_report() runs snd_soc_jack_report() with plugged
+and mic_present still true, re-enabling the jack pins and running
+snd_soc_dapm_sync() to power widgets back up after shutdown.
+
+> +	ts->jack =3D NULL;
+> +	ts->settle_ms =3D settle_ms;
+> +	if (jack) {
+> +		if (!snd_soc_card_is_instantiated(jack->card))
+> +			ts3a227e_map_keys(jack);
+> +		ts->jack =3D jack;
+> +		ts->recheck =3D true;
+> +		if (ts3a227e_process_events(ts, false) =3D=3D IRQ_NONE && !ret)
+> +			ret =3D -EIO;
+> +	}
+> +	enable_irq(ts->irq);
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Does ts3a227e_set_bias_jack() leave ts->jack, ts->settle_ms, and key_work
+armed when returning an error?
+
+If regmap_update_bits() fails to clear KP_ENABLE, execution still enters
+if (jack), stores ts->jack, and runs ts3a227e_process_events(), which can
+schedule key_work before returning negative ret.  Similarly, when
+ts3a227e_process_events() returns IRQ_NONE and ret becomes -EIO,
+ts->jack, ts->settle_ms, and ts->recheck are not unwound.  A caller that
+treats an error return as not attached (unlike ts3a227e_enable_jack_detect()
+which clears ts->jack on error) can later free the jack while it is still
+referenced here.
+
+[ ... ]
+
+> @@ -293,16 +419,20 @@ int ts3a227e_enable_jack_detect(struct snd_soc_comp=
+onent *component,
+>  				struct snd_soc_jack *jack)
+>  {
+>  	struct ts3a227e *ts3a227e =3D snd_soc_component_get_drvdata(component);
+> +	int ret =3D 0;
+> =20
+> -	snd_jack_set_key(jack->jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
+> -	snd_jack_set_key(jack->jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
+> -	snd_jack_set_key(jack->jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
+> -	snd_jack_set_key(jack->jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
+> -
+> -	ts3a227e->jack =3D jack;
+> +	disable_irq(ts3a227e->irq);
+> +	if (jack) {
+> +		ts3a227e_map_keys(jack);
+> +		if (ts3a227e->mic_present)
+> +			ret =3D regmap_update_bits(ts3a227e->regmap, TS3A227E_REG_SETTING_2,
+> +						 KP_ENABLE, KP_ENABLE);
+> +	}
+> +	ts3a227e->jack =3D ret ? NULL : jack;
+>  	ts3a227e_jack_report(ts3a227e);
+> +	enable_irq(ts3a227e->irq);
+> =20
+> -	return 0;
+> +	return ret;
+>  }
+
+[Severity: Medium]
+Can concurrent non-IRQ callers of ts3a227e_set_bias_jack() or
+ts3a227e_enable_jack_detect() race because disable_irq() only synchronizes
+against the IRQ handler, not against other threads?
+
+disable_irq() nests, so two non-IRQ callers enter at the same time.
+snd_soc_resume() runs card->resume_post asynchronously from
+card->deferred_resume_work without holding client_mutex or card->mutex,
+and snd_soc_card_cleanup_resources() runs snd_soc_link_exit() without
+flushing card->deferred_resume_work:
+
+CPU0 (deferred_resume_work)       CPU1 (card unbind)
+resume_post()
+  ts3a227e_set_bias_jack(jack)
+    disable_irq()
+                                  snd_soc_link_exit()
+                                    ts3a227e_set_bias_jack(NULL)
+                                      disable_irq()
+                                      ts->jack =3D NULL
+                                      enable_irq()
+                                  free card / jack
+    ts->jack =3D jack
+    ts3a227e_process_events()
+      ts3a227e_jack_report()      <-- use-after-free
+
+The same race can also NULL-dereference ts->jack->card in
+ts3a227e_card_ready() if another thread clears ts->jack concurrently, and
+ts3a227e_enable_jack_detect() also lacks cancel_delayed_work_sync() and a
+mutex against ts3a227e_key_work().  A mutex in struct ts3a227e would
+serialize state transitions across non-IRQ callers, key_work, and the
+threaded IRQ.
+
+[ ... ]
+
+> @@ -411,6 +541,7 @@ static int ts3a227e_i2c_probe(struct i2c_client *i2c)
+>  	i2c_set_clientdata(i2c, ts3a227e);
+>  	ts3a227e->dev =3D dev;
+>  	ts3a227e->irq =3D i2c->irq;
+> +	INIT_DELAYED_WORK(&ts3a227e->key_work, ts3a227e_key_work);
+
+[Severity: Medium]
+Should ts3a227e_suspend() also cancel key_work before returning?
+
+snd_soc_poweroff() in snd_soc_pm_ops does not invoke card->suspend_pre,
+so during hibernation poweroff key_work is not canceled before
+ts3a227e_suspend() runs.  Because key_work is queued on non-freezable
+system_wq, ts3a227e_key_work() can fire after ts3a227e and its parent
+I2C controller suspend and issue regmap I2C accesses on a suspended bus.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223131413.3654=
-591-1-mauriziocasciano7@gmail.com?part=3D5
+591-1-mauriziocasciano7@gmail.com?part=3D3
