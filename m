@@ -1,102 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030343;
-	b=kdKdnl0AgxrGt9oQ6jPbzBA6nDhg/h6l0LpAq+L//KFMybrRMnJLFHxWtsEsNzia8AHB
-	 3Vdv1Py9BklocdC3kUq8lwC4AxqwBE1PhaOM+4ALdw/bci9auWq+WKD52VnXQi6aVNzpV
-	 ZqRcyX98o2++EeuyMuorLFmvEA0IMpCGK77D9Y8Z9oUnMxvFu0okmL20uMqNgEJToXf6q
-	 rbGMcuaqK+d3d9BgDQQXsyweu2U3aNwbonQkK7AmvZrU1ilP6i3Dnva4tPTjw539CHizw
-	 Gdw2sb1/T9pzNc53TlYkHQcvwyA+iYd7Ygn/gu2SbVZsjXzzXcCBlYOVkvWr4L/QdXw==
+	t=1798030395;
+	b=JxxmjZkouBnypt2tksHVGYtw+9V3o6cnw3yccWXti/9s2k50AJEkeFqqg5Id+ZoYPpGe
+	 37Ein5fLIuEQJg9KRVuZOcaMmhHF6U80P3bPT8T2q38FfyTv0AUkzTBS9CgbxxXuEGgum
+	 ircxxmfV6BdEPKOKpNfQYtARw5D22cVgxgAggjJhKGx4eepfHMXfUOb5lglZaCwWRJpq2
+	 uJoRCjXTZYfuSB/V3Lv76IpSLYk/Wj5RWl3BLJTQzuzaPnTds5TpUbPFOYGfr8iY9qj6g
+	 3aKfB4OYLkW0flHOMUS7QdGf36DWQIE1XDZeNLitcu6afR4Lh+x4/AMcgzTz7jNyk3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030395;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SOg9rP6t1smsONLdO/NqLHgvUc+aUid7u4+lSLibJBw=;
-	b=oHoDnFjk+yoO11YEKzNLRdwYuZF+tzVJSbqf9Ak1/wRWjmJIbddI5AkNQTzFKp72mSkn
-	 Np1GTPIxeLT2AIlwv9tdmGQYVqQW5KSN0kTHt3uU5pV6o5Qh0YS37z4omic6z88znOESR
-	 MuW3SjVMx8C6uNTs0Ya/M8KbmJlODFP0Hif29yjIIRhHkfmSp0Exhp17P3IfvX8XJ8Yk0
-	 62O2/BvvA8hvUsF7kzeNj9/u5P3YBOkp94Oyr1WIG+uGqykAFW5eCXm7Ncx+xYpESwGWU
-	 TdiVdNRrY0U5evTmz6p6oqNIfVudhgcUuBHGH4zglUM07Uz9L/mKxz4j51KUTbVwfMg==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=3lZNZfmfkDWxu8jLhNTAmCU3iTFqZVTGygvitE5G44s=;
+	b=oM0RGg8BJmUfjZcJvPGzfFNMscCNh79ZwoLuIKsuo881o6KnlKZ3Os4D5u81R/Nube3e
+	 Gms9iycPpz7vBH2bZsmr+Mn1QeP+mfH8hScFNQBM4a5HNfNduII/+afXM6UYsPvbTv7mS
+	 UweanUGZAL39IJynvkFbyz2iUNNErDTb/ETHI6i65g2aKK7SDz0/lxIMdTUOayi1skYlp
+	 VXe/YA1LZZBZZl547/lSNz7nvX54RjNLngbeJq1AEst2WIv6tUx7Xk+QvZAqIEZalI/d8
+	 FnvU4a+5KNXotRCLy/ZiBeufbhFRGs9ux3OcdQYiYk9KWuz0wbWUtvJSTPHUI8Fgeig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BPz3ZyTx;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k++xctd9;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91739606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 12:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91739606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B74B606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 12:53:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B74B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BPz3ZyTx
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so1226360a91.3
-        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 04:52:22 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k++xctd9
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57eb946e261so1777107b6e.0
+        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 04:53:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798030342; x=1798635142; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SOg9rP6t1smsONLdO/NqLHgvUc+aUid7u4+lSLibJBw=;
-        b=BPz3ZyTx2wRtJ7U4cPd3ha53XK1Q33lCIwacIrViZuvWhdb4y9lqj2Q+aFTfZXBKXL
-         XN+Hs37lN58+wkBqz06Gb32crxqQUURyieNgla0AsrSWUA6fmHDTeQ2dOPsvc7GBmtDg
-         RHaosZYn/FjoNvWZnyAv/RUZ392LwbgmZ0GgDLhUfTLv8IKx0DcuDEZOoB14Nex1X+e2
-         CPhLN36KVH3lx+9abA82VtPAPyH+wj7rVqjkCZ6RuGjylZS5TVE/61LARhA7iSbN+8y3
-         5HGQXtMCE5g2u+0QFg62BUaqVL/dIg3DX11pXPYuf5kCfh3ppUl4ANPoEk4YpunCCuas
-         rGoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798030342; x=1798635142;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1798030394; x=1798635194; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SOg9rP6t1smsONLdO/NqLHgvUc+aUid7u4+lSLibJBw=;
-        b=rizA+1p4gQUbHVWXJD/rMTJNl7zGit9a5dZzFHU3uIFqCyyue0t93U6OJ50IQsyiwH
-         fFxGG7p6Q0YzqhSh41CnoaFu7JpiAoyr1e/AEWcM3urWEzyO95vh14jhhUzc9hsfnsWw
-         UW11BIjencsyBX2s2u/4CczkOr87zSMs0Fq4BDOSmNNT6zwObd+R+uYGrGtUG4vn/bR4
-         LJ58aSDS+dPW3eDy0j7P4B+vifbXiRSzRMmNzOD256dy++gImbMWWFjhKbroG+qB0QiC
-         aUxTk0F4+IMl/mCS0FL572TlYL3I6IpE8vYXEy7Py3LHXJhiunhm8nkx0mwX/nmaK6gz
-         ujgg==
-X-Forwarded-Encrypted: i=1; AL+hErFdDj/jPJcKMVEQPL0idt964CeFmz+b1LBZp89G5y15Y1o80DS22IdlZS4JDrFjcRs+OJWFMy0QH0EhNA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQTXaS/AveYxk9NB6OMUEvmcISBtEAKPXJ1uPKs4GWTW/WteEH
-	4Tfz2Z3wSFg7reCdkEN6p1GSW/PvEYGVKYM3IvhuL3pONLf8uo6e/x/l
-X-Gm-Gg: AZFdTZeuPqj5LVw4xfZCbKEBXkM40vc1codXnbJNYhL/BmsbugRL9lyJ8soJfitGQ0N
-	bzQJs80cR1Ouj4Jk4/QO6PtgZazLgQ4p2x1jaI+ctZ8Ebu2br1ccyymg2ukvtNn3RkbYPNYCA+5
-	26FAN5vviSmn6INIPOJJkCvrrn0O5srH3ZQnctrCiFqU1M2HS4/QOjn+nzgU84+TS6zEpZjVceB
-	5Mj7fErEV741WkU/TXd9CevJobxFhgxl1NvLkcQFzeJvOe2dEcN3+lYIzT/sM3RC0bQ3fScX3Wp
-	7XgpgauEn+H8PWYx2kSeMIKypDL4oXDWdOpH5+40bmAOKfPmr4vJzYchzwiFfs79JPZffmwCwcz
-	jGTnleybrBUGePIusTl+I9DiVFpaVKhCdc7PaxP/Gf2hufDbzsGiRyRexYWg+A7uIWUBX+4GpiN
-	Kw4QRHZjcfTuO9IYYfpMRSCEmsCDK3xScNEeR4zo7IihaLQlMiUNxEFyGTLWpmShU4A6s2q5SCq
-	0fT7DU2Pf8aXIQosavoN828H8GxrVkA3R2ieGk8lkK4JCO0lr1sf94tpgLZ8xVFwonn6ehI3OSI
-	Ntp4FMXXXCNyixnV2xq4CfUFdiKFlJd5eleen/xX8xTWVi63T0MY3CBsIq6mqqaXIKtY60TXqUI
-	fbDePbjlmosTSKmceatwGfNBSCo8aKbRRPmmbmWua880TzvQWhyXWMKQVh5h1OGVr3wH/D+VDP+
-	IhhzqyvmojaUf2LvQJ0eudnHi9kA==
-X-Received: by 2002:a17:90b:5109:b0:3bb:96bb:d146 with SMTP id 98e67ed59e1d1-3bbbbbd6d7cmr4780581a91.67.1798030341869;
-        Wed, 23 Dec 2026 04:52:21 -0800 (PST)
-Received: from localhost.localdomain ([2001:ee0:8204:a678:9405:1f05:96b:3d8d])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm18758346a91.17.2026.12.23.04.52.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 04:52:21 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 2/2] ASoC: rockchip: i2s-tdm: Let runtime PM manage clocks
-Date: Wed, 23 Dec 2026 19:52:01 +0700
-Message-Id: <20261223125201.4888-3-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
-In-Reply-To: <20261223125201.4888-1-phucduc.bui@gmail.com>
-References: <20261223125201.4888-1-phucduc.bui@gmail.com>
+        bh=3lZNZfmfkDWxu8jLhNTAmCU3iTFqZVTGygvitE5G44s=;
+        b=k++xctd9ijK96jcU95afnFTNlWxOGUEEruCKnofys4NM1oY1YP0F3DwpIzykZtvLm5
+         h7cjW7ImvyoshVN8J1F+BYTzJ04cXOTky8hzRvAsDMvLqcjA7iuHf+JblSAUdIX3Zg7t
+         XWq1VdQWbJhrsiocWpHSSVKVG9/9zaCVNXoGffPdkVQXbZebQxAZzhJ0Km+mmX3tZ3TM
+         sfPXgU/TWyENvE4VZXHrs+vX4sudDFsGD37Xlq5SzaZKvlbZ/qWTLwFG7s657UFoiIOy
+         ZngYx5dOpUpxE2d8uNjmZsqSwV6YkLlkxeCnr5HKgLKjjUk8B9T7yWMRXUlW/X1kTCqQ
+         dqrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798030394; x=1798635194;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3lZNZfmfkDWxu8jLhNTAmCU3iTFqZVTGygvitE5G44s=;
+        b=MwgFnaG620GVu0m+NowD9ppPSL9i6KLzu5rG3Db4YSulZ9GJALct3bsKW4SPIF1fHS
+         R6pE7PIvmc7WGn2Bqr5K5vwe3xEk/1sO83Zy5ZalduGlncZtJGh8qhFcxo6zNSjPgdq4
+         8kAVXR+o76GTq0Chg4kGDQ0NdBLNgr7ZO4dBe490j67ra+qezbI67mj98xXzHUYqHU2I
+         FPfN0pCbHa8gmZ/9gIx7HZdyNjNRH53tm6gbXp9gmveSYHkiSPLq3hi4PmJzIOppHrlC
+         2ZOv5ZGzzP9yZIuOE/Kx5p177pc6EMu0gFyUp0+A8NJp9df2OJH/izzWQSAzMIHroDWa
+         nC8A==
+X-Gm-Message-State: AB4q+uFsral4lN5cjstHbvOnFuxemLgfvXn2dyEaMwCCwWw8xVAlgZ5i
+	WUJLBR++GxJIkx3WiNJZIPA3RluhT+PRXTpkp2HkKcCHqwU2xF5nMIavNsvZQ/78uMws8DKf7bF
+	/14jz4qOD7CvnSu/sKL1GtOHt2w65zuOc5wQYssQwWWDXiRVsGdTYOdMD7ybvT+G6SEQj+RRS4X
+	m+obnQs56PrrCdAq/EgX558s3E80hge8Ej7+1XZHJrtm0iXlq/HPuk4iv3CCmSFit9hCnUpEKaq
+	EQ=
+X-Received: from jafr17-n1.prod.google.com ([2002:a05:6638:afd1:10b0:624:dbe8:f092])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:c110:b0:580:370b:8e43 with SMTP id 5614622812f47-5899c4c028bmr4679482b6e.17.1798030393624;
+ Wed, 23 Dec 2026 04:53:13 -0800 (PST)
+Date: Wed, 23 Dec 2026 12:53:12 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,138 +76,81 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261223125312.812404-1-zhenwenliang@google.com>
+Subject: [PATCH] ALSA: usb-audio: wake the remote control hwdep reader on disconnect
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: linux-sound@vger.kernel.org
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+A read() on the Sound Blaster remote control hwdep sleeps until
+snd_usb_soundblaster_remote_complete() stores a key code. That
+completion returns early on any URB error, and
+snd_usb_mixer_disconnect() only kills the URB, so a reader that is
+blocked when the device is unplugged stays asleep until it gets a
+signal. A task sleeping in poll() is not woken either.
 
-The driver currently enables the clocks manually during probe and
-then marks the device active before enabling runtime PM.
+Wake rc_waitq after marking the mixer disconnected, end the wait in
+read() on mixer->disconnected with -ENODEV, and return EPOLLERR |
+EPOLLHUP from poll() once the mixer is disconnected.
 
-Use devm_pm_runtime_enable() and a devm action to manage runtime PM
-and clock cleanup. Keep the device active while initializing the
-hardware registers, then suspend it before registering the PCM and
-DAI component. This also eliminates the driver's remove() callback.
+Reproduced on next-20261210 with a USB X-Fi S51 (041e:3042) emulated
+by raw_gadget on dummy_hcd: read() on the remote control hwdep was
+still blocked 10 seconds after the unplug (3 of 3); with this patch
+it returns -ENODEV (3 of 3).
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+This problem was found with AI-assisted search for siblings of recent
+fixes; I have reviewed the analysis and the patch.
+
+Fixes: b259b10c420a ("[ALSA] usb-audio - add Extigy/Audigy 2 NX remote control support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 ---
- sound/soc/rockchip/rockchip_i2s_tdm.c | 71 ++++++++++++---------------
- 1 file changed, 32 insertions(+), 39 deletions(-)
+ sound/usb/mixer.c        | 3 +++
+ sound/usb/mixer_quirks.c | 7 ++++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/rockchip/rockchip_i2s_tdm.c b/sound/soc/rockchip/rockchip_i2s_tdm.c
-index 270a72da804d..201db44defe4 100644
---- a/sound/soc/rockchip/rockchip_i2s_tdm.c
-+++ b/sound/soc/rockchip/rockchip_i2s_tdm.c
-@@ -1288,6 +1288,14 @@ static int rockchip_i2s_tdm_rx_path_prepare(struct rk_i2s_tdm_dev *i2s_tdm,
- 	return rockchip_i2s_tdm_path_prepare(i2s_tdm, np, 1);
+diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+index 38227a0ffad3..eccd13e5ff51 100644
+--- a/sound/usb/mixer.c
++++ b/sound/usb/mixer.c
+@@ -4016,6 +4016,9 @@ void snd_usb_mixer_disconnect(struct usb_mixer_interface *mixer)
+ 	if (mixer->private_free)
+ 		mixer->private_free(mixer);
+ 	mixer->disconnected = true;
++	/* wake up a blocked remote-control hwdep reader */
++	if (mixer->rc_urb)
++		wake_up(&mixer->rc_waitq);
  }
  
-+static void i2s_tdm_runtime_suspend_action(void *data)
-+{
-+	struct device *dev = data;
-+
-+	if (!pm_runtime_status_suspended(dev))
-+		i2s_tdm_runtime_suspend(dev);
-+}
-+
- static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- {
- 	struct device_node *node = pdev->dev.of_node;
-@@ -1396,20 +1404,27 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
+ /* stop any bus activity of a mixer */
+diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
+index 7614b73eb8b4..48b7f74b4120 100644
+--- a/sound/usb/mixer_quirks.c
++++ b/sound/usb/mixer_quirks.c
+@@ -228,7 +228,10 @@ static long snd_usb_sbrc_hwdep_read(struct snd_hwdep *hw, char __user *buf,
+ 	if (count != 1 && count != 4)
+ 		return -EINVAL;
+ 	err = wait_event_interruptible(mixer->rc_waitq,
+-				       (rc_code = xchg(&mixer->rc_code, 0)) != 0);
++				       (rc_code = xchg(&mixer->rc_code, 0)) != 0 ||
++				       mixer->disconnected);
++	if (err == 0 && !rc_code)
++		return -ENODEV;
+ 	if (err == 0) {
+ 		if (count == 1)
+ 			err = put_user(rc_code, buf);
+@@ -244,6 +247,8 @@ static __poll_t snd_usb_sbrc_hwdep_poll(struct snd_hwdep *hw, struct file *file,
+ 	struct usb_mixer_interface *mixer = hw->private_data;
  
- 	dev_set_drvdata(&pdev->dev, i2s_tdm);
- 
--	ret = clk_prepare_enable(i2s_tdm->hclk);
--	if (ret) {
--		return dev_err_probe(i2s_tdm->dev, ret,
--				     "Failed to enable clock hclk\n");
--	}
-+	ret = devm_add_action(&pdev->dev, i2s_tdm_runtime_suspend_action,
-+			      &pdev->dev);
-+	if (ret)
-+		return ret;
- 
--	ret = i2s_tdm_prepare_enable_mclk(i2s_tdm);
--	if (ret) {
--		dev_err_probe(i2s_tdm->dev, ret, "Failed to enable one or more mclks\n");
--		goto err_disable_hclk;
-+	ret = devm_pm_runtime_enable(&pdev->dev);
-+	if (ret)
-+		return ret;
-+	if (!pm_runtime_enabled(&pdev->dev)) {
-+		ret = i2s_tdm_runtime_resume(&pdev->dev);
-+		if (ret) {
-+			devm_remove_action(&pdev->dev,
-+					   i2s_tdm_runtime_suspend_action,
-+					   &pdev->dev);
-+			return dev_err_probe(&pdev->dev, ret, "Failed to resume device\n");
-+		}
- 	}
- 
--	pm_runtime_set_active(&pdev->dev);
--	pm_runtime_enable(&pdev->dev);
-+	ret = pm_runtime_resume_and_get(&pdev->dev);
-+	if (ret)
-+		return ret;
- 
- 	regmap_update_bits(i2s_tdm->regmap, I2S_DMACR, I2S_DMACR_TDL_MASK,
- 			   I2S_DMACR_TDL(16));
-@@ -1421,6 +1436,8 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 	if (i2s_tdm->soc_data && i2s_tdm->soc_data->init)
- 		i2s_tdm->soc_data->init(&pdev->dev, res->start);
- 
-+	pm_runtime_put_sync(&pdev->dev);
-+
- 	/*
- 	 * Register the PCM before the DAI: adding the DAI component can bind a
- 	 * waiting card right away, and the card must find the PCM component
-@@ -1428,34 +1445,11 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 	 */
- 	ret = devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
- 	if (ret)
--		goto err_suspend;
-+		return ret;
- 
--	ret = devm_snd_soc_register_component(&pdev->dev,
--					      &rockchip_i2s_tdm_component,
--					      i2s_tdm->dai, 1);
--	if (ret)
--		goto err_suspend;
--
--	return 0;
--
--err_suspend:
--	pm_runtime_disable(&pdev->dev);
--	if (!pm_runtime_status_suspended(&pdev->dev))
--		i2s_tdm_runtime_suspend(&pdev->dev);
--	return ret;
--
--err_disable_hclk:
--	clk_disable_unprepare(i2s_tdm->hclk);
--
--	return ret;
--}
--
--static void rockchip_i2s_tdm_remove(struct platform_device *pdev)
--{
--	if (!pm_runtime_status_suspended(&pdev->dev))
--		i2s_tdm_runtime_suspend(&pdev->dev);
--
--	pm_runtime_disable(&pdev->dev);
-+	return devm_snd_soc_register_component(&pdev->dev,
-+					       &rockchip_i2s_tdm_component,
-+					       i2s_tdm->dai, 1);
+ 	poll_wait(file, &mixer->rc_waitq, wait);
++	if (mixer->disconnected)
++		return EPOLLERR | EPOLLHUP;
+ 	return mixer->rc_code ? EPOLLIN | EPOLLRDNORM : 0;
  }
  
- static int rockchip_i2s_tdm_suspend(struct device *dev)
-@@ -1488,7 +1482,6 @@ static const struct dev_pm_ops rockchip_i2s_tdm_pm_ops = {
- 
- static struct platform_driver rockchip_i2s_tdm_driver = {
- 	.probe = rockchip_i2s_tdm_probe,
--	.remove = rockchip_i2s_tdm_remove,
- 	.driver = {
- 		.name = DRV_NAME,
- 		.of_match_table = rockchip_i2s_tdm_match,
 -- 
-2.43.0
+2.98.0.rc2.307.g244b56dba8-goog
 
