@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030301;
-	b=i3GDAs4RZIlTVMOEMh+xVNDhQxW6tNvlNv0pscgmEOxspm40dpiek9hWb7Kxr9yCDWx4
-	 Ic3aQ1FKDeoJ5GPn/LpQd/ZxK+AvP7evu4w1bI9OXNesz+tvS25diqTFpYc/4lzauSXjq
-	 T2zqD5SI9+hhnWV07oVH0qXXuOZ32PxeNLkluyd+skyRBUh7hJlVZZQ+saTW9HuvIbJq7
-	 Z+Y6+zdCAfH4oKDKoqFP2JKZxV1FP2RYs0ROL+lNCNOnX7UW2KGJimoy+6gypCJCuS0k7
-	 R44u6RkueqlE9a68dNMnwW0hWpfYaW87+cz0Y9mPcfdY7t9dBZ/+Z+dSuSbx4RNw+dg==
+	t=1798030308;
+	b=bfYYuzpzwo47ni6QWjV/Gvh5QAZOhHXaCk6X4qXT3BbW5MzJjIfyKBLwAASdah6slYEf
+	 3WzbFrMkJGYfdZeru3IWkFEi4MjQndeLNgD7kx3DA38EQZvrI6eqg5IQ8E24PtsndspRs
+	 KGW+2xSeFs7P3xn2v4PL8SAWvPX+2UmSqXBQm7xaAcoy5TADLXq8+hmCmuo/+mRdMq27n
+	 dMTX5TmfYdhHEOuLQ0aYiGQUQ99SicUdKR/fo1vwwyThCE1sPVqCMQp2DJeZnowVh9mV+
+	 ycBMNu2eUYAcXec7gvymC14PAjywzbzxMf/RxFnQoq4/+j2FxxkdyLmI8+temDeYMGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030308;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zbz6EoofHD6OQvi7T2H4k4Pty/YUAP3RyEz4DNWOnos=;
-	b=ErR7xwoyNmLOZEtCunE38twWCH3l5KAezLeLGSe8d085Hxu1rVh+VEUbcVtcb/h5hwOe
-	 s30AhhfHXbuoCKEIePGDCFznvhsWa+KgIUcae6VX4iH4xqnpXezdwOfabqYWIaBvuqmE+
-	 Q0KIBN/hMb3SziKTFp8EwRtA5cOH3llxU8vZ5qv3VGN8tpDjEMaF1Gamjtn55iDPwfGZB
-	 cthVjDbRw9IBHCDocj4/NS1j1LYsyvXgSUEf4l7X0ZVXcdAbOt5x771pb5WBBwypfUUkD
-	 4C6FA6pGdwsQfMvL1Jg5AzpmUfc9yTngnamT4VymcM2cNRtkBscDvCxcxUwBtAYtF7g==
+	bh=I7weoS2/fZ5rbPTQ0Oy/xWM+ZnCcvyB4Svr3qikNM0Y=;
+	b=VmuzaVQaJ40hhDCWu10yYXOIgJrD9TrAo2hQssO5+LQ8dWFhx7Lmc1jPCSFj+2twyqdB
+	 yCj4cXAdSz/aXOWCtYRu+gIwjTysGXECN8ncgKn7ZUOtSb2SEVXXQGqEUhsc1a62gteBF
+	 0+4/QFxIqVOOjDEazFYYxVK8tjl3xO5YAIJB5pfqadYV5CrLeWDtblsplHJoDltnAEjnh
+	 0BQoYkb2NXrjgHBiYAPkTjrMeKxK/Ddadg44CHDVlHPcHdPAShbkYz5IrWi4qTWrI/M10
+	 3eiBia8X+aT8cECfPU5vaQKjqfwrKHsD/DrH2I+TGnA+231h6RG7xfrOOsVK2CyZ9Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jThjnbdA;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZ0Qd+xY;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB97606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 12:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB97606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E15606A681
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 12:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E15606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jThjnbdA
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15ea896ddc8so2268528c88.0
-        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 04:51:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZ0Qd+xY
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a3a7cb097so3516037eec.0
+        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 04:51:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798030300; x=1798635100; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798030307; x=1798635107; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zbz6EoofHD6OQvi7T2H4k4Pty/YUAP3RyEz4DNWOnos=;
-        b=jThjnbdAs7NB0rMz+jq86l7di4B8s6HQHGIjXcpRd0L7KvlSROm5KIpN8fIBeHsS65
-         03dBwfH8erTNxnazHE/Ed0aJq3xLeeSJoyyfkbDhV1FN1hyNMLcvzjXC0vQrf7wFIP7J
-         JxxUObMst8+47qMIbC6Y4NNuP/S1UgWY6oW/gPpPFL8FFEPPue3iCq1jFJ9xTAUwgDIY
-         2R+XEJxThqJ11xQv42hyBUXVVe7hvo/7EoPT7wHNGABNbTRbbGs9x8ZzPWcogbbboQeu
-         KbnpJFJHV2U2PfoVDX5rhyslJbALSkMklBj8eTgk11w4Bkr8/C3PZeMlSMuo3E/kj3YP
-         dseQ==
+        bh=I7weoS2/fZ5rbPTQ0Oy/xWM+ZnCcvyB4Svr3qikNM0Y=;
+        b=TZ0Qd+xY6ZID11hpbSIjPDvXaij132rIIdWSmS+KP59je20pyAsWBTAMm2/+DDq4Fz
+         +rO7d6IUIlhsgMocUhXxi71K0+ebei3Oyfq95HVxUTaTj+OmplM+8mYVX+fExyjcttA1
+         z7uuXi3fP+lk4kusDO1l60r0WxHnHyH7mNv+KZ8H9mQPZllkTU5Pp1/Jji7z7aKzWUq+
+         znjXpSQWC50K36S1Gs4sZWufixNFewlIdFfnMPHL58uNxQGXm0Y9DvWEF75PLOsjjfz3
+         APgpzSRFETbuETUTY7pZ84X9JimKv8SHeQ0B+z8+PxCF9He1qJTjUnEUEKL04YSrja2q
+         ZGeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798030300; x=1798635100;
+        d=1e100.net; s=20260707; t=1798030307; x=1798635107;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zbz6EoofHD6OQvi7T2H4k4Pty/YUAP3RyEz4DNWOnos=;
-        b=QRhI5MIeUmLDYyldlMz+aMPuVPzUcQY0wh6ghP14EgYFZqVekmJtOJQdAOq2+1WTfH
-         vaoPxNpzTvbqV0493Vx382ao8INqINzm6pTft6CSca+C33n+N6sNHgICMVR+MOyvtbBr
-         1msFlS1ANRbqZ0bRHzLp71ik+EwdJD/hIj9r786bftimmGrsDv/0QMY4sD2zriYv1PSH
-         dODHbvKWiuno0ynEO8AYPzSog9R752Ew50x2Z9fdV2AZJ1u89bPXaaF8utQOBJclglEl
-         2H1wNSRd2Be51EXP8Tr0p+c5V0FbZ43EWeErjyWblwIJ9Ow3PqbYIs7YVPZhGmbyc3a3
-         WAKg==
-X-Forwarded-Encrypted: i=1; AL+hErHbNOf9OeFt2zA/oASQFG3mLMf6Wr/00K1T0tTD0WAyPykXo9fZCxOZSfci8dp7n1LbASaw62B9Va1gnA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPJV8P1odLiNBT6M4YkltB3Sgn2baR2wHeI0VwOpHJ+/WtAvSE
-	IkCY1fyxX3pbXzZvx3pl+aOp+Q5zOJ9WcsDF8Tgi3V80WWVKvM+fZXi7
-X-Gm-Gg: AZFdTZfBNAv8Z1kIAWQAIHlWrIzWB/QZ9B/nvsusz+WPs7jEfbGtKKx0LQXtFL3VscH
-	u3FKIgbGlF6MnIpbThxf3UOlRh0K0i2YRIU+bgpw1TQvOR/XFgfZvqAHrKMYK28YMtpDyI/BMmG
-	XnYVqe8+kc8qJBk/wk78lMtB4y8Fo4T8pW3cC9Zf9i79jveucSYpiRPKmr1lmrhoYCbNWNJ2kN5
-	nBS/8hoIf2Kez+Sfy/Ciu8L/Cee9D5xjas8tRuzE45mQJqFxd5uSZHZdZf1Ne+/bOsgD6nkiaH2
-	AZEVuOq/GWs+9t5Ksep+G62pKvvXn4XI3xfd/Xkbox39S1yPPzYZFDxN1P0xd+3NFkE575mVlqx
-	db55Wpr2tNQSHOVOiAZdtuT6cpT6F+VH1NSUq7Dcmy7lW3eVYwu9IwXtjm+grasXDecZCDO8pY2
-	2vKxuK5Dgm2MU6xxS8ap9hnrnzVFLuWVhDdo2L8MvKSoor8njZoxPV/5MDLBjgIpF5qj3YczhyW
-	Tdm3J2ys/F7dmeEmQJSVsLbl3bdZ6W5WtRhSMN9Rk4zCaZ0QcJKcXUM+UOvlpyszHE+j5SbOmza
-	yhppKeN/5QGngG6HM7DqLHDiO9BEC9KKlVYvPJZuoQhUsNSSL6bVdAmIGrvXVNpsJ4kMpHiOzpj
-	HGZH76dFVdh2FtYo/0VkK9glpzVWljHgIEmRHPN8xQ/1lv4751jejIXmN/YFxHvydKl0PbqHl8u
-	T75qMuXeCulV+58NXsVfaN3Djaug==
-X-Received: by 2002:a05:7300:6d95:b0:38a:45de:f6e0 with SMTP id 5a478bee46e88-38b18231d6bmr6957206eec.6.1798030300252;
-        Wed, 23 Dec 2026 04:51:40 -0800 (PST)
+        bh=I7weoS2/fZ5rbPTQ0Oy/xWM+ZnCcvyB4Svr3qikNM0Y=;
+        b=C+8igUx6we1sj220a+0RhSyT1tssO5AZbNvdbxKILVVFWlJikhEn/ZelAZ/TOQetBR
+         axh1M5heve2C+c9Pe/gJnlurdS+JfZ10k9K5OciQX009FO+yg9d1VS8wWxCoxy7QL/+s
+         l1XBPhpsA/qNVvgkWy6Z02KVQxGUkUDyPQKeM7ypDCNDHDJaEz4HIk6eW2ZvhaIcGoeF
+         FTiEQFfd/jGn1RHBrpGQcu/6Ja4QcRudrQh3WTBJo61zO5daaaSa5sPXlI/rqCzC94HA
+         t/N/GUAH1xKgwKmEFMGepcnn41eBapx6zq42r/hqFgIApmlfuAqAP+pZyZK8CZwUocnA
+         oBOg==
+X-Forwarded-Encrypted: i=1; AL+hErHJIQ+Pcq3yZJ7610R/+/8Trb/MpwpInfdEpfUu9AIDp/W+Pq0Iq6UuaSrQJOvpUi9BhcDa0oXCD4mWxQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKyY6GcwsCvn8EpXBwe4bXqne8+Nu3nSmTZi1zzQQIXQqzjgdX
+	6sYuHez1IWNNbuAnUDg3/wQuESEQVOUdzQBmEV8RxQUKPSwuTyVs/XBf
+X-Gm-Gg: AZFdTZe4BRMqWwvbgLStHJBzpUwITKGgu4Uku+LvE0JJ8z+n9ACDxYuTUxgRSK7CCXp
+	Vl5Nj+W5MyPYOugRpLFrFczTgZV/AkCboIlD+GwMWfFNqBB/eEvJs6Bgc+sY+TICeX6i1m/ziOV
+	3/GbFyLBlClm0Pv+YCo6SitRlbn9nCtruxg4TfvQqOt0O2OzXwN+nqITO2r9pWE252SGn2GYaZc
+	rQgD5PtCPHkTOU+3mGAmMTs5YLjhwg+Gy5+pLWizgF9h0NmSrA08E1uogjt121IAu5Nxhx2oqDG
+	vYI+vCZvb7y3FARnmbwNhoUtQvycGrV/xxdmLXngSj43mArYTVKtdNOolepLgvYCrB/iYIukeL4
+	+QhYkcRrzNfmpH/yIH1orDZb2uXonWRBNzso16Ng8DwrcEEkpGwdCPqWkV07UuH1aUInycZUKsw
+	+JV3tTl1oXOVFARNtam37Lif8kiRIpjubzAzfk0+POHNX9KQdreztu0XqblfyLroEgge8clwwZ1
+	p7WvIA6OK1K2OUrYEymhXOXCfExmTKa86zvirSLiAxTdp6AoFlSFF06rohgNYTZfNa2WFwHhdwV
+	rckRrINKExWH+9OCI1pxPUJJ5AY5ABAo3P3+mks4diUAfjd/mcEsDY5fqUebgVRvx//1RpL5ovx
+	TxLVjkflYcVx7FnmeLKHKUfH0tHwU0u7ZzfEPnTzOFaqKqGESZRxMNLWjlnYh2hp71Fv3VBl2xC
+	SAjf3XrqXm7WCGxRMCv+VKkWJycmRf0NeYSVt/k7pYfBro9J4=
+X-Received: by 2002:a05:7300:fe0b:b0:38a:a795:b881 with SMTP id 5a478bee46e88-38b278b2660mr6869103eec.14.1798030306826;
+        Wed, 23 Dec 2026 04:51:46 -0800 (PST)
 Received: from localhost.localdomain ([2001:ee0:8204:a678:9405:1f05:96b:3d8d])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm40318833c88.15.2026.12.23.04.51.36
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm40318833c88.15.2026.12.23.04.51.42
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 04:51:39 -0800 (PST)
+        Wed, 23 Dec 2026 04:51:46 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
@@ -93,9 +93,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v2 2/3] ASoC: rockchip: rockchip_i2s: Fix unbalanced clk disable on probe failure
-Date: Wed, 23 Dec 2026 19:51:04 +0700
-Message-Id: <20261223125105.4862-3-phucduc.bui@gmail.com>
+Subject: [PATCH v2 3/3] ASoC: rockchip: rockchip_i2s: Let runtime PM control hclk
+Date: Wed, 23 Dec 2026 19:51:05 +0700
+Message-Id: <20261223125105.4862-4-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
 In-Reply-To: <20261223125105.4862-1-phucduc.bui@gmail.com>
 References: <20261223125105.4862-1-phucduc.bui@gmail.com>
@@ -112,37 +112,81 @@ Content-Transfer-Encoding: 8bit
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-With CONFIG_PM=n, probe() call i2s_runtime_resume() by hand. If that fails,
-mclk is left disabled, but the devm action registered earlier still runs.
-So the action calls i2s_runtime_suspend() and disables mclk although it is
-not enabled.
+hclk is acquired with devm_clk_get_enabled(), so it stays enabled until
+the driver is unbound, even while the device is runtime suspended. This
+wastes power.
 
-Remove the action before returning the error.
+Get hclk with devm_clk_get() and enable it from the runtime PM callbacks
+together with mclk, so that it is only on while the device is active.
 
-Fixes: 2d90ecdfa326 ("ASoC: rockchip: i2s: Use managed hclk and runtime PM cleanup")
+As hclk is now off until the first runtime resume, set the regmap to
+cache-only mode in probe() to avoid accessing the registers before then.
+
 Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- sound/soc/rockchip/rockchip_i2s.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+
+Changes since v1: 
+ - Set the regmap to cache-only mode in probe()
+
+ sound/soc/rockchip/rockchip_i2s.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/sound/soc/rockchip/rockchip_i2s.c b/sound/soc/rockchip/rockchip_i2s.c
-index d518362905ef..0791045bb790 100644
+index 0791045bb790..0aa0c1410e29 100644
 --- a/sound/soc/rockchip/rockchip_i2s.c
 +++ b/sound/soc/rockchip/rockchip_i2s.c
-@@ -836,8 +836,12 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
+@@ -92,6 +92,7 @@ static int i2s_runtime_suspend(struct device *dev)
  
- 	if (!pm_runtime_enabled(&pdev->dev)) {
- 		ret = i2s_runtime_resume(&pdev->dev);
--		if (ret)
-+		if (ret) {
-+			devm_remove_action(&pdev->dev,
-+					   rockchip_i2s_suspend,
-+					   &pdev->dev);
- 			return ret;
-+		}
+ 	regcache_cache_only(i2s->regmap, true);
+ 	clk_disable_unprepare(i2s->mclk);
++	clk_disable_unprepare(i2s->hclk);
+ 
+ 	return 0;
+ }
+@@ -101,9 +102,15 @@ static int i2s_runtime_resume(struct device *dev)
+ 	struct rk_i2s_dev *i2s = dev_get_drvdata(dev);
+ 	int ret;
+ 
++	ret = clk_prepare_enable(i2s->hclk);
++	if (ret) {
++		dev_err(i2s->dev, "hclk enable failed %d\n", ret);
++		return ret;
++	}
+ 	ret = clk_prepare_enable(i2s->mclk);
+ 	if (ret) {
+-		dev_err(i2s->dev, "clock enable failed %d\n", ret);
++		clk_disable_unprepare(i2s->hclk);
++		dev_err(i2s->dev, "mclk enable failed %d\n", ret);
+ 		return ret;
  	}
  
- 	ret = rockchip_i2s_init_dai(i2s, res, &dai);
+@@ -114,6 +121,7 @@ static int i2s_runtime_resume(struct device *dev)
+ 	if (ret) {
+ 		regcache_cache_only(i2s->regmap, true);
+ 		clk_disable_unprepare(i2s->mclk);
++		clk_disable_unprepare(i2s->hclk);
+ 	}
+ 
+ 	return ret;
+@@ -783,7 +791,7 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	/* try to prepare related clocks */
+-	i2s->hclk = devm_clk_get_enabled(&pdev->dev, "i2s_hclk");
++	i2s->hclk = devm_clk_get(&pdev->dev, "i2s_hclk");
+ 	if (IS_ERR(i2s->hclk))
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(i2s->hclk),
+ 				     "Can't retrieve i2s bus clock\n");
+@@ -805,6 +813,9 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
+ 		return PTR_ERR(i2s->regmap);
+ 	}
+ 
++	/* hclk is off until the first runtime resume */
++	regcache_cache_only(i2s->regmap, true);
++
+ 	i2s->bclk_ratio = 64;
+ 	i2s->pinctrl = devm_pinctrl_get(&pdev->dev);
+ 	if (IS_ERR(i2s->pinctrl)) {
 -- 
 2.43.0
 
