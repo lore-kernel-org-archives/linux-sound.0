@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042261;
-	b=KvmE8NIT1yHXAB6fYLCI5OiDmgYUJ2CFb/8GKV69L2QatHmfRnOQQdhZ8Bt4TJ1x2ZFH
-	 tAqQMM7T7uqbZdlvyedL9JZYAVlxLNxvHg2VLouAP757Y1nsqLPtqNxw1uSxwyQo5PDUD
-	 QMiCzNNwgUkcVq/Yh1SMaXTtGK2iUfhPyR54GXYnQf5N1fyzzR1Fkhr0tjdsJ+f0U6Lnj
-	 VoDi7yOykaK7xd/nE2ev+b5u6ZEw1g3X6/NPjwORkdYUIyQPx9l5bR8Dms/GaQX6/Il2+
-	 /3YeWVysgzqrov+NRIxyxEMp4RsJW0vOjP/X9JjhzpzFbVFTa7a6l+AMLfGjac24rFA==
+	t=1798042647;
+	b=RUkNeaSJsngsn2ic/mEbzNn7P1r1euqYRrdZyvKjQmIyZfOaMkSai0TLHFN/tiOXZQ+g
+	 sVtoyVllokGKHeaoTiQmenSVQinnll1M5pX+Fye47AcgWREM61HtQ/qaQpCb+Eqy8GKXW
+	 9qS6EgRK/QoXBfU/16rGzHskzysKGewYSIFeXY6/FnNGbXHfMQwajpFXSRhVXY4CBlNxk
+	 muriOtuxvLPvC+VW7t30gGDyrh1WWFb0AUy/tuhq3jTN/EZrRr73ZCaGzLCC7IbA4SC8p
+	 vLwe2z9lukU1aqJ0JKH2npmdPEjkDJExg+s8jFvbFnGM7GnovHL28JYKO1MPYRNg6Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042647;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=P8u3+BewKvQ7oRmY2HxFhxBmsButxLemnQNxMnygmpU=;
-	b=kdINPANsWiOtLRUC985VLhnkdnCDy2Tk2nYJZFJ69QnolWzq+R6pVmOa7ljHzhydHlLk
-	 nqb0Fcm+AwBePhvCchA+N1tvKiU+iIbL1Tmc6gIXiWxkoKKplEx0ABWkVJhr1Xak4JyKV
-	 W/U1JU/7PQFyQjvz6he1C6sPNZ20tTVRoFUG5QbqNHz0+1a++lNvCEHDEXAFJsQiBIOir
-	 pVVQo8z+ftqews+TTsKJfU1VtmMs+h0TtQuOi880kmcJot5MCQFxbU4Iq/4BaKdpuIeee
-	 YPdnuZj9jn+qI0zS15uaIPv74spFEugmOCmMnNwVkjYaNrlx5ay9dfhX/E4guHFUhwQ==
+	bh=3lqHJxnp60umpfyVk6v0KcPH18y5AkK2sDumduq897w=;
+	b=XiQNHeoxg/MD6CziYQJeqYG9obmYbGyUp6wFi/tjLSjzPxRIYSyKVTxxu/o1UhfLQ+yw
+	 AfEnQgaXNeY3rOs2h9i+GWzo2f3cFRLLjIQKV/zhSRH86VN+Qc2orsjQ2PXJqybzLFcZN
+	 tBmmVl/XVcaMvufv1go9/j+BQy3AxUQso8PDc9HDvD3iNqq5WGhw4LzBPzAvieV/CB3R3
+	 0W8wV/shyrmBW8B1dxBZGEiGTfIGDGQHEG/P8dS2Ypu2Ks6VCI6JDHtmZNXohd3nEdHgH
+	 kCGm7c99fbwdiDvVPn/PISFU/K1O5aIOwsgJJlfaoHVEW/NOnNJpug+gr3Z/f25ylmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSbshT8D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIXdO3qO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C107606A31A;
-	Wed, 23 Dec 2026 16:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 516BD606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 16:17:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSbshT8D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4341F000D9;
-	Wed, 23 Dec 2026 16:11:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIXdO3qO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52E11F000D9;
+	Wed, 23 Dec 2026 16:17:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798042261;
-	bh=P8u3+BewKvQ7oRmY2HxFhxBmsButxLemnQNxMnygmpU=;
+	s=k20260515; t=1798042647;
+	bh=3lqHJxnp60umpfyVk6v0KcPH18y5AkK2sDumduq897w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oSbshT8DE5U5C+bPEJX1yGbSg76HeoSaMjx5XIjtPrSRIbqsnE19Z3Hy79VNGpG3i
-	 wQH9sADg/R+XO7DTicJeU5loMgA+rO+2KgFMQDjlUFh5pqjCIvNkAIO/A/Mt8Xx8xO
-	 H5CT415tD9t08TVRFaKIcjzRMmIx44BtzAQ5qr6wJcQ7P3oZF2n9LIXZl/wVPGMh9x
-	 3wBwEIjHrogfXRarqHC2L+F5jpUPXfac/pz9V80FlBmKpMcC5KH0PfCCHju88BhtNH
-	 +V7vb3bo/8T2gLv6vjw50ZB2iTM1YEFMBH5ZQ1NNOBXsK10d5wsCee6T3H1j8RIs6L
-	 wKINFHR2hpKkA==
-Message-ID: <sashiko-outbox-286360@kernel.org>
+	b=nIXdO3qOqWGTefXQOTLpDycE9PLNBF79fYlMnV1LSi9NTnH5niE/ThtrzNKVeMPPt
+	 p0+A20R9TfVZbA3STwLLQSjBiNrKEkvX7yCTcp4sT1buRINoV64ZpVrxzMJUkdmFe6
+	 qSlpgvGnwSta3t+KZzdP+U6C6brnyq18KtvyurupImM1fEHv7GipMZQiAD9h5MXSwv
+	 ivHk/IwL2Pupn9uYe7cjjmBH8dTr3Vq0GSYQphMnBUgOfKZ0A0sMn5wvuhNJlNqTVa
+	 Xv6ga2GYgGHOk/bTbwYm/oC39rn/fNJ+8l8TV13VIBAPTVNkXflzJExqaGldEpNKGh
+	 WpgXKN1cMcTXQ==
+Message-ID: <sashiko-outbox-286367@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ALSA: usb-audio: shut down chip on unbind of unused
- interface
+Subject: Re: [PATCH] ALSA: hda/realtek: Enable the subwoofers on Lenovo Yoga
+ C930
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wencong Xu" <xuwencong2003@foxmail.com>
-Cc: linux-sound@vger.kernel.org, linux-usb@vger.kernel.org
-In-Reply-To: <tencent_A28549421819D87CED4049CF88A17A825505@qq.com>
-References: <tencent_A28549421819D87CED4049CF88A17A825505@qq.com>
+To: "Marco Lents" <lentsmarco@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261223160304.13588-1-lentsmarco@gmail.com>
+References: <20261223160304.13588-1-lentsmarco@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,179 +60,166 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 16:11:00 +0000
+Date: Wed, 23 Dec 2026 16:17:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] ALSA: usb-audio: binary chip->autopm_active flag leaks
-  runtime PM refs
-- [Medium] ALSA: usb-audio: partial disconnect leaks autopm refs in
-  chip->intf[]
-- [Medium] ALSA: usb-audio: unused disconnect races with offload
-  snd_usb_autoresume()
+- [Medium] ALSA: hda/realtek: Yoga C930 quirk bypasses Lenovo XPAD ACPI
+  vendor fixup
+- [Medium] ALSA: hda/realtek: Yoga C930 MAX98373 amps stay enabled on
+  idle and suspend
+- [Low] ALSA: hda/realtek: broken COEF poll and error handling in Yoga
+  C930 amp write
+- [Low] ALSA: hda/realtek: live SW_RESET on enabled Yoga C930 MAX98373
+  amps on resume
+- [Low] ALSA: hda/realtek: full amp reset and I2C init runs on every
+  runtime resume
 --
 
-commit feb526bac147366f621c779410527c05a5a5830e
-Author: Wencong Xu <xuwencong2003@foxmail.com>
+commit b6597cd89f422286f3add7ed8a19d8ed38f9987c
+Author: Marco Lents <lentsmarco@gmail.com>
 
-ALSA: usb-audio: shut down chip on unbind of unused interface
+ALSA: hda/realtek: Enable the subwoofers on Lenovo Yoga C930
 
-This commit shuts down the owning snd_usb_audio instance and releases its
-runtime PM references when a USB_AUDIO_IFACE_UNUSED interface is unbound,
-and guards usb_audio_suspend() and usb_audio_resume() against running on a
-shut-down chip.
+This commit adds an ALC298 fixup for the Lenovo Yoga C930 (codec SSID
+17aa:3812) to configure pin 0x17 as a built-in speaker, route the
+subwoofers to DAC 0x02, and initialize the two MAX98373 smart amplifiers
+behind the codec's I2C master.
 
-Link: https://lore.kernel.org/all/tencent_751F019FAC9D28B51911574FB1D632210=
-B0A@qq.com/
-
-> diff --git a/sound/usb/card.c b/sound/usb/card.c
-> index 3e12ef1531b6c..127c0eb24ffab 100644
-> --- a/sound/usb/card.c
-> +++ b/sound/usb/card.c
+> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
+/alc269.c
+> index 4c0da98cfe426..7a4e839845089 100644
+> --- a/sound/hda/codecs/realtek/alc269.c
+> +++ b/sound/hda/codecs/realtek/alc269.c
+> @@ -2289,6 +2289,120 @@ static void alc298_lg_gram_style_init_amps(struct=
+ hda_codec *codec)
 
 [ ... ]
 
-> @@ -1167,16 +1171,42 @@ static bool __usb_audio_disconnect(struct usb_int=
-erface *intf,
->  	return true;
->  }
-> =20
-> +static void usb_audio_disconnect_unused(struct usb_interface *intf)
+> +static void alc298_yoga_c930_write_amp(struct hda_codec *codec,
+> +				       unsigned short reg, unsigned short val)
 > +{
-> +	struct usb_device *dev =3D interface_to_usbdev(intf);
-> +	int i, j;
+> +	int i;
 > +
-> +	guard(mutex)(&register_mutex);
-> +	for (i =3D 0; i < SNDRV_CARDS; i++) {
-> +		struct snd_usb_audio *chip =3D usb_chip[i];
+> +	alc_write_coef_idx(codec, 0x23, reg);
+> +	alc_write_coef_idx(codec, 0x24, 0);
+> +	alc_write_coef_idx(codec, 0x25, val);
+> +	alc_write_coef_idx(codec, 0x26, 0xb011);
 > +
-> +		if (!chip || chip->dev !=3D dev)
-> +			continue;
-> +		if (!atomic_read(&chip->shutdown)) {
-> +			if (platform_ops && platform_ops->disconnect_cb)
-> +				platform_ops->disconnect_cb(chip);
-> +			usb_audio_shutdown_chip(chip);
-> +		}
-
-[Severity: Medium]
-Can calling platform_ops->disconnect_cb() before usb_audio_shutdown_chip()
-race with Qualcomm audio offload and leak runtime PM references?
-
-On a multi-interface device (chip->num_interfaces > 1),
-__qc_usb_audio_offload_disconnect() leaves dev->chip populated when
-releasing qdev_mutex.  Because enable_audio_stream() in
-sound/usb/qcom/qc_audio_offload.c calls snd_usb_autoresume() directly
-without holding chip->usage_count or pcm->open_mutex, a concurrent QMI
-stream request can enter snd_usb_autoresume() before chip->shutdown is set:
-
-CPU0 (unused intf unbind)         CPU1 (QMI stream enable)
-usb_audio_disconnect_unused()
-  platform_ops->disconnect_cb()
-    /* num_interfaces > 1:
-       leaves dev->chip set */
-                                  handle_uaudio_stream_req()
-                                    enable_audio_stream()
-                                      snd_usb_autoresume(chip)
-                                        /* chip->shutdown =3D=3D 0 */
-                                        usb_autopm_get_interface(...)
-  usb_audio_shutdown_chip(chip)
-    /* chip->shutdown =3D 1 */
-  atomic_xchg(&chip->autopm_active, 0)
-    /* sees 0, skips put */
-                                        atomic_set(&chip->autopm_active, 1)
-                                      ...
-                                      snd_usb_autosuspend(chip)
-                                        /* shutdown set, returns early */
-                                        <-- runtime PM ref leaked
-
-The runtime PM references acquired on the still-bound primary interfaces
-are never released, preventing runtime autosuspend.
-
-> +		if (atomic_xchg(&chip->autopm_active, 0)) {
-> +			for (j =3D 0; j < chip->num_interfaces; j++)
-> +				usb_autopm_put_interface_async(chip->intf[j]);
-> +		}
-> +		break;
+> +	/* reads back 0xf011 while the transfer is running */
+> +	for (i =3D 0; i < 20; i++) {
+> +		if (alc_read_coef_idx(codec, 0x26) !=3D 0xf011)
+> +			return;
+> +		usleep_range(100, 200);
 > +	}
+> +	codec_dbg(codec, "yoga_c930: amp write 0x%04x timed out\n", reg);
 > +}
 
-[Severity: Medium]
-Does looping up to chip->num_interfaces skip still-bound interfaces after a
-primary interface has already disconnected?
+[Severity: Low]
+Can alc_read_coef_idx() returning -1 on a codec read error be mistaken for
+a completed I2C transfer here?
 
-On a multi-interface card with chip->autopm_active set, if chip->intf[0]
-disconnects first (as in ascending interface-number unbind order),
-__usb_audio_disconnect() decrements chip->num_interfaces without compacting
-chip->intf[] or clearing chip->autopm_active.  When a USB_AUDIO_IFACE_UNUSED
-interface disconnects next, this loop puts the already-unbound chip->intf[0]
-and skips higher-indexed interfaces in chip->intf[].
+__alc_read_coefex_idx() returns -1 when snd_hda_codec_read() fails, which
+satisfies !=3D 0xf011 and returns silently without logging an error.  On the
+last iteration, the loop also sleeps before timing out without re-reading
+COEF 0x26.
 
-Because pm_runtime_reinit() does not reset dev->power.usage_count, the
-skipped interfaces permanently leak a runtime PM reference and cannot
-autosuspend.  Releasing the autopm references inside
-usb_audio_shutdown_chip() before chip->num_interfaces is decremented would
-avoid this mismatch.
+In addition, because alc298_yoga_c930_write_amp() returns void,
+alc298_yoga_c930_init_amps() ignores reset or configuration failures and
+still proceeds to enable the speaker amp (0x2043) and chip (0x20ff).
 
 [ ... ]
 
-> @@ -1234,6 +1264,7 @@ int snd_usb_autoresume(struct snd_usb_audio *chip)
->  			return err;
->  		}
->  	}
-> +	atomic_set(&chip->autopm_active, 1);
->  	return 0;
->  }
->  EXPORT_SYMBOL_GPL(snd_usb_autoresume);
-> @@ -1246,6 +1277,8 @@ void snd_usb_autosuspend(struct snd_usb_audio *chip)
->  		return;
->  	if (!atomic_dec_and_test(&chip->active))
->  		return;
-> +	if (!atomic_xchg(&chip->autopm_active, 0))
-> +		return;
-> =20
->  	for (i =3D 0; i < chip->num_interfaces; i++)
->  		usb_autopm_put_interface(chip->intf[i]);
+> +		{ 0x2047, 0x03 }, /* I/V sense on */
+> +		{ 0x2052, 0x10 }, /* supply voltage measurement: filter */
+> +		{ 0x2056, 0x01 }, /* supply voltage measurement: on */
+> +		{ 0x20d1, 0x0a }, /* dynamic headroom tracking: config */
+> +		{ 0x20d3, 0x0b }, /* dynamic headroom tracking: release */
+> +		{ 0x20d4, 0x01 }, /* dynamic headroom tracking: on */
+> +		{ 0x2043, 0x01 }, /* speaker amp on */
+> +		{ 0x20ff, 0x01 }, /* chip on */
+> +	};
 
 [Severity: Medium]
-Can tracking autopm acquisitions with a binary chip->autopm_active flag
-leak runtime PM references across concurrent snd_usb_autoresume() and
-snd_usb_autosuspend() calls?
+Do both MAX98373 amplifiers stay powered on permanently when idle or
+suspended?
 
-snd_usb_autoresume() and snd_usb_autosuspend() run concurrently across PCM,
-mixer, and MIDI paths without a shared lock.  If snd_usb_autosuspend() is
-preempted after decrementing chip->active to 0, a concurrent
-snd_usb_autoresume() can acquire a second reference and overwrite
-chip->autopm_active with 1, collapsing two acquisitions into one:
+alc298_yoga_c930_init_amps() enables the I/V sense and PVDD ADCs, speaker
+amp (0x2043), and global enable (0x20ff), while
+alc298_fixup_lenovo_yoga_c930() registers neither
+spec->gen.pcm_playback_hook nor spec->power_hook/spec->shutup.
 
-CPU0                                CPU1
-/* active =3D=3D 1, autopm_active =3D=3D 1, usage_count =3D=3D 1 */
-snd_usb_autosuspend()
-  atomic_dec_and_test(&chip->active)
-    /* 1 -> 0, returns true */
-                                    snd_usb_autoresume()
-                                      atomic_inc_return(&chip->active)
-                                        /* 0 -> 1 */
-                                      usb_autopm_get_interface(...)
-                                        /* usage_count: 1 -> 2 */
-                                      atomic_set(&chip->autopm_active, 1)
-  atomic_xchg(&chip->autopm_active, 0)
-    /* returns 1, clears to 0 */
-  usb_autopm_put_interface(...)
-    /* usage_count: 2 -> 1 */
-                                    snd_usb_autosuspend()
-                                      atomic_dec_and_test(&chip->active)
-                                        /* 1 -> 0, returns true */
-                                      atomic_xchg(&chip->autopm_active, 0)
-                                        /* sees 0, skips put */
-                                        <-- runtime PM ref leaked
+On ALC298, alc_suspend() only shuts up codec pins, so the amps stay active
+during idle, headphone playback, and runtime D3 or s2idle suspend, causing a
+power regression.  Gating 0x20ff via spec->gen.pcm_playback_hook, as
+alc298_lg_gram_style_init_amps() does, would keep them in shutdown when idl=
+e.
 
-Each interface in chip->intf[] permanently leaks a runtime PM reference,
-preventing the device from runtime-autosuspending again (and persisting
-across unbind/rebind because pm_runtime_reinit() does not reset
-dev->power.usage_count).  Counting outstanding acquisitions in an atomic
-counter or serializing autopm transitions would avoid losing overlapping
-acquisitions.
+[ ... ]
+
+> +	for (i =3D 0; i < ARRAY_SIZE(amps); i++) {
+> +		alc_write_coef_idx(codec, 0x22, amps[i].addr);
+> +		alc298_yoga_c930_write_amp(codec, 0x2000, 0x01); /* reset */
+> +	}
+> +	usleep_range(10000, 11000);
+
+[Severity: Low]
+Is it safe to issue a software reset (0x2000 =3D 0x01) while both MAX98373
+amplifiers are still enabled?
+
+Because the amps are never disabled on suspend, every runtime PM or s2idle
+resume resets them live while 0x2043 and 0x20ff are set, risking pops or
+output stage stress.  For comparison, max98373_dac_event() clears
+MAX98373_R20FF_GLOBAL_SHDN with a 30-31 ms ramp-down first.
+
+[ ... ]
+
+> +	case HDA_FIXUP_ACT_INIT:
+> +		/* the codec feeds the amps only if 0x17 is a built-in speaker
+> +		 * in its own config register, not just in the driver's
+> +		 */
+> +		snd_hda_codec_write(codec, 0x17, 0,
+> +				    AC_VERB_SET_CONFIG_DEFAULT_BYTES_3, 0x90);
+> +		alc298_yoga_c930_init_amps(codec);
+> +		break;
+
+[Severity: Low]
+Does alc298_yoga_c930_init_amps() need to run on every runtime PM resume?
+
+Every runtime wakeup goes through hda_codec_runtime_resume() ->
+alc269_resume() -> alc_init() -> HDA_FIXUP_ACT_INIT, unconditionally running
+the 10-11 ms reset sleep and 42 polled I2C writes even for mixer queries or
+headphone playback.
+
+This adds roughly 15-30 ms of synchronous blocking latency per runtime resu=
+me
+(and up to 94-179 ms if an amp times out).  Gating the external amp init on
+first boot and S3/S4 resume, as alc225_init() does, would avoid the delay on
+runtime wakeups.
+
+[ ... ]
+
+> @@ -7077,6 +7192,10 @@ static const struct hda_fixup alc269_fixups[] =3D {
+>  		.chained =3D true,
+>  		.chain_id =3D ALC269_FIXUP_HEADSET_MODE,
+>  	},
+> +	[ALC298_FIXUP_LENOVO_YOGA_C930] =3D {
+> +		.type =3D HDA_FIXUP_FUNC,
+> +		.v.func =3D alc298_fixup_lenovo_yoga_c930,
+> +	},
+
+[Severity: Medium]
+Should ALC298_FIXUP_LENOVO_YOGA_C930 chain ALC269_FIXUP_LENOVO_XPAD_ACPI?
+
+Adding 17aa:3812 to alc269_fixup_tbl sets codec->fixup_id before
+alc269_probe() consults alc269_fixup_vendor_tbl, so the Lenovo vendor
+fallback (ALC269_FIXUP_LENOVO_XPAD_ACPI) is now skipped.
+
+Without chaining it, the Yoga C930 loses IdeaPad/Yoga ACPI mute and mic-mute
+LED registration via hda_fixup_ideapad_acpi(), no-shutup click suppression,
+and ALC269_FIXUP_SKU_IGNORE.  Setting .chained =3D true and
+.chain_id =3D ALC269_FIXUP_LENOVO_XPAD_ACPI would preserve those fixups.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_A2854942181=
-9D87CED4049CF88A17A825505@qq.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223160304.1358=
+8-1-lentsmarco@gmail.com?part=3D1
