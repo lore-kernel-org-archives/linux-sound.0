@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798054769;
-	b=KlLsQDZT1RYBMeMTAuVvZci3Eqy7jGqC9IzrEfykgI9XUhZTptmZz4okp4ueLSKWaV1e
-	 PitoR4OJygVsl6r6fkCZefgIwMHkiIv0tc6ASrKnokPhZvVYUyFWHEx2ZBnaHf3PlPC+w
-	 WIAsbD3dHhjlrJBLecYCvYasz74ZzeKl+9l67aJuqpeG2ofha4XfVPoo6m7DpxM4Qwgr7
-	 nItTmfWX8KiuMRZvsUWtcLLel1u33fhsshlMDAAU3wVaAzwmqrkKuUCgzN69s/+NguJO6
-	 91MeEDN/5nYbodvNjHETNydLwyPHefk4Tn+N85rPlXn/FAMELlm2TsmcKNhqAvuFgkw==
+	t=1798057109;
+	b=t7DcSFLWncOV/sAbXxJ+1vbLhM7OwB/2W9d7k32f6quxm8IQtkhsg5aZSY9ccC/yvPFg
+	 xrVhEL8hOktMjWlOogE3PnDW6kTjuHO4WJihDbXBeyFaF5biJ8I9X+nDeFr+zvrEouM/y
+	 oRcgxn1PbY+J8Po4QBp9LThZh+yhRhXwKOr0FyRJQmLhBM23Fm0PxzE6vaPmCWrEmFXzc
+	 b6o4/3tCqTdrMBAOz/rhJ7KYbxlnRSo8yZ9CEHiVT+YI6UWb4NCPGRioTcupdwu9jMM26
+	 JZMDck5rbfhQ+C2mIYTpC7jHCrJyTFh1yYsCYFTXumPeXLXwY9CDItlzc1WK4rJNAfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798054769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798057109;
 	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=rab/JXfJ3CxAZ4079Q9r4BODXE91pyEPJNaN5QHPZYk=;
-	b=zbz8aNLFzCdZmtihR3Z3q59/fn6pBm3cWASYC40Ei7qTiVYbcZorolYpfivOwqDEVpeR
-	 WnV+Bm4nkaoCedfSfnSWVArFvcRTXsA038EOi4yYXGEHOpJ2QpROlin786EibfB/dm46I
-	 BAUCjZ5nVVa5mVoIBK+NXOWlhW35slrGXdF5OdSLObRtOP2AMvyVS0tvQ1buFYvG3UZdW
-	 nTr2WDqShHR9UoKYkll1wTzJUSsJ9oB6vjL3jFxzAqfd6ou+6sTaO6+Dj7e3imZVeINxJ
-	 LYsRL047RMqfY1au/dkaTtlZsFCOfEjDYoh0WGNkhZW9ec8Y4do9DgV/O1UFJFscf1g==
+	bh=iOytfpvq2Fd5qIUrx4vBZYIGhcxN+1GVa+C12jFBfPk=;
+	b=RvKHUSuIOfHSQry9S2mgPXcIOkC0GmK1u0kIrAom1GxA6AadZnHYXhT1bxX4MrxWg2Ic
+	 kiZS/DdMMh1rZL2ZcLe5eCZrhn5likH6xBm2mqC5nx8EWIAXCpaG2s59mivcVemhyZ79T
+	 zGLj9ED90sEYtfngfe6ELipKy/crvIUG54mYwQ9nEPdvBBP+PJGbRBF33e6DzdqsiAy+y
+	 AJuETpJCcgrngQuLHvPe8lEKUKaNSq1acWcA5JAoEGj8OM+IGJwHQM1T23gHr4WEWYEdX
+	 r7Fre8hh7Xp0PpabZY48Zp51Iqk6Jccc4rLi9hJBEvX8whN/fV0mjCaCgz8+xhcWJwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Irhnwr0y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrttQegs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A730606A31A;
-	Wed, 23 Dec 2026 19:39:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC8A606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 20:18:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Irhnwr0y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB2C21F000D9;
-	Wed, 23 Dec 2026 19:39:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrttQegs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66C11F000D9;
+	Wed, 23 Dec 2026 20:18:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798054769;
-	bh=rab/JXfJ3CxAZ4079Q9r4BODXE91pyEPJNaN5QHPZYk=;
+	s=k20260515; t=1798057108;
+	bh=iOytfpvq2Fd5qIUrx4vBZYIGhcxN+1GVa+C12jFBfPk=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Irhnwr0yx/jDHUkq2vOldXCkSl7vQG6XXee+aCgdo5pnTOSyYKZtHRpB5rfhuXheL
-	 lRIJO8ZPWQu6iwVOO8GPdW6O+JdCT0R75IJCQSC5ACmySFZzZXzp/t98WfPCC1Uot8
-	 bqk7JH/7Aq1DOnottS2O2m3L/UpGnzMJjHE9zDOeQPTUO9N1ZANm4Ffii8uhZMXa+R
-	 62PR/COWmDbdO1TtmNp+KNbJDVyZF7q94cZmaV9VhPckvNRa7dXts8GQ0GRGgbXLUp
-	 EdQc8ro1XRhXSufPkDMYEHmMi8FCijHmxoJeFGBmN/IqaAh8sRJ/fyDIaxP5KXLIoK
-	 da5s/+LItBnZQ==
+	b=PrttQegs0J4LCcWnR42pAb8zxlWJnS3rZdbqNcuO4R3HV6oy5ubhB2Cyn6pw1DfrE
+	 VAajiNvGFGjAQ1pUmjq8dIwEjWr+d1AUFA6DxxoIDtY+paj0Qc1DIUOMxpRkPP3hnr
+	 EX/xiAfP5zus4GctB1f5lJN/PmnI5JgifA6Y6LMowcoeAjL6QiRa5LoQH54CwDCe1k
+	 n7BO5+yxR6vV/3870TUAydLnhuz/Yq8uqfmglpOenHOlmGHEvsq4nawVLA411D5eZ3
+	 sc2LKobXKXtfc8ge0RDeDZaOhWSUF53NgvPEihjvpjdEIP7v+YAHrf2ZSxNH3/n4Vk
+	 ij5HSKWOC/z1A==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id B061B3B67E64;
-	Wed, 23 Dec 2026 19:39:26 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 0BA0B3B8294E;
+	Wed, 23 Dec 2026 20:18:26 +0000 (GMT)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -54,53 +54,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3] ASoC: tac5xx2-sdw: use raw regmap for ACPI
- init-table writes
+Subject: Re: [PATCH v2] ASoC: amd: acp: add DMIC capture switch
 From: Mark Brown <broonie@kernel.org>
-To: Niranjan H Y <niranjan.hy@ti.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- broonie@kernel.org, ckeepax@opensource.cirrus.com, lgirdwood@gmail.com, 
- perex@perex.cz, tiwai@suse.com, cezary.rojewski@intel.com, 
- peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com, 
- kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev, 
- baojun.xu@ti.com, shenghao-ding@ti.com, sandeepk@ti.com, v-hampiholi@ti.com
-In-Reply-To: <20261209084753.2533-1-niranjan.hy@ti.com>
-References: <20261209084753.2533-1-niranjan.hy@ti.com>
-Date: Wed, 23 Dec 2026 19:39:26 +0000
-Message-Id: <179805476602.962067.10606891622602902026.b4-review@b4>
+To: =?utf-8?q?Bahad=C4=B1r_Hamza_=C3=96zt=C3=BCrk?= <bahadirhamza2@gmail.com>
+Cc: broonie@kernel.org, lgirdwood@gmail.com, Vijendar.Mukunda@amd.com, 
+ venkataprasad.potturu@amd.com, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org
+In-Reply-To: <20261204211751.13825-1-bahadirhamza2@gmail.com>
+References: <20261204211751.13825-1-bahadirhamza2@gmail.com>
+Date: Wed, 23 Dec 2026 20:18:25 +0000
+Message-Id: <179805710531.962067.13462703594424733905.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1087; i=broonie@kernel.org;
- h=from:subject:message-id; bh=JfhJi6EZ8rKSSJsL/H2Y3ukNMu4bm0FK2Cpocadu9A0=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1lPNerT6Q5/h2/k/2L7Oudl4odVjZybGkl61jxTmjZ
- ycPvj1p2FHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJeAszMnz88EjIoPpN3lXm
- 1pzJX8OdbjGp2IesqTRwWnnQj0VQ5hcjw8KyQAUvn40frDneiZwIl/4abF5ioZJTZvr/vOH1KUe
- UWAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2295; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=eii89uCILVLd74zKM3EUIvD/pYo3CODAuSVB83vNIj4=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1dCZO9+R8VeXTKer/5e/fBcmPrxz03iJj1/bs0mLfo
+ 4Gn+XljOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjARmwWMDBe1u05uiZ5t6vP0
+ pPl+ia9LZ3EdMdb4qXBIc+qW4MVKk5cyMpy1C7gupv1i0Wyr768SCnUZBaJshY4IGf7yL2pObY0
+ 0ZgcA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> The ACPI function init-table uses paired 8-bit entries: a write to
-> SDW_SDCA_MBQ_CTL(reg) for the high byte followed by a write to reg
-> for the low byte. Using the MBQ regmap for these writes corrupts the
-> high byte because the second (low-byte) entry triggers MBQ sequencing
-> which overwrites MBQ_CTL with (u8_val >> 8) = 0x00.
+> On ACP platforms using the PDM microphone, e.g. Huawei MateBook
+> D15/D16/14 AMD with the acp3x-es83xx machine driver, the internal
+> digital microphone has no capture switch. User space can only mute it
+> in software, so the mic mute LED (platform::micmute from huawei-wmi)
+> cannot follow the mute state.
 
-> @@ -1824,7 +1628,7 @@ static int tac_io_init(struct device *dev, struct sdw_slave *slave, bool first)
->  	}
+> @@ -40,6 +40,7 @@ static int acp_dmic_prepare(struct snd_pcm_substream *substream,
+>  	dmic_ctrl = readl(chip->base + ACP_WOV_MISC_CTRL);
+>  	dmic_ctrl |= PDM_MISC_CTRL_MASK;
+>  	writel(dmic_ctrl, chip->base + ACP_WOV_MISC_CTRL);
+> +	acp_dmic_update_gate(chip, READ_ONCE(chip->dmic_mute));
+
+Should we not ensure that we reset dmic_clearing and dmic_open_pos here,
+otherwise it seems far too easy for them to get out of sync?
+
+> +static void acp_dmic_mute_update(struct acp_chip_info *pdata,
+> +				 struct snd_pcm_substream *substream,
+> +				 struct acp_stream *stream, u64 total,
+> +				 u32 buffersize)
+> +{
+
+> +	memset(runtime->dma_area, 0, buffersize);
+
+This will update all the data in the buffer, not just data from the
+point where the mute happens.  That could be quite a while for a big
+enough buffer.
+
+> @@ -289,8 +332,14 @@ static snd_pcm_uframes_t acp_dma_pointer(struct snd_soc_component *component,
+>  	if (bytescount > stream->bytescount)
+>  		bytescount -= stream->bytescount;
 >  
->  	if (tac_dev->sm_func_data) {
-> -		ret = sdca_regmap_write_init(dev, tac_dev->regmap,
-> +		ret = sdca_regmap_write_init(dev, tac_dev->raw_regmap,
->  					     tac_dev->sm_func_data);
+> +	total = bytescount;
+>  	pos = do_div(bytescount, buffersize);
+>  
+> +	if (stream->dai_id == DMIC_INSTANCE &&
+> +	    substream->stream == SNDRV_PCM_STREAM_CAPTURE)
+> +		acp_dmic_mute_update(dev_get_platdata(dev), substream, stream,
+> +				     total, buffersize);
+> +
 
-Now we're doing the raw_regmap init we're not guaranteed to have FU113
-cached, this means that if we runtime suspend before something writes to
-the register the control write will try to regmap_update_bits() and get
-an error on the read. 
+It's also rather expensive to memset() the whole buffer on each period,
+targeting only the newly reported region would be cheaper too.
 
-There were also a bunch of sashiko things that looked worth checking
-out:
+> +static int acp_pcm_probe(struct snd_soc_component *component)
+> +{
+> +	struct snd_soc_dai *dai;
+> +
+> +	/* Only offer the switch when the PDM DAI is part of this component */
+> +	for_each_component_dais(component, dai) {
+> +		if (dai->driver->id == DMIC_INSTANCE)
+> +			return snd_soc_add_component_controls(component,
+> +							      acp_dmic_controls,
+> +							      ARRAY_SIZE(acp_dmic_controls));
 
- https://sashiko.dev/#/message/20261209084753.2533-1-niranjan.hy@ti.com
+This registers on everything but only Renoir actually implements the
+mute.
 
 -- 
 Mark Brown <broonie@kernel.org>
