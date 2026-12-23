@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068913;
-	b=TaMK96W3lKKUcMaGtuHhmY8B+T7JQEchGNHTkDp7ug4RjUZ1TBWZy5XLwpNWpLgQscV4
-	 zA9v3nxtflYAHS8ldRsB5jH3zy0qdIb9f+IflxBaTfxeZDuCwUGNUefFgTNTQhhyNN+HF
-	 U3gL7aemNtPFZVp6AhJd6K841ZGTL6RK5Qid85iQabQDzamMcuGlZrH9rTrDBVucH3sjL
-	 n9ZBg3l/eChjNCbLvSOL3nixt9mTEVdlTzZS/7CUlap+wd1m0dKNcBt4YSwqYkyArIh04
-	 N0bCaRtuqJleFDvqRKv/4m/DzJNKCUsluirna65CJtBv8pGBzwqvMOwF6lOSThIad/g==
+	t=1798068954;
+	b=hdmMjh1GA+tf9GZ9q9AZJmsSaQ9q3kgBWqIeyOWHP0WpnLF7oXP4jszCaAit/8qHNNEf
+	 /VyzE+P7Y3kvyXFqzKgTgGc7rB2b9AGTl3H/NdS6LNkftxyA0eX4G4dKQgyBG0juysfF9
+	 bbEhrBdtCWufmIPzUC40kFZLIT7gzdAP2qNjIiaKvth5bYQloc0AARlQX6gzoVm07Acet
+	 12DenJ0oBl3esmWcfAvyyT3/3WSTKHPZHby+i98/+cxlpYlPkS+e7ZGWIjRcg76IcColV
+	 3BiM3TLiaY7lbeV4OzVc0lNf6FO9wHywlRSBKSmiijIE5H1xx5oe0fUTYJwnLDTZrqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068954;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fQCL93i03MKPIUqhNH5R8hgYmHh/mgXl1hulKEmKMik=;
-	b=pP9RrA+5MvjsYLwtUl+OKt7uo0/QE/rLYJq7ec6uerfkASe11hJA8bq2z7p0nRt9+kxJ
-	 kXL3s/XYpkeWulZv93H6h+H7rNAin8K6eZC2T6++C6eN4m0SVSKMn9DBbEMbSak+xJlbb
-	 hFSnOB0DS/2Ui900GSUNC65S7NQzWL8azHIRvobvlr/xM6XGnD50FL1ZabvAm8PfSvNqb
-	 1f0pkzzrmRF2uoaOv08omtXntU/2sCAAlQnZj6OjpkN5Xec8dRAI8sK1qiJSCjcGDOlC7
-	 lXmhi9rAEjXxsWjgRpXkcausockcNqs29jX8UiFVBaSCBqmdf9CmSZmZqs4x9Wfrn6A==
+	bh=AI7dTFGZGzqCRITbOF6/lMAt2Oq4xLCIt3yEL0hXjQ0=;
+	b=WcK3FvSUhmWjkKnuruVbfM6wdEaWMSMhOyntK4PauIr7XNv8MSw7ST87eAnDJZmk07qS
+	 3h4kChKUDoCUcWzTQoMxPawGfo0TUECYdgmAJ4c6DRqMHCQa4+wopc4+9raxfk07VnRpi
+	 nij5FgwQpIr4BvHNsJyZpXl/Wb8/kpUPgwIv6VYhmh6unWeWNcxTtFHA2RFrPBqWyAwWe
+	 kb4LwSIBbsl93+wc+JxT7CJnUGftdAc8VtmMqP70aMwL1j840yuYQr09LyP3lxTej5xMZ
+	 NZk7t7S3viA9eYTfdJQuvlL0vNBGFUu2FjlL49GqqtN6yHuF8qHioLplZ4sgXLJzV7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSDu1Amx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DystrFbK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543AF606A31A
-	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 23:35:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BB4606A31A
+	for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 23:35:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSDu1Amx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEE581F000DA;
-	Wed, 23 Dec 2026 23:35:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DystrFbK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 867591F000D9;
+	Wed, 23 Dec 2026 23:35:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798068913;
-	bh=fQCL93i03MKPIUqhNH5R8hgYmHh/mgXl1hulKEmKMik=;
+	s=k20260515; t=1798068953;
+	bh=AI7dTFGZGzqCRITbOF6/lMAt2Oq4xLCIt3yEL0hXjQ0=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=GSDu1AmxAsuCnBT68CzGcsQh2DguGICv4FJvYe98063VPHgV6uhMS9QgaEgsfhDMa
-	 u9fha7fkZ//dzov8IC0RHOJQvkrONdqzFiIbPc93Slx4/1gp1+JlGBevo/CTgRuARc
-	 h9teo7mYjFtPT0wQjIFJ+O1fSqvaO5aGpLkHE0moL32aErDz7QlqVpxVwU6Ko/47pK
-	 kcW1xvh7T+FrQUztp/5zc5sSPoKUGnzdDQGfr25ZaDoGUD9jstIPSiXN2d0xi4dnU2
-	 bzfBG3PWtJ70jGDkktJqpNSnm2xUthxM7z/KxfhaKAGnkhKCx6U8INHnEiLEfyDtiC
-	 C3aqy0BMhtfYQ==
-Message-ID: <sashiko-outbox-286655@kernel.org>
+	b=DystrFbK1ACpIG8sfMYd2WtknsEc2ClJobR+cmhcf41Uxpt6hs+Y4sKuOOJcpKbRF
+	 tQvbxZsjj+ly2n8IPxmJgYR6Rv1slxbIrAQNsYSSLJAviqCIKoizuZYTGpOa/PIseR
+	 9EMwFFPehfMm3CrcJZRIi/HRqdSF8EUGtHMR3cT8dkClzcm6ea7RytFSDEC0XU7pP3
+	 +W5VoTgTbtHR3yx/Qhyu1sV0BZMyQJwtkUrp8GHK76hjV9ZBSd1o6nlXh3jtAT+qph
+	 zYQD3kGS9xBB4gA4mp6U+Ll1TjLvMdwvTvQL/i/K0MEZ8dplGlxyBtb08RJ/8AFD8U
+	 ca4HawRIrd/LA==
+Message-ID: <sashiko-outbox-286656@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/5] ASoC: Intel: cht_rt5677: Sequence headset keys
- with codec bias
+Subject: Re: [PATCH v3 1/5] ASoC: ts3a227e: Recover jack state after failed
+ register reads
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
-In-Reply-To: <20261223232038.1335323-6-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261223232038.1335323-2-mauriziocasciano7@gmail.com>
 References: <20261223232038.1335323-1-mauriziocasciano7@gmail.com>
- <20261223232038.1335323-6-mauriziocasciano7@gmail.com>
+ <20261223232038.1335323-2-mauriziocasciano7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,54 +60,128 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 23:35:12 +0000
+Date: Wed, 23 Dec 2026 23:35:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: Intel: cht_rt5677: missing suspend_pre skips TS3A227E
-  quiesce on SST
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ASoC: ts3a227e: missing dev_free in ts3a227e_jack_ops leaves
+  dangling card
+- [Low] ASoC: ts3a227e: ts3a227e_card_ready() probes internal ASoC
+  card->mutex
 --
 
-commit 1d02dee5fb32bd026f839585a3e01b368c4c03a4
+commit fd1da9d48719ce7343952fd4d0dac7eccab61ce1
 Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-ASoC: Intel: cht_rt5677: Sequence headset keys with codec bias
+ASoC: ts3a227e: Recover jack state after failed register reads
 
-This commit connects TS3A227E headset button detection to the RT5677
-microphone bias supply and adds jack pause/resume handling across
-suspend, poweroff, and link teardown.
+This commit serializes jack IRQ handling, delayed recovery work, jack
+registration, and PM in the ts3a227e driver.  It also adds retry logic for
+failed register reads and ALSA device callbacks tied to the card lifetime.
 
-> diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards=
-/cht_rt5677.c
-> index 48b5630468968..88775e8b075e6 100644
-> --- a/sound/soc/intel/boards/cht_rt5677.c
-> +++ b/sound/soc/intel/boards/cht_rt5677.c
+> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
+> index dfd16ac19469f..052e96f402fa8 100644
+> --- a/sound/soc/codecs/ts3a227e.c
+> +++ b/sound/soc/codecs/ts3a227e.c
 
 [ ... ]
 
-> @@ -426,6 +516,8 @@ static const struct snd_soc_card cht_rt5677_card =3D {
->  	.owner =3D THIS_MODULE,
->  	.num_links =3D ARRAY_SIZE(cht_rt5677_dailink),
->  	.num_aux_devs =3D 1,
-> +	.late_probe =3D cht_rt5677_connect_jack,
-> +	.resume_post =3D cht_rt5677_resume_post,
->  	.dapm_widgets =3D cht_rt5677_widgets,
->  	.num_dapm_widgets =3D ARRAY_SIZE(cht_rt5677_widgets),
->  	.dapm_routes =3D cht_rt5677_map,
+> +	struct snd_soc_card *card =3D ts->jack->card;
+> +
+> +	/*
+> +	 * Registration runs inside card bind. Wait for its final DAPM sync.
+> +	 * Disconnect can take our lock during teardown, so never block here.
+> +	 */
+> +	if (!ts->bound) {
+> +		if (!mutex_trylock(&card->mutex))
+> +			return false;
+> +		mutex_unlock(&card->mutex);
+> +		ts->bound =3D true;
+>  	}
+> +
+> +	return snd_power_get_state(card->snd_card) =3D=3D SNDRV_CTL_POWER_D0;
+>  }
 
-[Severity: Medium]
-Does omitting .suspend_pre here skip quiescing the TS3A227E when
-suspending under legacy Atom SST?
+[Severity: Low]
+Should ts3a227e_card_ready() use snd_soc_card_is_instantiated() instead of
+probing card->mutex directly?
 
-On legacy SST, sst_soc_prepare() calls snd_soc_suspend() and
-snd_soc_poweroff() directly during PM prepare, bypassing cht_rt5677_pm.
-Without .suspend_pre, DAPM drops MICBIAS1 and RT5677 suspends while
-TS3A227E is still active, racing its IRQs and bias checks with suspend.
+card->mutex is an ASoC-core internal lock managed with lockdep subclasses v=
+ia
+snd_soc_card_mutex_lock*().
 
-Wiring .suspend_pre =3D cht_rt5677_suspend_pre would cover the SST path
-and stay a no-op after cht_rt5677_quiesce() on SOF, since
-ts3a227e_pause_jack() returns early when already paused.
+In addition, ts3a227e_restart() resets ts->bound on every resume and rebind,
+so active runtime PCM operations holding card->mutex (such as
+snd_soc_runtime_calc_hw()) can make ts3a227e_card_ready() spuriously return
+false and defer jack reporting into TS3A227E_WAIT_CARD backoff polling.
+
+[ ... ]
+
+> +static const struct snd_device_ops ts3a227e_jack_ops =3D {
+> +	.dev_register =3D ts3a227e_register,
+> +	.dev_disconnect =3D ts3a227e_disconnect,
+> +};
+> +
+> +static int ts3a227e_bind(struct ts3a227e *ts, struct snd_soc_jack *jack)
+> +{
+> +	int ret;
+> +
+> +	guard(mutex)(&ts->lock);
+> +	if (jack && ts->card && ts->card !=3D jack->card->snd_card)
+> +		return -EINVAL;
+> +	if (jack && !ts->card) {
+> +		ret =3D snd_device_new(jack->card->snd_card, SNDRV_DEV_JACK, ts,
+> +				     &ts3a227e_jack_ops);
+> +		if (ret)
+> +			return ret;
+> +		ts->card =3D jack->card->snd_card;
+> +	}
+
+[ ... ]
+
+> @@ -270,7 +593,19 @@ static int ts3a227e_get_jack_type(struct snd_soc_com=
+ponent *component)
+>  	return SND_JACK_HEADSET;
+>  }
+> =20
+> +static void ts3a227e_component_remove(struct snd_soc_component *componen=
+t)
+> +{
+> +	struct ts3a227e *ts =3D snd_soc_component_get_drvdata(component);
+> +
+> +	if (ts->card) {
+> +		snd_device_free(ts->card, ts);
+> +		ts->card =3D NULL;
+> +	}
+> +	ts3a227e_enable_jack_detect(component, NULL);
+> +}
+
+[Severity: High]
+Can omitting .dev_free from ts3a227e_jack_ops leave ts->card dangling and
+cause a use-after-free in ts3a227e_component_remove()?
+
+In snd_soc_card_bind(), snd_soc_card_probe() runs before
+snd_soc_card_link_components_probe() and snd_soc_card_aux_probe().  With
+simple-audio-card, simple_soc_probe() -> simple_util_init_aux_jacks() calls
+ts3a227e_bind() while component->card is still NULL, caching ts->card.
+
+If snd_soc_card_link_components_probe() then returns -EPROBE_DEFER,
+snd_soc_card_cleanup_resources() skips both ts3a227e_disconnect() (state is
+SNDRV_DEV_BUILD) and ts3a227e_component_remove() (component->card is NULL),
+and snd_card_free() frees struct snd_card with ts->card still set.
+
+On rebind, simple_util_init_aux_jacks() returns early because priv->aux_jac=
+ks
+is already allocated, so ts->card stays dangling when the component attache=
+s.
+Later removal calls snd_device_free(ts->card, ts), walking card->devices in
+freed memory (and any rebind with a new snd_card fails with -EINVAL).
+
+ts3a227e_component_remove() also reads and clears ts->card without holding
+ts->lock.  Adding a .dev_free callback that takes ts->lock, clears ts->card,
+ts->jack, and ts->online, and calls ts3a227e_stop() (and locking ts->card in
+ts3a227e_component_remove()) would prevent both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223232038.1335=
-323-1-mauriziocasciano7@gmail.com?part=3D5
+323-1-mauriziocasciano7@gmail.com?part=3D1
