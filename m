@@ -1,67 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798322986;
-	b=Vju2XatCRZsFsxqYIjg673gQ0uRMMC78TOSnrLzoBWexy3vaTqRGyMIxjfj7ChrFzqoJ
-	 4l4EeQqHc1HZ2BZ3zjx83+90Le0ioD/mcUmoFbnN00TxvS0XGMLpCFa32ChALUsoy4dKk
-	 Y2nX6MslFJawc2zPllSjWvEaN09EMuqAGHAgpMQks4hlk2JBjiFO+C4iq9zqCKITlUiOT
-	 HhiOW4I2P7u7RgqR0GskGdLU1iQAyVWrltKVw8v24tfytw3aicTJMTeP1Tew69EE9+jmo
-	 DEkwvfhVgcUl9yIsC25k5GB/ksTYiJVeXn5e0ECbdfbHR2d9ueN0Y7uTM5guZu6dCnA==
+	t=1798322987;
+	b=ylKzo0MakUUvG31yDnFe0Z+0B9gVVCEl9AMwc4X/tSfAmpUUISWm+7yHp9zakYCW1zVv
+	 1L5jhzTy/aUQq0TYYi+X9AzdcFxdHLC91ehNVSaV0kuU7pwQM24/kiN/1e8NIP9kTjTAD
+	 Cm64z2mtsexqR7qKHFmUlMw6ptuhyu2weHMfGvHmI0rEnOZ9jtMaDboegzUTWr/aFnEgS
+	 NtbX8Oe2zZEXuT6GNQyoBWzOVQe4fj7AzHbtMA+LvlVFC00aZZL2ev7n96oBtXv3Vbah8
+	 y22diV0ZfHbvOYDUx5CjLhpasH2VVLAEwmEPyCMes+I9szPaZyw60Bizj+wAY7wEB1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322987;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=QVuGstWwJ4rB2q2+LTgYINSqBFsrm7xUptnaX8xjKgQ=;
-	b=Vl4GvfbhZGfFDRgvLCJ+fi2NEJlTkmkk7gR9R2HJ6FW9/l6gvF2Fjeh68OYaarDbh5uB
-	 KxYo75oXSNF31G4Wj7Byk3SVBFo7+YZQqBln/ExQS7XV3DtcXP1LGDDSAeeTFueb5zbzS
-	 G/3iT7QnpRH8fvb0s9LJP3nTWwQWK2UYWZIfBfpa2oBrotSS31JAsmDWoahsvBE093LXd
-	 zX+Q+0oHUVe62uEfCeOrWgYKFDcauxTRz4y8pmSF/E30IRHcvRLiOlbr22zQBUuq/AWaY
-	 X5z0k4mrH/OdNokWvqIqqTXHCiMp+PDpQ07ciCZT59LVMoB3Fh7TczFoa6pvMOLgbfg==
+	bh=nglev8t2/fZeL1EwXIql/ehQsxWmy6OF+rLmCmkkXnw=;
+	b=T4+ORMmvK6Lbb1xmINkCZFXWnWemqQLYodG3w3txUpw9SBNF/PjiTa1Ov7DLjBSZZ5IT
+	 yo8VAbgyGlEWiE/4fQSXZpaz+qL0rMLGYN5gvvQv2BmhanZ+H1yLb6pezWcreM09sCH7f
+	 qFwfbH6+pSerAb9UAKA63wqY7OUuU1FwAB+QFJQ7uKzhh7B3fPSPLVeF98Zu1DR3IiR7G
+	 P3OZCBkqjYh7eehGAnEKByI4Rc2KzDf/InbgOB1xnfPgkU2TntjrWshN/kGAbQ8qX54za
+	 7t32vZEefJTQGtppswgkZTngaclOdh55WPEziF6slOEVNIs7hec0drktszxrM4l4rqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGSfG1is;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eT3kca4m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27049606A323;
-	Sat, 26 Dec 2026 22:09:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DC8606A320;
+	Sat, 26 Dec 2026 22:09:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGSfG1is
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92F291F000DA;
-	Sat, 26 Dec 2026 22:09:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eT3kca4m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E23601F000DD;
+	Sat, 26 Dec 2026 22:09:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798322985;
-	bh=QVuGstWwJ4rB2q2+LTgYINSqBFsrm7xUptnaX8xjKgQ=;
+	s=k20260515; t=1798322987;
+	bh=nglev8t2/fZeL1EwXIql/ehQsxWmy6OF+rLmCmkkXnw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hGSfG1isa+mXvsj39+mLmILXJcPGGCQhCfjFxgTvlUyVJ7t823OPzZfOrY6oztB6A
-	 nxq2rBDOspU8XWq0cMGGdpelw+nmfgyujRmJXVQQKOSkXP3nxtxKKNcNyiLWuHp9HZ
-	 81whi/fuyuYMLOk8nOxfFq2QTT5e0QGKGbh5DXMbkuCL2+aNGx8MEeXy0MiRGnMUSR
-	 /I2m9TCplBnf4/OljtSDkPQmO00XEomHeRPOebn/unqNXVVh4F7JdoYdkDxxGRBx5v
-	 dtPs09zHl9ne24cP5mFXS2ZGCLzUZqpkmZ9SwGGCRQ3k4hEn/O8TN0CyXFDT5Y7evj
-	 BoONn6+tz+ILg==
+	b=eT3kca4m2uFOJwh98CTuI2oSYIvOrKDtwaff3miKuVmY++wTGi25C0P6tFmz7ZmWw
+	 OG/Q+b806oMo/O4fgDk7j9SJWjGuF0hf4GIpXmjaplYkYy0VwBb1i7ykxgE9/Gf/Hh
+	 Q21G4NPHhJPu64uI+GbAmjxnb8jminusjxYIq+ByVby1t6roDU2kUYs1MxC310Fh/Q
+	 Z5v2PRWmztisimtqr+vMtpBgNi3J60QFbEU/lS8pQ2W8G1S1FBRGAkmaLrAMPcqZxJ
+	 9GfL3OviTw9c1gfjuF+7AyeI9mEpyeTLfMMg6Z562NXv/mbZkrz9XwaVg4g1Ul8zPX
+	 Xpwj0wl55sz1w==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id EAACF3EE0828;
-	Sat, 26 Dec 2026 22:09:43 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 28F483EE0832;
+	Sat, 26 Dec 2026 22:09:45 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Jerome Brunet <jbrunet@baylibre.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Valerio Setti <vsetti@baylibre.com>
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: marco_giunta@outlook.it, lgirdwood@gmail.com, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, perex@perex.cz, tiwai@suse.com, 
  linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org
-In-Reply-To: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
-References: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
-Subject: Re: [PATCH v2 0/2] ASoC: meson: audin: extend register range to
- 1KB
-Message-Id: <179811679165.962067.100706986605086180.b4-ty@b4>
-Date: Thu, 24 Dec 2026 12:53:11 +0000
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261224044129.2437022-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261224044129.2437022-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH] ASoC: codecs: aw88461: power down when recovery replay
+ fails
+Message-Id: <179812477693.962067.13895106851547680464.b4-ty@b4>
+Date: Thu, 24 Dec 2026 15:06:16 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -74,26 +68,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1567; i=broonie@kernel.org;
- h=from:subject:message-id; bh=TClfmYSoaug3qvN+3JDLDqfr7xy+lHbNUoalBxcrEdI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrNXXzvmZGtsa/+Xamsef1nT/n76qY+XznUl7XuVtl
- 8y9zWXr3VHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJPPVn+F/7bsGZtQ+/7km5
- cH2dh/+8TZKtvT+ipyrbXMqcKBzdsXUpw/+0p80nivLzGPL2fTliPan96KIKG4M3nO/690Um2uR
- 0ubEAAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1136; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Vww1HLr4ZtascEPQZ8smjQ44cpazAtiqwk8+UAcBs+A=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrDXvzgjiWLj6fKvPJfWmnDmqYtH+ZX0T3LZ7HN+Tz
+ m7ry3mto5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABOZnMTwz96O1dJgTUaX3Vv7
+ eeKs3FJLH758qVvHWXA2JGUhY2T8BUaGL0HVrncmNj7rvtzmcpGz47KS8KMta2Qtl3xQS/NaO1W
+ TBwA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 22 Dec 2026 18:05:03 +0100, Valerio Setti wrote:
-> ASoC: meson: audin: extend register range to 1KB
-> 
-> Following an offline discussion with Amlogic engineers, it turned out that
-> AUDIN actually takes the full 1KB range, not 0x148 as it was originally
-> proposed when AUDIN driver was introduced [1].
-> 
-> This work has been tested on 'broonie/for-7.5' because [1] has already
-> been merged there.
-> 
-> [...]
+On Thu, 24 Dec 2026 12:41:29 +0800, Qianhui Xu wrote:
+> ASoC: codecs: aw88461: power down when recovery replay fails
 
 Applied to
 
@@ -101,10 +86,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: dt-bindings: amlogic,gxbb-audin: extend register range to 1KB
-      https://git.kernel.org/broonie/sound/c/eed70cce2084
-[2/2] ASoC: meson: audin: extend regmap range to 1KB
-      https://git.kernel.org/broonie/sound/c/bda89fcb3f25
+[1/1] ASoC: codecs: aw88461: power down when recovery replay fails
+      https://git.kernel.org/broonie/sound/c/daa6b7e7c20d
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
