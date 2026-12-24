@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798150204;
-	b=BBQcxpyyaZyfuxxjTAUCJ3kDyhxaOwuSb2lE+hUKvIVJ07EF/eVQtIlC6fQKAZN1qFgs
-	 uWoPVA5xi/H8tBkq3P/z2gyY6DJq/cwMMF90sH/kvaNoSNWGfFfMqXTmMWFM1TAjqL241
-	 q3/qRoFqRzR7ESN6PiJScDl2H4Y1m6uNTB5z7wTuS3tjwssYkzkFAUL2/EqSn0d8D/5mU
-	 EWX2vp5zogZWINUDlstbHpuB5ofOcWv8p2mXIFxlZRhPTRBi7lxcf5ATnj17uA6L/XbE+
-	 CMzWiktEV1j5MDRjsZhLtg2kcu67n3wP0j7X+Sxv/Xu7WyjsFZoP3lCPaPXZ4LLi1Xw==
+	t=1798150811;
+	b=HQR0+7wXQz4LAeVM+oZfhkT11QLdP6J1nF8Ev8cSuFRlW+D3aU1PM5v/mTPo3XBjkR6j
+	 LO9JfJfI4mbTf0wrmuGrA8gtQmFtIbxn0udkxegPagzMMj1fC+/4P8JgqKLrT8R5ee7dI
+	 9MaP1WhZXUANOf9y3eDRx+KjQYem6xfnmn3oXLGXyN1JB15f5m1estM1GtKKYft5qrmfv
+	 oNtdCZUtvu+BE8J1hifpxs1KuPlDgkzjUuM69EGKkvy7t6R6NhmeRBrn1UBzoHKe74kdD
+	 N9BTUQ9+FUj3a7pMhMRZx+GfbZbkNvYwR7KIr6pQJ9oYaEMxuXp+A8f+UFfZj6aGDbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798150204;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=z32002/zJkQc3gBk0UCqQKiW4d3Ti/5L7kG2d/CjX3E=;
-	b=Qdf7jidNhgVQTmQz+8o27GtARZ/t6HbK0NFFlUAhpgS92WjnSpZjPNe5g9/XYc8L42SF
-	 67PzgsfPMcp7b58FLuhpta98c2HKeykxmeobd7k6h1U9TLsKn3b4L+tm+O2OboIJPQDfE
-	 n/2I9m0qwPxrfRXEIiQzbxKzKx5Xhg7a+BBAwXYdIROafxIfaWYX5xj+DI7PL3DAGjDi2
-	 ySgRkMfbGVnETPPcOMxFl1oSClmu4SzcQ3mZ55ecbPlSwMwZFxjZjZP7ZkQG3km31mw+N
-	 DLZGkkIRE4Ma3C8KONnpyhqg3M0w86LiNaymTjUtlvJONGLLzw0z0ulc/IWJhFpJ7gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798150811;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Cc:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=HXpwWtXO3dgTynIMvHX62dkLfw/+DZY5rjVLH52qHVo=;
+	b=1BEbkUZlUB54h+IxyGxDWQigf5tQKarhl1/enKMe5wOq8f8Qzv6jw/EcPoaSmg5EE2JV
+	 T2RCdcliwjyQ3crlkEQwUhk/7m6ndKlIiY5bq1GXRE7s4VuPQwGSWQgkMRXz0Z3MWTPga
+	 BG7YkfmAALXOhKwjrcSya6vpoSMSHos+3kSqR49xjWCP9noxZn/0HWKu7gHX8CdUMWK19
+	 uUtkI5JlidY9LS8UClTdm5Fzdbg7huHBtB+E/MdeUeEiwhrcyENhzp1sMyd4PMCV7ohuB
+	 Txt5uoQ5m7pU9+Vmu98KvnpVFx4Tt0gqUYJQmRpA2H67chMQmVROBtSDma1uAVidFbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBLfxUmd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LVV71ONg;
+	arc=none smtp.remote-ip=209.85.208.176
+Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E5A606A31A;
-	Thu, 24 Dec 2026 22:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C82606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 22:20:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05C82606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBLfxUmd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA61B1F000D9;
-	Thu, 24 Dec 2026 22:10:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798150203;
-	bh=z32002/zJkQc3gBk0UCqQKiW4d3Ti/5L7kG2d/CjX3E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PBLfxUmdWuMfRPDR9tkDkdSg/l9whOu46SJrSSH4rcZl1vZMNzC0u6LLaMZoYZPIN
-	 EbrAHncZHUa9o05x7GLyNLXXtrpznlff6xkNPjHk0kIgBEvfPSMnNsgsUKyW8lxPtI
-	 /2/4rpEMWjdTCdZUEASdGo2/OIx6ouS164NmNEzu0nTtYsXoxerunKmfFxVj2qyPWs
-	 WeSOtGtWlgbLO4w0FqpXeCrWMFMbaTAsaXEMPwhmgn6oIJEaD1GQO438TpNeHjyydx
-	 5dQgdXtFtD4cYN7Puiyd+op/jtEAQMVgNGE0DSPhr7lOlSLizqXnfACPps+VLxRAEc
-	 qH7l4yxVzRpjQ==
-Message-ID: <sashiko-outbox-287719@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 7/7] ASoC: rt5677: Restore GPIO outputs on resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261224213427.405117-8-mauriziocasciano7@gmail.com>
-References: <20261224213427.405117-1-mauriziocasciano7@gmail.com>
- <20261224213427.405117-8-mauriziocasciano7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LVV71ONg
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3bed8664bbcso26073521fa.1
+        for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 14:20:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798150809; x=1798755609; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:cc:subject:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HXpwWtXO3dgTynIMvHX62dkLfw/+DZY5rjVLH52qHVo=;
+        b=LVV71ONg93KY1W8QT+XfT9feRro7cQzw37EaBnXg0VPs8Okpk4rcPE7YB9q66PkuEh
+         8bNALAbVmievRrt4201WTBBDNBOwwQt8wNAZ8F6rMyqzrQrtP0E1U14Hm0vi7EsiPp4J
+         uzwZQTssXAnRou5LLhV0Mb/dTDtP5soGfY4KvD1BiXtHUgoP6x9GJPAD+2U9/jDDzaYg
+         3xxvPTffVpc5CgMl7MXXXJWKeg9wqcJebajqm//Acv8rQ0/HZ/6lUI4yRl/bK9aQfedM
+         Z2lKPcQg0wYvrvtTkqWCrjiolcFBayMT06XktYPim4D/aVQiqfJ2Qv1FqYIBfe++Epbm
+         2t9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798150809; x=1798755609;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:cc:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HXpwWtXO3dgTynIMvHX62dkLfw/+DZY5rjVLH52qHVo=;
+        b=rPPS/k3F8SVhR59yuo+SmUD2WDo1mbOAfoDBd487sL66HdVofmaTR/W2dumc+2xGAk
+         /S8BDhJButmnIXqO/OlAbgnUd0764WPkM0EY9rRx/F4EA4stVNCXLpCECLI6rLr9zhq3
+         GBGxz0d8aSD7lkt84B6lE/rBhvruWPziLdp81OQtQsFzFRCB0PBgPk5FfBlrUiO3keVm
+         vZVkWvt541fBDneAISNPlczHMa8yAO8Dijy6ftBonqvSntcXtiMRwWu5N0ost+C0DIQB
+         6jasiGLUdUxt0sF6rWB156b3QcCedj0M6bVAdX7h0isvaXdmu84haSW/xbZ6CDmYZ1sA
+         om1Q==
+X-Forwarded-Encrypted: i=1; AL+hErF390FE0kUfwkp7a5SaBBa7aK7EhEHkU2pouwYZyEbvA0WaX+ZIrUzLuG6XT3vEefw3hmzDkHGJCwjC1A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfb+9wVr7HGH7axFXCbc05zbkzdXzVeWob0f9Q39BhX4mQTK2U
+	LQdTep2wnCdPCecq9FhQ/YwQ/G8O7s8eR9sG425ymbaavd8r/3/JIUSB
+X-Gm-Gg: AZFdTZfU02qKhESA2yFN6QKU8FsZb+blBLcnXiCKLSLDlT0U6/1bTHU12PS6UDMBwHp
+	s2voL+0Y91OmsDv2rn2UHAZCHlqCGk2rQDUrk//iuCq9wDqXFUTbDsMVmJmFXBO218wUMbMKngV
+	TkPM+VaZPqLSHRSU8v7PGBQrKzS5N+wzOYzrkHLunlshqzbbReA6xzwbeRV8s0Y6JFFX/dmZpdh
+	u+aHGdJqup87UHa3Tsa/WnokiQyWH4SVpuWxp+hfNBYf878qTKbC2FTO0S0wDyfE1+9OXoDjSx1
+	3rPmFdBLonM9DeD6cnNbLoLHdt0s/kjBnfUtFGft4oEfPbSLE4lB5aiUMhHtomt1gb6Wl64+2yd
+	DxhaYSyZ1y3fmHVVwT6XZtKzm4IQdrLm7XzLW64mVy8hSZ/IJCdGWPe8xpTm1jYdcq5+liBb5K4
+	myz4qQmbgfkkvDE3SglUB/u8oFLsSsW/fQlv9NMD4HxLRcoKjS5Fhidu8Q4bBGd8fYYQxAwL7e8
+	BCLa9Gry1XF4EB/GbHPMzhdR5z8cMBC1kY0CEuNAlmNYitcBYxPbCN1GWyr5gNofx3YMpmKDrBF
+	yC+gIZ5/uYzqxK+eai0ks277aPejuOVvXbWNL/x61bTBiVZCjsP1p5DS4lkoOoiOoXLYdRQ694g
+	nv+dsKw==
+X-Received: by 2002:a05:651c:984:b0:3b0:4980:a116 with SMTP id 38308e7fff4ca-3c254b1f03dmr23382911fa.22.1798150808866;
+        Thu, 24 Dec 2026 14:20:08 -0800 (PST)
+Received: from [127.0.1.1] (177-35-53-37.pool.ukrtel.net. [37.53.35.177])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bf722cbe44sm37457311fa.1.2026.12.24.14.20.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 14:20:08 -0800 (PST)
+From: Oleksii Voronov <alex0plays007@gmail.com>
+To: Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH] ALSA: hda/realtek: Restore mute LED on HP 250 G6
+Cc: Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, Zhang Heng <zhangheng@kylinos.cn>, Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+Date: Fri, 25 Dec 2026 00:19:43 +0200
+Message-ID: <179815078385.17714.12568326150446907586@gmail.com>
+In-Reply-To: <2026-12-24-1-daily-reply-0007@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-200-sashal@kernel.org> <CADv=UDdSxi0YCUSkA0dnF_xQeE3K21GQ_HKPM39t+HygqS6SEg@mail.gmail.com> <2026-12-24-1-daily-reply-0007@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,140 +99,45 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 22:10:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ASoC: rt5677: rt5677_gpio_free() desyncs GPIOD_ASIS output
-  restore
-- [Medium] ASoC: rt5677: rt5677_gpio_update() lacks
-  cache_restore_pending guard
-- [Low] ASoC: rt5677: TOCTOU race in rt5677_gpio_get_direction() resume
-  guard
---
+Commit c7096486dc64 ("ALSA: hda/realtek: Fix quiet speakers on HP 250
+G6") added a PCI SSID quirk for 103c:832e. Before that, this machine
+got ALC269_FIXUP_HP_MUTE_LED_MIC1 from the pin quirk table. The SSID
+match now takes precedence, so the mute LED fixup is no longer applied
+and the hda::mute LED device is not created.
 
-commit 3d3d84a8193a367f03e318d98549c80d4b6e6e1a
-Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Chain the speaker fixup to ALC269_FIXUP_HP_MUTE_LED_MIC1.
 
-ASoC: rt5677: Restore GPIO outputs on resume
+Tested on the HP 250 G6 (103c:832e): with this change the speaker
+coefficients are still applied and the mute LED follows Master mute
+again.
 
-This commit tracks GPIO1 through GPIO5 output direction and level changes
-under a mutex and restores active outputs in GPIO_CTRL2 after regcache_sync=
-()
-on resume.  It also returns -EBUSY from rt5677_gpio_get_direction() while
-cache_restore_pending is set.
+The regression was spotted by the LLM-assisted AUTOSEL review of the
+stable backport. This patch was prepared with the help of an AI
+assistant (Claude Code); the testing was done by hand.
 
-> diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
-> index 8370a355e6201..96e3064f5be5c 100644
-> --- a/sound/soc/codecs/rt5677.c
-> +++ b/sound/soc/codecs/rt5677.c
-> @@ -4870,6 +4870,41 @@ static int rt5677_update_gpio_bits(struct rt5677_p=
-riv *rt5677, unsigned offset,
->  }
-> =20
->  #ifdef CONFIG_GPIOLIB
-> +/*
-> + * GPIO_CTRL2 is volatile because the DSP also writes it. Remember only
-> + * outputs configured through gpiolib, leaving all other pins alone.
-> + */
-> +static int rt5677_gpio_update(struct rt5677_priv *rt5677, unsigned int o=
-ffset,
-> +			      int mask, int val)
-> +{
-> +	unsigned int shift =3D offset * 3;
-> +	int ret;
-> +
-> +	if (offset >=3D RT5677_GPIO6)
-> +		return rt5677_update_gpio_bits(rt5677, offset, mask, val);
-> +
-> +	guard(mutex)(&rt5677->gpio_lock);
-> +	ret =3D rt5677_update_gpio_bits(rt5677, offset, mask, val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	rt5677->gpio_ctrl2_val &=3D ~(mask << shift);
-> +	rt5677->gpio_ctrl2_val |=3D val << shift;
-> +
-> +	return 0;
-> +}
+Fixes: c7096486dc64 ("ALSA: hda/realtek: Fix quiet speakers on HP 250 G6")
+Reported-by: Sasha Levin <sashal@kernel.org>
+Link: https://lore.kernel.org/r/20261221171316.1184659-200-sashal@kernel.org
+Cc: stable@vger.kernel.org
+Signed-off-by: Oleksii Voronov <alex0plays007@gmail.com>
+---
+ sound/hda/codecs/realtek/alc269.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[Severity: Medium]
-Should rt5677_gpio_update() also check cache_restore_pending, matching
-rt5677_gpio_get_direction()?
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 2cc76b251..7ee8fa4fb 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -5226,6 +5226,8 @@ static const struct hda_fixup alc269_fixups[] = {
+ 	[ALC282_FIXUP_HP_250G6_EQ] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc282_fixup_hp_250g6,
++		.chained = true,
++		.chain_id = ALC269_FIXUP_HP_MUTE_LED_MIC1,
+ 	},
+ 	[ALC282_FIXUP_ASUS_TX300] = {
+ 		.type = HDA_FIXUP_FUNC,
+-- 
+2.98.0
 
-ASoC runs rt5677_resume() asynchronously via deferred_resume_work and clears
-cache-only mode before regcache_sync() finishes.  A concurrent
-rt5677_gpio_set() then writes only the output bit into the post-reset
-GPIO_CTRL2 and returns 0 while the pin is still an input.
-
-If regcache_sync() or rt5677_restore_gpio_outputs() then fails,
-rt5677_resume() resets and powers down the codec after rt5677_gpio_update()
-has already returned 0 and updated gpio_ctrl2_val.
-
-> +
-> +static void rt5677_gpio_free(struct gpio_chip *chip, unsigned int offset)
-> +{
-> +	struct rt5677_priv *rt5677 =3D gpiochip_get_data(chip);
-> +
-> +	if (offset >=3D RT5677_GPIO6)
-> +		return;
-> +
-> +	guard(mutex)(&rt5677->gpio_lock);
-> +	rt5677->gpio_ctrl2_val &=3D ~(RT5677_GPIOx_DIR_MASK << (offset * 3));
-> +}
-
-[Severity: Medium]
-Can clearing RT5677_GPIOx_DIR_MASK here cause rt5677_restore_gpio_outputs()
-to skip an active output if the line is re-requested with GPIOD_ASIS?
-
-rt5677_gpio_free() clears the tracked direction bit in gpio_ctrl2_val witho=
-ut
-changing hardware GPIO_CTRL2.  A later GPIOD_ASIS request reads the hardware
-direction via rt5677_gpio_get_direction(), sets GPIOD_FLAG_IS_OUT, and never
-calls rt5677_gpio_direction_out().
-
-Subsequent rt5677_gpio_set() calls only update RT5677_GPIOx_OUT_MASK, so
-rt5677_restore_gpio_outputs() skips the line on the next resume and leaves =
-it
-as an input in hardware.
-
-[ ... ]
-
-> @@ -4920,6 +4955,10 @@ static int rt5677_gpio_get_direction(struct gpio_c=
-hip *chip, unsigned int offset
->  	unsigned int reg =3D bank ? RT5677_GPIO_CTRL3 : RT5677_GPIO_CTRL2;
->  	int ret;
-> =20
-> +	/* Do not report the reset direction while resume is in progress. */
-> +	if (!bank && READ_ONCE(rt5677->cache_restore_pending))
-> +		return -EBUSY;
-> +
->  	ret =3D regmap_test_bits(rt5677->regmap, reg, BIT(shift));
->  	if (ret < 0)
->  		return ret;
-
-[Severity: Low]
-Is this check racy against rt5677_suspend() and rt5677_resume()?
-
-Because rt5677_gpio_get_direction() checks cache_restore_pending and reads
-GPIO_CTRL2 without a lock shared with suspend and resume, a non-freezable
-kernel caller preempted between the two can read the post-reset register
-before rt5677_restore_gpio_outputs() runs:
-
-CPU0                                    CPU1
-rt5677_gpio_get_direction()
-  if (cache_restore_pending) -> false
-                                        rt5677_suspend()
-                                          /* resets GPIO_CTRL2 to 0 */
-                                        rt5677_resume()
-                                          regcache_cache_only(..., false)
-                                          regcache_sync(...)
-  regmap_test_bits(GPIO_CTRL2, ...)  <-- reads 0 (input)
-                                          rt5677_restore_gpio_outputs()
-
-gpiod_get_direction() then clears GPIOD_FLAG_IS_OUT on the descriptor,
-causing subsequent gpiod_set_value*() calls to fail with -EPERM.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224213427.4051=
-17-1-mauriziocasciano7@gmail.com?part=3D7
