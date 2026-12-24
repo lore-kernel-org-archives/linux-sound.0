@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.236.202.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096895;
-	b=TEYFKUdFgLz9Pbpo1A11TrTdyJNcGU/tsy9lig6+R5yRR+A1OVLxKmNh9u04hUomH9dc
-	 63FZYJCqgT/dPKmYXnZaew12LYOESAeTpuarCVCkLI+PAl7IhgDi/7iA9SjtQ2C667tUJ
-	 XumUo7RlsCtG4Vt0ovc8IOsOA7VJSITbzD6zdxD1AQxZKfnbC+99IHV5iLT7hSp/+lJ1E
-	 YoO9x05r9rq3j7KjtkyMOvcGSBau7ygk4xzcDBbjpahCA5Fey5gQ5wJgqZkqdqfBH5b31
-	 HuAbS0DmQv7FphehhGn6gMikvhPODwtVWNYeTQEu3LIxoXBsdhy84lL2R6aFeGeQV3Q==
+	t=1798097177;
+	b=NH9KtUUOs1tQydYyrLW+sb15tRfBGemJfK0uKFBYanVC6f8Zdw6O2yjG/Pxvqp/bXQ4Y
+	 0voRi4faC0sCI5pS1zNYyBP08iyv5/fbRsAH9Xr2c2bWhgCjM/+ax/ExwYgB+Z/KsiFTU
+	 dp2en4RtdRDuX2qiNC28gslV3Oolfru1j4mCckHARlkfAD5oIVKzQIHMGBI0jbDg1UMkX
+	 sEwFCs3Um+o4zgcY5dbbAIn0OHAJwOW/J/Ls3jmMNAPrlupRBIykfgb6ThRehaL2pS98u
+	 8tnlKli7zyC5+alRsW6fsqBIeCAw8W9ybykynxtvOjiG8BFbgC0XxPbfRcDhncVvgtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096895;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:X-Spam-ASN:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=8S6uvv6sqrMpxL5J8X+QDxiKwTWYgnb9z/nmPBEUJ2A=;
-	b=rGUOT1OiIS/f21XNoii2OBIz1xpaV8pcnyIaGhZKNAriu5cvgv9WrkTOBsEeKsb0MAno
-	 XxuhmY8HKmEa3Cj06rnCCASu1kdYAzW1gSEKKM7Ar5Dc1Jwh2epp/iaI3/ZugwDA+L6Yd
-	 qnHelBn1fe5FMJOvcEXoKW23qs9b9VernxqzBNMzK8FMYOV9rS8/pOT08DON6A86TI6Up
-	 XRMDmQJn3Hy/7y+U/7hPpPUsFM8nxyYtPnTUQww8Dk/Ht5MhniClXU0SJuBCx2JBFV77l
-	 h7CJ8RDJh8ZZLap/E51DHvTrvbBIxOYYGDzdtXnK5LOegvB89yL/f+HyELjpZP3Cc2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097177;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Z9++3JtIvwVRCXHejnTrLq9vkKVakT84+e2HTMjIZ/k=;
+	b=40pbFuJAMAV9ajgOZISTkIDXkGUyz9eOPrWlPAre7PZO9uH/tLc9JWLygSbjgtJlrd3z
+	 ymvksVpOH7l1UqRnR/T3C6TmdN8ikD6SiXQPRtDEZ0oY4WTo0pE91PfvUcVmqnFDvKw1R
+	 +7o9cJcqIDabjaki9HzXGwPyBljI5koKtVrXhxjhulH7+KCQLQc3nE4siGl8+na4SFIGy
+	 f5PDShXQcfm/PXLsfBiLiwwgMuaAfpn+hOhxj1m2NstQ16iNCcnSw9NsriocGhw4h8cJ7
+	 1i8JnesH2OI+VbFwfGgy/tmN3iQjgc8qqwpsJxwFnCQYsWJ7550CnvToJJLF3eNzD8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=terazid.com;
-	spf=pass smtp.mailfrom=terazid.com;
-	dkim=pass header.d=terazid.com header.i=@terazid.com header.a=rsa-sha256 header.s=default header.b=JHPfCwLj;
-	arc=none smtp.remote-ip=94.236.202.155
-Received: from mail.terazid.com (mail.terazid.com [94.236.202.155])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lo3HAFrV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98F4606A698;
-	Thu, 24 Dec 2026 07:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D98F4606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=terazid.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=terazid.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F60C606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 07:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=terazid.com header.i=@terazid.com header.a=rsa-sha256 header.s=default header.b=JHPfCwLj
-Received: by mail.terazid.com (Postfix, from userid 501)
-	id 4jw0f96nLMz2Nj3k; Thu, 24 Dec 2026 09:21:21 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=terazid.com;
-	s=default; t=1798096881;
-	bh=8S6uvv6sqrMpxL5J8X+QDxiKwTWYgnb9z/nmPBEUJ2A=;
-	h=From:To:Subject:Date:Message-ID:From;
-	b=JHPfCwLjWh19o/sVDGYVdRH3N2z1q95KpU1yzwwhjJ700Yu5C/kpRWTmFdhgp8j1C
-	 fWI1s8RvGAcK0ZZuxaR0lqJHQl+XSSbQ64e7pAWEb4WHMv0OSCJ+Gu7QZ4OBFeRBLZ
-	 Nzs3XKYzRih8i3Na+ETwdaew6tvUF3d//PStitImtXkr2N/69SXQKDbKQ8TpobFnPz
-	 yazdm6AqNmlRSfRVGXPwArQ7ezJDaBHgrNc/RVoB4PrT4qFZlnnTUFmuw49QsJQsSM
-	 6WAujOJ7qIT4/sygIX7j1KtrpEwxpkObH432HYjGQTi0JkKppQ0MoNH9sxN92rIA40
-	 svuzAInlefdMw==
-X-Spam-Level: 
-X-Spam-ASN:  
-Received: from bluefin.tail3b519d.ts.net (87-121-152-96.telecablenet.com [87.121.152.96])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: g.murdzheff@terazid.com)
-	by mail.terazid.com (Postfix) with ESMTPSA id 4jw0f22yfmz2NcD8;
-	Thu, 24 Dec 2026 09:21:14 +0200 (EET)
-From: "G.Murdzheff" <g.murdzheff@terazid.com>
-To: broonie@kernel.org,
-	Vijendar.Mukunda@amd.com
-Cc: venkataprasad.potturu@amd.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: amd: acp70: add rt721 + 2x tas2783 on link 0 for ASUS UX3480KA
-Date: Thu, 24 Dec 2026 09:20:49 +0200
-Message-ID: <20261224072049.82958-1-g.murdzheff@terazid.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lo3HAFrV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 969281F000D9;
+	Thu, 24 Dec 2026 07:26:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798097176;
+	bh=Z9++3JtIvwVRCXHejnTrLq9vkKVakT84+e2HTMjIZ/k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lo3HAFrVJs8S/wv/Y47K/axLuJCpnzws/bNtQzOOdiX7vZq401BLbEAwI2DJQ26+s
+	 UGp1Rpj5dBLhqEozzsrIvk+bzXebEeMLRycMggs0/WWr8sPBl/Yxbth+Q7glcQTz1A
+	 Woy/AcR+akMmgi+cPaiNiWyTdJzVgFTSuCUR0iQito9NdVyivzQnUlaHxfVnQHpNEN
+	 x/dB7htvRBrqeleP6W2OqRV4kk7HY5TZoIi6ZhyXvlULIjeV/hSls0qN6jXc8GpgXv
+	 m46+XwlUUimSs2QjgI2Hgsa2tT+CvVViSanJhpmYweBQHIkObP027jmCCDAjQ8a7CW
+	 y96kDdz5ifmsg==
+Message-ID: <sashiko-outbox-286996@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: amd: acp70: add rt721 + 2x tas2783 on link 0 for
+ ASUS UX3480KA
+Reply-To: sashiko-reviews@lists.linux.dev
+To: G.Murdzheff <g.murdzheff@terazid.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261224072049.82958-1-g.murdzheff@terazid.com>
+References: <20261224072049.82958-1-g.murdzheff@terazid.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -76,87 +60,99 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 07:26:16 +0000
 
-The ASUS Zenbook 14 UX3480KA (Ryzen AI 7 345, ACP PCI revision 0x72,
-subsystem 1043:1ac4) has an RT721 codec for the jack and DMICs and two
-TAS2783 speaker amplifiers at unique IDs 0x8 and 0xB, all on SoundWire
-link 0.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ASoC: amd: acp70: duplicate rt721+tas2783x2 definitions break
+  compilation
+--
 
-The existing acp70_rt721_l1u0_tas2783x2_l1u8b entry describes the same
-devices on link 1, so nothing matches, no sound card is registered for
-the internal audio and userspace is left with a dummy output.
+commit c4de3a5a1fe3bdeda221f7aca0916dacd913f354
+Author: G.Murdzheff <g.murdzheff@terazid.com>
 
-Add the equivalent entry for link 0.
+ASoC: amd: acp70: add rt721 + 2x tas2783 on link 0 for ASUS UX3480KA
 
-An equivalent entry was tested on this laptop on top of 7.3.6 and 7.3.9.
-The amd-soundwire card registers with components
-"cfg-amp:2 hs:rt721 mic:rt721 spk:tas2783".
+This commit adds an ACP70 SoundWire ACPI match entry for an RT721 codec and
+two TAS2783 amplifiers on link 0 for the ASUS Zenbook 14 UX3480KA.
 
 Link: https://github.com/omacom/omarchy/issues/22972
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: G.Murdzheff <g.murdzheff@terazid.com>
----
- sound/soc/amd/acp/amd-acp70-acpi-match.c | 39 ++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
 
-diff --git a/sound/soc/amd/acp/amd-acp70-acpi-match.c b/sound/soc/amd/acp/amd-acp70-acpi-match.c
-index 951d582..fae24d9 100644
---- a/sound/soc/amd/acp/amd-acp70-acpi-match.c
-+++ b/sound/soc/amd/acp/amd-acp70-acpi-match.c
-@@ -761,6 +761,40 @@ static const struct snd_soc_acpi_link_adr acp70_rt721_l1u0_tas2783x2_l1u8b[] = {
- 	{}
- };
- 
-+static const struct snd_soc_acpi_adr_device rt721_l0u0_tas2783x2_l0u8b_adr[] = {
-+	{
-+		.adr = 0x000030025D072101ull,
-+		/*
-+		 * On this platform speakers are provided by two TAS2783 amps.
-+		 * Keep rt721 as UAJ + DMIC only.
-+		 */
-+		.num_endpoints = ARRAY_SIZE(jack_dmic_endpoints),
-+		.endpoints = jack_dmic_endpoints,
-+		.name_prefix = "rt721",
-+	},
-+	{
-+		.adr = 0x0000380102000001ull,
-+		.num_endpoints = 1,
-+		.endpoints = &spk_l_endpoint,
-+		.name_prefix = "tas2783-1",
-+	},
-+	{
-+		.adr = 0x00003B0102000001ull,
-+		.num_endpoints = 1,
-+		.endpoints = &spk_r_endpoint,
-+		.name_prefix = "tas2783-2",
-+	},
-+};
-+
-+static const struct snd_soc_acpi_link_adr acp70_rt721_l0u0_tas2783x2_l0u8b[] = {
-+	{
-+		.mask = BIT(0),
-+		.num_adr = ARRAY_SIZE(rt721_l0u0_tas2783x2_l0u8b_adr),
-+		.adr_d = rt721_l0u0_tas2783x2_l0u8b_adr,
-+	},
-+	{}
-+};
-+
- static const struct snd_soc_acpi_adr_device rt712_vb_l1u0_adr[] = {
- 	{
- 		.adr = 0x000130025D071201ull,
-@@ -1053,6 +1087,11 @@ struct snd_soc_acpi_mach snd_soc_acpi_amd_acp70_sdw_machines[] = {
- 		.machine_check = snd_soc_acpi_amd_sdca_is_device_rt712_vb,
- 		.drv_name = "amd_sdw",
- 	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = acp70_rt721_l0u0_tas2783x2_l0u8b,
-+		.drv_name = "amd_sdw",
-+	},
- 	{
- 		.link_mask = BIT(1),
- 		.links = acp70_rt721_l1u0_tas2783x2_l1u8b,
--- 
-2.56.1
+> diff --git a/sound/soc/amd/acp/amd-acp70-acpi-match.c b/sound/soc/amd/acp=
+/amd-acp70-acpi-match.c
+> index 0fd225765b4aa..6c8f87e9827f0 100644
+> --- a/sound/soc/amd/acp/amd-acp70-acpi-match.c
+> +++ b/sound/soc/amd/acp/amd-acp70-acpi-match.c
+> @@ -796,6 +796,40 @@ static const struct snd_soc_acpi_link_adr acp70_rt72=
+1_l0u0_tas2783x2_l0u8b[] =3D {
+>  	{}
+>  };
+> =20
+> +static const struct snd_soc_acpi_adr_device rt721_l0u0_tas2783x2_l0u8b_a=
+dr[] =3D {
+> +	{
+> +		.adr =3D 0x000030025D072101ull,
+> +		/*
+> +		 * On this platform speakers are provided by two TAS2783 amps.
+> +		 * Keep rt721 as UAJ + DMIC only.
+> +		 */
+> +		.num_endpoints =3D ARRAY_SIZE(jack_dmic_endpoints),
+> +		.endpoints =3D jack_dmic_endpoints,
+> +		.name_prefix =3D "rt721",
+> +	},
+> +	{
+> +		.adr =3D 0x0000380102000001ull,
+> +		.num_endpoints =3D 1,
+> +		.endpoints =3D &spk_l_endpoint,
+> +		.name_prefix =3D "tas2783-1",
+> +	},
+> +	{
+> +		.adr =3D 0x00003B0102000001ull,
+> +		.num_endpoints =3D 1,
+> +		.endpoints =3D &spk_r_endpoint,
+> +		.name_prefix =3D "tas2783-2",
+> +	},
+> +};
+> +
+> +static const struct snd_soc_acpi_link_adr acp70_rt721_l0u0_tas2783x2_l0u=
+8b[] =3D {
+> +	{
+> +		.mask =3D BIT(0),
+> +		.num_adr =3D ARRAY_SIZE(rt721_l0u0_tas2783x2_l0u8b_adr),
+> +		.adr_d =3D rt721_l0u0_tas2783x2_l0u8b_adr,
+> +	},
+> +	{}
+> +};
+> +
+>  static const struct snd_soc_acpi_adr_device rt712_vb_l1u0_adr[] =3D {
+>  	{
+>  		.adr =3D 0x000130025D071201ull,
+> @@ -1088,6 +1122,11 @@ struct snd_soc_acpi_mach snd_soc_acpi_amd_acp70_sd=
+w_machines[] =3D {
+>  		.machine_check =3D snd_soc_acpi_amd_sdca_is_device_rt712_vb,
+>  		.drv_name =3D "amd_sdw",
+>  	},
+> +	{
+> +		.link_mask =3D BIT(0),
+> +		.links =3D acp70_rt721_l0u0_tas2783x2_l0u8b,
+> +		.drv_name =3D "amd_sdw",
+> +	},
+>  	{
+>  		.link_mask =3D BIT(1),
+>  		.links =3D acp70_rt721_l1u0_tas2783x2_l1u8b,
 
+[Severity: High]
+Won't redefining rt721_l0u0_tas2783x2_l0u8b_adr and
+acp70_rt721_l0u0_tas2783x2_l0u8b break the build?
+
+Commit 914359942afe ("ASoC: amd: acp: add ACP70 SoundWire machine entry for
+ASUS UX3480KA") already defines both arrays with the same names and contents
+in this file, along with an identical BIT(0) entry in
+snd_soc_acpi_amd_acp70_sdw_machines[].
+
+Adding them again causes a compile-time redefinition error and leaves the
+existing table entry unreachable, so this patch can be dropped.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224072049.8295=
+8-1-g.murdzheff@terazid.com?part=3D1
