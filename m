@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.236.202.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096116;
-	b=IdxcrFQwHdbD7j7Dev62mavVkH7tdZZmNI9qujHI1npPBtR7IFXsIESRU0PHrYhSia7j
-	 rVg5AYBninDWg4SNsp9D7sZJUpPw2prt7Mq813n/HsqLE0iO8AcH3uBouTB/D6iXARDRZ
-	 bytxREhyzSWXaaAn9VuV4o40DK+r79QdMoxCmAyot6ffRArfhnA2yIutHZKKFLUbvGaeS
-	 RwvlnUb1GZ2ms3bV+T/mqRfYmBquwE/vmBkGhda8DWw0PxYe+eiel9wFTqEXnq4nt3qZ/
-	 r8nrNjZRD6IYDknJHhUwYXcrtxEnkp1Q2+STFZz1UHwhkxXBdntYBhzEYGuO7Bwvb9g==
+	t=1798096895;
+	b=TEYFKUdFgLz9Pbpo1A11TrTdyJNcGU/tsy9lig6+R5yRR+A1OVLxKmNh9u04hUomH9dc
+	 63FZYJCqgT/dPKmYXnZaew12LYOESAeTpuarCVCkLI+PAl7IhgDi/7iA9SjtQ2C667tUJ
+	 XumUo7RlsCtG4Vt0ovc8IOsOA7VJSITbzD6zdxD1AQxZKfnbC+99IHV5iLT7hSp/+lJ1E
+	 YoO9x05r9rq3j7KjtkyMOvcGSBau7ygk4xzcDBbjpahCA5Fey5gQ5wJgqZkqdqfBH5b31
+	 HuAbS0DmQv7FphehhGn6gMikvhPODwtVWNYeTQEu3LIxoXBsdhy84lL2R6aFeGeQV3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096116;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tEoZ5e3teMeQsWo7B4a6qHAfVsGXEfF/B3+vBAyOS8M=;
-	b=umcaDH07Jbjpyup+myy+MfD6s0bDtzW7GuiPgjn8AwYhbktrBolELsdNwIYpjcxnpD+v
-	 VHck8d+jP+B3X9cqRnAqXAbM/FDPtvnqjo+dHceekRyeaAiEZimOGv4uL41CntkB9+I54
-	 zFtW51K832EbNDSpj3GirkSIubwyA/V6Tjl9PPt+6yLHGyVJm22YmoC3D6snMxPvAwjy9
-	 /yWy+pvhAY6qZYleKsi1g8wahppPYWN4eOsDez+imoACdlbXaTNq9naxQGkgssUSbRZ7k
-	 2cB1VBu53C9vTStzcalyL7qWQivRzM58uV2psiBIbSQI6ZqqmgIf/VE7/PZubb7uROw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798096895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:X-Spam-ASN:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=8S6uvv6sqrMpxL5J8X+QDxiKwTWYgnb9z/nmPBEUJ2A=;
+	b=rGUOT1OiIS/f21XNoii2OBIz1xpaV8pcnyIaGhZKNAriu5cvgv9WrkTOBsEeKsb0MAno
+	 XxuhmY8HKmEa3Cj06rnCCASu1kdYAzW1gSEKKM7Ar5Dc1Jwh2epp/iaI3/ZugwDA+L6Yd
+	 qnHelBn1fe5FMJOvcEXoKW23qs9b9VernxqzBNMzK8FMYOV9rS8/pOT08DON6A86TI6Up
+	 XRMDmQJn3Hy/7y+U/7hPpPUsFM8nxyYtPnTUQww8Dk/Ht5MhniClXU0SJuBCx2JBFV77l
+	 h7CJ8RDJh8ZZLap/E51DHvTrvbBIxOYYGDzdtXnK5LOegvB89yL/f+HyELjpZP3Cc2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikwqKd0J;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=terazid.com;
+	spf=pass smtp.mailfrom=terazid.com;
+	dkim=pass header.d=terazid.com header.i=@terazid.com header.a=rsa-sha256 header.s=default header.b=JHPfCwLj;
+	arc=none smtp.remote-ip=94.236.202.155
+Received: from mail.terazid.com (mail.terazid.com [94.236.202.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D20606A31F;
-	Thu, 24 Dec 2026 07:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98F4606A698;
+	Thu, 24 Dec 2026 07:21:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D98F4606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=terazid.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=terazid.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikwqKd0J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF911F000D9;
-	Thu, 24 Dec 2026 07:08:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798096115;
-	bh=tEoZ5e3teMeQsWo7B4a6qHAfVsGXEfF/B3+vBAyOS8M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ikwqKd0JqSnEXedQQhFuqpcx+jOlCkh8RScDJjCKXftrXuoXD5KqTIh/cjrKozeXI
-	 BII2Uh1jGlY6MRzz1k4oqp/tZlbfJyZLXdA8XEek040IRP/WCn6ZUMFr/2Qc0n8pIY
-	 teWh+ic5pUNHqKplbB7/5PC/oDIHnKcKnAJUj7fFxa3n21wkFjnKjpoB+FXxVGCq+P
-	 LCOdM1Xhs9G/tCTjmJHInp2ijNRNWJjwi9Va1IDUfQ/Ro5BpmYawEc2I+WYTduGZxU
-	 Jg30ohr0Gg5py9iGlIfJ2NifzfWuWQcjZxS2js/VE8Gi0H0EQzC8iHRiHQtzpQFETZ
-	 EY2odXbb7HU/w==
-Message-ID: <sashiko-outbox-286971@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] ASoC: dt-bindings: qcom,sm8250: Add Seca sound card
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ravi Hothi" <ravi.hothi@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224-seca-sndcard-v1-1-5591d3c2f757@oss.qualcomm.com>
-References: <20261224-seca-sndcard-v1-0-5591d3c2f757@oss.qualcomm.com>
- <20261224-seca-sndcard-v1-1-5591d3c2f757@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=terazid.com header.i=@terazid.com header.a=rsa-sha256 header.s=default header.b=JHPfCwLj
+Received: by mail.terazid.com (Postfix, from userid 501)
+	id 4jw0f96nLMz2Nj3k; Thu, 24 Dec 2026 09:21:21 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=terazid.com;
+	s=default; t=1798096881;
+	bh=8S6uvv6sqrMpxL5J8X+QDxiKwTWYgnb9z/nmPBEUJ2A=;
+	h=From:To:Subject:Date:Message-ID:From;
+	b=JHPfCwLjWh19o/sVDGYVdRH3N2z1q95KpU1yzwwhjJ700Yu5C/kpRWTmFdhgp8j1C
+	 fWI1s8RvGAcK0ZZuxaR0lqJHQl+XSSbQ64e7pAWEb4WHMv0OSCJ+Gu7QZ4OBFeRBLZ
+	 Nzs3XKYzRih8i3Na+ETwdaew6tvUF3d//PStitImtXkr2N/69SXQKDbKQ8TpobFnPz
+	 yazdm6AqNmlRSfRVGXPwArQ7ezJDaBHgrNc/RVoB4PrT4qFZlnnTUFmuw49QsJQsSM
+	 6WAujOJ7qIT4/sygIX7j1KtrpEwxpkObH432HYjGQTi0JkKppQ0MoNH9sxN92rIA40
+	 svuzAInlefdMw==
+X-Spam-Level: 
+X-Spam-ASN:  
+Received: from bluefin.tail3b519d.ts.net (87-121-152-96.telecablenet.com [87.121.152.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: g.murdzheff@terazid.com)
+	by mail.terazid.com (Postfix) with ESMTPSA id 4jw0f22yfmz2NcD8;
+	Thu, 24 Dec 2026 09:21:14 +0200 (EET)
+From: "G.Murdzheff" <g.murdzheff@terazid.com>
+To: broonie@kernel.org,
+	Vijendar.Mukunda@amd.com
+Cc: venkataprasad.potturu@amd.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: amd: acp70: add rt721 + 2x tas2783 on link 0 for ASUS UX3480KA
+Date: Thu, 24 Dec 2026 09:20:49 +0200
+Message-ID: <20261224072049.82958-1-g.murdzheff@terazid.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,51 +76,87 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 07:08:34 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: sound: qcom,sm8250: missing qcom,nord-sndcard
-  fallback for Seca
---
+The ASUS Zenbook 14 UX3480KA (Ryzen AI 7 345, ACP PCI revision 0x72,
+subsystem 1043:1ac4) has an RT721 codec for the jack and DMICs and two
+TAS2783 speaker amplifiers at unique IDs 0x8 and 0xB, all on SoundWire
+link 0.
 
-commit e117ae8fea36b054942f5edf2bb6a6328eba9898
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+The existing acp70_rt721_l1u0_tas2783x2_l1u8b entry describes the same
+devices on link 1, so nothing matches, no sound card is registered for
+the internal audio and userspace is left with a dummy output.
 
-ASoC: dt-bindings: qcom,sm8250: Add Seca sound card
+Add the equivalent entry for link 0.
 
-This commit adds the qcom,seca-sndcard compatible string to the Qualcomm
-SM8250 sound card binding.
+An equivalent entry was tested on this laptop on top of 7.3.6 and 7.3.9.
+The amd-soundwire card registers with components
+"cfg-amp:2 hs:rt721 mic:rt721 spk:tas2783".
 
-> diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/D=
-ocumentation/devicetree/bindings/sound/qcom,sm8250.yaml
-> index 2b8ee6220d232..e7dee87daf5fc 100644
-> --- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-> +++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-> @@ -60,6 +60,7 @@ properties:
->            - qcom,sc8280xp-sndcard
->            - qcom,sdm660-sndcard
->            - qcom,sdm845-sndcard
-> +          - qcom,seca-sndcard
->            - qcom,shikra-cqm-sndcard
->            - qcom,shikra-cqs-sndcard
->            - qcom,shikra-iqs-sndcard
+Link: https://github.com/omacom/omarchy/issues/22972
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: G.Murdzheff <g.murdzheff@terazid.com>
+---
+ sound/soc/amd/acp/amd-acp70-acpi-match.c | 39 ++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
-[Severity: Low]
-Should qcom,seca-sndcard declare qcom,nord-sndcard as a fallback compatible
-under properties.compatible.oneOf instead of being added to the standalone
-enum?
+diff --git a/sound/soc/amd/acp/amd-acp70-acpi-match.c b/sound/soc/amd/acp/amd-acp70-acpi-match.c
+index 951d582..fae24d9 100644
+--- a/sound/soc/amd/acp/amd-acp70-acpi-match.c
++++ b/sound/soc/amd/acp/amd-acp70-acpi-match.c
+@@ -761,6 +761,40 @@ static const struct snd_soc_acpi_link_adr acp70_rt721_l1u0_tas2783x2_l1u8b[] = {
+ 	{}
+ };
+ 
++static const struct snd_soc_acpi_adr_device rt721_l0u0_tas2783x2_l0u8b_adr[] = {
++	{
++		.adr = 0x000030025D072101ull,
++		/*
++		 * On this platform speakers are provided by two TAS2783 amps.
++		 * Keep rt721 as UAJ + DMIC only.
++		 */
++		.num_endpoints = ARRAY_SIZE(jack_dmic_endpoints),
++		.endpoints = jack_dmic_endpoints,
++		.name_prefix = "rt721",
++	},
++	{
++		.adr = 0x0000380102000001ull,
++		.num_endpoints = 1,
++		.endpoints = &spk_l_endpoint,
++		.name_prefix = "tas2783-1",
++	},
++	{
++		.adr = 0x00003B0102000001ull,
++		.num_endpoints = 1,
++		.endpoints = &spk_r_endpoint,
++		.name_prefix = "tas2783-2",
++	},
++};
++
++static const struct snd_soc_acpi_link_adr acp70_rt721_l0u0_tas2783x2_l0u8b[] = {
++	{
++		.mask = BIT(0),
++		.num_adr = ARRAY_SIZE(rt721_l0u0_tas2783x2_l0u8b_adr),
++		.adr_d = rt721_l0u0_tas2783x2_l0u8b_adr,
++	},
++	{}
++};
++
+ static const struct snd_soc_acpi_adr_device rt712_vb_l1u0_adr[] = {
+ 	{
+ 		.adr = 0x000130025D071201ull,
+@@ -1053,6 +1087,11 @@ struct snd_soc_acpi_mach snd_soc_acpi_amd_acp70_sdw_machines[] = {
+ 		.machine_check = snd_soc_acpi_amd_sdca_is_device_rt712_vb,
+ 		.drv_name = "amd_sdw",
+ 	},
++	{
++		.link_mask = BIT(0),
++		.links = acp70_rt721_l0u0_tas2783x2_l0u8b,
++		.drv_name = "amd_sdw",
++	},
+ 	{
+ 		.link_mask = BIT(1),
+ 		.links = acp70_rt721_l1u0_tas2783x2_l1u8b,
+-- 
+2.56.1
 
-The commit message notes that Seca is a derivative of Nord with the same
-audio configuration, and commit "ASoC: qcom: sc8280xp: Add Seca sound card
-support" matches nord_priv_data apart from driver_name, just like the
-qcom,sm8450-sndcard variants that use a two-element fallback entry here.
-
-Keeping qcom,seca-sndcard standalone prevents devicetrees from declaring a
-qcom,nord-sndcard fallback without failing dtbs_check and stops them from
-binding via qcom,nord-sndcard on older kernels.  If qcom,nord-sndcard cannot
-serve as a fallback, the commit message should explain why.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-seca-sndca=
-rd-v1-0-5591d3c2f757@oss.qualcomm.com?part=3D1
