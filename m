@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138613;
-	b=SK10or7cauWuLyHFr13U0eDIgIZ+wpfv3LuBuLhpc4S5SEc50D/94A5/b+QQhAM1agdU
-	 gUhLw26CfMyRrth6GUsBL6GUlDF5m79B2OVnpp64mw8z7gJj1xJbjiPnIbvE6Vyb3w9nx
-	 jS6u4WIS1GP9POFaTX6biooSLSdfTF3gqNX87+OQwUYL9vC6QdNj9+T7BPApO1lJxZPuu
-	 ufopvu9BPOYL+bQMopLMnT00fNJ2NqCodsQQXNWmLETOmAb4yUMbjjJSagTLrYZ7mvNBn
-	 35H4kBwDUy+tkp+TwdWtd0Me9gfndg0JrH+05ZPYeaJ2TsX2I61oGvjSaEcsJEqYoQg==
+	t=1798148074;
+	b=t0Okb3JEOyd5FkPYN/jAhm1POdOcVL7LK8mdLiculcnKtvvweppXBsIXQWY1nAT8PstO
+	 xZ7ymsD/Z7devyTcbEEuRnfqQv4kpJIL28ulv/FGIHnCCGLxy7Vh6x+8GlBYtU50ikN1p
+	 lQy9ZOBVnezYM6ykbc7sCpKlxcdDACTcqkAaa5I250xva3bxR7fjtKlekZxobfy55XBPk
+	 z6mJYAfzYfcDVVdxEunz+S3lVwT8aok45EmcQVCHfb0hXqiFCOBYpxyzjrCu3vXw5HJni
+	 PZVljeGtN4ALbr1XPzOJAOha5ChLjxGpoHz/MqYTUbz+HJCNZqOnUxcuZPRSi5o3J4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138613;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798148074;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=psecM37ZUEydRGW2qT3oerqVTN6J3stiGEqtwMjCtno=;
-	b=kaAEoDrgcRY0Zi6+dG+IrrN0z8tHVVN/bJP8RlW5Q2e3J0XLi/epF3h5JGiNPT48qiJT
-	 D2P0mtY+00Rn7mmv8q/1A6MMnQKwSIJU9GtQrGdq0kOAXr9lepgWg3+5Ti0IWgwpwvbkO
-	 dnBbXRavFYignGfMWmda5Aiye0xzJ3vhkDqXMyY7RQrztbraVVETMki2FI7nIegvpy9iH
-	 6AV9/3yfSWnD59kS1pDWq5r4b5YJB21uIVr1jAAdF6sCzjUUo6wwIuTwZJgcr6egOYYra
-	 3+GlF2JoGnUHcw+MiUgpLVvl0BWLZcHjjovqXb00bAkcPKtCXw68kbmz4XShFynU7lw==
+	bh=JLcCslCuyhXce7sBRh2Ylzat9d/4zNFlsivPOjp9dr4=;
+	b=EWEnVY6Q5rqdmUJbVqfuTuEawkJL6kYUySxOSSOmc0a7yoiycmNnS2bnYYVgEaSBhD7l
+	 avSud9TmstXhPl6NOJknYIVXyiKsLHFlCcvzBfKFr1g8VASRSEhKiorr6dvuGL4nw91FO
+	 1A4zveOudN9UbW7pCm0/eXFQrxM0DAzlZIKHQZ2kpx2UvaJY92vtQX8zpjbtbZFA12Puq
+	 99tDSYNhQKV2HbT/+MiwcmpkRrj6u6j3rNl2kh1K+Z5IuaqlPjM018tm1qGanoC54PwQd
+	 xaviSUO5H3KIHfhAj+YakVlf5n4nni2qc7a/ajGVBzMNpYUz7xhDPdwInCk0xe8gjVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=LE1aJw7h;
-	arc=none smtp.remote-ip=185.70.43.98
-Received: from mail-4398.protonmail.ch (mail-4398.protonmail.ch [185.70.43.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k8t+RYo3;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8998A606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 18:56:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8998A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B45A3606A33D
+	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 21:34:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B45A3606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=LE1aJw7h
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798138609; x=1798397809;
-	bh=psecM37ZUEydRGW2qT3oerqVTN6J3stiGEqtwMjCtno=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=LE1aJw7huqvKreOTzYYcaCprIl/eiD48v2QpUcl/svl6SiN5O2y0CN8eFQnLHfuTA
-	 n9rFJC+Bw21cFd58N0a2adetLK75WoISgjYZJi6X00sK8A2ALAXyEBhTwB+c/EaeNX
-	 ioBRrZpGndsDLcdzt0Rke6IHWNJOWttisWYY6NDzrUEKLBE2UKMgJ/2ydMdLMQ9muq
-	 XcuR0mfHfwqQwJa5qEvwkyx79zGMItIzFgSgdpfevaly19fgg2TltCUpFNq5Zw66fe
-	 Rz1HOHxFwMx/n0DHvE1gUUs7IE2aUjlqGg8kfKuORY7GIh2WMEWwgdrswQzpCiCsDD
-	 CIfH50YQGlBFw==
-Date: Thu, 24 Dec 2026 18:56:43 +0000
-To: Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, Parsa Jafari <hi@parsaj.dev>
-Subject: [PATCH] ASoC: codecs: wcd939x: Use gpiod_set_value_cansleep() for the reset GPIO
-Message-ID: <20261224185637.4131275-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: cb79dbd9cc9c2deb78db31081310d1172f7838a7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k8t+RYo3
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd84544573so22448295e9.0
+        for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 13:34:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798148072; x=1798752872; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JLcCslCuyhXce7sBRh2Ylzat9d/4zNFlsivPOjp9dr4=;
+        b=k8t+RYo3vXX/5zJD5pa8nbyfhvhO4S8TcHOwoH9FsCI/YHboeM3Lb4oG0X/KjIFAhX
+         PrUtI8S2c/eI8sHj9RlPa9zwI+d0so4xc1PU2qlB8U4okfEH5rBBOmWSelaaPHcfMwsj
+         j73hcvhrR8l1Yu0YcL26q6qzHMHp43SQ1MvVG0PA1r96YtOcDAOq0S1R3FAFRSl8O+5R
+         cBCB/9RXdJuXKM91J9ZDc1JGUdy60agrgH0z8PTniyOMQUzlibszxmuzx/yLc29/K6Ln
+         yEMeXcGTIKJGsZn15L9MVo1mS2WKh92n7t0UuLBfTaA+R+Nj/dgmsiHgXm1K1uVu4HgE
+         KrQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798148072; x=1798752872;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JLcCslCuyhXce7sBRh2Ylzat9d/4zNFlsivPOjp9dr4=;
+        b=AuOs75UZ13pmlYjPd85Sh5YI2esG4lkX/aqvtT95u6Xqbb2oyWkUP1KUNC5bQqDkJj
+         CWdfKpJm+7jZzgVEGx+r2bny7crli8+S5uaANBs3USTtRC3/CXsAHN6/iS1PCrLKC4ES
+         4sMqbaxKzSIcAEJ7St4O0nh2c1ne9QfTFBtG2KH84vomcOTNv/idHpongNLfKKBFrqB2
+         ha9U2DqczCam1yNlECx5tkOtCXCt7Aw2P8C+Jl5y0hyuMS6kqYQI/Pp9kRECmpvfFkZ7
+         3UvAB1X5N2Ou7SDX+mKHAgyXFSBq7dxqOW6HacqpbF5Q9n+8k3w7EnR179yuWzqh0EXS
+         6+JQ==
+X-Forwarded-Encrypted: i=1; AL+hErGkT0JHyFiDXGZd65sk5Q0vHirP6Tt8rTbwiET11pZttManqU4BBAmSuDjrW17fvIvm1iDRvJi1NO24Kg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2k+NYSnti17G+wzust0tndyQ8YWhLpEJ0ltlL5S0dR2k4bisZ
+	3bPUJ24vMVbt5evpyy2y+PubRtTcbzXsPqXSCgiyi8zmeBa/cD63o82y
+X-Gm-Gg: AZFdTZcI5BKJzdiNgSwIqCGRELVRMZy/ac6uaMDaSsgTDD7HzJDVF9+QAuB3rXkh+e2
+	Tpa3ZSjh8bZztk7pwWljXQ9N4ovaCvrCzGXUJZekZ2lLTWT5G4JUpEIkMy1YbctCohRKtcm5ncZ
+	yaV6g2pHIJaZ/UxgyfAqXpvz2WK2dD7K+zfi1nIVDK4hvEkGw/j6qKGHMQA3DWHCfj0HcPX1FsQ
+	An8Fq/e3QtI7YAxCOg1icf6hc1hsjNiiM+68r7U9g/f04+UCCkr6KljzYE8krXoSMGVnVjyH/+v
+	QKOO8Jv4I0pyqaHop1IGG7tilRRwBUzztVgnmoydR56mT4xRmtt27Or0OC2de3ePLeXRbSH9kRY
+	JOin32doanXxhEglKjTqoYvtPlCeGiiEPJfoQv7UksED/6213CHrgbc1RvdK0v03KJWJnNi8w8h
+	no3SKEeUKSpcfs/TLoPT8ueRUFmLLekTWD943qI95oVvKLc6J+bNtFw4RnWhZR8nBpp4iVVcYg4
+	1kA6DbPOlu5S135L4iPs9QQR+cWlUTNa5l5mJ13X/SnOlH7QYdQshfvm//g6AMbrRwKBbe9N+G3
+	Cjua/v6dVcz2QGdGljNGHXk2TrAXUStVKN8surAsuwLDh+pr5CqdC2FfHdV/HLLmVxE7JGH3khh
+	W2tGG1AcpO5f0ICk4HUCMW0Jl3o1duuJwrt4=
+X-Received: by 2002:a05:600c:474f:b0:4bd:c336:88d2 with SMTP id 5b1f17b1804b1-4bdcf8bff47mr178718135e9.34.1798148072045;
+        Thu, 24 Dec 2026 13:34:32 -0800 (PST)
+Received: from 1Z10 ([2a02:b123:8040:8fab:8939:85a5:aa94:2f56])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm321447925e9.3.2026.12.24.13.34.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 13:34:31 -0800 (PST)
+From: Maurizio Casciano <mauriziocasciano7@gmail.com>
+To: broonie@kernel.org,
+	linux-sound@vger.kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	cezary.rojewski@intel.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	kai.vehmanen@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	jekhor@gmail.com,
+	oder_chiou@realtek.com,
+	dmitry.torokhov@gmail.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v5 0/7] ASoC: Yoga Book headset buttons and GPIO handling
+Date: Thu, 24 Dec 2026 22:34:20 +0100
+Message-ID: <20261224213427.405117-1-mauriziocasciano7@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,73 +108,62 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-wcd939x_reset() sets the reset line with gpiod_set_value(), which is
-meant for atomic context and warns if the GPIO controller can sleep.  On
-a Xiaomi Pad 7 Pro (SM8635) the line is on the LPASS LPI pin controller,
-and every boot logs the warning twice:
+This series restores TS3A227E button detection after a headset swap
+and sequences key detection with RT5677 microphone bias on the Yoga
+Book. It also restores the codec GPIO outputs that control the
+amplifiers after the codec resets on resume. The companion
+platform series instantiates the switch.
 
-  WARNING: drivers/gpio/gpiolib.c:4089 at gpiod_set_value+0x44/0x70
-  Workqueue: events_unbound deferred_probe_work_func
-  Call trace:
-   gpiod_set_value+0x44/0x70 (P)
-   wcd939x_probe+0x30c/0x4c0
-   platform_probe+0x80/0xb0
+Please supersede v4. In particular, patch 5 in v4 could wait for
+D0 after legacy SST had already suspended the card in prepare.
+https://lore.kernel.org/r/20261224022004.1746487-1-mauriziocasciano7@gmail.com/
 
-That controller is marked as sleeping since
-commit ebc18e9854e5 ("pinctrl: qcom: lpass-lpi: mark the GPIO controller
-as sleeping").  wcd937x had the same problem, which was fixed by
-commit 4a2de344d2a1 ("ASoC: codecs: wcd937x: Use
-gpiod_set_value_cansleep() for the reset GPIO").
+Changes since v4
 
-wcd939x_reset() runs in probe and calls usleep_range() after each write,
-so it can sleep anyway.  Use gpiod_set_value_cansleep() here as well.
+- Release held keys even in D3hot and register a late jack outside
+  the switch lock.
+- Ignore stale work while waiting for bias and reset the retry
+  budget before waiting for a supplier notification.
+- Expose the RT5677 notifier through a component accessor and
+  document the callback locking constraints.
+- Limit the machine PM wrappers to SOF. Keep the card callbacks
+  for SST, which suspends in prepare and resumes in complete.
+- Serialize GPIO lookup with codec unbind and defer if unbound.
+- Restore RT5677 GPIO outputs across suspend. Patch 7 relies on
+  patch 4 propagating physical read errors through rt5677_read().
 
-The tablet's device tree is not upstream.  The boards in the tree have
-this line on the TLMM, which does not sleep, so they don't show the
-warning.
+The switch uses mutex_trylock() once per ALSA registration to wait
+for card bind to finish. A blocking acquisition under the switch
+lock could deadlock against disconnect. Would a nonblocking ASoC
+helper for completed bind be preferable here?
 
-The warning turned up in the boot log while bringing up the tablet.
-Claude, an AI assistant, traced it and wrote this change.  Tested on the
-tablet with v7.4-rc3 and its board support: the warnings are gone, and
-the codec's two SoundWire devices and the sound card come up as before.
-On this tree it is compile-tested only.
+I kept the backoff capped at 1280 ms while awaiting D0. A finite
+retry budget can expire during deferred resume and no new interrupt
+is guaranteed for an already inserted headset.
 
-Fixes: 10f514bd172a ("ASoC: codecs: Add WCD939x Codec driver")
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
----
+On a YB1-X91L running a local Linux 7.4 build with SOF and the
+companion platform changes, the JBL microphone was detected. One
+play/pause press before s2idle and one after produced exactly two
+press/release pairs. Bias switched off on removal. This run used
+an unsigned TS3A227E module. I tested SST ordering, delayed D0
+and fault recovery with simulated devices or test fixtures.
 
-Notes:
-    wcd938x has the same code in its reset function.  I have no hardware
-    with it, so I left it alone.
+With patches 1-6, GPIO3 and GPIO5 reverted to inputs on the
+first wake. With patch 7, both remained outputs across five
+s2idle cycles. I sent digital silence after each wake with the
+codec outputs disabled. GPIO5 also switched high during a separate
+silent stream and returned low afterwards. These tests used
+unsigned replacement modules.
 
- sound/soc/codecs/wcd939x.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I did not repeat the physical sleep swap or test audible playback,
+capture, dedicated volume keys or idle power with this revision.
 
-diff --git a/sound/soc/codecs/wcd939x.c b/sound/soc/codecs/wcd939x.c
-index fd29c8119a76..5ca53e871af5 100644
---- a/sound/soc/codecs/wcd939x.c
-+++ b/sound/soc/codecs/wcd939x.c
-@@ -3229,10 +3229,10 @@ static int wcd939x_populate_dt_data(struct wcd939x_=
-priv *wcd939x, struct device
-=20
- static int wcd939x_reset(struct wcd939x_priv *wcd939x)
- {
--=09gpiod_set_value(wcd939x->reset_gpio, 1);
-+=09gpiod_set_value_cansleep(wcd939x->reset_gpio, 1);
- =09/* 20us sleep required after pulling the reset gpio to LOW */
- =09usleep_range(20, 30);
--=09gpiod_set_value(wcd939x->reset_gpio, 0);
-+=09gpiod_set_value_cansleep(wcd939x->reset_gpio, 0);
- =09/* 20us sleep required after pulling the reset gpio to HIGH */
- =09usleep_range(20, 30);
-=20
+Sashiko identified issues in previous revisions. OpenAI Codex assisted
+with analysis, implementation, testing and patch descriptions.
 
-base-commit: 7a0582e0c1e80eb678743e3559af3a1bd5808bbc
---=20
-2.98.0
+Base commit 62c222565af6c8af3b2cee6ce60ff7b53606b60b
 
-
+With Best Regards,
+Maurizio Casciano
