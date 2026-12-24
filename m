@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798322984;
-	b=w/uuo4AwGJZfJ2ucZy4pWVgtxiWLqaHNvIZLmEKdmS+FcSB1O2fBweffOg8nQew37xI9
-	 WAzI7iTN7v/d6n6DlcYQCI1uXZaUhCifn2bEPq8jGGsst2g2FI0k2rFtR1oxwhyNpZRjS
-	 uIDvI9J4tAK78acz7ywJeYOBv8flNafuPmr6w6VsVbsvPHEQ9qthVOBsU533yvZ6gmlb6
-	 JC4PYk02laoPBxgOZdd7vaao7njWa3hloZpfKkt4Uf9RyYBCdgezTD7EsrPsi5IwC6jS8
-	 0H4+o1UItOBwcFTKTdemZ9YRBe39WMKfo8Z9EGnv3ftcHNZNkIVyy9FFBsgdhh4OwsQ==
+	t=1798322986;
+	b=Vju2XatCRZsFsxqYIjg673gQ0uRMMC78TOSnrLzoBWexy3vaTqRGyMIxjfj7ChrFzqoJ
+	 4l4EeQqHc1HZ2BZ3zjx83+90Le0ioD/mcUmoFbnN00TxvS0XGMLpCFa32ChALUsoy4dKk
+	 Y2nX6MslFJawc2zPllSjWvEaN09EMuqAGHAgpMQks4hlk2JBjiFO+C4iq9zqCKITlUiOT
+	 HhiOW4I2P7u7RgqR0GskGdLU1iQAyVWrltKVw8v24tfytw3aicTJMTeP1Tew69EE9+jmo
+	 DEkwvfhVgcUl9yIsC25k5GB/ksTYiJVeXn5e0ECbdfbHR2d9ueN0Y7uTM5guZu6dCnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322986;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=7uCte9aZrcNV94f5PohFj+v1qxQzCNccgHNex9eJNnE=;
-	b=ijH5HSpyrnP7Zird3euFb/izoB/BtMrzIGM2TwiE1l5g+WgqW36OIcS4UaTGldSAOYkL
-	 PTu/ZD9yL0DGPMIlgma21CuyJm9pNrVJ2QnMd2eG2S4OpjSM8/Db4vhj3fmQbaJSVGSqX
-	 +quWBn0y+BzkGPA/YZ6Atn5wQod+9yRMCJxZPE7EAGZDWD2510bHC8oR+uUJzzGwYJ4+Z
-	 GX2kSdiiRxz7WrroC9KupYHH3mjoz+JVcoF3I6qdHgkcNmszsdRRUbv3Sece5fladH+HQ
-	 wd3ggQvBDvHmmp00CgGVopKV5qi3X17kR6ziz7tFioQZA/l9AzPaBUubmWbyOJq86Fw==
+	bh=QVuGstWwJ4rB2q2+LTgYINSqBFsrm7xUptnaX8xjKgQ=;
+	b=Vl4GvfbhZGfFDRgvLCJ+fi2NEJlTkmkk7gR9R2HJ6FW9/l6gvF2Fjeh68OYaarDbh5uB
+	 KxYo75oXSNF31G4Wj7Byk3SVBFo7+YZQqBln/ExQS7XV3DtcXP1LGDDSAeeTFueb5zbzS
+	 G/3iT7QnpRH8fvb0s9LJP3nTWwQWK2UYWZIfBfpa2oBrotSS31JAsmDWoahsvBE093LXd
+	 zX+Q+0oHUVe62uEfCeOrWgYKFDcauxTRz4y8pmSF/E30IRHcvRLiOlbr22zQBUuq/AWaY
+	 X5z0k4mrH/OdNokWvqIqqTXHCiMp+PDpQ07ciCZT59LVMoB3Fh7TczFoa6pvMOLgbfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn93BwlV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGSfG1is;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEBF1606A683
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 22:09:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27049606A323;
+	Sat, 26 Dec 2026 22:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn93BwlV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E741F000DD;
-	Sat, 26 Dec 2026 22:09:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGSfG1is
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92F291F000DA;
+	Sat, 26 Dec 2026 22:09:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798322984;
-	bh=7uCte9aZrcNV94f5PohFj+v1qxQzCNccgHNex9eJNnE=;
+	s=k20260515; t=1798322985;
+	bh=QVuGstWwJ4rB2q2+LTgYINSqBFsrm7xUptnaX8xjKgQ=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Cn93BwlV33h7ytToSz7ZC//Ze+KSv7+Q2t4ynXW7MSaPIMw4QvXotFfbVOwJNShgU
-	 d01hSw96JWiFv1xTQuVdfdcS0TrkUyqeZ6jmtEARCoZAZOFNAQjOoM/ZIvuHUNJRgl
-	 ruAOhMO7Ew0EvqKreLZJhiLloOK6+7ceIzKTLY2AC6E1WFK9ZW+Hr+dXfMNgkRIglm
-	 L3KmU4gXO5joXpJ14xOnW3erYI1CJZpA2vLpOQkf0XbX9cxKGG8Y0L5+EwHTzNMFOh
-	 DJjG2OSrHkCOwrIEsniJ4ojy+6TKnTzBs2siGxYbk7OXSN6ckH5NxIA+ra+y733G0o
-	 Po7oPGazlNb1Q==
+	b=hGSfG1isa+mXvsj39+mLmILXJcPGGCQhCfjFxgTvlUyVJ7t823OPzZfOrY6oztB6A
+	 nxq2rBDOspU8XWq0cMGGdpelw+nmfgyujRmJXVQQKOSkXP3nxtxKKNcNyiLWuHp9HZ
+	 81whi/fuyuYMLOk8nOxfFq2QTT5e0QGKGbh5DXMbkuCL2+aNGx8MEeXy0MiRGnMUSR
+	 /I2m9TCplBnf4/OljtSDkPQmO00XEomHeRPOebn/unqNXVVh4F7JdoYdkDxxGRBx5v
+	 dtPs09zHl9ne24cP5mFXS2ZGCLzUZqpkmZ9SwGGCRQ3k4hEn/O8TN0CyXFDT5Y7evj
+	 BoONn6+tz+ILg==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id B6C043EE081C;
-	Sat, 26 Dec 2026 22:09:42 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id EAACF3EE0828;
+	Sat, 26 Dec 2026 22:09:43 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Weidong Wang <weidongw@illinois.edu>
-Cc: Oder Chiou <oder_chiou@realtek.com>, 
- Derek Fang <derek.fang@realtek.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org
-In-Reply-To: <20261215-kbug-l2500-v1-0-462996521f68@illinois.edu>
-References: <20261215-kbug-l2500-v1-0-462996521f68@illinois.edu>
-Subject: Re: [PATCH 0/3] ASoC: rt5682s, rt5682, rt5668: Fix the I2S1 data
- length for 8-bit
-Message-Id: <179812831396.962067.14533371747717679623.b4-ty@b4>
-Date: Thu, 24 Dec 2026 16:05:13 +0000
+To: Jerome Brunet <jbrunet@baylibre.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Valerio Setti <vsetti@baylibre.com>
+Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org
+In-Reply-To: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
+References: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
+Subject: Re: [PATCH v2 0/2] ASoC: meson: audin: extend register range to
+ 1KB
+Message-Id: <179811679165.962067.100706986605086180.b4-ty@b4>
+Date: Thu, 24 Dec 2026 12:53:11 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -68,22 +74,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1704; i=broonie@kernel.org;
- h=from:subject:message-id; bh=8oKXkOF+Yv034sRaQr7hvqFN8cojkhmkmQIbM6kFKkc=;
- b=kA0DAAoWL+9zsLPQOIkByyZiAGswOyahUUiUDAPX2XEcMR7RvYgQ7GvbTqCa5dANZlanE4x+v
- 4h1BAAWCgAdFiEEXmoL6X9066wOwaGGL+9zsLPQOIkFAmswOyYACgkQL+9zsLPQOInfxAD/Qric
- iNJyifXW9bYY5Eh1i5FIt6ynzLGgP1iJNj60HMIA/1TBQDJ9wkeiizS2eWmOexORYafQZvJB2hq
- bxn5wN/IL
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1567; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=TClfmYSoaug3qvN+3JDLDqfr7xy+lHbNUoalBxcrEdI=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrNXXzvmZGtsa/+Xamsef1nT/n76qY+XznUl7XuVtl
+ 8y9zWXr3VHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJPPVn+F/7bsGZtQ+/7km5
+ cH2dh/+8TZKtvT+ipyrbXMqcKBzdsXUpw/+0p80nivLzGPL2fTliPan96KIKG4M3nO/690Um2uR
+ 0ubEAAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 15 Dec 2026 17:53:19 -0600, Weidong Wang wrote:
-> ASoC: rt5682s, rt5682, rt5668: Fix the I2S1 data length for 8-bit
+On Tue, 22 Dec 2026 18:05:03 +0100, Valerio Setti wrote:
+> ASoC: meson: audin: extend register range to 1KB
 > 
-> The hw_params() callbacks of rt5682s, rt5682 and rt5668 set the I2S1
-> data length field for 8-bit samples with the I2S2 constant, which has a
-> different encoding. An S8 stream on AIF1 is then configured as 16-bit
-> (rt5682s) or 32-bit (rt5682, rt5668). One patch per driver.
+> Following an offline discussion with Amlogic engineers, it turned out that
+> AUDIN actually takes the full 1KB range, not 0x148 as it was originally
+> proposed when AUDIN driver was introduced [1].
+> 
+> This work has been tested on 'broonie/for-7.5' because [1] has already
+> been merged there.
 > 
 > [...]
 
@@ -93,12 +101,10 @@ Applied to
 
 Thanks!
 
-[1/3] ASoC: rt5682s: Use the I2S1 data length value for 8-bit on AIF1
-      https://git.kernel.org/broonie/sound/c/de8d51d60ab0
-[2/3] ASoC: rt5682: Use the I2S1 data length value for 8-bit on AIF1
-      https://git.kernel.org/broonie/sound/c/689ee4adecd1
-[3/3] ASoC: rt5668: Use the I2S1 data length value for 8-bit on AIF1
-      https://git.kernel.org/broonie/sound/c/0e0b63160d77
+[1/2] ASoC: dt-bindings: amlogic,gxbb-audin: extend register range to 1KB
+      https://git.kernel.org/broonie/sound/c/eed70cce2084
+[2/2] ASoC: meson: audin: extend regmap range to 1KB
+      https://git.kernel.org/broonie/sound/c/bda89fcb3f25
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
