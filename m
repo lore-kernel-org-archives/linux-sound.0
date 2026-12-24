@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798123661;
-	b=PJqQyfPs8ptjBvbcyJXLw0uuto1kMhF1F1FJ23TlpX7bqYltG9L91KDSgvDcWD22BOSf
-	 T5jorCPvHbDai/4FRSAokhIf0HM7VlaCMM4FoGbS+siuKlMzmVK4HxZXUQd9tWlXZTpaF
-	 J/g22+6OzVbk9/ltfR7IosVNEnTwVOU7ZVOYYWNOVhH/+nu78RJxZBcavBeJm4G/9bO0+
-	 Dd/NgkHl4zB1Ld7KD1FChym90h4QpmiGUMteR++D1BVSX3pFRWYMn3wHSETIZCx7QD4f9
-	 N+5egUee44X6cqin3NEYwPNk2YbNOBXe2K8wjbGKtekSm3eIPJCFvPqRRwmam9wl09Q==
+	t=1798123758;
+	b=2qagIneqM7RAl4KvD7SsHnt4pAd1R4WR8QBdjlLQZ4aFyGXKzh6dT53Qn62UMWeKloVW
+	 qbBRCf/1iQYUBTSyNvjVpzww6G/AYsCxj4bY314Psqm1Ofxd+fRSyGU5GvaVT5ELAK9oV
+	 NLhaJ5Zjwa6CwOxj1qnxK0Tt3j1S7rH6XqJ6c1GRa1kwkg+nwlylcANQYbANj316rSFLq
+	 dxxvddNRruMFxcKNtrySTmdQH6ok9iQfJSx4a6UOWdIue+bhl0LD1NlwQe4ovMZpzzvlz
+	 9uwz0/t+3h/CftDrMZ2kYUhnCyaQ5AE4cNjO3PakkLB2MS5gCvUjvBhwYM8ihcOED/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798123661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123758;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=o1YpsId0ULpx9JISLJ0EAZlgSq48ck1x9pLqZ/Pks8w=;
-	b=H3kmRsaG7hJ/nPzJwAztOqRruYAXVrcunOy0+3rOnPKlO8ynf/aV4wscTXJbNT5Pbo81
-	 TsZvwVUhjko2xJsJWxVEgQSDgTWxx46kplETsr050ugDt/Jjp+hhjaDYNaQUbroEZotC1
-	 wiSjF0gZnc5y2fwfMf+POjHAOtg5p9sON3udPXGhgPkXpBtjWkz6z9vYrQZwFqPaSQDbp
-	 +dfP3wRonkXO7WGmSBeovYUuF6f1RB/7Pel6I+1eATzbYNY423rX+noRYGAcng7YQhzVE
-	 +VHFUAnN1vu8YVjFEriwt7yorIHQNrkTJ/pWykkoCw5vGCyxC2UK9A+WRkmNhx/xVUQ==
+	bh=8alunnu6700pjR2zDB0+Jgvw8qjQsgymzbId1eJtZy8=;
+	b=QzB21GOmc1iohFodb2a9HiFIDK2+/eHzmNwDvV588ZeXci5OZYPc9YmiceSv25sOqga7
+	 TL2zc5ujDULF0PdUDJ8bTT2N0iPwySxllBVvWy1pHkWmNYto5x9rrE2F9bzvq9dohO1HU
+	 S4Ja99xNVJsl8ldzkAw6D8seoeUDdSr9aN1OqXcLZsU9oNfkZE03gVjQkeKSrfklVYe4U
+	 0ZGU635vtZaz4yOupAphIvrJ1lSeBifOFJORTbAn2YAZ2UPSF3GGyd71z7HFvgdhvRVjO
+	 oQ3FAMsoObkqxbmlD/AJTiMDg5weOAzGqCmqKLYWNLSW/3BQErzDFgfWwEImHdBi4MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrksMtYk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfTy0F2m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22C4606A31A
-	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 14:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526BF606A31A
+	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 14:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrksMtYk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A211F000D9;
-	Thu, 24 Dec 2026 14:47:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfTy0F2m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53771F000DA;
+	Thu, 24 Dec 2026 14:49:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798123660;
-	bh=o1YpsId0ULpx9JISLJ0EAZlgSq48ck1x9pLqZ/Pks8w=;
+	s=k20260515; t=1798123757;
+	bh=8alunnu6700pjR2zDB0+Jgvw8qjQsgymzbId1eJtZy8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MrksMtYkoJRsQ0dwT80yCGTfFtGe+pvAZ61tgSK7WsrR1n/c8vB9y7l+qdunmyPp3
-	 1fYHqEqv2z4F1h6FqebibCBIDL3TPSFzXbJh05g0JHFM+yxftLKy9ZxlUEV5jyiXzt
-	 +Iqz6wL24ioTbNoV89Q29NDtaC1c5egQ1LdiHyYCAvP12AYlfyik94K+bC18nRwbDi
-	 QT57kpSphk906Pq+vks02njVLpPsqP9Ubhd7MXt8Y2SObPO7PVTcd424ucXKDk/Gam
-	 M5BmTAQ2yBGbQSF2I1GSeWYl7cJ+VYRFjyvGi0/QdaEmGKLHlMB7o3b6QzfkB79TD+
-	 nkWGTmwDxo6CQ==
-Message-ID: <sashiko-outbox-287442@kernel.org>
+	b=FfTy0F2mOy9+qqaLPvfddBWTI705t/aaI22UuI9383Wrs+oeSQDxZ8CaRLdyjrk8+
+	 Ft/wC+eOBOSoRKt5oifk+VdTtdNpQnHVKg1XiGfvBZl2qkrC4uzto2wDCnydgkZLzY
+	 nJgSd/Yk6MLSzRptEZRU7A2vJr8ySTC8Y21eSIGjnr1G1NlLqojvdd1gEJIYk77Gt8
+	 1uxanvoHXdr+i3PdJujom+hUJiGurUvB+/yO4Dqpu3nEbgSf4tQdSvCjo3QHwkj9WA
+	 X3XKN3uJohY/pGqOFMsEaJLQD44VIPkl7VHiiNapxIBHEV113CNHmKOTpGzX7rxHx4
+	 yT94B/xW/LL2w==
+Message-ID: <sashiko-outbox-287445@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/6] ASoC: renesas: rz-ssi: Scale SSI state change
- timeout with sample rate
+Subject: Re: [PATCH 4/6] ASoC: renesas: rz-ssi: Set DMA address width per
+ stream in hw_params
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Claudiu Beznea" <claudiu.beznea@tuxon.dev>
 Cc: linux-sound@vger.kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261224143447.519469-6-claudiu.beznea@kernel.org>
+In-Reply-To: <20261224143447.519469-5-claudiu.beznea@kernel.org>
 References: <20261224143447.519469-1-claudiu.beznea@kernel.org>
- <20261224143447.519469-6-claudiu.beznea@kernel.org>
+ <20261224143447.519469-5-claudiu.beznea@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,177 +61,88 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 14:47:40 +0000
+Date: Thu, 24 Dec 2026 14:49:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ASoC: renesas: rz-ssi: rz_ssi_dai_hw_params() clobbers peer
-  state before setup
-- [Medium] ASoC: renesas: rz-ssi: rz_ssi_start() skips cleanup on DMA TX
-  FIFO timeout
-- [Medium] ASoC: renesas: rz-ssi: unlocked data race on
-  state_chg_timeout_us
-- [Medium] ASoC: renesas: rz-ssi: up to 1.2 ms hardirq busy-wait in
-  rz_ssi_interrupt()
-- [Low] ASoC: renesas: rz-ssi: Fixes trailer cites 2024 refactor commit
-  4f8cd05a4305
+- [Low] ASoC: rz-ssi: redundant addr_width assignment in
+  rz_ssi_dai_hw_params()
+- [Low] ASoC: rz-ssi: unused substream parameter in rz_ssi_clk_setup()
 --
 
-commit 2fa71dcbd28be4842d9877ea0c8d86f4766077b0
+commit 28bbd2eb3bc9cccc2069a37571a650678dd9643b
 Author: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-> ASoC: renesas: rz-ssi: Scale SSI state change timeout with sample rate
->
-> Enabling/disabling the SSI takes effect only on the next frame boundary.
-> The fixed 100us timeout used when waiting for the SSI to start or go idle
-> is shorter than a frame at low sample rates (e.g. 125us at 8kHz), so
-> "timeout waiting for SSI idle/start" warnings can be triggered when
-> start/stop is requested just after a new frame TX/RX began.
->
-> Compute the timeout in hw_params() as 2 frame periods, store it in
-> struct rz_ssi_priv and use it in rz_ssi_start() and rz_ssi_set_idle().
->
-> Fixes: 4f8cd05a4305 ("ASoC: sh: rz-ssi: Add full duplex support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+ASoC: renesas: rz-ssi: Set DMA address width per stream in hw_params
 
-[Severity: Low]
-Does the Fixes tag point to the right commit?
-
-Commit 4f8cd05a4305 ("ASoC: sh: rz-ssi: Add full duplex support") only moved
-the existing 100us idle poll from rz_ssi_stop() into rz_ssi_set_idle().
-Citing it causes stable backports to miss older LTS trees such as 6.1 and
-6.6.  The hardcoded 100us poll was introduced by 03e786bd4341 ("ASoC: sh:
-Add RZ/G2L SSIF-2 driver") (and fixed to use bitwise & in 1b5d1d3a2f77
-("ASoC: sh: rz-ssi: Fix wrong operator used issue")).
+This commit moves the DMA address width assignment from rz_ssi_clk_setup()
+into rz_ssi_dai_hw_params() so that each stream sets its own addr_width.
 
 > diff --git a/sound/soc/renesas/rz-ssi.c b/sound/soc/renesas/rz-ssi.c
-> index 43d12f4d63377..5afeeef49170d 100644
+> index a6b7c20f0c519..43d12f4d63377 100644
 > --- a/sound/soc/renesas/rz-ssi.c
 > +++ b/sound/soc/renesas/rz-ssi.c
-
-[ ... ]
-
-> @@ -296,7 +298,8 @@ static void rz_ssi_set_idle(struct rz_ssi_priv *ssi)
->  			      SSISR_RUIRQ), 0);
-> =20
->  	/* Wait for idle */
-> -	ret =3D readl_poll_timeout_atomic(ssi->base + SSISR, tmp, (tmp & SSISR_=
-IIRQ), 1, 100);
-> +	ret =3D readl_poll_timeout_atomic(ssi->base + SSISR, tmp, (tmp & SSISR_=
-IIRQ),
-> +					1, ssi->state_chg_timeout_us);
->  	if (ret)
->  		dev_warn_ratelimited(ssi->dev, "timeout waiting for SSI idle\n");
-
-[Severity: Medium]
-Can scaling this atomic poll to 2 frame periods cause up to a 1.2 ms
-hardirq stall during full-duplex error recovery at 8 kHz?
-
-rz_ssi_interrupt() is a non-threaded hardirq handler.  On an error
-interrupt with both streams running, it calls rz_ssi_stop() ->
-rz_ssi_set_idle(), then rz_ssi_start() for playback, and then
-rz_ssi_start() for capture, which calls rz_ssi_set_idle() again.
-
-At 8 kHz (state_chg_timeout_us =3D 250 us), those four state-change polls
-plus two 100 us TX FIFO polls total up to 1200 us with local interrupts
-disabled (up from 600 us), blocking timers and DMA completions on that CPU.
-
-Moving irq_int recovery to a threaded IRQ and avoiding the redundant
-playback start/stop cycle in full-duplex recovery would prevent this stall.
-
-[ ... ]
-
-> @@ -377,8 +380,8 @@ static int rz_ssi_start(struct rz_ssi_priv *ssi, stru=
-ct rz_ssi_stream *strm)
-> =20
->  	rz_ssi_reg_writel(ssi, SSICR, ssicr);
-> =20
-> -	if (readl_poll_timeout_atomic(ssi->base + SSISR, tmp,
-> -				      !(tmp & SSISR_IIRQ), 1, 100))
-> +	if (readl_poll_timeout_atomic(ssi->base + SSISR, tmp, !(tmp & SSISR_IIR=
-Q),
-> +				      1, ssi->state_chg_timeout_us))
->  		dev_warn_ratelimited(ssi->dev, "timeout waiting for SSI start\n");
-> =20
->  	return 0;
-
-[Severity: Medium]
-Does the earlier DMA TX FIFO timeout path in rz_ssi_start() leave SSI
-interrupts armed and a running full-duplex peer stream stalled?
-
-Before polling SSIFSR for TX FIFO data, rz_ssi_start() halts an active
-opposite stream in full-duplex mode via rz_ssi_set_idle() (leaving
-other->running set to 1), then enables SSI error/FIFO IRQs and clears FIFO
-reset bits.  If the SSIFSR poll times out, it returns -ETIMEDOUT directly.
-
-When a DAI trigger returns an error, snd_soc_pcm_dai_trigger() skips stop
-rollback on that DAI, so the IRQs stay enabled and the opposite stream
-remains stopped in hardware while ALSA considers it running.  In addition,
-rz_ssi_interrupt() ignores rz_ssi_start() errors during recovery.
-
-[ ... ]
-
-> @@ -881,6 +884,13 @@ static int rz_ssi_dai_hw_params(struct snd_pcm_subst=
-ream *substream,
+> @@ -210,7 +210,6 @@ static int rz_ssi_clk_setup(struct rz_ssi_priv *ssi, =
+struct snd_pcm_substream *s
+>  	static u8 ckdv[] =3D { 1,  2,  4,  8, 16, 32, 64, 128, 6, 12, 24, 48, 9=
+6 };
+>  	unsigned int channel_bits =3D 32;	/* System Word Length */
+>  	unsigned long bclk_rate =3D rate * channels * channel_bits;
+> -	struct snd_dmaengine_dai_dma_data *dma_dai;
+>  	unsigned int div;
+>  	unsigned int i;
+>  	u32 ssicr =3D 0;
+> @@ -253,8 +252,6 @@ static int rz_ssi_clk_setup(struct rz_ssi_priv *ssi, =
+struct snd_pcm_substream *s
 >  		return -EINVAL;
 >  	}
 > =20
-> +	/*
-> +	 * SSI enable/disable takes effect on the next frame boundary. Use 2 fr=
-ames
-> +	 * timeout to cover corner cases when start/stop is triggered just afte=
-r a
-> +	 * new frame TX/RX start.
-> +	 */
-> +	ssi->state_chg_timeout_us =3D 2 * DIV_ROUND_UP(USEC_PER_SEC, rate);
-> +
->  	rz_ssi_cache_hw_params(ssi, rate, channels, sample_width, sample_bits);
+> -	dma_dai =3D &ssi->dma_dais[substream->stream];
+
+[Severity: Low]
+Can the substream parameter be dropped from rz_ssi_clk_setup()?  With
+dma_dai removed, substream is unused here (triggering -Wunused-parameter
+under W=3D2), and the strm parameter in rz_ssi_trigger_resume() exists
+only to pass it down.
+
+[ ... ]
+
+> @@ -870,10 +864,13 @@ static int rz_ssi_dai_hw_params(struct snd_pcm_subs=
+tream *substream,
+>  	}
 > =20
->  	ret =3D rz_ssi_swreset(ssi);
+>  	/* Save the DMA channels for recovery. */
+> -	if (rz_ssi_is_dma_enabled(ssi))
+> +	if (rz_ssi_is_dma_enabled(ssi)) {
+>  		ssi->dmas[substream->stream] =3D snd_dmaengine_pcm_get_chan(substream);
+> -	else
+> +		ssi->dma_dais[substream->stream].addr_width =3D sample_width =3D=3D 16=
+ ?
+> +				      DMA_SLAVE_BUSWIDTH_2_BYTES : DMA_SLAVE_BUSWIDTH_4_BYTES;
+> +	} else {
+>  		ssi->dmas[substream->stream] =3D NULL;
+> +	}
+> =20
+>  	if (rz_ssi_is_stream_running(&ssi->playback) ||
+>  	    rz_ssi_is_stream_running(&ssi->capture)) {
 
-[Severity: Medium]
-Can a mismatched or failing hw_params() on the opposite stream clobber
-ssi->state_chg_timeout_us and hardware state for a prepared or paused peer?
+[Severity: Low]
+Does rz_ssi_dai_hw_params() need to set dma_dais[].addr_width at all?
 
-rz_ssi_soc_dai omits symmetric_rate, symmetric_channels, and
-symmetric_sample_bits, and the guard only checks strm->running.  If
-playback is prepared, paused, or suspended at 8 kHz, a capture hw_params()
-overwrites state_chg_timeout_us and hw_params_cache before setup succeeds.
+dmaengine_pcm_hw_params() already derives the bus width per stream in
+snd_hwparams_to_dma_slave_config() from params_physical_width(params),
+giving the same 2- or 4-byte width for all SSI_FMTS (S16_LE, S24_LE,
+S32_LE).
 
-Without rollback on error, playback later starts or resumes via
-rz_ssi_trigger_resume() with an undersized timeout (42 us instead of
-250 us) and clobbered or unclocked hardware.  Guarding configured peer
-streams and updating cached state only after setup succeeds avoids this.
+When addr_width is left as DMA_SLAVE_BUSWIDTH_UNDEFINED (0),
+snd_dmaengine_pcm_set_config_from_dai_data() preserves that value, so
+leaving it unset does not break the second stream as the commit message
+suggests.
 
-[Severity: Medium]
-Is there an unlocked data race on ssi->state_chg_timeout_us between
-rz_ssi_dai_hw_params() and the atomic/hardirq readers?
-
-rz_ssi_dai_hw_params() holds rtd->card->pcm_mutex, whereas
-rz_ssi_dai_trigger() holds only the per-substream group lock and
-rz_ssi_interrupt() runs in hardirq context with no locks.  While playback
-runs at 8 kHz (250 us timeout), an error IRQ can race with hw_params():
-
-CPU0 (<hardirq>)                  CPU1
-rz_ssi_interrupt()
-  rz_ssi_stop(ssi, playback)
-    playback.running =3D 0
-                                  rz_ssi_dai_hw_params(capture, 48 kHz)
-                                    rz_ssi_is_stream_running() -> false
-    rz_ssi_set_idle()
-      readl_poll_timeout_atomic(
-        ..., state_chg_timeout_us)
-                                    ssi->state_chg_timeout_us =3D 42
-                                      <-- data race / clobbers 250 us
-  rz_ssi_start(ssi, playback)
-    readl_poll_timeout_atomic(
-      ..., state_chg_timeout_us)
-
-The same race occurs between capture hw_params() and playback
-rz_ssi_dai_trigger() start, allowing an active 8 kHz stream's timeout to
-be clobbered to 42 us and trigger spurious SSI idle/start timeouts.
+Simply removing the addr_width assignments from rz_ssi_clk_setup() fixes
+the stale-width bug without duplicating this logic or mutating dma_dais
+before the full-duplex check below.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224143447.5194=
-69-1-claudiu.beznea@kernel.org?part=3D5
+69-1-claudiu.beznea@kernel.org?part=3D4
