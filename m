@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798148086;
-	b=cRp0tlS/kbINfgaAQZve+EF/sMTJR2rTHTNtRD3rF1weXkj9lFZjZZHpqNdlhFifxt4A
-	 9AJ+5cgMV1hwuzqwaGpEdr9YhYaOGGpgfH+jeNN20X1TbScr/iGmiFwFv/x/ktQBlUG6T
-	 6Q4r/oNoCsV12LjzAQ2uCoI7RMMwGNeoFeqPD2UVKRx+KcUNFGMbjjzeIFSZbscrp89zn
-	 FPMLLptRHCoh12jDEvJFva5d1jPaeBbvfPwf+DM8eJKq9Ra/HJN/UCh6ZaH7fqqPUONzl
-	 PgYVyEHbQ+E3zQr1BivDcVcXuB+NqzMQKfL8RMisdZQBO1pCYkD1a0EYmr5qrbCgJGg==
+	t=1798148087;
+	b=BHZU21eapPIVdfNUFSv38i+13mIJcIucFOD40HHnwoJkHjlXaIkRPlz8qlTaKKsSHXVz
+	 CipOdLXABC4GjLeANqb4alGRPcOlPCXtYalj/XDgGoCdEkO7tu7UzS1HoIbnApZu818Mq
+	 Hm1FmI3SBPX0t57yrle6bETwfzjyT1ofk8FzCIZJn0XiguRiw/WNfcH5wBe7FcJ1UHAnO
+	 39txAlWZ+lyLOesQOw0Gtqe27vmRDff/FUM2PgoLUH2tqBzULpcWYP+GsMO7HLK0AiA7r
+	 DHr+KU49QGjQEquBhWtkoENVU6AWoZj61/RmMxvZOC8GJ3xYOmM7D+HO6WrCXM0/H9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798148086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798148087;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bim3VQRrGum+A57SBsUVaZhJuZPG2gKQIVi+HJ5ZPh0=;
-	b=1USM+gynH5U/HCa1iKD5YG9Z1NramL8IR73bh3MToxH8sRDfvJxIdzMqXScVFdMNjhVC
-	 76twD2kmi9ytCDipRW+7mKyC3Kqe5oMZ97k++iXgRqX+nfTd3F0heI7z2l/f9C45r0Qcw
-	 s2W5MJYQchANDR3nMHuWYg5A2GjZJj2jpmxNBwSSc4IEsiGd7YVE5GbvRCKIV7GCSwW4X
-	 kXVdNHDNkhwIyp4FsEWEsYowkH2KF8bqB0W3uik+PluKOVvXDOvv1e5EW2Qsq2LAOpihz
-	 rCuWQcf4e1V83NXG7daKxNv8L/zdALSkc5b9PtAoQhd09fJoXQzACfUndJicBuuV79Q==
+	bh=cw9hPXq2dAsgRAGiA466QCPQ5LF7+49sHdeB8qxEv8g=;
+	b=z+GKjehCpCoWRjB8EXlq/NYnKO/1JPImOsW7gOOJgocZ7TcfeKaK8MOpIomC+YQJ6TUQ
+	 E3evlxT7XtmzMuHOmavxfNPN67ZZi7wD6gqiwAzC8SO/hTT9sAzQuRcmMGoMVO1aPgwNh
+	 UERiD9uunv7chHJmST143ahryZO/kOlmkilIh9+PrCY/3G8NywVUOQELG2zw+9sbs0s91
+	 g7iiZoFxVz0xDZMMLvWAKbogwQWTHS2bz0FxbvTR7Xk5/gfSsj7PA0fVvxAxyCPOPWfDk
+	 JDXwjFf6H0M71NdxMMKYvUQfb//GXGpiKF65L3hI+RDC6Wi7wjiLuwkq4c1SceTgX3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPIKe+AX;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UHonQQd9;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F186606A687
-	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 21:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F186606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C985C606A680
+	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 21:34:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C985C606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPIKe+AX
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so25107295e9.2
-        for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 13:34:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UHonQQd9
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdd16d737bso26710705e9.3
+        for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 13:34:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798148083; x=1798752883; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798148085; x=1798752885; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Bim3VQRrGum+A57SBsUVaZhJuZPG2gKQIVi+HJ5ZPh0=;
-        b=vPIKe+AXykXUcQOa2Ihc3nGlYhrnouI5RHHCb5QCtc7Ro8NEieDfRGwMe7iNZbsLeb
-         tlpqD+Yz/KePvc9sFtPafJn826mydAXVYKbbfSnjbXjOdIm/sGIrSeWOivgtL0Aqkt60
-         b0VNH/jYiR67dSE7qjLC7ar9+KhqtaJd34do6BvhCKc558G2d8yhesLdOTT5kHgUpYjs
-         huI1jgoe6CU6Y2E9pTMRHSBGn24UsPCYUalH70cuikx5O1JdX9UNElrop+nYfnyJV0wa
-         aeWa4uSfFPnj3tnNQkyqpfCrtYhxltG3npCDy2H/e5LJgwD4KpKKjND6bloixkB4lxrs
-         a2Kg==
+        bh=cw9hPXq2dAsgRAGiA466QCPQ5LF7+49sHdeB8qxEv8g=;
+        b=UHonQQd9xUJGz3M+0fa1QhmErMdh2YcdK5KpFbwQ8SN89BREupJkzZ4FQQBUAbgRwE
+         lI8SKdQbH1BUDHqEiE5LSE+BltfRFmWVv27wfHQR6ezVpBx4ZFULlgl4b7hO1sF5ht7u
+         nlViG0FCsAvYqTLAKX//5vUsYPhzlo239RBo5oA1BZRCX3Uow5bRBfI8xBMfGqth2eEC
+         PqGnQJBdk1xYRcigKZQiaIcNbH9i8Nzo7KHm7Gp8sKdLUb6Dq24dqCIke9c8vTrKsaKN
+         DHKhXJNkuZb8m00/zb1TR8eHAHWjw1fgDKj0M88Ys5O9lVg2B4Ki2FAtsajc/zH7Aggx
+         S/2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798148083; x=1798752883;
+        d=1e100.net; s=20260707; t=1798148085; x=1798752885;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Bim3VQRrGum+A57SBsUVaZhJuZPG2gKQIVi+HJ5ZPh0=;
-        b=go9/7M4JBvswYKXUDqA1Al2dDiblg2yIVkJheoExSvjxcV/AebZ0bP2zNmd69Llbr+
-         DdPWY+By2G4fpbeNgd0LNhB1lBZwfQbCo/PnJcppVd75cFzXufDzYlxp61c0kCb4xbMI
-         3gcVdY9krCmYp8Xe8uQv+NEknSz6MRA5nxy8L3PTD38lntR0Xv/1jP9hnAGvmqkrRf5M
-         bJ3c0RjJriftlanCRRY3wtBhX2YFh40Ky74ycxcl5Jtxp7xNfdKOh9biRdowy6IP2vNx
-         XMPQqPQFxYQrnMY+Sy+oFXA+LWxXt0BLj8a1lI/SPQCKpHx1trbCCD2iNW9kK9LM1IfY
-         uHtA==
-X-Forwarded-Encrypted: i=1; AL+hErHxzhzrASPJjGlhFbdzysWM9/EXxinUaWANW0go6cc61BvgS2eXY8duRjc9XTT+GxrOcR+7mFoobH8g2A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHN/FqkD21vRSuYSllTqGFAfoPrNUyt783ViNd6mRkyK6evKmNu
-	A7/grX2C4uEsvVyuqcfoaKezb2nuM+/Xcj62XwI+Nhjc6QqppVS9l2GN
-X-Gm-Gg: AZFdTZfd7vZJUruAEDb2v54h2I3wnwo9mGcU2mXV1GByaCzQiR22UO+LjVWfrgQf9mc
-	5LKIkqbu0iOynLqxdMTDmlvqYOYwvQVQA5FEqkHv0ywtQeWFH3by4vmRGFyrjdc6WYQhP04oB3T
-	SIwt8gQErP/dwemJy4Kge+UX1sAZt4Dkoi6uL8eTG390NV2O1XCdXKu8VsCx7l75nzEbwA/KXIV
-	y7O3qOK33GAUW6AM0A1GvslmvhPneDrhFHMzFy5EHASmyEmqEj8PcF8BrCIS5wVhXlWBSXT0FbL
-	7ZPwKlZ7a51iH+Zeotdi70z5F9yHOwfQKB5lPMPaRooEGT7GshuwTwc2NpkpEZIFS7NheU/Wr9C
-	xPx14q2869OV1DPoHmcSVHBXoetr6D5Wi0FmBXYqDjvD8javuLFwXIby8OtcbHIe3OvuiUYH8zM
-	7SOGSMb5Gdv3xJwlWEkG9gYSijC1+HZvTxzwWzXtk6dmKtbQkeFnBpKXTUdnWrIF07AxyEGtz4j
-	75o9tfWAN5UteXa5HneNpGhVHTRjIHxDlyBfWqWUQaat3nHNaCoKxzPoDoRGMiOyRZMeTS37ofO
-	5T2eFMCdZF2Y4jnHfoeLQ7T2Om9DjY1Bsz1r75e25LA8uPrYNMTn3hq29l60SJLhOS08aPCRynl
-	8APSCeeHiiRsL5ekXNzkoRXjG93Cezd+DvUyQH1Y83G4BI/4vb4RNgntC
-X-Received: by 2002:a05:600c:37c3:b0:4bc:1bc8:d17b with SMTP id 5b1f17b1804b1-4bdcf8e856emr192377115e9.29.1798148083382;
-        Thu, 24 Dec 2026 13:34:43 -0800 (PST)
+        bh=cw9hPXq2dAsgRAGiA466QCPQ5LF7+49sHdeB8qxEv8g=;
+        b=obg/ljiWRWBBW0ZIYoo78pRSq0X5nhaCFsJKd2db2EOE5dnlZc9oIe22u1sSArOp/M
+         1QRIU3pSWYqWifeWcOwwds7HMrg8CF7R1sgBFYar+6Ak1QcknrdHWVuVENs7qDNRw1PP
+         C1wGejP/XCrMz+fBGk4KKy0xjglXt5v38NsjAV0ZkdFSy2eLPGv6tXKhnSvSZqC7a7hE
+         0ayvUk4hOmPIZlqpb0he1EOb/iaJvzFwcZJltYWlw5xlifjyy+he7gupIf39zYpkhybB
+         3+8vWJZaQ7rdJBl0szYozoa3oXBC+PNJFZVJb0UnNelqvJQmB1sCbkk14tkwe7oln/UP
+         FQ8g==
+X-Forwarded-Encrypted: i=1; AL+hErF0gd6WOKphzSk7ZFdIJilkDbN3ZfG5UrVrl1HHLCPNXUZymyLl/4412Yy5VUylnGEvsLi7q0MbHtGebw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHavP6PMF/ezo6ccU3frhMY+krAAvU9VnQn/76wuC7TNBRS4xyN
+	cHY1tLwslqrUBOoBVo8lGu9gN2R5tkxym6RzsBqSKoNGh48v3YQ2mRjA
+X-Gm-Gg: AZFdTZd1C58k1ABnABohOrUZm4/6vNKJGUojcxoogko/xnLeJPZS8IYbxfPa2Ybf17R
+	899d134nZa7aUSUQq2sdqqaKVUtGwNwvDIb8MvJIoNW6w2O0z35Vwh+C90AWS4uwK8LTF1T8WOG
+	KnrBJAiWyRt26W8PJwBbKWOkS8QJKF9k4ZXnCQWhe5BrtGcdmSqbzxxDhYIOn16uAgsjTwB3Tnx
+	ZO1ULDSHrkIQEBEkVREV1NO+3+glUU8XkVhbXiyJOwtRfzBIJoNgqNb33Jsc+BzVlgOKrGJIgr4
+	4cTTjhPs5pb7eomlM0TlbZYUtLbyGpeCwUQunPWs7ZauUyp7EVL6gLWYLlM9/r0Eqg41VfSuXF+
+	x7w7yKCtk1W1rD05Q1FeIULz5Hwp5T6yzds0WJZSvyaIfgbD1ZgrS/VaCjrvYL5nRDmRyBAwtH5
+	LSGDW/cXA0R7nvc1IxKPohh/y38M46ONh9uI6RGDpsNndhgiDaB3aqoVqT/Oj5l3Wt9pcSRO+f+
+	UhyHOU7Ms6ttE4KbV+avJCS+sJcfI6lNgUv3GxTZguwiZzYg0O/md0+KiAkYhU34SfU7Pb5xbcx
+	A5KdNHTi2cJvkmYAXDt6ZTH2p8YpyvkzAexvjH/45TNqZQktA8x1/3CtAnengc65eZF3FDhf0rb
+	sQsOHXsG/9thDBq5M437D7oCBzCW3EQbzfrA=
+X-Received: by 2002:a05:600c:310f:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bdcf8b07cemr175924995e9.20.1798148085081;
+        Thu, 24 Dec 2026 13:34:45 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8040:8fab:8939:85a5:aa94:2f56])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm321447925e9.3.2026.12.24.13.34.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm321447925e9.3.2026.12.24.13.34.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 13:34:43 -0800 (PST)
+        Thu, 24 Dec 2026 13:34:44 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: broonie@kernel.org,
 	linux-sound@vger.kernel.org
@@ -96,9 +96,9 @@ Cc: lgirdwood@gmail.com,
 	linusw@kernel.org,
 	brgl@kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v5 4/7] ASoC: rt5677: Provide a bias path for headset buttons
-Date: Thu, 24 Dec 2026 22:34:24 +0100
-Message-ID: <20261224213427.405117-5-mauriziocasciano7@gmail.com>
+Subject: [PATCH v5 5/7] ASoC: Intel: cht_rt5677: Sequence headset keys with codec bias
+Date: Thu, 24 Dec 2026 22:34:25 +0100
+Message-ID: <20261224213427.405117-6-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213427.405117-1-mauriziocasciano7@gmail.com>
 References: <20261224213427.405117-1-mauriziocasciano7@gmail.com>
@@ -113,338 +113,270 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A headset button ladder needs MICBIAS1 even when capture is idle.
-Provide an optional path that a machine driver can register and
-control from its jack notifier.
+On the Yoga Book YB1-X91L the TS3A227E needs microphone bias
+from the RT5677 for reliable headset button detection. Map the
+button supply to microphone presence and allow 50 ms for the
+bias to settle before the switch samples the button ladder.
 
-A jack update can power the codec without a stream start. Run the
-existing reference settling callback on the new endpoint as well
-so this transition can leave fast charge mode. Sleep during the
-20 ms reference delay and propagate errors from the mode change.
-Check the uncached physical map and retry missing fast VREF and
-MICBIAS1 settings before allowing the switch to use the ladder.
-Serialize physical access with DSP mode transitions and defer
-button detection while the DSP owns the register interface.
+Quiesce the switch in the machine PM wrappers before calling the
+card suspend and poweroff operations. This lets the wrappers
+propagate a failed quiesce to the PM core.
 
-Provide a component accessor and document the callback lock
-constraints. Initialize the DSP lock once with the work item.
-Include VAD setup in the locked transition and force VREF writes
-after bus errors. Propagate physical read errors from rt5677_read()
-so a failed read cannot be treated as a valid register value during
-a read-modify-write operation.
+Resume reporting from resume_post without registering a new jack.
+Serialize these calls against link exit to prevent deferred resume
+from reattaching a jack during teardown. Use a notifier to switch
+the bias endpoint without creating another userspace jack control.
 
-Sashiko pointed out the missing reference transition. OpenAI Codex
-assisted with the code, tests and message.
+Legacy SST suspends the card in prepare and resumes in complete.
+Run the machine PM wrappers only for SOF to avoid waiting on a
+card already in D3hot. Keep suspend_pre for SST, where the
+core ignores its return value.
+
+Sashiko identified PM and teardown issues. OpenAI Codex assisted
+with the code, tests and message.
 
 Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 ---
- sound/soc/codecs/rt5677.c | 188 ++++++++++++++++++++++++++++++++++----
- sound/soc/codecs/rt5677.h |   8 ++
- 2 files changed, 177 insertions(+), 19 deletions(-)
+ sound/soc/intel/boards/cht_rt5677.c | 168 +++++++++++++++++++++++++++-
+ 1 file changed, 166 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
-index 847d2f4c23a..275c996e816 100644
---- a/sound/soc/codecs/rt5677.c
-+++ b/sound/soc/codecs/rt5677.c
-@@ -689,6 +689,8 @@ static int rt5677_dsp_mode_i2c_read(
+diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards/cht_rt5677.c
+index 48b56304689..4dbde8d778b 100644
+--- a/sound/soc/intel/boards/cht_rt5677.c
++++ b/sound/soc/intel/boards/cht_rt5677.c
+@@ -14,8 +14,10 @@
+ #include <linux/i2c.h>
+ #include <linux/input.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
++#include <sound/core.h>
+ #include <sound/jack.h>
+ #include <sound/pcm.h>
+ #include <sound/pcm_params.h>
+@@ -34,6 +36,12 @@
+ #define CHT_CODEC_DAI	"rt5677-aif1"
  
- static void rt5677_set_dsp_mode(struct rt5677_priv *rt5677, bool on)
- {
-+	lockdep_assert_held(&rt5677->dsp_mode_lock);
-+
- 	if (on) {
- 		regmap_update_bits(rt5677->regmap, RT5677_PWR_DSP1,
- 			RT5677_PWR_DSP, RT5677_PWR_DSP);
-@@ -702,11 +704,7 @@ static void rt5677_set_dsp_mode(struct rt5677_priv *rt5677, bool on)
- 
- static unsigned int rt5677_set_vad_source(struct rt5677_priv *rt5677)
- {
--	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(rt5677->component);
--	/* Force dapm to sync before we enable the
--	 * DSP to prevent write corruption
--	 */
--	snd_soc_dapm_sync(dapm);
-+	lockdep_assert_held(&rt5677->dsp_mode_lock);
- 
- 	/* DMIC1 power = enabled
- 	 * DMIC CLK = 256 * fs / 12
-@@ -905,8 +903,14 @@ static void rt5677_dsp_work(struct work_struct *work)
- 		 * output if a hotword is detected.
- 		 */
- 
--		rt5677_set_vad_source(rt5677);
--		rt5677_set_dsp_mode(rt5677, true);
-+		/* Bias checks take the DAPM mutex before dsp_mode_lock. */
-+		snd_soc_dapm_sync(snd_soc_component_to_dapm(rt5677->component));
-+
-+		/* VAD setup already powers the DSP before the mode flag changes. */
-+		scoped_guard(mutex, &rt5677->dsp_mode_lock) {
-+			rt5677_set_vad_source(rt5677);
-+			rt5677_set_dsp_mode(rt5677, true);
-+		}
- 
- #define RT5677_BOOT_RETRY 20
- 		for (i = 0; i < RT5677_BOOT_RETRY; i++) {
-@@ -942,7 +946,8 @@ static void rt5677_dsp_work(struct work_struct *work)
- 			regmap_update_bits(rt5677->regmap, RT5677_PWR_DSP1,
- 					   RT5677_PWR_DSP_CPU, RT5677_PWR_DSP_CPU);
- 
--			rt5677_set_dsp_mode(rt5677, false);
-+			scoped_guard(mutex, &rt5677->dsp_mode_lock)
-+				rt5677_set_dsp_mode(rt5677, false);
- 
- 			/* Disable and clear VAD interrupt */
- 			regmap_write(rt5677->regmap, RT5677_VAD_CTRL1, 0x2184);
-@@ -951,6 +956,7 @@ static void rt5677_dsp_work(struct work_struct *work)
- 			regmap_update_bits(rt5677->regmap, RT5677_GPIO_CTRL1,
- 					   RT5677_GPIO1_PIN_MASK, RT5677_GPIO1_PIN_IRQ);
- 		}
-+		blocking_notifier_call_chain(&rt5677->bias_ready, 0, NULL);
- 	}
- }
- 
-@@ -2659,23 +2665,19 @@ static int rt5677_set_micbias1_event(struct snd_soc_dapm_widget *w,
- 
- 	switch (event) {
- 	case SND_SOC_DAPM_POST_PMU:
--		regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG2,
-+		return regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG2,
- 			RT5677_PWR_CLK_MB1 | RT5677_PWR_PP_MB1 |
- 			RT5677_PWR_CLK_MB, RT5677_PWR_CLK_MB1 |
- 			RT5677_PWR_PP_MB1 | RT5677_PWR_CLK_MB);
--		break;
- 
- 	case SND_SOC_DAPM_PRE_PMD:
--		regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG2,
-+		return regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG2,
- 			RT5677_PWR_CLK_MB1 | RT5677_PWR_PP_MB1 |
- 			RT5677_PWR_CLK_MB, 0);
--		break;
- 
- 	default:
- 		return 0;
- 	}
--
--	return 0;
- }
- 
- static int rt5677_if1_adc_tdm_event(struct snd_soc_dapm_widget *w,
-@@ -2730,15 +2732,18 @@ static int rt5677_vref_event(struct snd_soc_dapm_widget *w,
- 	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
- 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
- 	struct rt5677_priv *rt5677 = snd_soc_component_get_drvdata(component);
-+	int ret;
- 
- 	switch (event) {
- 	case SND_SOC_DAPM_POST_PMU:
- 		if (snd_soc_dapm_get_bias_level(dapm) != SND_SOC_BIAS_ON &&
- 			!rt5677->is_vref_slow) {
--			mdelay(20);
--			regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG1,
--				RT5677_PWR_FV1 | RT5677_PWR_FV2,
--				RT5677_PWR_FV1 | RT5677_PWR_FV2);
-+			usleep_range(20000, 21000);
-+			ret = regmap_write_bits(rt5677->regmap, RT5677_PWR_ANLG1,
-+						RT5677_PWR_FV1 | RT5677_PWR_FV2,
-+						RT5677_PWR_FV1 | RT5677_PWR_FV2);
-+			if (ret)
-+				return ret;
- 			rt5677->is_vref_slow = true;
- 		}
- 		break;
-@@ -2750,6 +2755,149 @@ static int rt5677_vref_event(struct snd_soc_dapm_widget *w,
- 	return 0;
- }
- 
-+/**
-+ * rt5677_headset_bias_notifier - DSP release notifications for headset bias
-+ * @component: RT5677 supplier
-+ *
-+ * Subscribers must queue work only. DAPM may flush the DSP worker while
-+ * holding its mutex. Do not enter DAPM or check bias from the callback.
-+ * Unregister before detaching the supplier.
-+ *
-+ * Return: the component-owned notifier chain.
-+ */
-+struct blocking_notifier_head *rt5677_headset_bias_notifier(struct snd_soc_component *component)
-+{
-+	struct rt5677_priv *rt5677 = snd_soc_component_get_drvdata(component);
-+
-+	return &rt5677->bias_ready;
-+}
-+EXPORT_SYMBOL_GPL(rt5677_headset_bias_notifier);
-+
-+/**
-+ * rt5677_check_headset_bias - verify the button supply after DAPM sync
-+ * @component: RT5677 supplying MICBIAS1
-+ * @repair: allow restoring missing bits before the settling interval
-+ *
-+ * Return: zero if powered, one in DSP mode or a negative error code.
-+ */
-+int rt5677_check_headset_bias(struct snd_soc_component *component, bool repair)
-+{
-+	struct rt5677_priv *rt5677 = snd_soc_component_get_drvdata(component);
-+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
-+	unsigned int ref = RT5677_PWR_VREF1 | RT5677_PWR_VREF2;
-+	unsigned int fast = RT5677_PWR_FV1 | RT5677_PWR_FV2;
-+	unsigned int supply = RT5677_PWR_MB1 | RT5677_PWR_CLK_MB1 |
-+			      RT5677_PWR_PP_MB1 | RT5677_PWR_CLK_MB;
-+	unsigned int val;
-+	int ret;
-+
-+	snd_soc_dapm_mutex_lock(dapm);
-+	mutex_lock(&rt5677->dsp_mode_lock);
-+	if (rt5677->is_dsp_mode) {
-+		ret = 1;
-+		goto out;
-+	}
-+
-+	ret = -EAGAIN;
-+	if (READ_ONCE(rt5677->cache_restore_pending) ||
-+	    !snd_soc_dapm_get_pin_status(dapm, RT5677_HEADSET_BUTTONS) ||
-+	    snd_soc_dapm_get_bias_level(dapm) != SND_SOC_BIAS_ON)
-+		goto out;
-+
-+	/* Use the uncached physical map so transfer errors reach the caller. */
-+	ret = regmap_read(rt5677->regmap_physical, RT5677_PWR_ANLG1, &val);
-+	if (ret)
-+		goto out;
-+	if ((val & ref) != ref) {
-+		ret = -EAGAIN;
-+		goto out;
-+	}
-+
-+	/* A failed write may already be cached. Force it and settle again. */
-+	if ((val & fast) != fast) {
-+		if (!repair) {
-+			ret = -EAGAIN;
-+			goto out;
-+		}
-+		usleep_range(20000, 21000);
-+		ret = regmap_write_bits(rt5677->regmap, RT5677_PWR_ANLG1, fast, fast);
-+		if (ret)
-+			goto out;
-+		ret = regmap_read(rt5677->regmap_physical, RT5677_PWR_ANLG1, &val);
-+		if (ret)
-+			goto out;
-+		if ((val & (ref | fast)) != (ref | fast)) {
-+			ret = -EAGAIN;
-+			goto out;
-+		}
-+		rt5677->is_vref_slow = true;
-+	}
-+
-+	ret = regmap_read(rt5677->regmap_physical, RT5677_PWR_ANLG2, &val);
-+	if (ret)
-+		goto out;
-+	if (!(val & RT5677_PWR_CORE)) {
-+		ret = -EAGAIN;
-+		goto out;
-+	}
-+	if ((val & supply) != supply) {
-+		if (!repair) {
-+			ret = -EAGAIN;
-+			goto out;
-+		}
-+		/* Serialize the volatile register update with VAD setup. */
-+		ret = regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG2, supply, supply);
-+		if (ret)
-+			goto out;
-+		ret = regmap_read(rt5677->regmap_physical, RT5677_PWR_ANLG2, &val);
-+		if (ret)
-+			goto out;
-+		supply |= RT5677_PWR_CORE;
-+		if ((val & supply) != supply)
-+			ret = -EAGAIN;
-+	}
-+out:
-+	mutex_unlock(&rt5677->dsp_mode_lock);
-+	snd_soc_dapm_mutex_unlock(dapm);
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(rt5677_check_headset_bias);
-+
-+/**
-+ * rt5677_add_headset_bias - add a jack-controlled button bias path
-+ * @component: RT5677 supplying MICBIAS1
-+ *
-+ * Call during card setup before snd_soc_dapm_new_widgets(). Control
-+ * RT5677_HEADSET_BUTTONS from a jack notifier before the jack DAPM sync.
-+ * Jack-only power-up needs its own VREF event as it skips stream POST.
-+ *
-+ * Return: zero on success or a negative error code.
-+ */
-+int rt5677_add_headset_bias(struct snd_soc_component *component)
-+{
-+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
-+	static const struct snd_soc_dapm_widget widgets[] = {
-+		SND_SOC_DAPM_SIGGEN("Headset Ladder"),
-+		SND_SOC_DAPM_LINE(RT5677_HEADSET_BUTTONS, rt5677_vref_event),
-+	};
-+	static const struct snd_soc_dapm_route routes[] = {
-+		{ RT5677_HEADSET_BUTTONS, NULL, "Headset Ladder" },
-+		{ RT5677_HEADSET_BUTTONS, NULL, "MICBIAS1" },
-+	};
-+	int ret;
-+
-+	ret = snd_soc_dapm_new_controls(dapm, widgets, ARRAY_SIZE(widgets));
-+	if (ret)
-+		return ret;
-+
-+	ret = snd_soc_dapm_add_routes(dapm, routes, ARRAY_SIZE(routes));
-+	if (ret)
-+		return ret;
-+
-+	return snd_soc_dapm_disable_pin(dapm, RT5677_HEADSET_BUTTONS);
-+}
-+EXPORT_SYMBOL_GPL(rt5677_add_headset_bias);
-+
- static int rt5677_filter_power_event(struct snd_soc_dapm_widget *w,
- 	struct snd_kcontrol *kcontrol, int event)
- {
-@@ -5014,7 +5162,7 @@ static int rt5677_read(void *context, unsigned int reg, unsigned int *val)
- 			rt5677_dsp_mode_i2c_read(rt5677, reg, val);
- 		}
- 	} else {
--		regmap_read(rt5677->regmap_physical, reg, val);
-+		return regmap_read(rt5677->regmap_physical, reg, val);
- 	}
- 
- 	return 0;
-@@ -5591,6 +5739,8 @@ static int rt5677_i2c_probe(struct i2c_client *i2c)
- 
- 	rt5677->dev = &i2c->dev;
- 	rt5677->set_dsp_vad = rt5677_set_dsp_vad;
-+	BLOCKING_INIT_NOTIFIER_HEAD(&rt5677->bias_ready);
-+	mutex_init(&rt5677->dsp_mode_lock);
- 	INIT_DELAYED_WORK(&rt5677->dsp_work, rt5677_dsp_work);
- 	i2c_set_clientdata(i2c, rt5677);
- 
-diff --git a/sound/soc/codecs/rt5677.h b/sound/soc/codecs/rt5677.h
-index e6e915453f2..6114fd2bd64 100644
---- a/sound/soc/codecs/rt5677.h
-+++ b/sound/soc/codecs/rt5677.h
-@@ -11,6 +11,7 @@
- 
- #include <linux/gpio/driver.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/notifier.h>
- 
- /* Info */
- #define RT5677_RESET				0x00
-@@ -1802,8 +1803,15 @@ struct rt5677_priv {
- 	bool suspend_irq_disabled;
- 
- 	int (*set_dsp_vad)(struct snd_soc_component *component, bool on);
-+	struct blocking_notifier_head bias_ready;
-+	struct mutex dsp_mode_lock; /* Serialize DSP transitions and bias checks */
+ struct cht_rt5677_private {
++	struct mutex jack_lock; /* Serializes card PM with link exit. */
++	bool jack_active;
++	struct ts3a227e_bias bias;
++	struct notifier_block jack_nb;
++	struct snd_soc_component *headset;
++	struct snd_soc_jack *jack;
+ 	char codec_name[SND_ACPI_I2C_ID_LEN];
+ 	struct clk *mclk;
+ 	struct gpio_desc *gpio_spk_en1;
+@@ -329,13 +337,37 @@ static struct snd_soc_jack_pin cht_rt5677_jack_pins[] = {
+ 	},
  };
  
-+#define RT5677_HEADSET_BUTTONS "Headset Buttons"
++/* The regular jack pins trigger a DAPM sync after this notifier. */
++static int cht_rt5677_jack_event(struct notifier_block *nb, unsigned long event, void *data)
++{
++	struct snd_soc_jack *jack = data;
++	struct snd_soc_dapm_context *dapm = snd_soc_card_to_dapm(jack->card);
 +
-+struct blocking_notifier_head *rt5677_headset_bias_notifier(struct snd_soc_component *component);
-+int rt5677_check_headset_bias(struct snd_soc_component *component, bool repair);
-+int rt5677_add_headset_bias(struct snd_soc_component *component);
- int rt5677_sel_asrc_clk_src(struct snd_soc_component *component,
- 		unsigned int filter_mask, unsigned int clk_src);
++	if (event & SND_JACK_MICROPHONE)
++		snd_soc_dapm_enable_pin(dapm, RT5677_HEADSET_BUTTONS);
++	else
++		snd_soc_dapm_disable_pin(dapm, RT5677_HEADSET_BUTTONS);
++
++	return NOTIFY_OK;
++}
++
+ static int cht_rt5677_headset_init(struct snd_soc_component *component)
+ {
+ 	struct snd_soc_card *card = component->card;
++	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
++	struct snd_soc_dai *codec_dai;
+ 	struct snd_soc_jack *jack;
+ 	int jack_type;
+ 	int ret;
  
++	codec_dai = snd_soc_card_get_codec_dai(card, CHT_CODEC_DAI);
++	if (!codec_dai)
++		return -ENODEV;
++
++	ret = rt5677_add_headset_bias(codec_dai->component);
++	if (ret)
++		return ret;
++
+ 	jack = devm_kzalloc_obj(card->dev, *jack);
+ 	if (!jack)
+ 		return -ENOMEM;
+@@ -359,7 +391,65 @@ static int cht_rt5677_headset_init(struct snd_soc_component *component)
+ 		return ret;
+ 	}
+ 
+-	return ts3a227e_enable_jack_detect(component, jack);
++	ctx->jack = jack;
++	ctx->headset = component;
++	ctx->bias.ready = rt5677_headset_bias_notifier(codec_dai->component);
++	ctx->bias.component = codec_dai->component;
++	ctx->bias.check = rt5677_check_headset_bias;
++	ctx->bias.settle_ms = 50;
++	return 0;
++}
++
++static int cht_rt5677_connect_jack(struct snd_soc_card *card)
++{
++	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
++	int ret;
++
++	guard(mutex)(&ctx->jack_lock);
++	ctx->jack_nb.notifier_call = cht_rt5677_jack_event;
++	snd_soc_jack_notifier_register(ctx->jack, &ctx->jack_nb);
++	/* Let MICBIAS1 settle before the switch samples MICP. */
++	ret = ts3a227e_set_bias_jack(ctx->headset, ctx->jack, &ctx->bias);
++	if (ret)
++		snd_soc_jack_notifier_unregister(ctx->jack, &ctx->jack_nb);
++	else
++		ctx->jack_active = true;
++
++	return ret;
++}
++
++static int cht_rt5677_pause_jack(struct snd_soc_card *card, bool pause)
++{
++	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
++
++	/* Link exit can run concurrently with deferred resume. */
++	guard(mutex)(&ctx->jack_lock);
++	if (ctx->jack_active)
++		return ts3a227e_pause_jack(ctx->headset, pause);
++
++	return 0;
++}
++
++static int cht_rt5677_suspend_pre(struct snd_soc_card *card)
++{
++	return cht_rt5677_pause_jack(card, true);
++}
++
++static int cht_rt5677_resume_post(struct snd_soc_card *card)
++{
++	return cht_rt5677_pause_jack(card, false);
++}
++
++static void cht_rt5677_codec_exit(struct snd_soc_pcm_runtime *rtd)
++{
++	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(rtd->card);
++
++	guard(mutex)(&ctx->jack_lock);
++	if (ctx->jack_active) {
++		ts3a227e_set_bias_jack(ctx->headset, NULL, NULL);
++		snd_soc_jack_notifier_unregister(ctx->jack, &ctx->jack_nb);
++		ctx->jack_active = false;
++	}
+ }
+ 
+ static int cht_rt5677_aif1_startup(struct snd_pcm_substream *substream)
+@@ -416,6 +506,7 @@ static const struct snd_soc_dai_link cht_rt5677_dailink[] = {
+ 		.no_pcm = 1,
+ 		.nonatomic = true,
+ 		.init = cht_rt5677_codec_init,
++		.exit = cht_rt5677_codec_exit,
+ 		.be_hw_params_fixup = cht_rt5677_codec_fixup,
+ 		.ops = &cht_rt5677_be_ssp2_ops,
+ 		SND_SOC_DAILINK_REG(ssp2_port, ssp2_codec, platform),
+@@ -426,6 +517,9 @@ static const struct snd_soc_card cht_rt5677_card = {
+ 	.owner = THIS_MODULE,
+ 	.num_links = ARRAY_SIZE(cht_rt5677_dailink),
+ 	.num_aux_devs = 1,
++	.late_probe = cht_rt5677_connect_jack,
++	.suspend_pre = cht_rt5677_suspend_pre,
++	.resume_post = cht_rt5677_resume_post,
+ 	.dapm_widgets = cht_rt5677_widgets,
+ 	.num_dapm_widgets = ARRAY_SIZE(cht_rt5677_widgets),
+ 	.dapm_routes = cht_rt5677_map,
+@@ -535,6 +629,7 @@ static int snd_cht_rt5677_probe(struct platform_device *pdev)
+ 	if (!ctx)
+ 		return -ENOMEM;
+ 
++	mutex_init(&ctx->jack_lock);
+ 	card = devm_kmemdup(dev, &cht_rt5677_card, sizeof(*card), GFP_KERNEL);
+ 	if (!card)
+ 		return -ENOMEM;
+@@ -639,10 +734,79 @@ out_put_codec:
+ 	return ret;
+ }
+ 
++/* snd_soc_suspend() does not propagate errors from suspend_pre(). */
++static int cht_rt5677_quiesce(struct device *dev)
++{
++	struct snd_soc_card *card = dev_get_drvdata(dev);
++	int ret;
++
++	if (!snd_soc_card_is_instantiated(card))
++		return 0;
++
++	ret = snd_power_wait(card->snd_card);
++	if (ret)
++		return ret;
++
++	return cht_rt5677_suspend_pre(card);
++}
++
++static int cht_rt5677_suspend(struct device *dev)
++{
++	int ret;
++
++	/* Legacy SST already suspends the card in its prepare callback. */
++	if (!snd_soc_acpi_sof_parent(dev))
++		return 0;
++
++	ret = cht_rt5677_quiesce(dev);
++
++	if (ret)
++		return ret;
++
++	ret = snd_soc_suspend(dev);
++	if (ret)
++		cht_rt5677_resume_post(dev_get_drvdata(dev));
++	return ret;
++}
++
++static int cht_rt5677_poweroff(struct device *dev)
++{
++	int ret;
++
++	/* Legacy SST already suspends the card in its prepare callback. */
++	if (!snd_soc_acpi_sof_parent(dev))
++		return 0;
++
++	ret = cht_rt5677_quiesce(dev);
++
++	if (ret)
++		return ret;
++
++	return snd_soc_poweroff(dev);
++}
++
++static int cht_rt5677_resume(struct device *dev)
++{
++	/* SST resumes the card from its complete callback. */
++	if (!snd_soc_acpi_sof_parent(dev))
++		return 0;
++
++	return snd_soc_resume(dev);
++}
++
++static const struct dev_pm_ops cht_rt5677_pm = {
++	.suspend = cht_rt5677_suspend,
++	.resume = cht_rt5677_resume,
++	.freeze = cht_rt5677_suspend,
++	.thaw = cht_rt5677_resume,
++	.poweroff = cht_rt5677_poweroff,
++	.restore = cht_rt5677_resume,
++};
++
+ static struct platform_driver snd_cht_rt5677_driver = {
+ 	.driver = {
+ 		.name = "cht-rt5677",
+-		.pm = &snd_soc_pm_ops,
++		.pm = &cht_rt5677_pm,
+ 	},
+ 	.probe = snd_cht_rt5677_probe,
+ };
