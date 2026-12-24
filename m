@@ -1,61 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087314;
-	b=FYPHFkSvGMDWRmhRwG83bJ6MLENdT2Mk82RFlVMimQVXjq7Eyccm0nf1HJf9JQFib+pQ
-	 zwsJcQT42cbSrjUnitHGaXhLDUzmypDtFnvjoKUgzjHCXIpxLUs+oqehDDEiLqttNdt3f
-	 GFbshuEFNWNIE2yyrBwjKHnqnGfQLpFDkuPaxA1JSlpRP0p6vBwOzHPp1f68Ec7bt0b8Y
-	 PpIR/DglrT/YDYOQazVhD2u4ApTEpnYaPnuo9DnyVcfhFohbDpVLRgSaqTj4cA/hIyMQ1
-	 MMiVZP1L4rDl5zEjPPMG0v2bwPkk8W4phhno3i924Z7IRR2rJ4O3Q87o8QgnbTXvLyg==
+	t=1798095748;
+	b=G92uyRcsrcS+Vqg+H+K3BuG4byhWMjsEKFKeeekWAOwQj3KVMJIqdSRxYTfSApk6AtNn
+	 cJwlonGpbQr94OkCnJ2/u7T4mB9ZFCQFiRWhq986ftBYU10pni6zKjKv9qA7xnz5rmBcK
+	 SS81Jvih4u/kWzEJZrgPPKVEBxgsgbZvuUIdCcRV1asz7Zh4rfIeJY9jrj2vOvhVkZD/t
+	 QOuOqCnVkAFx9lBSzei44H7muswt8YRpSBCPym3ZUDCnGKym1Upz4e45EY8rM9PjdzwQ5
+	 1xUNOYmPvoxnlGlgkKUcz4YSReKfMIDavLgCYakkx34GjhFD0utIO9wVP1JZ3vK6hFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087314;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=a8pKWlE8JCYQ3U/+gXm6acYEAsTxBaI9CJwB2EvLDy8=;
-	b=1A6Kv6pS/HNl/IKkA4ujWa4+V3phCbtWS+NqXQ5bZgPT9kicAjIUcRVuMnTRgGBvACLa
-	 9DrnaPbxSG9cP9etx94biGGYAtE+QOc33rmO+oDq7v76JGZteo7WOnPVlYzIwGxX4X8i5
-	 5nGKXHt6+jYScH98lLVgw31Sjtd0WWX83F3c28W4M51z0c6act5b6h3yp3C9+d5ih0kX/
-	 uLXPY+nL8XNhEc6LF03ldsIdnljry/wNeQA2LlBap/ZKbDVhRCvyZWLTaS9LGMl+g+0LJ
-	 egmupJvhxDF9TKF0tp9vdTc1G0j7CItFOCYxYHWje6InAwPD6yRGhDyjejhxFsWBpDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095748;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=E1dv30m1MXoUP0f+wHdZZvxOkWOU3Tb6XAc2oQSlRZQ=;
+	b=r9cvKIh96b3xaB04im3ilEj8aMa95LGKpYRpjhqLhfP649G7R+u3ZTdVgcyOx3hKCrVc
+	 HDyAq1F9P3wqXOb0VcYIa92Nx7W0n6TH3a/6XOoghR6kb1wnh3J2QYrzz/6uluSUaGxxe
+	 3rGkWLh3mm0UpIuiKVFgItC1V4iN0uNKMcsF0mwrHe6QX0qhP5v4IoljcjUqlwrnuXv21
+	 nX3wfsxChzlHUV6cUk0pgWIL9a8poNd/XU/hIZDuovQD+g8ncTc15QJBwd7SFZdyfATTB
+	 kNyev099XDbUYssjlN0rrBynMty2g4a+9UXtx2CAsxNoXO9CtKw3rz6ckJAyQQ9ZFSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=r10nf8bA;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FECD606A31A;
-	Thu, 24 Dec 2026 04:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FECD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lXowvvXs;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eFYrYRMW;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC2C606A320
+	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 07:02:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AC2C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=r10nf8bA
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lXowvvXs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eFYrYRMW
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SVV13860171
+	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 07:02:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=E1dv30m1MXoUP0f+wHdZZv
+	xOkWOU3Tb6XAc2oQSlRZQ=; b=lXowvvXsV6gbw7CwwQ3w9hQP3o24pyZc9MUOic
+	4UEonU9KelwHL09BAqALvnAthSyLqHA/iBpdb/iS1dBZr8xKn/uLVOto86+9H6sk
+	/xOgba7932TWNWkz17Tty21RPrj78hzEVDada6Z+KmyA8WOmKGwGhA8fzhoAkQRm
+	5MiFou/psEfwCyWKaNrrp0g2mpFQo9OGE8sdCKPSydFCajOYfhSpl45XSmx+2zM/
+	i9V49RsCmfDpNgsn8JwOgpIXcdM756pEK/TIL8/pHGMbjPduziI4MsRfo8rLUyJA
+	jMW7P2XloZ+y6fairklQlLhf4A7uEMswBjUDvZoIUqhAaQLw==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmb2hpgp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 07:02:26 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b9c903836aso2189817a91.1
+        for <linux-sound@vger.kernel.org>; Wed, 23 Dec 2026 23:02:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=a8pKWlE8JC
-	YQ3U/+gXm6acYEAsTxBaI9CJwB2EvLDy8=; b=r10nf8bAoPR0OyOqTP6Ep3MWMA
-	xhGlxfCaGsw+UCpsicNR7cwxDecmWobYkV8Hjle0DGBochOIkk8VsB3ORf2KcIPQ
-	hhL7m7+7uIy2aFK6rrk8aB0KQ9ovRHGxZYgKOm8cSBSewaVJyT7hoWiiBPRS4Vy4
-	Iwm9LpZbOv4mJ3uM4=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.189.190])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDHU0h5oixrIOmUAQ--.2356S2;
-	Thu, 24 Dec 2026 12:41:30 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: marco_giunta@outlook.it,
-	lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: codecs: aw88461: power down when recovery replay fails
-Date: Thu, 24 Dec 2026 12:41:29 +0800
-Message-ID: <20261224044129.2437022-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+        d=oss.qualcomm.com; s=google; t=1798095745; x=1798700545; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=E1dv30m1MXoUP0f+wHdZZvxOkWOU3Tb6XAc2oQSlRZQ=;
+        b=eFYrYRMWxD88fEleGaKrbMwfWOt/0cf6kt0s+kkDyu7R08IV2Ca5lxTEfgHtKKHQbE
+         EI7tTjn9wXbpOGf0RdYdbbDCfpeS7cIJqqhq0+ouaPh6kh6sSCONzZoo+xGra87HJFTo
+         nYKE6QVCzja1yNSTR3WXlYJc4+X5II6Q2nkmBCOtZskeUuSpQm2YjpGyIacidzzXeRM8
+         KGwYOinv7DUYi9I9Z3w+ufJsQ2adXQYNiQJXqhKbzue/FbeRkpPkrExTYz2CNxfIZ+a5
+         RJgBuW4zLJqz/zKdljFpNEvzA3fatqKbpP2IwLvTbqT60Lbq6AB1RrlQ4FSNRTVGV4lZ
+         mtEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798095745; x=1798700545;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=E1dv30m1MXoUP0f+wHdZZvxOkWOU3Tb6XAc2oQSlRZQ=;
+        b=TJ/u2Gjw3Axo8Fd17LTbO+lxVY8s/r/8t3f7sT6rq9+F8ndbs9h/z/QFGXM596YzWt
+         /Q9aXAePnUFMW8guwiglWJ9CgqaTfqIhHMBjvFSWWayt19H3V5aK4JsULldA9/yDVDsr
+         MRVhZm8pynNIxmMkB1PZfQQLhq2Lu/Ml0XWR4nk70Wd7bhAYCyNRRjAkTHklRQHlz6Eh
+         2Yz7VzG7kdq0c4yVoyEJXjir1PY5glOMdPrXzjrtl1WbyZSC0F8Z7m+enjd7wS+INkuH
+         RpBV9N9YbG14VCeY6ogIkziQ21rsS8CoQ4KlKw7Rgqy/LWYnT/8NSZ0hRxMbyUbCJCKf
+         dVxw==
+X-Forwarded-Encrypted: i=1; AL+hErE4sWU0Nm3CuDxm11xoP/l56bna4H24KQtLokGJuHHnTBFNTEDUJVGMtM1bEmb6ykINpG0L/Xspdj748Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIYCVms4fykHz90ZEgmH4Ydbi5JXpjNRg3wJZ24pH0JqWDPYrR
+	9+InELdZwq75JLo46CZIopEkHoF/txbt6cgWYXBWwI1O0TIZjspY1ADFgh3w3wxgc7pSXPCRISS
+	td2bKoPtj0unj8q1EtXXAhDrxVqLPeuAmZZHbjGtyAUt+m+1r1bzho9dMTdwbateSmg==
+X-Gm-Gg: AZFdTZcK1ibtiGiHInVcwgb938DEN/MYoIj/29dmDbc+TKfNMvVWBt+tdly+aDgD5eZ
+	RhKfuB0IPFyd2dmPtE19d1N+UvOO1/wumRJHPPkp9MNK76IrQ6Qrqj69oOs0Bx3m+r1qg/x1fP8
+	8aZp43T67YjM2Jzd5m4yJoJ+j5pxJgzhm354cb4dgHgmJa6vhKRwWuSs2OQ5wCUUJLQCKEYRllz
+	lGlAvNSeqZFBdpeyxks4v0fUeYHyE1gFaEzJMLdrUB3yGTsL8Q0DUolYyuSjd5QaNVWXx5bJWiM
+	Yixw/sYpztLY/Z2jhY4bkiT9InTuddE73ghPfRszZ517tQ8DTL3Y/F1kmDSHPqEs+w0wmzm0kFV
+	1NEU8YPy3eW43gM7xGyVNtEkkp2EFatZo/vazqS7CTjbg0NjG/L53pcj+Ldv4k+yzt7tnz+AOWP
+	6yoOiUfmxgjTURoQ==
+X-Received: by 2002:a05:6a21:610f:b0:42d:6bba:ed3c with SMTP id adf61e73a8af0-4306c77a7dbmr6341049637.31.1798095745330;
+        Wed, 23 Dec 2026 23:02:25 -0800 (PST)
+X-Received: by 2002:a05:6a21:610f:b0:42d:6bba:ed3c with SMTP id adf61e73a8af0-4306c77a7dbmr6341017637.31.1798095744826;
+        Wed, 23 Dec 2026 23:02:24 -0800 (PST)
+Received: from hu-raviravi-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d08f7c0sm13001120a12.1.2026.12.23.23.02.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 23:02:24 -0800 (PST)
+From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Subject: [PATCH 0/2] ASoC: qcom: Add Seca sound card support
+Date: Thu, 24 Dec 2026 12:32:04 +0530
+Message-Id: <20261224-seca-sndcard-v1-0-5591d3c2f757@oss.qualcomm.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,63 +114,74 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgDHU0h5oixrIOmUAQ--.2356S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7CFyUAr4rGF4UuF4kCry8Xwb_yoW8Wryfpr
-	s5KFWqga4DKFyjyry5tr18Jay09ay7GFZag3WDJw1UAw18Xr109FZrGa17Way3CFZrKr1a
-	vrW7JrWrAF45CFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r45MxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8ED73UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2srCCZrEwBfsU
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGzDLGsC/yXMQQ7CIBBA0auQWUsCk6ZBr2Jc4DC04wINo8aEc
+ Hdpu3yL/xsoV2GFi2lQ+SsqzzLgTwZojWVhK2kY0OHsESerTNFqSRRrsokYnY9hOucAI3lVzvL
+ bd9fbYf3cH0zv7QG9/wFRnkZicAAAAA==
+X-Change-ID: 20261224-seca-sndcard-dce201a849f8
+To: Srinivas Kandagatla <srini@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
+        devicetree@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyNyBTYWx0ZWRfX52rzFtCxw37i
+ PuM2Yf/Estow2izqwC9CY9YsirW247kwm+6KVAJu7SLOjou8fKKLQLxUCEdLkOz4UTYHGX6A/78
+ roQS0AItBVcJeGdeCa3cplZ5JLF1zqRcMvF1M2SpyuQLACBFr6pt84TznLLaPcWzbbiI3na3oav
+ ysdAlFE5jnMcmQ2GEHNIEnCk9HHoJ9LAYmejQLAWrV9uOIk6A0H0Bmq/Ih2JSLox3YqxXWXZmnX
+ xFVqbjApGgd9JA7QJD8WyzZy01q7i0KCcWvA3E3xkUSN+cc5TSg/02Hu1B2R/OfELga31RsU+uN
+ z5eQ85lvVBX3U1FsaJbVmxd90ue5A/2rnQfTds2OQEZToNsKx3laTAjzaaCmpn/5XS5Zy14c6sj
+ tw2+6gscE5+ZDc0HIEvDsXL1tiklMtUxQ/F2IrqZlBxJ5tj5NCRwx+A98zhNuPLL1MNl7Ut4AyP
+ KQgH9A1VJiUu8PRnHLA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyNyBTYWx0ZWRfX/zvlC9OXYDZg
+ AoYJZwRujE8JhQ1ihoAVFxsZrTzHuP4cPC4V+GlLC1TxHcmug4b9rmLNNYiFCaTErXLi5XPBpEu
+ wUqTKbJp5MQsoyP0b9dUBJb+YAf0OG0=
+X-Proofpoint-GUID: pXdb0kF_E11zHxJAmjfLKoPd8bshLTYZ
+X-Authority-Analysis: v=2.4 cv=P5ivFSAu c=1 sm=1 tr=0 ts=6b2cc382 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=BrPW5F8kOPuCRXxpyPAA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-ORIG-GUID: pXdb0kF_E11zHxJAmjfLKoPd8bshLTYZ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501
+ clxscore=1015 malwarescore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240027
 
-When the profile replay in aw88461_recover() fails, the function returns
--EIO right after clearing amp->powered.  The amplifier can be left
-un-muted and powered, and a later stop returns early because the driver
-already marked it off.
+Seca is a derivative of the Nord board and carries the same audio
+configuration, so the sound card support closely follows Nord.
 
-Call aw88461_down(amp, -EIO) on that path so the amplifier is muted, the
-transmitter is disabled, the volume is returned to mute, and the amplifier
-is powered down before the error is reported.
+This series only adds the device tree binding and the machine driver
+support. The device tree enablement will be sent separately, once the
+binding has been reviewed.
 
-Fixes: c3638c80c06f ("ASoC: codecs: aw88461: support boards without an RSTN line")
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Patch 1 adds the qcom,seca-sndcard compatible to the sound card binding.
+Patch 2 adds the matching platform data and the of_device_id entry to
+the sc8280xp machine driver.
+
+Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 ---
+Ravi Hothi (2):
+      ASoC: dt-bindings: qcom,sm8250: Add Seca sound card
+      ASoC: qcom: sc8280xp: Add Seca sound card support
 
-Applies on top of the aw88461 series merged into broonie/sound.git
-for-7.5; the affected code is in commit c3638c80c06f.
+ Documentation/devicetree/bindings/sound/qcom,sm8250.yaml |  1 +
+ sound/soc/qcom/sc8280xp.c                                | 10 ++++++++++
+ 2 files changed, 11 insertions(+)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261224-seca-sndcard-dce201a849f8
 
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line and verified every quoted claim against the
-tree; the design decisions and any errors are the author's.
-
- sound/soc/codecs/aw88461.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index c695ac221e25..4aef2cb455c1 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -204,7 +204,7 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
- 	aw88461_hw_reset(amp);
- 	amp->powered = false;
- 	if (aw88461_apply_seq(amp))
--		return -EIO;
-+		return aw88461_down(amp, -EIO);
- 	if (amp->i2sctrl1)
- 		regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1_REG,
- 				   AW88461_I2SCTRL1_MASK, amp->i2sctrl1);
--- 
-2.53.0
+Best regards,
+--  
+Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
