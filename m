@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798223876;
-	b=kOEH1oDt4gM5LAdrzzUZp44ZzXzK4daLQqZTeR4jtI3JhAWEcEuHrkQujGZkd772r8td
-	 4cyyE7EC3437J37OBLp8m4313AkbQIGubyWrY7UyOhLjAXoYdq6DCf5DUyRZotZzi5lHz
-	 FRwfpoKtUi8gv3i0PMN0SVzwFig/Xpi0sGVjvCTe9HkbiiWA59iU58AjvE2takHZN9H4v
-	 MjH3nnE/VOopW0Y3jjGxKfpK2VIXeS+tRzRovkKZv3FlxMbtz37+ND165apwiMvDhqG4c
-	 zWKtY5Bhv9nnkuE3nfbQ2QsRj7RcPWtO5t5p1ia5Ypc4TIjRpU6f5Fd2ZRKpUyhUmEA==
+	t=1798223878;
+	b=ssUZnOhFBmcumthRY5qykc6js+SvZ/4INL4EymCZNzqMOYO7uI+0K8xGcJUcJJMPLBoq
+	 wtdWj+RqZ6uJaCX9aCCAzrVlCSSBLtl6bJz9JSKAUsS/dOI9za/uC7P7guXH1y7aPsGq7
+	 7z6v+3O6Lp+a5lzBsSX3n3ZunYo4Q0nkXnAqxupGtokU0VvI0KWgf6ex3EDq97M7OKi8k
+	 LGe8/59rVZUj1vCuTQKmihmmJzKcD0klj82PnveZw8m5nghBERag5CZvP39mpEhh6FDNp
+	 Mz3ohZEEOe472Z9ItCmO8hT0xj6Ge1ghLeeCRPm7z0JQFd9Ph/UliV6p6vWjtjz6Gsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798223876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798223878;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eFa2WF9i5P/4NLAq7WgBpEt9Cfa+wZ6sojvx/CQsxrQ=;
-	b=v518N51yA/AO/RXslrKUQzZnpOEDP3k0bVRQxBGfiwf9casNK+7d/MWGB5ojv+VN3yfB
-	 hVI9qMFI0y0Izg/q7g8qgQioeZHJtRdnb65Xe8c6NxjjtBwz/rqoHqrFKaRW/lsFAXFWk
-	 puC+RQAxZotYIqBnk3OKEaggLFtIQTi7QPAd8pzV16wSVbIXzro+bB8okieptY0THwSy7
-	 jODZfzDM5ZOgDrIJyZKO/aYsbYNq4YlzqaQBLr3RSvj4bxps2t11tOF0nNT8VLAXkPFu6
-	 QST5Id/UFd645jMA19Tn7Op7qw7woXoKzCV+NgHDR6Y0KaKfDQbGDYS4nSrPs4dSogA==
+	bh=Dvlfnr52yZg4rWCN3+q9GXVdfiLEWZOP+weIUNdgT0g=;
+	b=dANXumzMr74Y45hr8SG5a6cw/rApWCMKseEiLwIPydNLqUcWc4ipdHL5BtRXY1KEpfC6
+	 QrTdvfzyOxquLDlBSy9CjTkhzIFjyZGCSYnaXrrpIRw7tPdQOexbdKFvON8Pt3eQZJjGr
+	 da2SQECd5vzhTCPDTBQnb4gV/cPKSeor0nlYIscwa70Y2QavErDqnkOQOyyYgWBNaCu8V
+	 zFveyvVAFYQ2RqqMy/a1osNu8eOaAEWrF15bIx+tnkGwt/+qWXuRRIof0uPhO1mwmGSZc
+	 gGQyIe8kjtXetceQEI7WlAF0x9LCKdXU1lhhKg7GlIEkeQ9fTxNU1RdAoGdfTFfgCCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RkhWAY3B;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dZiBg1pt;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B119A606A329
-	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 18:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B119A606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4AB606A31F
+	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 18:37:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4AB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RkhWAY3B
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso35885445e9.1
-        for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 10:37:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dZiBg1pt
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso35885615e9.1
+        for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 10:37:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798223874; x=1798828674; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798223876; x=1798828676; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eFa2WF9i5P/4NLAq7WgBpEt9Cfa+wZ6sojvx/CQsxrQ=;
-        b=RkhWAY3Bjis6Ix1gURl59T1OAHA9vLkiFB9RX8oN1HhN/TZ7DRPd+KZXXEbU7gtPg3
-         U8EJ5CCh5LXjF6Cn1ytoI5icXd3+n6SL1D5y8zzpyXO2oYp7lakLhY9zO+NlWvMQVQ+Y
-         S3hRLaRHCCXE/mR7VNa3MQH0I7bLTWqzcJnwYfR5XqxR8XrBzoepEiwolV8ieJE1usZl
-         I6sXVPSFeqVunScjiu4SKmnIkubz2QtBgnJsY6vgbYDViRVy+/KF1w1BUcg2z2szAffU
-         VgMDluZtWvYvJzysBJv/VpYKykHdvfbYnk0iT87iRf3LrL3B4FcidAo5odqiE7r5o8nV
-         /Mhg==
+        bh=Dvlfnr52yZg4rWCN3+q9GXVdfiLEWZOP+weIUNdgT0g=;
+        b=dZiBg1ptWfBjVbPZEtJsKcPZDbbh8cBfD1gJ3gDYbCOUVHI38Fb5WfFZ8/mYozN/g3
+         fsdbmEyugQ2/uwukIqh6hk5RCqHBKb1q0Vn1W3VwNAJAhMGzynOMmZvSePl1uMwm+dPw
+         SErr54csYeD60ZVOyPqkuHBybnelL6x1cllAWgitmqMxaSfc418Lk5ZvBiLlDJOYcXTh
+         DYGNqstd30NnxYbMBdiyLYjcePfCtU0ZztNrdus9Yc1/YzGxuSQCgTKs/Hk3rEbZO2A0
+         dw49fq5W72KhuXNd7ndrRv7musimHY1nWErBqqixl/g+xZykVxO0jJVxqJu3EfGOwYKT
+         HUPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798223874; x=1798828674;
+        d=1e100.net; s=20260707; t=1798223876; x=1798828676;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eFa2WF9i5P/4NLAq7WgBpEt9Cfa+wZ6sojvx/CQsxrQ=;
-        b=mOX4c+oo3qBnHxQPQWXkMFt9YlPp0TclBKGRqaBdiBv8qsCe3xXQqzwhcJIWA9HFhN
-         pJy7CCjGenijueYYVeURrqlvQdHhntjpubMeCecTZvhzW/qQiygh33olF/w5kDe0Y93B
-         QR+6+6NJDQ007Q+rKZsJChxltP17vYaKS5eevZ9GEFDZPq4FZvKN/a9M2YyQ/6z5rooH
-         Y4CfU6B4lWFnuW9joIaktag1wZSZvZjz7H3cZUF8hq5ZRZLhiLwpgR8rYFUW9T7KrMb2
-         darZkGz6W9gXaAfRA4/ax+G615NPBw+8sXgSG3oAOeyr6O1GBStE0kseApWtShPos+sD
-         GqCA==
-X-Forwarded-Encrypted: i=1; AL+hErGlotS7uZO4gXoVFa2d+O8sp+Y2xY+nV7FWGgndwbIXnMeX5cdlbTlj3+TD+ykpS70OMe9IK6XZfU2C0w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuI47c+acSa/XdhEHIpc9HyN0UIwP+bWObvWP8nA2wCChb7JWK
-	TrvUW6W9hekNKAYr6Pof1BlapY4VWTDZMg8wXSgswsqqAFYxMKxX5sRw
-X-Gm-Gg: AZFdTZeJxdSPE/LEb+2ukmA6QDDnR2UgCUEa59PrDxAwTVdEsUkABSxEUcNYvBWHkHi
-	grVSR5bK23EVQMa7cAuTM5VIuXMMDPb2Voypiv3mwlIxQ6M7Y/HSxVVEPUphdKSK1Ln+vJmd1tA
-	Q/Xs0yXzEeOK0myEM27xd7cfXu8n/F3H4aVbM6aA0ukfvT/X2USDl/7Pz01qC5dTQbIExRwTI/E
-	RIy1TCVD1RJzaNJLDzWtXEBQz/AQ2cNrfwXmHZTGTPOe5m59hID2R62WXmWvE37b/DAxstPryAW
-	te1+C/nPLkzcb4iXVaxNVneYpT5W6mog9MzmL9Wv+7GHhh8Z0ak7W+VhFiazx+5P1KKCrac8PdM
-	JfTpGKsTqKb6SoJTPAjo3cuy50Io8947EqONSh/HYlB5lgZkA4dO6Y1No5rkBLo2IPSvM25fk2y
-	tHSsOLiGCD52xLT2ebkMfT51pgS6dKiRejGsOxTzbMchAe2Sb8Pr7//aWZ6/QAvToUuR+USVpOl
-	z85P44HWaW6OanUJpEPkf9KmgoHSzUHtG2l7DZ+6FLzllI8HvCTZeoATtuy21k7LzJJt/eQwCmC
-	DptH7u2Pm/c1h03Sk28F3DqUpMRe7YZPQD3IoDLNRNQtQ3XOl+QvE7kd4L1hiVv4qvxuUh9YKcv
-	hx+0oqHx+MZCFr7zOcZp9AAp7NQlduGNxL5E=
-X-Received: by 2002:a05:6000:2c01:b0:4f1:494e:ce5d with SMTP id ffacd0b85a97d-4f1494ed5ddmr12863229f8f.23.1798223873991;
-        Fri, 25 Dec 2026 10:37:53 -0800 (PST)
+        bh=Dvlfnr52yZg4rWCN3+q9GXVdfiLEWZOP+weIUNdgT0g=;
+        b=MkdirenOG9M/ccKJz6wkVzyVpcz8wxcT8oHdVAJzv0qWWsrpHV13+2anxgXTsWH1As
+         W5R+Zmel3e+QF3/Wc2i6vq/oi3pgNAqZCqo0YfS6P3276vPWoKPPZiRjYjktZ3mQQgfg
+         iUJ2l0Yf65gIN/Wqd5WQljotrBM1Z7WxKeu43XluqJ+lLC1iMv+jlv2DibinsMDCO+s6
+         6JZ7hdz1ICXTZ5CJMfFjjtYH5WnCd9CznLzzp4r3Z96KumMsGNDBoBhF8gXVvG098/Pm
+         I8iDP+rkp+OSih+EzzlZGO4Fv8p7Np29D3/Sx12paJS9VhGgUvY7iNMgIMoKjqqgUT3m
+         ijhA==
+X-Forwarded-Encrypted: i=1; AL+hErEyZjGsTgFTngwRL193XU0SwDtflIRu8GFE1cDKZ4/fP6VNv9v5yzWkB6kTgJeIGxmcNrYpBJ83sqRuoA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjgBD+0hXh/8xFELpnNz/hpcFN2fhf5WA8SCheP8AQ7s33+efm
+	C2irQW5uO0+ucrrJER6Ng79jz555QmM/QtiZxmrVFx1q3DynHIwDQG8g
+X-Gm-Gg: AZFdTZcy6QrQsSLl48rDamLEeas80oE1N//p8XoJgV8wuWThTWTqGrzYnCLr0ueLSCn
+	49lbhbr3msapbDAz8c/E+DdIGx3f6C9T3Y1TwbuPdELk0ak7qPb9niKMVd8nRRA/QGU9uihYGcz
+	KFpckiNBuMphoPI80er179NrAE8S9IGXp5+G0CGl6MZ+Zrj5SvRC5h1vMJlSJ96TJlurSHXO/EB
+	3mkdnA9CbpxI5mT6Pp2IofS/qeXEnrd/gwBaOefQzCXJUB42HJQeRrP5pr7A8/585Cgo4VDs34C
+	Vf3RdFL4wL/zz+Gdf5aRhEKrIz++qTvf8q4b5b4btdPHE/kX/DytDYTIKcCvLgfSDtlL78WDGKe
+	Cs5daIFG4VtasywK0yHgEvgabMtEg4lsYQ7RXGMV6mHsgwllveL9gyrMHjdojP3x+FzukbiCMBx
+	ofXET/rkKOGiM7gAXxPj+4NGu1W0rbOFvx2TwaX9mR3lwnlNWdDbpr0bAjG2CqbuSFFvlmW7qYN
+	3Hnh4bqFESCF2ebsk2F86fOQFiiijjeeWk1xo9UDlrbZKBFXrltlkMkghtXUXTAjIm0/omEXw2H
+	16wZflkJVQHnWMgshIipTmbF5M+4XS5/U+PUHVNxrkHM+qR6LCG0co+zblXzX6zphAFfosi/Wvr
+	YSQkVdHZrI4xv3x2rJxLFBrNDbXqutAANXRM=
+X-Received: by 2002:a05:600c:4ecd:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bdcf8b9332mr219895315e9.8.1798223875969;
+        Fri, 25 Dec 2026 10:37:55 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8012:fc8e:8753:f467:f494:bc6d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm13119646f8f.2.2026.12.25.10.37.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm13119646f8f.2.2026.12.25.10.37.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 10:37:53 -0800 (PST)
+        Fri, 25 Dec 2026 10:37:55 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: broonie@kernel.org,
 	linux-sound@vger.kernel.org
@@ -96,9 +96,9 @@ Cc: lgirdwood@gmail.com,
 	linusw@kernel.org,
 	brgl@kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v10 08/10] ASoC: Intel: cht_rt5677: Sequence headset keys with codec bias
-Date: Fri, 25 Dec 2026 19:37:26 +0100
-Message-ID: <20261225183728.805928-9-mauriziocasciano7@gmail.com>
+Subject: [PATCH v10 09/10] ASoC: Intel: cht_rt5677: Resolve board GPIOs without codec reprobe
+Date: Fri, 25 Dec 2026 19:37:27 +0100
+Message-ID: <20261225183728.805928-10-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261225183728.805928-1-mauriziocasciano7@gmail.com>
 References: <20261225183728.805928-1-mauriziocasciano7@gmail.com>
@@ -113,330 +113,470 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the Yoga Book YB1-X91L the TS3A227E needs microphone bias
-from the RT5677 for reliable headset button detection. Map the
-button supply to microphone presence and allow 50 ms for the
-bias to settle before the switch samples the button ladder.
+The codec and machine driver replace each other's ACPI mappings.
+Let the codec own one mapping table on the Yoga Book, including
+the external amplifier. Keep other boards' mappings unchanged.
 
-Quiesce the switch in the machine PM wrappers before calling the
-card suspend and poweroff operations. This lets the wrappers
-propagate a failed quiesce to the PM core.
+Request the external speaker enable at machine probe while the
+codec's ACPI mapping is installed. If its controller has not
+probed, let the driver core retry. Deferring in link init can
+leave the card waiting for another ASoC component registration
+when only an unrelated GPIO controller is missing.
 
-Resume reporting from resume_post without registering a new jack.
-Serialize these calls against link exit to prevent deferred resume
-from reattaching a jack during teardown. Use a notifier to switch
-the bias endpoint without creating another userspace jack control.
+Use a private software node referencing the codec firmware node
+for the two remaining outputs. Get the descriptors from the bound
+codec at link initialization and attach them to the PCM runtime
+device. Card teardown unregisters the runtime before the codec
+GPIO chip disappears. A later bind gets a fresh set even when
+the machine platform device has stayed bound throughout.
 
-Legacy SST suspends the card in prepare and resumes in complete.
-Run the machine PM wrappers only for SOF to avoid waiting on a
-card already in D3hot. For SST, quiesce in a PM notifier
-before device preparation so a failure aborts system sleep.
+Propagate GPIO registration failures on the Yoga Book. Keep the
+provider powered across component rebind and shut down both
+amplifier stages independently. Require DMI for the mapping and
+retry a failed cache restore before acquiring the amplifier lines.
 
-Sashiko identified PM and teardown issues. OpenAI Codex assisted
-with the code, tests and message.
+Sashiko identified lifetime and ordering hazards in the proposed
+platform quirk. OpenAI Codex assisted with the code and tests.
 
+Fixes: 5a0c90cb911c ("ASoC: Intel: Add Cherry Trail RT5677 machine driver")
+Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Link: https://lore.kernel.org/platform-driver-x86/apLZF6b3F39z6bUc@google.com/
 Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 ---
- sound/soc/intel/boards/cht_rt5677.c | 214 +++++++++++++++++++++++++++-
- 1 file changed, 212 insertions(+), 2 deletions(-)
+ sound/soc/codecs/rt5677.c           |  75 ++++++++++--
+ sound/soc/codecs/rt5677.h           |   1 +
+ sound/soc/intel/boards/Kconfig      |   2 +-
+ sound/soc/intel/boards/cht_rt5677.c | 181 +++++++++++++---------------
+ 4 files changed, 151 insertions(+), 108 deletions(-)
 
-diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards/cht_rt5677.c
-index 48b5630468968..309784937ca05 100644
---- a/sound/soc/intel/boards/cht_rt5677.c
-+++ b/sound/soc/intel/boards/cht_rt5677.c
-@@ -14,8 +14,11 @@
+diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
+index 4f94ea6ede851..17c06014b7e86 100644
+--- a/sound/soc/codecs/rt5677.c
++++ b/sound/soc/codecs/rt5677.c
+@@ -9,6 +9,7 @@
+ #include <linux/cleanup.h>
+ #include <linux/bits.h>
+ #include <linux/delay.h>
++#include <linux/dmi.h>
+ #include <linux/firmware.h>
+ #include <linux/fs.h>
  #include <linux/i2c.h>
- #include <linux/input.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/platform_device.h>
- #include <linux/slab.h>
-+#include <linux/suspend.h>
-+#include <sound/core.h>
- #include <sound/jack.h>
- #include <sound/pcm.h>
- #include <sound/pcm_params.h>
-@@ -34,6 +37,13 @@
- #define CHT_CODEC_DAI	"rt5677-aif1"
- 
- struct cht_rt5677_private {
-+	struct mutex jack_lock; /* Serializes card PM with link exit. */
-+	bool jack_active;
-+	struct ts3a227e_bias bias;
-+	struct notifier_block jack_nb;
-+	struct notifier_block pm_nb;
-+	struct snd_soc_component *headset;
-+	struct snd_soc_jack *jack;
- 	char codec_name[SND_ACPI_I2C_ID_LEN];
- 	struct clk *mclk;
- 	struct gpio_desc *gpio_spk_en1;
-@@ -329,13 +339,37 @@ static struct snd_soc_jack_pin cht_rt5677_jack_pins[] = {
- 	},
+@@ -5107,7 +5108,7 @@ static const struct gpio_chip rt5677_template_chip = {
+ 	.can_sleep		= 1,
  };
  
-+/* The regular jack pins trigger a DAPM sync after this notifier. */
-+static int cht_rt5677_jack_event(struct notifier_block *nb, unsigned long event, void *data)
-+{
-+	struct snd_soc_jack *jack = data;
-+	struct snd_soc_dapm_context *dapm = snd_soc_card_to_dapm(jack->card);
-+
-+	if (event & SND_JACK_MICROPHONE)
-+		snd_soc_dapm_enable_pin(dapm, RT5677_HEADSET_BUTTONS);
-+	else
-+		snd_soc_dapm_disable_pin(dapm, RT5677_HEADSET_BUTTONS);
-+
-+	return NOTIFY_OK;
-+}
-+
- static int cht_rt5677_headset_init(struct snd_soc_component *component)
+-static void rt5677_init_gpio(struct i2c_client *i2c)
++static int rt5677_init_gpio(struct i2c_client *i2c)
  {
- 	struct snd_soc_card *card = component->card;
-+	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
-+	struct snd_soc_dai *codec_dai;
- 	struct snd_soc_jack *jack;
- 	int jack_type;
+ 	struct rt5677_priv *rt5677 = i2c_get_clientdata(i2c);
  	int ret;
+@@ -5118,8 +5119,7 @@ static void rt5677_init_gpio(struct i2c_client *i2c)
+ 	rt5677->gpio_chip.base = -1;
  
-+	codec_dai = snd_soc_card_get_codec_dai(card, CHT_CODEC_DAI);
-+	if (!codec_dai)
-+		return -ENODEV;
-+
-+	ret = rt5677_add_headset_bias(codec_dai->component);
-+	if (ret)
-+		return ret;
-+
- 	jack = devm_kzalloc_obj(card->dev, *jack);
- 	if (!jack)
- 		return -ENOMEM;
-@@ -359,7 +393,65 @@ static int cht_rt5677_headset_init(struct snd_soc_component *component)
- 		return ret;
- 	}
- 
--	return ts3a227e_enable_jack_detect(component, jack);
-+	ctx->jack = jack;
-+	ctx->headset = component;
-+	ctx->bias.ready = rt5677_headset_bias_notifier(codec_dai->component);
-+	ctx->bias.component = codec_dai->component;
-+	ctx->bias.check = rt5677_check_headset_bias;
-+	ctx->bias.settle_ms = 50;
-+	return 0;
-+}
-+
-+static int cht_rt5677_connect_jack(struct snd_soc_card *card)
-+{
-+	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
-+	int ret;
-+
-+	guard(mutex)(&ctx->jack_lock);
-+	ctx->jack_nb.notifier_call = cht_rt5677_jack_event;
-+	snd_soc_jack_notifier_register(ctx->jack, &ctx->jack_nb);
-+	/* Let MICBIAS1 settle before the switch samples MICP. */
-+	ret = ts3a227e_set_bias_jack(ctx->headset, ctx->jack, &ctx->bias);
-+	if (ret)
-+		snd_soc_jack_notifier_unregister(ctx->jack, &ctx->jack_nb);
-+	else
-+		ctx->jack_active = true;
-+
+ 	ret = devm_gpiochip_add_data(&i2c->dev, &rt5677->gpio_chip, rt5677);
+-	if (ret != 0)
+-		dev_err(&i2c->dev, "Failed to add GPIOs: %d\n", ret);
 +	return ret;
-+}
-+
-+static int cht_rt5677_pause_jack(struct snd_soc_card *card, bool pause)
-+{
-+	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
-+
-+	/* Link exit can run concurrently with deferred resume. */
-+	guard(mutex)(&ctx->jack_lock);
-+	if (ctx->jack_active)
-+		return ts3a227e_pause_jack(ctx->headset, pause);
-+
-+	return 0;
-+}
-+
-+static int cht_rt5677_suspend_pre(struct snd_soc_card *card)
-+{
-+	return cht_rt5677_pause_jack(card, true);
-+}
-+
-+static int cht_rt5677_resume_post(struct snd_soc_card *card)
-+{
-+	return cht_rt5677_pause_jack(card, false);
-+}
-+
-+static void cht_rt5677_codec_exit(struct snd_soc_pcm_runtime *rtd)
-+{
-+	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(rtd->card);
-+
-+	guard(mutex)(&ctx->jack_lock);
-+	if (ctx->jack_active) {
-+		ts3a227e_set_bias_jack(ctx->headset, NULL, NULL);
-+		snd_soc_jack_notifier_unregister(ctx->jack, &ctx->jack_nb);
-+		ctx->jack_active = false;
-+	}
+ }
+ #else
+ static void rt5677_gpio_config(struct rt5677_priv *rt5677, unsigned offset,
+@@ -5127,11 +5127,16 @@ static void rt5677_gpio_config(struct rt5677_priv *rt5677, unsigned offset,
+ {
  }
  
- static int cht_rt5677_aif1_startup(struct snd_pcm_substream *substream)
-@@ -416,6 +508,7 @@ static const struct snd_soc_dai_link cht_rt5677_dailink[] = {
- 		.no_pcm = 1,
- 		.nonatomic = true,
- 		.init = cht_rt5677_codec_init,
-+		.exit = cht_rt5677_codec_exit,
- 		.be_hw_params_fixup = cht_rt5677_codec_fixup,
- 		.ops = &cht_rt5677_be_ssp2_ops,
- 		SND_SOC_DAILINK_REG(ssp2_port, ssp2_codec, platform),
-@@ -426,6 +519,9 @@ static const struct snd_soc_card cht_rt5677_card = {
- 	.owner = THIS_MODULE,
- 	.num_links = ARRAY_SIZE(cht_rt5677_dailink),
- 	.num_aux_devs = 1,
-+	.late_probe = cht_rt5677_connect_jack,
-+	.suspend_pre = cht_rt5677_suspend_pre,
-+	.resume_post = cht_rt5677_resume_post,
- 	.dapm_widgets = cht_rt5677_widgets,
- 	.num_dapm_widgets = ARRAY_SIZE(cht_rt5677_widgets),
- 	.dapm_routes = cht_rt5677_map,
-@@ -517,6 +613,43 @@ static int cht_rt5677_clone_dai_links(struct device *dev, struct snd_soc_card *c
+-static void rt5677_init_gpio(struct i2c_client *i2c)
++static int rt5677_init_gpio(struct i2c_client *i2c)
+ {
++	return 0;
+ }
+ #endif
+ 
++#ifdef CONFIG_PM
++static int rt5677_resume(struct snd_soc_component *component);
++#endif
++
+ static int rt5677_probe(struct snd_soc_component *component)
+ {
+ 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
+@@ -5140,6 +5145,17 @@ static int rt5677_probe(struct snd_soc_component *component)
+ 
+ 	rt5677->component = component;
+ 
++#ifdef CONFIG_PM
++	/* A failed resume must not strand GPIO consumers on the next bind. */
++	if (rt5677->yoga_book && (rt5677->cache_restore_pending ||
++				  rt5677->suspend_irq_disabled)) {
++		int ret = rt5677_resume(component);
++
++		if (ret)
++			return ret;
++	}
++#endif
++
+ 	if (rt5677->pdata.dmic2_clk_pin == RT5677_DMIC_CLK2) {
+ 		snd_soc_dapm_add_routes(dapm,
+ 			rt5677_dmic2_clk_2,
+@@ -5166,6 +5182,15 @@ static int rt5677_probe(struct snd_soc_component *component)
  	return 0;
  }
  
-+/*
-+ * SST starts card suspend from another device's prepare callback, before
-+ * the machine suspend callback can propagate errors. Quiesce before
-+ * device preparation and undo it even if another notifier aborts sleep.
-+ */
-+static int cht_rt5677_sst_pm(struct notifier_block *nb, unsigned long event, void *data)
++static void rt5677_power_off(void *data)
 +{
-+	struct cht_rt5677_private *ctx = container_of(nb, struct cht_rt5677_private, pm_nb);
-+	bool pause;
++	struct rt5677_priv *rt5677 = data;
 +
-+	switch (event) {
-+	case PM_SUSPEND_PREPARE:
-+	case PM_HIBERNATION_PREPARE:
-+	case PM_RESTORE_PREPARE:
-+		pause = true;
-+		break;
-+	case PM_POST_SUSPEND:
-+	case PM_POST_HIBERNATION:
-+	case PM_POST_RESTORE:
-+		pause = false;
-+		break;
-+	default:
-+		return NOTIFY_DONE;
-+	}
-+
-+	guard(mutex)(&ctx->jack_lock);
-+	if (!ctx->jack_active)
-+		return NOTIFY_DONE;
-+
-+	return notifier_from_errno(ts3a227e_pause_jack(ctx->headset, pause));
++	regmap_write(rt5677->regmap, RT5677_RESET, 0x10ec);
++	gpiod_set_value_cansleep(rt5677->pow_ldo2, 0);
++	gpiod_set_value_cansleep(rt5677->reset_pin, 1);
 +}
 +
-+static void cht_rt5677_unregister_pm(void *data)
-+{
-+	unregister_pm_notifier(data);
-+}
-+
- static int snd_cht_rt5677_probe(struct platform_device *pdev)
+ static void rt5677_remove(struct snd_soc_component *component)
  {
- 	struct device *dev = &pdev->dev;
-@@ -535,6 +668,7 @@ static int snd_cht_rt5677_probe(struct platform_device *pdev)
- 	if (!ctx)
- 		return -ENOMEM;
- 
-+	mutex_init(&ctx->jack_lock);
- 	card = devm_kmemdup(dev, &cht_rt5677_card, sizeof(*card), GFP_KERNEL);
- 	if (!card)
- 		return -ENOMEM;
-@@ -626,6 +760,13 @@ static int snd_cht_rt5677_probe(struct platform_device *pdev)
- 	} else {
- 		card->name = CARD_NAME;
- 		card->driver_name = DRIVER_NAME;
-+		ctx->pm_nb.notifier_call = cht_rt5677_sst_pm;
-+		ret = register_pm_notifier(&ctx->pm_nb);
-+		if (ret)
-+			return ret;
-+		ret = devm_add_action_or_reset(dev, cht_rt5677_unregister_pm, &ctx->pm_nb);
-+		if (ret)
-+			return ret;
+ 	struct rt5677_priv *rt5677 = snd_soc_component_get_drvdata(component);
+@@ -5180,9 +5205,9 @@ static void rt5677_remove(struct snd_soc_component *component)
+ 		rt5677_update_dsp(rt5677, &failed);
  	}
  
- 	ret = devm_snd_soc_register_card(dev, card);
-@@ -639,10 +780,79 @@ static int snd_cht_rt5677_probe(struct platform_device *pdev)
- 	return ret;
+-	regmap_write(rt5677->regmap, RT5677_RESET, 0x10ec);
+-	gpiod_set_value_cansleep(rt5677->pow_ldo2, 0);
+-	gpiod_set_value_cansleep(rt5677->reset_pin, 1);
++	/* The Yoga Book GPIO provider outlives a sound card rebind. */
++	if (!rt5677->yoga_book)
++		rt5677_power_off(rt5677);
  }
  
-+/* snd_soc_suspend() does not propagate errors from suspend_pre(). */
-+static int cht_rt5677_quiesce(struct device *dev)
-+{
-+	struct snd_soc_card *card = dev_get_drvdata(dev);
-+	int ret;
+ #ifdef CONFIG_PM
+@@ -5838,6 +5863,21 @@ static const struct acpi_gpio_mapping rt5677_acpi_gpios[] = {
+ 	{},
+ };
+ 
++/* Only the Yoga Book describes an external amplifier in GPIO resource 2. */
++static const struct acpi_gpio_params yb1_speaker_enable = { 2, 0, false };
 +
-+	if (!snd_soc_card_is_instantiated(card))
-+		return 0;
-+
-+	ret = snd_power_wait(card->snd_card);
-+	if (ret)
-+		return ret;
-+
-+	return cht_rt5677_suspend_pre(card);
-+}
-+
-+static int cht_rt5677_suspend(struct device *dev)
-+{
-+	int ret;
-+
-+	/* Legacy SST already suspends the card in its prepare callback. */
-+	if (!snd_soc_acpi_sof_parent(dev))
-+		return 0;
-+
-+	ret = cht_rt5677_quiesce(dev);
-+
-+	if (ret)
-+		return ret;
-+
-+	ret = snd_soc_suspend(dev);
-+	if (ret)
-+		cht_rt5677_resume_post(dev_get_drvdata(dev));
-+	return ret;
-+}
-+
-+static int cht_rt5677_poweroff(struct device *dev)
-+{
-+	int ret;
-+
-+	/* Legacy SST already suspends the card in its prepare callback. */
-+	if (!snd_soc_acpi_sof_parent(dev))
-+		return 0;
-+
-+	ret = cht_rt5677_quiesce(dev);
-+
-+	if (ret)
-+		return ret;
-+
-+	return snd_soc_poweroff(dev);
-+}
-+
-+static int cht_rt5677_resume(struct device *dev)
-+{
-+	/* SST resumes the card from its complete callback. */
-+	if (!snd_soc_acpi_sof_parent(dev))
-+		return 0;
-+
-+	return snd_soc_resume(dev);
-+}
-+
-+static const struct dev_pm_ops cht_rt5677_pm = {
-+	.suspend = cht_rt5677_suspend,
-+	.resume = cht_rt5677_resume,
-+	.freeze = cht_rt5677_suspend,
-+	.thaw = cht_rt5677_resume,
-+	.poweroff = cht_rt5677_poweroff,
-+	.restore = cht_rt5677_resume,
++static const struct acpi_gpio_mapping yb1_rt5677_gpios[] = {
++	{ "realtek,reset-gpios", &rt5677_acpi_reset_gpios, 1 },
++	{ "realtek,pow-ldo2-gpios", &rt5677_acpi_ldo2_gpios, 1 },
++	{ "speaker-enable-gpios", &yb1_speaker_enable, 1 },
++	{}
 +};
 +
- static struct platform_driver snd_cht_rt5677_driver = {
- 	.driver = {
- 		.name = "cht-rt5677",
--		.pm = &snd_soc_pm_ops,
-+		.pm = &cht_rt5677_pm,
- 	},
- 	.probe = snd_cht_rt5677_probe,
++static const struct dmi_system_id rt5677_yoga_book[] = {
++	{ .matches = { DMI_MATCH(DMI_PRODUCT_NAME, "Lenovo YB1-X91") } },
++	{}
++};
++
+ static int rt5677_i2c_probe(struct i2c_client *i2c)
+ {
+ 	struct rt5677_priv *rt5677;
+@@ -5860,8 +5900,14 @@ static int rt5677_i2c_probe(struct i2c_client *i2c)
+ 	if (rt5677->type == 0)
+ 		return -EINVAL;
+ 
+-	if (devm_acpi_dev_add_driver_gpios(rt5677->dev, rt5677_acpi_gpios))
++	rt5677->yoga_book = dmi_check_system(rt5677_yoga_book);
++	ret = devm_acpi_dev_add_driver_gpios(rt5677->dev, rt5677->yoga_book ?
++					     yb1_rt5677_gpios : rt5677_acpi_gpios);
++	if (ret) {
++		if (rt5677->yoga_book)
++			return dev_err_probe(&i2c->dev, ret, "Missing amplifier mapping\n");
+ 		dev_warn(rt5677->dev, "Unable to add GPIO mapping table\n");
++	}
+ 
+ 	rt5677_read_device_properties(rt5677, &i2c->dev);
+ 
+@@ -5970,7 +6016,18 @@ static int rt5677_i2c_probe(struct i2c_client *i2c)
+ 			RT5677_MICBIAS1_CTRL_VDD_MASK,
+ 			RT5677_MICBIAS1_CTRL_VDD_3_3V);
+ 
+-	rt5677_init_gpio(i2c);
++	if (rt5677->yoga_book) {
++		ret = devm_add_action_or_reset(&i2c->dev, rt5677_power_off, rt5677);
++		if (ret)
++			return ret;
++	}
++
++	ret = rt5677_init_gpio(i2c);
++	if (ret) {
++		if (rt5677->yoga_book)
++			return dev_err_probe(&i2c->dev, ret, "Cannot register amplifier GPIOs\n");
++		dev_err(&i2c->dev, "Failed to add GPIOs: %d\n", ret);
++	}
+ 	ret = rt5677_init_irq(i2c);
+ 	if (ret)
+ 		dev_err(&i2c->dev, "Failed to initialize irq: %d\n", ret);
+diff --git a/sound/soc/codecs/rt5677.h b/sound/soc/codecs/rt5677.h
+index 607d1a4a7fbbe..27d0d8364cc23 100644
+--- a/sound/soc/codecs/rt5677.h
++++ b/sound/soc/codecs/rt5677.h
+@@ -1796,6 +1796,7 @@ struct rt5677_priv {
+ 		RT5677_DSP_RUNNING,
+ 		RT5677_DSP_STOPPING,
+ 	} dsp_state;
++	bool yoga_book;
+ 	bool is_dsp_mode;
+ 	bool is_vref_slow;
+ 	struct delayed_work dsp_work;
+diff --git a/sound/soc/intel/boards/Kconfig b/sound/soc/intel/boards/Kconfig
+index 553ad123d6e6a..8fe4e8d59534a 100644
+--- a/sound/soc/intel/boards/Kconfig
++++ b/sound/soc/intel/boards/Kconfig
+@@ -163,7 +163,7 @@ config SND_SOC_INTEL_CHT_BSW_RT5672_MACH
+ 
+ config SND_SOC_INTEL_CHT_RT5677_MACH
+ 	tristate "Cherrytrail with RT5677 codec"
+-	depends on I2C && ACPI
++	depends on I2C && ACPI && DMI
+ 	depends on X86_INTEL_LPSS || COMPILE_TEST
+ 	depends on GPIOLIB || COMPILE_TEST
+ 	select SND_SOC_ACPI
+diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards/cht_rt5677.c
+index 309784937ca05..48c13c2cd36b3 100644
+--- a/sound/soc/intel/boards/cht_rt5677.c
++++ b/sound/soc/intel/boards/cht_rt5677.c
+@@ -8,9 +8,12 @@
+  *  cht_bl_dpcm_rt5677.c Android driver.
+  */
+ 
++#include <linux/acpi.h>
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/gpio/machine.h>
++#include <linux/gpio/property.h>
+ #include <linux/i2c.h>
+ #include <linux/input.h>
+ #include <linux/module.h>
+@@ -139,34 +142,30 @@ static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
+ 	int ret;
+ 	int i;
+ 
++	/* Shut down both stages even if one GPIO write fails. */
++	if (!enable) {
++		ret = gpiod_set_value_cansleep(ctx->gpio_spk_en1, 0);
++		rollback_ret = gpiod_set_value_cansleep(ctx->gpio_spk_en2, 0);
++		return ret ?: rollback_ret;
++	}
++
+ 	/* Program the external boost amplifier for mode 3 before enabling it. */
+-	if (enable) {
+-		for (i = 0; i < 4; i++) {
+-			ret = gpiod_set_value_cansleep(ctx->gpio_spk_en1,
+-						       !(i & 1));
+-			if (ret)
+-				goto disable_boost;
+-
+-			udelay(2);
+-		}
++	for (i = 0; i < 4; i++) {
++		ret = gpiod_set_value_cansleep(ctx->gpio_spk_en1, !(i & 1));
++		if (ret)
++			goto disable_boost;
++		udelay(2);
+ 	}
+ 
+-	ret = gpiod_set_value_cansleep(ctx->gpio_spk_en1, enable);
++	ret = gpiod_set_value_cansleep(ctx->gpio_spk_en1, 1);
+ 	if (ret)
+-		return ret;
++		goto disable_boost;
+ 
+-	ret = gpiod_set_value_cansleep(ctx->gpio_spk_en2, enable);
+-	if (ret) {
+-		rollback_ret = gpiod_set_value_cansleep(ctx->gpio_spk_en1,
+-							!enable);
+-		if (rollback_ret)
+-			dev_warn(card->dev, "rolling back speaker GPIO failed: %d\n",
+-				 rollback_ret);
+-		return ret;
+-	}
++	ret = gpiod_set_value_cansleep(ctx->gpio_spk_en2, 1);
++	if (ret)
++		goto disable_boost;
+ 
+-	if (enable)
+-		msleep(50);
++	msleep(50);
+ 
+ 	return 0;
+ 
+@@ -260,6 +259,60 @@ static int cht_rt5677_aif1_hw_params(struct snd_pcm_substream *substream,
+ 	return 0;
+ }
+ 
++static int cht_rt5677_get_gpios(struct device *dev, struct device *codec_dev,
++				struct cht_rt5677_private *ctx)
++{
++	struct fwnode_handle *codec = dev_fwnode(codec_dev);
++	/* RT5677 GPIO3 and GPIO5 use zero-based offsets 2 and 4. */
++	const struct property_entry props[] = {
++		PROPERTY_ENTRY_GPIO("speaker-enable2-gpios", codec, 2, GPIO_ACTIVE_HIGH),
++		PROPERTY_ENTRY_GPIO("headphone-enable-gpios", codec, 4, GPIO_ACTIVE_HIGH),
++		{ }
++	};
++	struct fwnode_handle *node;
++
++	if (!codec)
++		return -ENODEV;
++
++	/*
++	 * Keep the consumer properties private. The codec's GPIO chip uses
++	 * its existing ACPI node, so there is no need to rebind the codec.
++	 */
++	node = fwnode_create_software_node(props, NULL);
++	if (IS_ERR(node))
++		return PTR_ERR(node);
++
++	ctx->gpio_spk_en2 = devm_fwnode_gpiod_get(dev, node, "speaker-enable2",
++						  GPIOD_OUT_LOW, "speaker-enable2");
++	if (!IS_ERR(ctx->gpio_spk_en2))
++		ctx->gpio_hp_en = devm_fwnode_gpiod_get(dev, node, "headphone-enable",
++							GPIOD_OUT_LOW, "headphone-enable");
++	fwnode_remove_software_node(node);
++	if (IS_ERR(ctx->gpio_spk_en2))
++		return PTR_ERR(ctx->gpio_spk_en2);
++	return PTR_ERR_OR_ZERO(ctx->gpio_hp_en);
++}
++
++/*
++ * The external speaker GPIO can defer independently of the codec.
++ * Request it before registering the card so the driver core retries
++ * probe when the GPIO controller becomes available.
++ */
++static int cht_rt5677_get_speaker_gpio(struct device *dev, struct device *codec_dev,
++				       struct cht_rt5677_private *ctx)
++{
++	/* Keep the codec's ACPI mappings installed during the lookup. */
++	guard(device)(codec_dev);
++	if (!device_is_bound(codec_dev))
++		return -EPROBE_DEFER;
++	if (!dev_fwnode(codec_dev))
++		return -ENODEV;
++
++	ctx->gpio_spk_en1 = devm_fwnode_gpiod_get(dev, dev_fwnode(codec_dev), "speaker-enable",
++						  GPIOD_OUT_LOW, "speaker-enable");
++	return PTR_ERR_OR_ZERO(ctx->gpio_spk_en1);
++}
++
+ static int cht_rt5677_codec_init(struct snd_soc_pcm_runtime *runtime)
+ {
+ 	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(runtime, 0);
+@@ -301,7 +354,8 @@ static int cht_rt5677_codec_init(struct snd_soc_pcm_runtime *runtime)
+ 		return ret;
+ 	}
+ 
+-	return 0;
++	/* The runtime and its GPIOs are recreated on every card bind. */
++	return cht_rt5677_get_gpios(runtime->dev, component->dev, ctx);
+ }
+ 
+ static int cht_rt5677_codec_fixup(struct snd_soc_pcm_runtime *rtd,
+@@ -530,47 +584,12 @@ static const struct snd_soc_card cht_rt5677_card = {
+ 	.num_controls = ARRAY_SIZE(cht_rt5677_controls),
  };
+ 
+-static const struct acpi_gpio_params speaker_enable_gpio = { 2, 0, false };
+-static const struct acpi_gpio_mapping cht_rt5677_acpi_gpios[] = {
+-	{ "speaker-enable-gpios", &speaker_enable_gpio, 1 },
+-	{ }
+-};
+-
+ #define SOF_CARD_NAME "cht rt5677"
+ #define SOF_DRIVER_NAME "SOF"
+ 
+ #define CARD_NAME "cht-rt5677"
+ #define DRIVER_NAME NULL
+ 
+-static void cht_rt5677_gpiod_put(void *data)
+-{
+-	gpiod_put(data);
+-}
+-
+-static void cht_rt5677_remove_driver_gpios(void *data)
+-{
+-	acpi_dev_remove_driver_gpios(data);
+-}
+-
+-static int cht_rt5677_get_gpio(struct device *dev, struct device *codec_dev,
+-			       const char *con_id, struct gpio_desc **gpio)
+-{
+-	int ret;
+-
+-	*gpio = gpiod_get(codec_dev, con_id, GPIOD_OUT_LOW);
+-	if (IS_ERR(*gpio)) {
+-		ret = PTR_ERR(*gpio);
+-		return dev_err_probe(dev, ret, "getting %s GPIO failed\n", con_id);
+-	}
+-
+-	ret = devm_add_action_or_reset(dev, cht_rt5677_gpiod_put, *gpio);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "registering %s GPIO cleanup failed\n",
+-				     con_id);
+-
+-	return 0;
+-}
+-
+ static int cht_rt5677_clone_dai_links(struct device *dev, struct snd_soc_card *card)
+ {
+ 	struct snd_soc_dai_link_component *components;
+@@ -704,45 +723,15 @@ static int snd_cht_rt5677_probe(struct platform_device *pdev)
+ 		}
+ 	}
+ 
+-	codec_dev = bus_find_device_by_name(&i2c_bus_type, NULL,
+-					    ctx->codec_name);
++	codec_dev = bus_find_device_by_name(&i2c_bus_type, NULL, ctx->codec_name);
+ 	if (!codec_dev)
+-		return dev_err_probe(dev, -EPROBE_DEFER,
+-				     "waiting for codec %s\n", ctx->codec_name);
+-
+-	adev = ACPI_COMPANION(codec_dev);
+-	if (adev) {
+-		/*
+-		 * Firmware describes the external speaker enable in _CRS. The
+-		 * x86-android-tablets quirk supplies software-node properties for
+-		 * the RT5677 GPIO2 and GPIO4 speaker/headphone enables.
+-		 */
+-		ret = acpi_dev_add_driver_gpios(adev, cht_rt5677_acpi_gpios);
+-		if (ret) {
+-			dev_err_probe(dev, ret, "adding codec GPIO mappings failed\n");
+-			goto out_put_codec;
+-		}
+-
+-		ret = devm_add_action_or_reset(dev, cht_rt5677_remove_driver_gpios, adev);
+-		if (ret) {
+-			dev_err_probe(dev, ret, "registering GPIO mapping cleanup failed\n");
+-			goto out_put_codec;
+-		}
+-	}
+-
+-	ret = cht_rt5677_get_gpio(dev, codec_dev, "speaker-enable", &ctx->gpio_spk_en1);
+-	if (ret)
+-		goto out_put_codec;
+-
+-	ret = cht_rt5677_get_gpio(dev, codec_dev, "speaker-enable2", &ctx->gpio_spk_en2);
+-	if (ret)
+-		goto out_put_codec;
+-
+-	ret = cht_rt5677_get_gpio(dev, codec_dev, "headphone-enable", &ctx->gpio_hp_en);
+-	if (ret)
+-		goto out_put_codec;
++		return dev_err_probe(dev, -EPROBE_DEFER, "waiting for codec %s\n",
++				     ctx->codec_name);
+ 
++	ret = cht_rt5677_get_speaker_gpio(dev, codec_dev, ctx);
+ 	put_device(codec_dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "getting speaker GPIO failed\n");
+ 
+ 	card->dev = dev;
+ 
+@@ -774,10 +763,6 @@ static int snd_cht_rt5677_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, ret, "registering sound card failed\n");
+ 
+ 	return 0;
+-
+-out_put_codec:
+-	put_device(codec_dev);
+-	return ret;
+ }
+ 
+ /* snd_soc_suspend() does not propagate errors from suspend_pre(). */
