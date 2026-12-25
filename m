@@ -1,107 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798223881;
-	b=QHCz/Yak6S3w7AIV+rKzzT/QJ1V4q085IC6kJCvof0Ql8DKerZUYdmHswOnAJ8XuAm9f
-	 DEzMO/F+LqaqSGLrq6meGxnK9XSBa11kTTGh6FQb6ZJFf+ieiAsdT+ANSgbRuVjSr7CFz
-	 hG0T1RPMPcc90U19l50hsiuDNI7x4f4J/whCTSfDcxREQAnN585eOz7/E4c8w6bdIXmLV
-	 FfVB5DqwjZdRo6XjnmNet615Tkv1FS4gB2BYhJXmop57GSbkt87YQRGA6AvMwGxna5Z3z
-	 Tf0oWXyiI0NtKa8t2vRj2FfBDrx64JJNb4fqSLlFOgIlPmJ8FTy9trBw9g2aqkfMjMw==
+	t=1798227429;
+	b=AcUoaUlCPvGYtcZSIpvHsEaIJXhLIEnehoH2hcw6+vSzqSIwErl4T2cuByIhgdQKNOc+
+	 ODBsz5lWUSFrGJvvta1H7hWtGrTWsHospodR5/UfD0WcQYIX1+y7RKNZupU47lDRMxa+q
+	 vOdBpzyMZROnZVDSnIU1XBNnBgRGpyeer5GANmfUtE8xT0gDWzirsXgVCheEsRSASKWGO
+	 VQK7hZws5UCu8Yj6LuVMZXdcrLXoGsji/hAXRQcErIpmcGCuxb0vbpr0+LvlyLx3giSNp
+	 uL/2YLdH9kxbUQLuSyBvEkoDye6N3dKD5dLPBs1+IdhsU2xCqVPHqSYQAhl9tJ/8RXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798223881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=H2hSnnTDZ1LmgSJKGKqNqt6d02ELiu3K71CSkNg72iw=;
-	b=mDzvVBo76GJoMS6wANfiAUK1/972Bdp0I3AMMmnqrqe7e5apxe7evLpcDqhzN4wIJtS1
-	 sF60u2sm9sL51lWxiKTrson6+CQ8RcczR9VHOeCtB2ng5//AXZH5iGsYuskZEJOEdOzPN
-	 U90ZjZTLXQL+0nb6Vk8EHjeuolFm/6rM6bdmkIY7UCpkjLRXHpMC1FL8GZtDDk2S6yAaZ
-	 0CXlA0pHZ30ivWoTki7An+tBLlh92SQ/FWJdxuPTcaTus22NVpeWNmCZoRR5FkdOgT7bY
-	 erYvTrO7i0Aux8o8CWEMRE5VvXM0b7yptVCGbYzaI7I7A1jujioqfd2vDC51SVnwEzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798227429;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=S5rQWTyow7goHdkF/f5qEt7CUfDSwRlwLMgUvNdih/A=;
+	b=GmdXGYDGX3hRsogKsEAT8Hmo1iir7ko5ovw27AiuMvF2RElnG0CCj0TA5igy8dEbP+qt
+	 C3+exG9qOaEMZnxH51qZbBRcY+OuLyVqUqT3r0ZXQ/2PJcQm50BSqgvLfajXqi2a+Ze9o
+	 pC5LOHz/pTxUtIwrPeihbdjb6n8dCTuYydf5LTuKIgpWu2zZSZJV8x7gXA9zOxjD+tbG/
+	 5iupzNcDIX8ty2uvyd2SymJuONnfwzfGJIsCtSfV+mrKWlQnauADPWZyv4vc2I9dPY2JJ
+	 oLV1sry4dQ6tjdsPnTjxTWenr2KAgrMnhK4KYNXL5RDgxTA9Pq3TN8z4JMisTiTwJvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLV8EVTG;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=s5diUS0R;
+	arc=none smtp.remote-ip=212.227.17.12
+Received: from mout.web.de (mout.web.de [212.227.17.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39680606A324
-	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 18:38:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39680606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD3C606A326
+	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 19:37:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CD3C606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLV8EVTG
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so33244065e9.1
-        for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 10:37:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798223878; x=1798828678; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H2hSnnTDZ1LmgSJKGKqNqt6d02ELiu3K71CSkNg72iw=;
-        b=JLV8EVTGoM+d/7itKXmrKavsHK1XWd13bG6YWb59TyuwyY5E+Uo4cJz3q17+ZZODXi
-         1CJas2t/tUhRaTzf/imIIeq721w7ae/lLS90gVUSKWJi2c779U+XamtgyVGGx52EC/cd
-         qZrHp4BEAaGeCfoMGDIuoPpz2yJ5P1ncErJyq0Vl5EhF7ZP2v/8OQEuCDih+b9wN1tae
-         su6O1rFYf2m5g4XJAtOisjNGHAQ1f8OXWyg5d4ve/nVUuNeIZyk3mGs1il5wjlMbjiEk
-         2ZyjBAM9DFpgoiMiOQwC/ftcCScRe3teTF9ml0ensRBqdfIqJiPIgKwllVIE33RGuK3v
-         UCSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798223878; x=1798828678;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H2hSnnTDZ1LmgSJKGKqNqt6d02ELiu3K71CSkNg72iw=;
-        b=WVxIV2s5CP2v0ZXnHEOwrGo9cRJ2EcWGZ5pYEVtA2jCC99O2tunZLKUO/P3SeCU6Ct
-         dfknEkvPZYj8jsrxHbhN7E7FtVmKP2WTMz4Mf8Y1gHtANTLBFrMgHh6tdsTzUU1CPa8K
-         pDTgDxvyO6tFA4p8IfqXrdiTx2lbndKEVlBvQtjhaa3SrcDFp3cs7P1uJ8AHmUDWvDIT
-         k8l1XzUvx5kXcg5bUPEyzBX3YxIRMGzMEQJLzWiRiptmiJ8fYeCzcn7ld/i5fWQb6LL0
-         aA9lAnb5XIny1cNDcl9Plv211yQGqB8eZZZJok0xg0HyoHAC5/aHKE/lZEolFAN8DAko
-         sBAQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3cXE0L58GvyAB4RTfL6Y3AJx7rO9Ysjguvr+V9Fc1aLngZiE2SGHHf+IVSSWUhELmMJ3ouv5/Zvalig==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfLRikpfAyq941xRGo3hr+Zo9nvnRNGMRb9od99Rky7tJpCdsn
-	DN0abybaSMM2mQ2iCnJt5+obuSGhXXhvuz9M5w49AGf+4nZyu8QDQdKV
-X-Gm-Gg: AZFdTZfqD1D3tLyeJ6lG02Y0K7nMytxNnzzgG/zO4jyrpHiAl1MfGkXe3diN/ZDMVF4
-	lRyzdZYHQPtVYILifBsh/83xXAoqWXt72lIBEaCLQLYL+DRyphUQkjrIjIFbtAOq04hSYIbCO5u
-	4ddNNFMaCxM2KffIl4jR/ecE6lWhpIytTe/nGaize+7LF8dtALftvaZvCRglPntZkBKFy/nEmyw
-	LYrnMbDT6cUNPpuIV5Wo6PoEotjGZPcQsCaAglg/gyDDJY0QyrwAw3U3CGmI9HrwLFeoXT2Snwt
-	bbDNqbYIVleaerY82pfxb/Cm+5fO3Mox6Et9UUZ17zkquB05UewlTN07nGhgnXCJu1Gm41oQBL/
-	oUCXvoMbDPwV6m4GqPevTkCxHAgGWDVQpUtv3pqX3luWQBfLAtdsBFC26vx4cRo4bxvm7h4ZN9Z
-	Pt9iLK1EsgaTgsur9WAwgkpxk0v65yHEISrDgh2OlvzArhx493TGhWLYSUdud8g5TTHFFeZyiUS
-	SUkuG6TlJ4lBg2Nrl2gVOzcCmi6XRf4R6CAPnQ1Ai65B0gGr2NwNQFdlT0R85pBtqYhnbHFeq3P
-	5wPilihv5gAIM4uTzu+mMD/4ETqz3BCYJi1o1c2SNxD/l54xX50VUqt+63+sYIF8X5F7trg+bg/
-	m4SMGeGfKs5uh2EPdvZ+WnJXULPT0G1rZ7oc=
-X-Received: by 2002:a05:600c:8b74:b0:4bd:c248:797a with SMTP id 5b1f17b1804b1-4bdcf88f629mr204442035e9.5.1798223878531;
-        Fri, 25 Dec 2026 10:37:58 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8012:fc8e:8753:f467:f494:bc6d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm13119646f8f.2.2026.12.25.10.37.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 10:37:58 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: broonie@kernel.org,
-	linux-sound@vger.kernel.org
-Cc: lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	cezary.rojewski@intel.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	jekhor@gmail.com,
-	oder_chiou@realtek.com,
-	dmitry.torokhov@gmail.com,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH v10 10/10] ASoC: rt5677: Restore GPIO outputs on resume
-Date: Fri, 25 Dec 2026 19:37:28 +0100
-Message-ID: <20261225183728.805928-11-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261225183728.805928-1-mauriziocasciano7@gmail.com>
-References: <20261225183728.805928-1-mauriziocasciano7@gmail.com>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=s5diUS0R
+DKIM2-Signature:  i=1; m=1; t=1798227426;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:Mifx0j3l9UHLDdF0Nhx5sYZ71LJW
+   iw1JpzO51nSV/xjwo4+a7Ohl104qDWmhBqtSsW8UQRqzzM0ZSrF60tCLAtLeab8epqF1xjfee7C
+   7C/lK4B/fW3pqyYp1rqLP/TMQCHBP7PBl5KH2NiiUBrUkHD/Mvz8by/sYm4SiVS/Y3B4XdRSt85
+   2EDEXdUHpbMaJG9PNm+KUXqWghD/LBYevFBRMtJ0KqrPKaky0b4FcrMLzlPBhwHGYCuUDmqdb34
+   ktfxxdRgCOaDbcTb6hxyBHIwsN5ZzkVLiilfdvOwIHcZyWjBijBiu0M+TdoI+GGVMKGOQdyO1lA
+   aLcpxUNgeqCq9g==;
+Message-Instance:  m=1;
+ h=sha256:
+   GwtqFROe+Pd0zWiZanFjaUZLp+0N8pig8AUqW3hwGGs=:
+   7sJ/xAUMjeX1Y5raPTFBm5/E1pQe2l5QfdoCKZW+aMM=,
+  sha512:
+   pCIWTGA9CeNGTj+Ah6Gz22BWAiIb1Q+Apl0GO4vcfN4qUfZdylDHvfXg1/cIA3Y+amXdFkrxhnhFdc5ul/NPbw==:
+   nv8FGhv/ftnwQS0cBvJwrPOY/qsDGbOagQNSiJYUFCW/ULWM6wMxa734/P9ahWN1LIM//oZ7HCPeJyh9rNoaNQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798227405; x=1798832205; i=markus.elfring@web.de;
+	bh=S5rQWTyow7goHdkF/f5qEt7CUfDSwRlwLMgUvNdih/A=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=s5diUS0RgnHTJpXzlSQUcq4V/tFHpEKU1CSPIzOefSaYQ5u4SsOviQAWWyaHyLfI
+	 j8Sq6HUzCSNey3ZACIxRcPb6QkDM7INGU3GnpO/CAKDTUuRE1kcnoRBFy/Vv6abo3
+	 Y/ZheNAswoBEvGtRg40c0HKIWLm1lyIXRtqaOgVUheaH3Yfjvap0Q7dsJNkeXhDUX
+	 uyxs6xPkVvjUx5A3ycR58cBq+2ahk9qfd4slk7bXM4MT5hdb9MF491y4qpfwtmbb6
+	 PQqBLtJMaFA6xg/9RcS1jMBFapPzh5DmTsn2XDFC9r35xzyf1VxuqOj0E6n7ijtSv
+	 Q3scXqXvH65RIcTczw==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb106
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MCol0-1xYPfR06fQ-00A5hA; Fri, 25
+ Dec 2026 20:36:45 +0100
+Message-ID: <f4e32627-7390-4de1-8ed4-bd8995d3d60e@web.de>
+Date: Fri, 25 Dec 2026 20:36:40 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -111,314 +79,169 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>,
+ linux-sound@vger.kernel.org, linux-gpio@vger.kernel.org,
+ Mark Brown <broonie@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Cezary Rojewski <cezary.rojewski@intel.com>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jaroslav Kysela
+ <perex@perex.cz>, Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+ Liam Girdwood <lgirdwood@gmail.com>, Linus Walleij <linusw@kernel.org>,
+ Oder Chiou <oder_chiou@realtek.com>,
+ =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ Takashi Iwai <tiwai@suse.com>, Yauhen Kharuzhy <jekhor@gmail.com>
+References: <20261225024641.786815-8-mauriziocasciano7@gmail.com>
+Subject: Re: [PATCH v8 07/10] ASoC: rt5677: Provide a bias path for headset
+ buttons
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261225024641.786815-8-mauriziocasciano7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:JkVZjyHP4U0Yo3FZlxS0hoIRcpEnv/9bFoULzXujGb9DE+X65om
+ A0mhaLescXKLNd/i3kS26x8gJVYCbFuvKQlPQoC8NdGtmd+zj3hWJek1xeJKRY0ODX814N8
+ qIr/bG6jQk4BG+ZYAwuMlsx2NO1Rpt7GER1YdHobI1IYWv0gXwdYH9WlXu0uXC8D0Orhx7z
+ 7sul29n1xpBWonKp+8SsQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:6U718bSgZrM=;mqyqnevwwFRFNlqpf1inkMlpzCR
+ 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
+ tLgqzphYVSB4=
 
-GPIO_CTRL2 is volatile because the DSP changes it during hotword
-detection. When suspend resets the codec, regcache_sync() therefore
-leaves GPIO1 through GPIO5 configured as inputs.
+=E2=80=A6
+> +++ b/sound/soc/codecs/rt5677.c
+=E2=80=A6
+> +static int rt5677_finish_vref(struct rt5677_priv *rt5677)
+> +{
+=E2=80=A6
+> +	guard(mutex)(&rt5677->dsp_mode_lock);
+> +	if (READ_ONCE(rt5677->cache_restore_pending))
+> +		return -EBUSY;
+=E2=80=A6
++	return ret;
+> +}
+=E2=80=A6
+> +int rt5677_check_headset_bias(struct snd_soc_component *component, bool=
+ repair)
+> +{
+=E2=80=A6
+> +	mutex_lock(&rt5677->dsp_mode_lock);
+> +	if (rt5677->is_dsp_mode) {
+> +		ret =3D 1;
+> +		goto out;
+>  	}
+=E2=80=A6
+> +out:
+> +	mutex_unlock(&rt5677->dsp_mode_lock);
+> +	snd_soc_dapm_mutex_unlock(dapm);
+> +	return ret;
+> +}
+=E2=80=A6
 
-On a Lenovo Yoga Book YB1-X91L, GPIO3 and GPIO5 enable the speaker
-and headphone amplifiers. With both outputs low, GPIO_CTRL2 reads
-0x4100 before s2idle and 0x0000 after resume, even before playback.
-Setting a level alone does not turn an input back into an output.
-Reading the direction can also clear gpiolib's output flag and
-cause the next set operation to fail with -EPERM.
+What did hinder the application of lock guards at any more source code pla=
+ces?
 
-Track successful direction and level changes under a mutex. Restore
-only the direction and level of outputs still owned by gpiolib,
-after the register cache has been synchronized. Forget freed lines
-and leave the DSP's other bits and the cached GPIO6 bank alone.
-Avoid reporting transient reset directions during cache recovery.
-Keep the codec available on restore failure and program the
-output direction again at the next amplifier transition.
-
-Sample the direction and level when a consumer requests a line.
-GPIOD_ASIS can inherit an output without a direction callback.
-Drain direction reads and updates before starting the reset and
-reject new requests and writes until the restore has finished.
-Use -EAGAIN on request because gpiolib interprets -EBUSY as
-permission for a nonexclusive consumer to share a line.
-
-Block volatile level reads during reset. For GPIO1 through GPIO5,
-report the saved direction while restore is pending. This also
-covers suspend between request and the direction query used to
-initialize gpiolib's descriptor flags.
-
-This relies on rt5677_read() propagating physical bus errors so
-a failed read of GPIO_CTRL2 stops the read-modify-write sequence.
-
-Retry transient restore errors and remember a requested low
-level on Yoga Book amplifier outputs even if the transfer fails.
-
-Sashiko reported the request and suspend races. OpenAI Codex
-assisted with analysis, implementation and testing.
-
-Fixes: 21c00e5df439 ("ASoC: rt5677: Enable jack detect while DSP is running")
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
----
- sound/soc/codecs/rt5677.c           | 129 +++++++++++++++++++++++++++-
- sound/soc/codecs/rt5677.h           |   2 +
- sound/soc/intel/boards/cht_rt5677.c |   6 +-
- 3 files changed, 130 insertions(+), 7 deletions(-)
-
-diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
-index 17c06014b7e86..ff8b4d646b878 100644
---- a/sound/soc/codecs/rt5677.c
-+++ b/sound/soc/codecs/rt5677.c
-@@ -4975,6 +4975,74 @@ static int rt5677_update_gpio_bits(struct rt5677_priv *rt5677, unsigned offset,
- }
- 
- #ifdef CONFIG_GPIOLIB
-+/*
-+ * GPIO_CTRL2 is volatile because the DSP also writes it. Remember only
-+ * outputs configured through gpiolib, leaving all other pins alone.
-+ */
-+static int rt5677_gpio_update(struct rt5677_priv *rt5677, unsigned int offset,
-+			      int mask, int val)
-+{
-+	unsigned int shift = offset * 3;
-+	int ret;
-+
-+	if (offset >= RT5677_GPIO6)
-+		return rt5677_update_gpio_bits(rt5677, offset, mask, val);
-+
-+	guard(mutex)(&rt5677->gpio_lock);
-+	if (READ_ONCE(rt5677->cache_restore_pending))
-+		return -EBUSY;
-+
-+	/* Do not replay an amplifier enable after a failed shutdown. */
-+	if (rt5677->yoga_book && (offset == RT5677_GPIO3 || offset == RT5677_GPIO5) &&
-+	    (mask & RT5677_GPIOx_OUT_MASK) && !(val & RT5677_GPIOx_OUT_MASK))
-+		rt5677->gpio_ctrl2_val &= ~(RT5677_GPIOx_OUT_MASK << shift);
-+
-+	ret = rt5677_update_gpio_bits(rt5677, offset, mask, val);
-+	if (ret)
-+		return ret;
-+
-+	rt5677->gpio_ctrl2_val &= ~(mask << shift);
-+	rt5677->gpio_ctrl2_val |= val << shift;
-+
-+	return 0;
-+}
-+
-+static int rt5677_gpio_request(struct gpio_chip *chip, unsigned int offset)
-+{
-+	struct rt5677_priv *rt5677 = gpiochip_get_data(chip);
-+	unsigned int mask, val;
-+	int ret;
-+
-+	if (offset >= RT5677_GPIO6)
-+		return 0;
-+
-+	guard(mutex)(&rt5677->gpio_lock);
-+	if (READ_ONCE(rt5677->cache_restore_pending))
-+		return -EAGAIN;
-+
-+	/* gpiolib reserves -EBUSY for an already requested shared line. */
-+	ret = regmap_read(rt5677->regmap, RT5677_GPIO_CTRL2, &val);
-+	if (ret)
-+		return ret == -EBUSY ? -EAGAIN : ret;
-+
-+	mask = (RT5677_GPIOx_DIR_MASK | RT5677_GPIOx_OUT_MASK) << (offset * 3);
-+	rt5677->gpio_ctrl2_val &= ~mask;
-+	rt5677->gpio_ctrl2_val |= val & mask;
-+
-+	return 0;
-+}
-+
-+static void rt5677_gpio_free(struct gpio_chip *chip, unsigned int offset)
-+{
-+	struct rt5677_priv *rt5677 = gpiochip_get_data(chip);
-+
-+	if (offset >= RT5677_GPIO6)
-+		return;
-+
-+	guard(mutex)(&rt5677->gpio_lock);
-+	rt5677->gpio_ctrl2_val &= ~(RT5677_GPIOx_DIR_MASK << (offset * 3));
-+}
-+
- static int rt5677_gpio_set(struct gpio_chip *chip, unsigned int offset,
- 			   int value)
- {
-@@ -4982,7 +5050,7 @@ static int rt5677_gpio_set(struct gpio_chip *chip, unsigned int offset,
- 	int level = value ? RT5677_GPIOx_OUT_HI : RT5677_GPIOx_OUT_LO;
- 	int m = RT5677_GPIOx_OUT_MASK;
- 
--	return rt5677_update_gpio_bits(rt5677, offset, m, level);
-+	return rt5677_gpio_update(rt5677, offset, m, level);
- }
- 
- static int rt5677_gpio_direction_out(struct gpio_chip *chip,
-@@ -4993,7 +5061,7 @@ static int rt5677_gpio_direction_out(struct gpio_chip *chip,
- 	int m = RT5677_GPIOx_DIR_MASK | RT5677_GPIOx_OUT_MASK;
- 	int v = RT5677_GPIOx_DIR_OUT | level;
- 
--	return rt5677_update_gpio_bits(rt5677, offset, m, v);
-+	return rt5677_gpio_update(rt5677, offset, m, v);
- }
- 
- static int rt5677_gpio_get(struct gpio_chip *chip, unsigned offset)
-@@ -5001,6 +5069,10 @@ static int rt5677_gpio_get(struct gpio_chip *chip, unsigned offset)
- 	struct rt5677_priv *rt5677 = gpiochip_get_data(chip);
- 	int value, ret;
- 
-+	guard(mutex)(&rt5677->gpio_lock);
-+	if (READ_ONCE(rt5677->cache_restore_pending))
-+		return -EAGAIN;
-+
- 	ret = regmap_read(rt5677->regmap, RT5677_GPIO_ST, &value);
- 	if (ret < 0)
- 		return ret;
-@@ -5014,7 +5086,7 @@ static int rt5677_gpio_direction_in(struct gpio_chip *chip, unsigned offset)
- 	int m = RT5677_GPIOx_DIR_MASK;
- 	int v = RT5677_GPIOx_DIR_IN;
- 
--	return rt5677_update_gpio_bits(rt5677, offset, m, v);
-+	return rt5677_gpio_update(rt5677, offset, m, v);
- }
- 
- static int rt5677_gpio_get_direction(struct gpio_chip *chip, unsigned int offset)
-@@ -5025,6 +5097,12 @@ static int rt5677_gpio_get_direction(struct gpio_chip *chip, unsigned int offset
- 	unsigned int reg = bank ? RT5677_GPIO_CTRL3 : RT5677_GPIO_CTRL2;
- 	int ret;
- 
-+	guard(mutex)(&rt5677->gpio_lock);
-+	/* Suspend can intervene between request and gpiolib's direction query. */
-+	if (!bank && READ_ONCE(rt5677->cache_restore_pending))
-+		return rt5677->gpio_ctrl2_val & BIT(shift) ?
-+			GPIO_LINE_DIRECTION_OUT : GPIO_LINE_DIRECTION_IN;
-+
- 	ret = regmap_test_bits(rt5677->regmap, reg, BIT(shift));
- 	if (ret < 0)
- 		return ret;
-@@ -5099,6 +5177,8 @@ static int rt5677_to_irq(struct gpio_chip *chip, unsigned offset)
- static const struct gpio_chip rt5677_template_chip = {
- 	.label			= RT5677_DRV_NAME,
- 	.owner			= THIS_MODULE,
-+	.request		= rt5677_gpio_request,
-+	.free			= rt5677_gpio_free,
- 	.get_direction		= rt5677_gpio_get_direction,
- 	.direction_output	= rt5677_gpio_direction_out,
- 	.set			= rt5677_gpio_set,
-@@ -5113,6 +5193,7 @@ static int rt5677_init_gpio(struct i2c_client *i2c)
- 	struct rt5677_priv *rt5677 = i2c_get_clientdata(i2c);
- 	int ret;
- 
-+	mutex_init(&rt5677->gpio_lock);
- 	rt5677->gpio_chip = rt5677_template_chip;
- 	rt5677->gpio_chip.ngpio = RT5677_GPIO_NUM;
- 	rt5677->gpio_chip.parent = &i2c->dev;
-@@ -5211,6 +5292,43 @@ static void rt5677_remove(struct snd_soc_component *component)
- }
- 
- #ifdef CONFIG_PM
-+static void rt5677_gpio_block(struct rt5677_priv *rt5677)
-+{
-+#ifdef CONFIG_GPIOLIB
-+	/* Drain in-flight direction reads and updates before resetting the codec. */
-+	guard(mutex)(&rt5677->gpio_lock);
-+#endif
-+	WRITE_ONCE(rt5677->cache_restore_pending, true);
-+}
-+
-+static int rt5677_restore_gpio_outputs(struct rt5677_priv *rt5677)
-+{
-+#ifdef CONFIG_GPIOLIB
-+	unsigned int mask = 0;
-+	unsigned int i;
-+
-+	guard(mutex)(&rt5677->gpio_lock);
-+	for (i = 0; i < RT5677_GPIO6; i++) {
-+		if (rt5677->gpio_ctrl2_val & (RT5677_GPIOx_DIR_OUT << (3 * i)))
-+			mask |= (RT5677_GPIOx_DIR_MASK | RT5677_GPIOx_OUT_MASK) << (3 * i);
-+	}
-+
-+	if (mask) {
-+		int ret, attempt;
-+
-+		for (attempt = 0; attempt < 3; attempt++) {
-+			ret = regmap_update_bits(rt5677->regmap, RT5677_GPIO_CTRL2,
-+						 mask, rt5677->gpio_ctrl2_val);
-+			if (!ret)
-+				return 0;
-+			usleep_range(1000, 2000);
-+		}
-+		return ret;
-+	}
-+#endif
-+	return 0;
-+}
-+
- static int rt5677_suspend(struct snd_soc_component *component)
- {
- 	struct rt5677_priv *rt5677 = snd_soc_component_get_drvdata(component);
-@@ -5227,7 +5345,7 @@ static int rt5677_suspend(struct snd_soc_component *component)
- 	/* Drain bias transactions after disabling the IRQ, before reset. */
- 	guard(mutex)(&rt5677->dsp_mode_lock);
- 	if (!rt5677->dsp_vad_en) {
--		WRITE_ONCE(rt5677->cache_restore_pending, true);
-+		rt5677_gpio_block(rt5677);
- 		regcache_cache_only(rt5677->regmap, true);
- 		regcache_mark_dirty(rt5677->regmap);
- 
-@@ -5247,6 +5365,7 @@ static int rt5677_resume(struct snd_soc_component *component)
- 
- 	guard(mutex)(&rt5677->dsp_mode_lock);
- 	if (!rt5677->dsp_vad_en || rt5677->cache_restore_pending) {
-+		rt5677_gpio_block(rt5677);
- 		rt5677->pll_src = 0;
- 		rt5677->pll_in = 0;
- 		rt5677->pll_out = 0;
-@@ -5257,6 +5376,8 @@ static int rt5677_resume(struct snd_soc_component *component)
- 
- 		regcache_cache_only(rt5677->regmap, false);
- 		ret = regcache_sync(rt5677->regmap);
-+		if (!ret && rt5677_restore_gpio_outputs(rt5677))
-+			dev_err(rt5677->dev, "Failed to restore GPIO outputs\n");
- 		if (ret) {
- 			WRITE_ONCE(rt5677->cache_restore_pending, true);
- 			regcache_cache_only(rt5677->regmap, true);
-diff --git a/sound/soc/codecs/rt5677.h b/sound/soc/codecs/rt5677.h
-index 27d0d8364cc23..ab8e7bf0ca5a6 100644
---- a/sound/soc/codecs/rt5677.h
-+++ b/sound/soc/codecs/rt5677.h
-@@ -1786,6 +1786,8 @@ struct rt5677_priv {
- 	enum rt5677_type type;
- #ifdef CONFIG_GPIOLIB
- 	struct gpio_chip gpio_chip;
-+	struct mutex gpio_lock; /* Protect GPIO_CTRL2 output state */
-+	u16 gpio_ctrl2_val;
- #endif
- 	bool dsp_vad_en_request; /* DSP VAD enable/disable request */
- 	bool dsp_vad_en; /* dsp_work parameter */
-diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards/cht_rt5677.c
-index 48c13c2cd36b3..117a6fd385e2e 100644
---- a/sound/soc/intel/boards/cht_rt5677.c
-+++ b/sound/soc/intel/boards/cht_rt5677.c
-@@ -128,7 +128,7 @@ static int cht_rt5677_hp_event(struct snd_soc_dapm_widget *w,
- 	struct snd_soc_card *card = snd_soc_dapm_to_card(w->dapm);
- 	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
- 
--	return gpiod_set_value_cansleep(ctx->gpio_hp_en,
-+	return gpiod_direction_output(ctx->gpio_hp_en,
- 					 SND_SOC_DAPM_EVENT_ON(event));
- }
- 
-@@ -145,7 +145,7 @@ static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
- 	/* Shut down both stages even if one GPIO write fails. */
- 	if (!enable) {
- 		ret = gpiod_set_value_cansleep(ctx->gpio_spk_en1, 0);
--		rollback_ret = gpiod_set_value_cansleep(ctx->gpio_spk_en2, 0);
-+		rollback_ret = gpiod_direction_output(ctx->gpio_spk_en2, 0);
- 		return ret ?: rollback_ret;
- 	}
- 
-@@ -161,7 +161,7 @@ static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
- 	if (ret)
- 		goto disable_boost;
- 
--	ret = gpiod_set_value_cansleep(ctx->gpio_spk_en2, 1);
-+	ret = gpiod_direction_output(ctx->gpio_spk_en2, 1);
- 	if (ret)
- 		goto disable_boost;
- 
+Regards,
+Markus
