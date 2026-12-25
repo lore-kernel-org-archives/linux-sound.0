@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798167335;
-	b=09G9eoTloYYf0v2mT+3cL9+UdKdI7A6l7XJmOC3n4JN1ON8HkjWUhZH8qfDPcWoG/Bu4
-	 gijLDtUgmn7hZAdx5v0vHI3I6UTnQ0q0MxWWZCuZnYnvsarGWMa4rOVJ/LLI2ziV+IYoq
-	 B3wL5u5Zpu7y+ecvywkySlkzpZUG0Z5R8FFQqGTQ2PVg6gcvz9rCHhgY4bopMOsTggkY6
-	 K4xA6+yMp2c6vI8IrdV8hqQS/5j+F0eI6wAtQwv/0FSw1E+I5Qw9A6mskiqpw1WSTQxE3
-	 ozG84ejpFMQz5EWhPWHvMQzGsYVCGeg/98hmYEv3/+80oP7niWIfn3LGASUwbCCtmVw==
+	t=1798168853;
+	b=opxEmwFMSxMbXWpN6LRMGbdyEdRHSqzEoY0NuseE+lsKVEkcNUeQvY/wqxRFRee3HkNZ
+	 W1CwHjWIKi2IWbxXP81+NINSyHckPJrTVUnd0so2xJOkhtbLprx1B0a1yDiE8AyPwk/MF
+	 vBjRsaUHbPxheGl3p0QwiuvhoiYuf9+AyRW5MP849GvZrKAcnYW68Big7D/qppuQbhIBF
+	 kzbdM2Y31/j7A1PXLPm24MEoeHHnz76PqqhrEtBNlAsTfRFVT9ABdkK9fJxueWp8zW8fF
+	 IPukaNViL9uGVM6663E43J1qkfkImd3oxAKLdBLooXyfYELdk3kjc7xy9uA+KHfDLBA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167335;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=TOO6tv4r1cqnUdYyzVvYoBQk39aY2YH+HbAEu0m7D5k=;
-	b=wLN8QUj6P4drAPYH1nKa1iDCFqfWsA2LezpxMWik6r2zqLgZI01vOMLK5nCL9EwdsIBx
-	 Glf86kd9Z0roek41NT2+44E1hHLvTrRsTyFW+o3u+atnh9gRdFNcvkkgYMF27jo59UcXT
-	 B8P/4wPmZgaRTN3JQrpUvBCLGfJUSDbgoh1GNHG6lcNbD3M8TOzylgxSsCPO4/bsEhthT
-	 9yedMwQgp2a1/iXuCwC4vBsNdB8cNyjOI4sRzteTpQ7xGduG23a9c1BBXfDlG/gVDkHRK
-	 qZSR05G3iClLIafzC/HZU/xNQByOHrGTA6gMrUG5ylQWmggLw/e++IWCqVKv3jZbiUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798168853;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nmGOE1CGSFN1JHtDE4RmQEOCl+sq3uwSxBGem1Ysseg=;
+	b=pQ9dSdA4akzn2ED6A6L8+AjHk3n5oUgAZqL0x+DOi8EIuc1GfNnoL4MOAa6XwhKugarI
+	 jDMDuYVottZMJyHXr90pVZtvohTAlyxR6jaSNG7211ZZskRxVEuki/2sXSC9fbJjjKk+f
+	 zFZqpW7Ph/WWWgl311pyiGfaSy8ht8E+rtVOc9eieS6z28qt/a+Un458ubAqozSWci1eZ
+	 mekzPTvmESzaqsQVMQYUOK8NCvfcu0hcPYIFZjRceBtieyw9vZ6lCA4wfVsdptHC65Pn1
+	 GHT7rHBjD1R4FyVvYQuw46c42THHZoOun9Ut7CaD42/F+YggQc/hcZ+QJzqBLXubZXA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZnmyBVZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Um5Alevd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F85606A31F
+	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 03:20:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Um5Alevd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798168853;
+	b=lLPJQJ/3kYuBzgi5eImJiSO92Mgt6erKKYiB3Wc918hUZw++p+kzzRLKHrbqCd7rT4tY
+	 tS8K568JAnTGPLiW/JbU6aeINBivB8UDG+rvBiUcnez6VQb7cbtIe7RcRuLYkfaZXRF/j
+	 5hZkrji5t5Q2Bi3Jon1+ECRNuxNt8YjTY0YUpe8hS4XXpfVsDvFGS3MWJqG91Jj1VUg6X
+	 U6xkdK28YBWd1gPsjqq4Sxf9mPJPfPpRqbLZOC9Sw+il1f/jrXuAPu9qT9lgzj5E3RvJm
+	 6ovYpft+KUG57TUwuiVhEL8M2DImQHAgfMsAWdWixLzmCT16XTSQyT//1zwteTJ011A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798168853;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nmGOE1CGSFN1JHtDE4RmQEOCl+sq3uwSxBGem1Ysseg=;
+	b=JPw+Z2ZpTduE4aZHW0rYqqv4o/H/wIOoVIetJOFMeNZHyIDR1HAalsiOLht25o8unZb1
+	 +EBNiJjJHGchQEi6U1Rd/pXnDcF/QW9oLk0X1x+RnKqEVLeAydOfbeDE/spEHilwJSxNw
+	 t29zaUiTcvHqnP/4TWRmrQaJi5cEOu5pxpSnpDlpQIyr+EDTUtyTvnjLANZWM3Eiu2b2U
+	 i8nnHziudk+bv/Ib3SxYKizhZjMWf6mij3nRigOCCzg77v15LXoQHmZdRkCNv+7AI1O8o
+	 zg5QenOsMwBXj20AlgOSSJXKpy8/gWLyDw06xsC6qAHYbN5pjBVlLI+w3lpyDZU9Cvw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE5A606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 02:55:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BE5A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZnmyBVZ
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386bd881d39so3987525eec.1
-        for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 18:55:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798167334; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ouItmjiIefuJ1j8bcym9bP8VsWle6W8Ul2dAldVrWWFJ2IHwZmEqt7UxabjFEs+2F+
-         WJa1kL3+fcmFXj19YRMupjyWU4V1Ohgi3Ou94azlS8pjOwbOYgW10xt5CiAilkNKNyEI
-         IYFrxspU54u4nncmy/HatMQFFz/zjLSR0p2Pq8JtRGlu9gwi/P8hJMAxdq2bhxvHhgLU
-         PpS/o4jDi3OLQoqcOiX89UuGaUxC9y8dRMURsyBKUyJy9hwYLKWAqEKPjh7L5owJh1KT
-         s38mNEbrhCNjbSazZozrgGdatEBJFrvNIbR82njjtMSz3fs7go+kFur6Kzy1T58sHGVG
-         BnCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:dkim-signature;
-        bh=TOO6tv4r1cqnUdYyzVvYoBQk39aY2YH+HbAEu0m7D5k=;
-        fh=hY0S40hcscF82RXImuYf+kRKCRiolKZJ0x2xPpCUTak=;
-        b=LAE88kvHL90SjUsqyQ2TpzG8UAVa/Ux3GU0RC5XPdARiWzAqViG/cxct6yW/7OI7Fd
-         gTNBGsAZL40zTMR9qHTdDqoCZtQqP2/+D0jhJR5yPYcc6ThlyPb6iupACj2XzLunYLCr
-         RzOF77tNyv9ajYELvybWB0ZYbhykgF5r6llKtd1tBTM+QmTkkC11lg6eNPVFs0Fe3N5k
-         8f6QyMCX5uL0cE//r/QaIPUx4+jr23FEeB4Ds2ZRfc79xItDgmtofZ7QGlOShb3JkBqA
-         SnR84mOgDXWi1o6lpF8ZhSL+2ovY/y9FrfJ1fjgUNpaXyrgdTMshuPkfyAZaNNwZaMzp
-         7rXQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798167334; x=1798772134; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TOO6tv4r1cqnUdYyzVvYoBQk39aY2YH+HbAEu0m7D5k=;
-        b=vZnmyBVZCfuoSELXv21CB2TVmuRFUrhc7cogOTxXMo+JvDpCTIIYSr3Ujt7nVgQi1O
-         SFr/0L/rnUVBDve9WW5bqPOg9hqpOmpjcefxTZ/8WtUZllG4Xn5kHXqOUd9dooJxArGs
-         OohQCOFDZ8oZJR0J0hQvKsirvfvSElMc89/AQ19b2A8isjAX+9tTdD/A+t752/pfhqhY
-         ruU6jyI0RyEzzN2FwAmVhOE99wByeEEQq6Eu5mWb8+D7N3gc5CTxXCT9opMlsMrMa78e
-         wrkbJsc4MbFtWVw3BtsM3kIfkjJYqSmEJxebaiPApTEcKIscOxnxLqWDmTW0WbuknrIW
-         Rzww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798167334; x=1798772134;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TOO6tv4r1cqnUdYyzVvYoBQk39aY2YH+HbAEu0m7D5k=;
-        b=d2/aFdgK33fFOkjzjk95EuCAGg8r9xeWX6r/1oiCD6U/IYNtN8H9VJDxCNA2Zp7aV7
-         tRo15jLNSmunF5wRPGq0lFPcxPiRBSnSDdvq/7Xnj/kp0js8MWNYnGVwhj6tEU45QbCh
-         XLQl0FRYrgt4E+sB3cviLv9xrvC5htk/Nii8LV0RW7d359Al0AfDIWn2/qZ+kYqTME+6
-         OrVWmZS88hc1e9cFIA/o29/GHwaenkPp8e/+5SPTZYNddihbGUW/a5VygqP+35tkh+zQ
-         TrTEdhEe3W5dPRPn4Wezppg9IPvGwc2h7badCy87++t6Vb3y62WsJkZrTpB5VNCKurDy
-         dRwA==
-X-Forwarded-Encrypted: i=1; AL+hErHgE+sTwG5/ma6BzTDL4cxjG69UUV0hheonaKlAdAtcieql7cp0nx9DxeI4thk77oL7d5LcO4L0aXKaDQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPZo0I4meXWxV9FJiOAXQUMcHJs56iLRSJ9Dk1eEXOCNm9x1jX
-	EbNN8tyDPbomOX85CxilgjYsuLO90eYRpZh3SdA161zHY37F9vMDjAB2/HGm1CdOab35OY+3EjU
-	BEtkISEk/wUUTGfaz7Ta2IZKtnK3/x8M=
-X-Gm-Gg: AZFdTZdbL+r4eOPRONJuJkUaLwTzjOD9r/GSwXAxsqy2Hq/0ti3XzHMyl3idlRfFpZs
-	V6UnlB64Q9fTOFTnSx2nLFlxva+2C5Mod5t3wovGvPHF1dqBcZlS7cb87oYLGKgakD5O68RHfET
-	uqpjZ1I+mQY48KIDFFDbwCNOvKf7lOy3GPNM74qpyh1tzP9QihU2KMkKw/PdJphZTIAQK6X2xLy
-	Cqj6J2j5koISXDYR5hU7l5v0BTKf42kxYkeP8Inp1d4zpr2PRGmIgTiVHaKiPHDU9V5XVA7t79l
-	72vwLS84Z84+TzAcI0oYgwauuASq1+4QOT6hA7Mmqg+vUI7gP5CA+v6PxUm1b8kOl1QWN8WsLGK
-	KwY5Pqu6mjsZizPGEp+2+YTZWtRvZh9iSSjurJlFrAyXm8vjHMlSaQvCy3A==
-X-Received: by 2002:a05:7301:1484:b0:389:e910:b742 with SMTP id
- 5a478bee46e88-38b27960634mr15983687eec.32.1798167334404; Thu, 24 Dec 2026
- 18:55:34 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 25 Dec 2026 02:55:33 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id AB79E1F000DA;
+	Fri, 25 Dec 2026 03:20:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798168853;
+	bh=nmGOE1CGSFN1JHtDE4RmQEOCl+sq3uwSxBGem1Ysseg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Um5Alevd1m1YiWls6I/Y70ovjgMhz2mD/IW0DwQw2K1JBX66LmUkjQMyA5zFTQ3XV
+	 OJERq4pbuvvolBUwjQBe6VMF42vNFYtolKpAQgczBT76PAR2ffk7Q9+VId7CG91MNR
+	 jV/6s4zwUGiIrHrsk7zsnye2A79KqWt3LFjQyv5QulU8Kjm0CsJaLwljQaMpfZ0NIO
+	 Sph5rSE03UV/FxaDxXjZ7cNa9tSlLLNTHFktDcUVD9WDHAXlfWllWB27MpG/yICFOL
+	 80X9Y3QCpRfRk9y5qkGTVYVXNt29kJGfYhFif70wnjKFwl0tKxsbeIy34aGbDJ9Tnz
+	 Z855WaP67yCcw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0CA19577C8;
+	Fri, 25 Dec 2026 03:20:52 +0000 (UTC)
+From: Zacrain via B4 Relay <devnull+zacryon.proton.me@kernel.org>
+Date: Fri, 25 Dec 2026 04:20:50 +0100
+Subject: [PATCH] ALSA: hda/realtek: Enable headset mic on Acer Helios ZPD
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,202 +82,103 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?5qynT3dlbg==?= <bobodcf@gmail.com>
-In-Reply-To: <20261225020056.40918-1-danishkhateeb03@gmail.com>
-References: <20261225020056.40918-1-danishkhateeb03@gmail.com>
-Date: Fri, 25 Dec 2026 02:55:33 +0000
-X-Gm-Features: Aa3M54qTgsG5miTlUEn9DPZvn9xLVs-_nx5vvyYRFlVqJ-2HDvVDroY_Y9VT1Tg
-Message-ID: <CAOvpnj8A9qzVnBtOZ9t0xsRSc_MWWH8ydgVtNFerjfARjB8BDQ@mail.gmail.com>
-Subject: Re: [PATCH] ALSA: rawmidi: Don't send data before it is copied from
- user space
-To: Danish Khateeb <danishkhateeb03@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-acer-ph18-headset-mic-v1-1-ee66434c45f6@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTvQBBqjVxEXcfJrRrCWTCtC6
+ d2NuvwW761kqAqjY7dSxUtNn2OD23UkJY03sOZm8r0PzvuBk6DyVFzkgpQNMz9U2A0xH9CHGGR
+ PrZ0qrvr+fU/nv2253CHzd0bb9gGwSLlOeQAAAA==
+X-Change-ID: 20261225-acer-ph18-headset-mic-158d9e0686c7
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, 
+ Stefan Binding <sbinding@opensource.cirrus.com>, 
+ Zacrain <zacryon@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798168851; l=3225;
+ i=zacryon@proton.me; s=20261225; h=from:subject:message-id;
+ bh=phfeWSWx10lzUZPmDqcMarGDnC7pcUIMDSGEGTVsw/M=;
+ b=wmoORHzKuUIJfzq/wfbGkCR2u/APnHpHEA+2ds/dzUNR3mtQ9QCreaVgbKhEg+1v/rzmXpDCk
+ CzxWcEfAtVeBb/HJ2ijSkgf4y0kMPzbvqUKy0Nefd4Fj5kZkqu6kaVO
+X-Developer-Key: i=zacryon@proton.me; a=ed25519;
+ pk=SbPP//yvw495NXope/OmMV2QneJ55agumRSn28lRHa0=
+X-Endpoint-Received: by B4 Relay for zacryon@proton.me/20261225 with
+ auth_id=1993
+X-Original-From: Zacrain <zacryon@proton.me>
+Reply-To: zacryon@proton.me
+Content-Transfer-Encoding: 7bit
 
-Hi Danish,
+From: Zacrain <zacryon@proton.me>
 
-Thanks for looking into this and putting the patch together.
+The Acer Predator PH18-73 (Acer Helios ZPD, SSID 1025:182c)
+uses an ALC245 codec and two CS35L41 amplifiers. The existing
+speaker fixup does not enable the analog headset microphone.
 
-I applied it as-is to the Ubuntu 7.0.0-14.14 kernel sources, rebuilt
-snd-rawmidi with and without the change, and re-ran the same SysEx
-workload on the QEMU USB/IP loopback setup from my original report.
+The firmware marks pin 0x19 as unconnected (0x411111f0).
 
-It fixes the corruption here. The results below are from six paired
-runs.
+Chain alc2xx_fixup_headset_mic with the existing Predator
+speaker fixup to enable headset microphone capture while
+preserving the speaker and amplifier configuration.
 
-                            Before          After
-6-byte writes               94/3000 bad     0/3000 bad
-Whole-message writes         0/3000 bad     0/3000 bad
+Tested on physical hardware with multiple locally patched
+CachyOS kernel releases over several months, including
+7.4.0-3. Headset capture, jack detection, automatic device
+switching and playback work.
 
-Each batch was 16 SysEx messages (712 bytes), and every RawMIDI write
-returned the full requested count. With the patch applied, both the
-decoded usbmon data and the gadget input matched the original data
-byte for byte.
+Compile-tested alc269.o against the sound for-next tree using
+Clang. No runtime test on that tree has been performed.
 
-I also checked the performance impact. Average batch submission time
-went up by 0.6% for 6-byte writes and 12.1% for whole-message writes
-(roughly 10 us extra per message for the latter), while round-trip
-throughput for matching batches stayed within 1% either way.
+The fix was collaboratively developed by the submitter with
+ChatGPT assistance. The submitter participated in code
+development, review, kernel builds and hardware testing.
+ChatGPT assisted with codec analysis, troubleshooting,
+implementation and preparation of the commit message.
 
-For full disclosure, I used ChatGPT-6.3 Astra to help with the initial
-investigation, code review, test implementation, and analysis of the
-results.
+Fixes: d64cbb5ed922 ("ALSA: hda/realtek: Add support for Acer Helios Laptops using CS35L41 HDA")
+Signed-off-by: Zacrain <zacryon@proton.me>
+---
+ sound/hda/codecs/realtek/alc269.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Tested-by: Owen <bobodcf@gmail.com>
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4914343ea..83b8f0afa 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4759,6 +4759,7 @@ enum {
+ 	ALC294_FIXUP_ASUS_CS35L41_SPI_2,
+ 	ALC274_FIXUP_HP_AIO_BIND_DACS,
+ 	ALC287_FIXUP_PREDATOR_SPK_CS35L41_I2C_2,
++	ALC245_FIXUP_ACER_HELIOS_ZPD_HEADSET_MIC,
+ 	ALC285_FIXUP_ASUS_GA605K_HEADSET_MIC,
+ 	ALC269_FIXUP_POSITIVO_P15X_HEADSET_MIC,
+ 	ALC289_FIXUP_ASUS_ZEPHYRUS_DUAL_SPK,
+@@ -6294,6 +6295,12 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC255_FIXUP_PREDATOR_SUBWOOFER
+ 	},
++	[ALC245_FIXUP_ACER_HELIOS_ZPD_HEADSET_MIC] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc2xx_fixup_headset_mic,
++		.chained = true,
++		.chain_id = ALC287_FIXUP_PREDATOR_SPK_CS35L41_I2C_2
++	},
+ 	[ALC256_FIXUP_MEDION_HEADSET_NO_PRESENCE] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+@@ -7848,7 +7855,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1025, 0x173b, "Acer Swift SFG16-72", ALC245_FIXUP_ACER_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x1025, 0x1758, "Acer Nitro ANV15-41", ALC245_FIXUP_ACER_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x1025, 0x1826, "Acer Helios ZPC", ALC287_FIXUP_PREDATOR_SPK_CS35L41_I2C_2),
+-	SND_PCI_QUIRK(0x1025, 0x182c, "Acer Helios ZPD", ALC287_FIXUP_PREDATOR_SPK_CS35L41_I2C_2),
++	SND_PCI_QUIRK(0x1025, 0x182c, "Acer Helios ZPD", ALC245_FIXUP_ACER_HELIOS_ZPD_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1025, 0x1844, "Acer Helios ZPS", ALC287_FIXUP_PREDATOR_SPK_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x1025, 0x1909, "Acer Nitro ANV16-42", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1028, 0x0470, "Dell M101z", ALC269_FIXUP_DELL_M101Z),
 
-Thanks,
-Owen
+---
+base-commit: e98de5351ed1f153c653cd434b09554201607764
+change-id: 20261225-acer-ph18-headset-mic-158d9e0686c7
+
+Best regards,
+--  
+Zacrain <zacryon@proton.me>
 
 
-On Fri, 25 Dec 2026 07:30:56 +0530, Danish Khateeb
-<danishkhateeb03@gmail.com> wrote:
-> snd_rawmidi_kernel_write1() marks space in the output buffer as filled
-> and drops the lock before it copies the data from user space. If the
-> device is already sending, it can send the old contents of the buffer
-> instead. This was reported as corrupted SysEx messages with USB MIDI
-> when they are written in small pieces, but large writes are affected
-> too.
->
-> Copy the data to a temporary buffer first, and then to the output buffer
-> with the lock held. A write() that fails with -EFAULT now sends nothing.
-> Before, it also sent old data.
->
-> Fixes: 81f577542af1 ("ALSA: rawmidi: Fix race at copying & updating the position")
-> Reported-by: Owen <bobodcf@gmail.com>
-> Closes: https://lore.kernel.org/linux-sound/CAOvpnj8nB7sYR_EFw2Oc_h3RVY6s2trNY5_UePqmM3yw2eCT7Q@mail.gmail.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> ---
->
-> Notes:
->     Tested in a VM with KASAN and lockdep, with f_midi and snd-usb-audio
->     connected through dummy_hcd. Batches of 712 bytes of SysEx, as in the
->     report:
->
->                                   before          after
->       usb-audio, 6 byte writes    32/2000 bad     0/2000 bad
->       f_midi, 6 byte writes       26/2000 bad     0/2000 bad
->
->     If the copy from user space is made slow with userfaultfd, the data is
->     always wrong without the patch and always correct with it.
->
->     Blocking, non-blocking, O_DSYNC and O_APPEND writes, the sequencer and
->     amidi work as before.
->
->     snd_rawmidi_kernel_read1() has a similar window, but only when the input
->     buffer is full and data gets lost anyway, so I left it alone.
->
->     Owen, could you check that this fixes it for you?
->
->     An LLM was used to help with this patch.
->
->  sound/core/rawmidi.c | 45 +++++++++++++-------------------------------
->  1 file changed, 13 insertions(+), 32 deletions(-)
->
-> diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
-> index 630d9fc8e9da..88a4b80cc679 100644
-> --- a/sound/core/rawmidi.c
-> +++ b/sound/core/rawmidi.c
-> @@ -1571,17 +1571,14 @@ int snd_rawmidi_proceed(struct snd_rawmidi_substream *substream)
->  }
->  EXPORT_SYMBOL(snd_rawmidi_proceed);
->
-> -static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
-> -				      const unsigned char __user *userbuf,
-> -				      const unsigned char *kernelbuf,
-> -				      long count)
-> +long snd_rawmidi_kernel_write(struct snd_rawmidi_substream *substream,
-> +			      const unsigned char *buf, long count)
->  {
->  	unsigned long flags;
->  	long count1, result;
->  	struct snd_rawmidi_runtime *runtime = substream->runtime;
-> -	unsigned long appl_ptr;
->
-> -	if (!kernelbuf && !userbuf)
-> +	if (!buf)
->  		return -EINVAL;
->  	if (snd_BUG_ON(!runtime->buffer))
->  		return -EINVAL;
-> @@ -1594,7 +1591,6 @@ static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
->  			return -EAGAIN;
->  		}
->  	}
-> -	snd_rawmidi_buffer_ref(runtime);
->  	while (count > 0 && runtime->avail > 0) {
->  		count1 = runtime->buffer_size - runtime->appl_ptr;
->  		if (count1 > count)
-> @@ -1602,42 +1598,19 @@ static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
->  		if (count1 > (long)runtime->avail)
->  			count1 = runtime->avail;
->
-> -		/* update runtime->appl_ptr before unlocking for userbuf */
-> -		appl_ptr = runtime->appl_ptr;
-> +		memcpy(runtime->buffer + runtime->appl_ptr, buf + result, count1);
->  		runtime->appl_ptr += count1;
->  		runtime->appl_ptr %= runtime->buffer_size;
->  		runtime->avail -= count1;
-> -
-> -		if (kernelbuf)
-> -			memcpy(runtime->buffer + appl_ptr,
-> -			       kernelbuf + result, count1);
-> -		else if (userbuf) {
-> -			spin_unlock_irqrestore(&substream->lock, flags);
-> -			if (copy_from_user(runtime->buffer + appl_ptr,
-> -					   userbuf + result, count1)) {
-> -				spin_lock_irqsave(&substream->lock, flags);
-> -				result = result > 0 ? result : -EFAULT;
-> -				goto __end;
-> -			}
-> -			spin_lock_irqsave(&substream->lock, flags);
-> -		}
->  		result += count1;
->  		count -= count1;
->  	}
-> -      __end:
->  	count1 = runtime->avail < runtime->buffer_size;
-> -	snd_rawmidi_buffer_unref(runtime);
->  	spin_unlock_irqrestore(&substream->lock, flags);
->  	if (count1)
->  		snd_rawmidi_output_trigger(substream, 1);
->  	return result;
->  }
-> -
-> -long snd_rawmidi_kernel_write(struct snd_rawmidi_substream *substream,
-> -			      const unsigned char *buf, long count)
-> -{
-> -	return snd_rawmidi_kernel_write1(substream, NULL, buf, count);
-> -}
->  EXPORT_SYMBOL(snd_rawmidi_kernel_write);
->
->  static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
-> @@ -1648,6 +1621,7 @@ static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
->  	struct snd_rawmidi_file *rfile;
->  	struct snd_rawmidi_runtime *runtime;
->  	struct snd_rawmidi_substream *substream;
-> +	unsigned char *kbuf;
->
->  	rfile = file->private_data;
->  	substream = rfile->output;
-> @@ -1681,8 +1655,15 @@ static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
->  				return result > 0 ? result : -EIO;
->  			}
->  		}
-> +		count1 = min(count, runtime->avail);
->  		spin_unlock_irq(&substream->lock);
-> -		count1 = snd_rawmidi_kernel_write1(substream, buf, NULL, count);
-> +
-> +		/* data in runtime->buffer can be sent at any time */
-> +		kbuf = vmemdup_user(buf, count1);
-> +		if (IS_ERR(kbuf))
-> +			return result > 0 ? result : PTR_ERR(kbuf);
-> +		count1 = snd_rawmidi_kernel_write(substream, kbuf, count1);
-> +		kvfree(kbuf);
->  		if (count1 < 0)
->  			return result > 0 ? result : count1;
->  		result += count1;
->
-> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-> --
-> 2.98.0
