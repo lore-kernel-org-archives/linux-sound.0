@@ -1,102 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798231440;
-	b=hR9xE1MRPnTxh35UYUm74V0DhNHZFAx36MXEkW+dZ0Xs6oXUhzLS2Ifz0SBO4vG972GG
-	 uKSk2L0Hxmt/vMS8V6AI1HsnvKpGx2mNiuBUD5GIQPquS7/3V97XH2CmHWGJsqHKP3VOX
-	 HogzveovVXJIEcVoy0sDwdIBAdleRWJtdkYs+lshd2TOEKGpJOSdwLku1p2+kBiFoEWPv
-	 Fnx4xkGbKHEVOaC7bmLrdFRr+4arNcJ5gRvK/OA45Z/bdzSVA9cnMnOwNKzg4XDWoqrhv
-	 NXuqnJGq3C4AJ8mltsHNjhI7n1/+xJXs3WaThjwWfkH1Im1g6jLAvy5r14bWm2qHfRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798231440;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798234035;
+	b=rd7d4jL/nwOHMbeNhq2d5QbDFxBWTZuFrr25+tsMqig9UQc5lE7WtYPh3DaW6zZUSkD6
+	 PEyLvrew93s7ZC4irWGyri5p/45quQ+3plREkwvdZKUVe8PFjAucqTykB9Lxa5cNp0OI4
+	 EcSF/MUG1zie7u6+elXPXufZ4RdDJgeaqvvqz7+Gy3TE6PdArpPjwaZeAS7ahJECqeOnO
+	 i0MoE4Ueb2NhwvzPD5sAbaUVcNiZb54x8XJ+SViO/5ip02a9TUW5HAnv6Op3kbxj2I+n+
+	 L+l9XsEq190+Mdc684hh88NgpL3KC1ctcYhgp4bV6bYJZ842sfkogXBz9OHCqkLG39w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798234035;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:
-	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1+0BFSZOsfWokjL+/UkG9Z6Zd8KFi7CHeX9wOtqWgCs=;
-	b=jirxooFsb2x+zFFg+bJMx5W6nQ6IRef8je9KlbVwAB3Log69HXLkCytM1pVQBXg0vtkq
-	 DP24T89JDZ0FdV/oWB2Y7XHMNLAt+l6xPGd988J5YDX7e4+Xfo3YC7DXVNzqcqFSQ+WxP
-	 SyB87K5ENEaS+/qz1RmWLWcuGZz+H0vuC7PP3P74Ps79HtHEVA2Ps7F+DSt9NDzJyxSwN
-	 eHxVCi87/JQah0GkXKymTyv5mDeY8G5MM4XUzo2DsfFmo+SjsrAsy7rQDPwWgsdg1dZe+
-	 WqHFID8bbbK3WkCuML8JuDANOoPlUqAuRXlnXiKr0ultm71odwq2P0IqBXf/2et8lYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7AXuZhvv3Xl8z6kn4K77vQY0+JZhfmeNcKshkVR/arc=;
+	b=y/ibgNMnCAzR3nJmfNjRsQYKOcunagPQonsc3GdDTCgU2zNpHWwA3RW/EZ6S6tzZhSPD
+	 toY/S89NTRFmh8cTj5j1Fbr9gHVO3iZyBu7i7tYKSX1uIYLx+grMYTOBICtsMQdCA/LeS
+	 FlSKWmbxqvMd373vOuf+XRuIaZO2zVlmweonVirqnH13opWmOG/hAIaPXepTjWFvB2N54
+	 0mRNM5jaqdWRRO1DyPmNTzQXfekGlb2xDVMk0wn9ifjj/32hjnqrhVumXFBeLVDbI0xVj
+	 BnBKcFbBTfySq5weH3Q3Doa68Ry7xSSYOWdGCIbyEGG/vH4BphraBgnVNFSfi6UD/ig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUEgVJCa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.46
-Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ae6OGRmG;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14D7606A327
-	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 20:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14D7606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D0E606A31F
+	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 21:27:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33D0E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUEgVJCa
-Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-9a36a4e133eso1774214241.2
-        for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 12:43:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798231438; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZDbzCZWEVArTKNb3mjMj5vA3567tHq+X+jYYEr4/qpveUHwoqz6wjPKD+szOo4AEgi
-         KJhEBm1VA7wZMtZlvF69Nbj0JoibMeMLPyyUxfoFsImfG/ffffXhVim20XiYe4F7aYjo
-         Y7RsmBP+WU2Sp2x/GT5foA3H6BY9DMRdeGrDi7ZxHzhIXBrz4CnrDN7xnjAlF8yPePm5
-         VLOZdf2nTm4UfqmYq0q186ItvxBq1OCpZcKtKXCXcxnIS3X8DKjq7AtW3d/Bn586F8hH
-         1DklpRwmnonMMMr33Qq3Rc+XosuVMAsvqyZkDKv6vIg6PTDnADjPcXpBfRB3GHusSkmq
-         tNiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:references
-         :in-reply-to:from:mime-version:dkim-signature;
-        bh=1+0BFSZOsfWokjL+/UkG9Z6Zd8KFi7CHeX9wOtqWgCs=;
-        fh=CnHC0+WLL+4jKQhywHQjxqkOaCeopFJzVvZzKF9E7rE=;
-        b=HA5NqsUOqy/MrE5AsqsINRByuy+zwoQqk5KQOWyZJljpaU1V5gG8yuhKjyBEKYKG/c
-         KDHMmN3LU1ehQyWhlcHV6w5rdf5AAZf1NGqrjALCQcOmIHMKndJ23Zv8O2HB1uxsN/op
-         kIfIgN9nBjmOT6tOcDNGlOUjuI0t8QHjK7fPa6nE3xsdK1QTUnEb/2B7CjnOz5Bd8c/c
-         /lGtb0VBLr8JJwpHgXOC1n7l9tqwt2VjeFlELfHUzVMGfWymuCB/xOkmeDg45G7KiLhr
-         RRBrnxKXy+xJho3Usp25JKZRXky7509kj6aUh9VRxV+sHh6sjxOxu+lcpemLXKwnXPYX
-         WZUg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ae6OGRmG
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso25951615e9.0
+        for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 13:27:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798231438; x=1798836238; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:from:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1+0BFSZOsfWokjL+/UkG9Z6Zd8KFi7CHeX9wOtqWgCs=;
-        b=jUEgVJCaFFCMMz3jBVQe4izckjM+xF4kH63+XjB04fwvxKlBIyTZbRpoE7boRB6IsG
-         u68q7rH8YIa1S1tA0ucG37RGyMVE6qFhbDrRKEbLzx+L6agTHE0iPxrjSt0wJPD32ec7
-         uvYaIDNsCa7GzfR5XlsUHFiZf+1xOVhMH6zj+hfRwlHu7qjsWyfGWkqs6YAd4gzvZnDO
-         DSUgT1IMD/oPrXUdHOrSs5NsfvQwMBs6fWbJ3w4cq8oL1gMox661xu/2ZtkvoGzbH4X1
-         t3fx4kR+Wvr8pyEZ86uj5IRkHRa465T7NJ4aai6W/4zTNXFxSawLuVuyEarU5kIoQJi2
-         1kNQ==
+        d=gmail.com; s=20260707; t=1798234033; x=1798838833; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7AXuZhvv3Xl8z6kn4K77vQY0+JZhfmeNcKshkVR/arc=;
+        b=ae6OGRmGIBrG5+fjMasnxefYBr7OuTC3SsaDeFmccRESger83EYRNrh6AeNK4xnHtT
+         IBCXgAhilBdx+qO9z2OF09ocTpvpgZKJSI612n+tI6pxIhBe+10LMIR0kJTarhGK6AQv
+         Cwc1ka3Vbf9w5J6LxMVkDhDWMs9gj/rsj7D67mVa+fX0c2fjOBZt/HDVc+cat4AqR0+e
+         xYBLiT9jDF+3Rv4TvXg1tT4ZJua13lr3SrIoP2U1oUtbxLfAKg9WO3DLZMyepHlzQf9V
+         D+3/xz3yFl2seb+UAZjq1J1TrxbY43kYWo/OppRY1ttyrO85iCyFwM8A+9oJ+Ieg+kS2
+         93tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798231438; x=1798836238;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1+0BFSZOsfWokjL+/UkG9Z6Zd8KFi7CHeX9wOtqWgCs=;
-        b=W5AaLF6T77xMs8G+cqSFIF6fI/l3fxR2iFJl6PAVR11ItotGzAiW0T0e+fkGmFk3xL
-         z2Z84S4sI9mdjiaaJ8GJ2BSKr/kH807pllj55Lm/L64EKs7wPBZ40ezDd2j7g5C1BPl+
-         5ASpbT8zJjUR9/P/SfmWMZ4xaZVThDR2eTnLcj9ycJwzQU+Qj37b7832KDsFCSjRdfnR
-         dL3cyNy+dKpTLLNPceBBfRmp/ty9V2xG8l6egS/p4d5VaQtubiMw5Rh6HWpGwwteZOV5
-         1GLcewHndwndwzhGjeXucLIGnQBtsXk4el7cpgKaTHKGvD9RKAkE3MJC16GT/NvWxfZ8
-         VLEA==
-X-Gm-Message-State: AB4q+uHaBgARaV868lIRUixkheXXDARqZuB5T/n3uNPRwcYdZ7UCM25Z
-	Y8jRBTWjphHu791Fy20AKeRk6muYRaTNBtBY/NGXrSi1yB6PAvOA4uNHd7WtsWmZ3gJSAYwZk4Y
-	oogTVVpyn8EMkJkn4kYX0YAyjeGASb3E=
-X-Gm-Gg: AZFdTZfvKc6poywRXe3OAwIm8irmTzTqc8dlFcFXeV0fp1IlwxUuorR4NbyIsx6kZHx
-	Xz6XQ2yxpuw21IjYThRbQdaX48pEIeZHTzE82dz4nmTB06RkaNsIMwk65yYBe5IQcv7fTUWeL3Y
-	up/CULNHIN+NvLSRrT4dOk/TuRBPuh7pL33KlG8m4EosLIXebJ95HJIOyel0ql8IYCDwXPWgce7
-	7rGbSkreU+2Jkc2nD9GY3cNOggHstvhWa9LzKmPBvYRQCDDvAyAF2CEeNh8fTxZprZZ7j71xXho
-	VGU8YWgpQ81MIFv+70ncsVNLRb69So8/BDZLW6/+2Nj5zphgsaRsB2+YnLF3oS2+kp+9wjW0iOX
-	sZd4p6+fWJ4671a6FgAIQDCIhbN1Nk/MhegjWqd3cJe0Vw5KQhnZkWybmvwdUEeyiZNcw+1HHdN
-	fuPbQQm+z2ax0GtWQfgB7+R495uoqLJzS/sDXzqcA28SKEkN9nWdLDiV7ZzQ==
-X-Received: by 2002:a05:6102:5688:b0:7db:27ad:6ce4 with SMTP id
- ada2fe7eead31-7ddc00abe8bmr4587139137.34.1798231438341; Fri, 25 Dec 2026
- 12:43:58 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 25 Dec 2026 15:43:57 -0500
+        d=1e100.net; s=20260707; t=1798234033; x=1798838833;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7AXuZhvv3Xl8z6kn4K77vQY0+JZhfmeNcKshkVR/arc=;
+        b=iKJEzjNnH9QuzXdvN7PuMWwC/WN6FZvhK5HMXti85K/6xE1Do8wVhb4yvbfWedP+OP
+         PBWolZdWv1LKrcd99j8uCjY+KE0M5ss/EnmWz/6PZ4gDElmeTf/sSDd0Yzc0R+WEUitZ
+         Pa0F9l8CAba5d5bpgNEEpJDfWkRoQ/sOz8TMj34vT5Q6XuBOP192/gpreaEil37/OrHk
+         yrbGnXq90NTCGkb7zU1jOiSJ6PYRw4LWABaogvWp4upDSXTHPLNnQLvWazW4e3ScSK+4
+         0jTvKpRZqD9P1XsrZ+m7k+4AEbD208DvTWosgoEl3WEJ6fEZxn+vHN86HJjXswOzBmjz
+         fiuw==
+X-Forwarded-Encrypted: i=1; AL+hErHO3yZMPVoTJmXXTRw0wa5sI5N46UaCV7LQkvA4UnmIXxxEN7IyORPCY5xB7N0quLZJ86LUXVVoKRkpeQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXYbaXVYH/nlCKUbl5tQnCoVxLsTOiebshc8V5i7+kTJfKByjn
+	3A7OQg+W7tnb2y/KTxiwHfCGH16eBKEG0COFI648u/h5vFujRhFcA+XI
+X-Gm-Gg: AZFdTZeHPo8AKIwrR0eGPea1P8Z3wRGfIUTX+AKfvb8YVzRrdCFKSMfCr2y6bV/+fyF
+	8WtnXu4x2La4IttVmvVtoj0/CeCg/gYFI8J8kmKeJd2MxzWT1HfvAE9F/J7E6uOQm2Z/MdmAsYF
+	pQwJHCgdt02oAGiIUPTD1jitz3V+aCDavOv4uoYMJk3DzFCbloEBjAMT/5s6eWldyztaJJnHgyx
+	wosUfmp0xb1ERatujuUKNF4mcWqK+1zyLtC6dK+wd7wGlhporh2RcyWRHJ9wEGJiM4MU+vCWUx+
+	ulDRgClPKIr1KqDH1W5UR74AyAS10hvmwLcpIF9AlJ+7H16hs/6uAGcUNKsH+PNJ8PcYysBYqGT
+	8+bWxJxcSnca9lRqM266vOuVLGaAlpg/qp3W1VbwfI4nzCqaF3okYhfmmSgogHbPkTr1y30tRXy
+	AZ7TRlX/siZ957+DsvdXdSPkq6T/HwRwtRMC/uGdkG9epMQJPs/nnVYPPoCNdZsp05RM+0VXha2
+	waC7xLHzTysyUxsz6wMMU8ayCZpSO56NCY3vPAK3YfbDqblGDshaQ3TUy1ENgfVo2gHzrJGp6ra
+	PLAZ+c/TjjuPBsSvpOo5I0sewJJyRRTzgCdfbi0LxTGZao6iqRGjp4jQCD/1HdeVuhPhtKgEQ00
+	B1X94ASI3wOc0WnDvVRpO9v11JYDpHDXQud8=
+X-Received: by 2002:a05:600c:4ecd:b0:4bd:bb06:c608 with SMTP id 5b1f17b1804b1-4bdcf8b8dfemr213229215e9.27.1798234033318;
+        Fri, 25 Dec 2026 13:27:13 -0800 (PST)
+Received: from 1Z10 ([2a02:b123:8040:746f:d947:3656:4878:f22a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm511895535e9.14.2026.12.25.13.27.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 13:27:12 -0800 (PST)
+From: Maurizio Casciano <mauriziocasciano7@gmail.com>
+To: broonie@kernel.org,
+	linux-sound@vger.kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	cezary.rojewski@intel.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	kai.vehmanen@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	jekhor@gmail.com,
+	oder_chiou@realtek.com,
+	dmitry.torokhov@gmail.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v11 00/10] ASoC: Yoga Book headset buttons and GPIO handling
+Date: Fri, 25 Dec 2026 22:26:55 +0100
+Message-ID: <20261225212705.67862-1-mauriziocasciano7@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -106,78 +108,55 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-In-Reply-To: <f4e32627-7390-4de1-8ed4-bd8995d3d60e@web.de>
-References: <20261225024641.786815-8-mauriziocasciano7@gmail.com> <f4e32627-7390-4de1-8ed4-bd8995d3d60e@web.de>
-Date: Fri, 25 Dec 2026 15:43:57 -0500
-X-Gm-Features: Aa3M54q1d8HT-FtcHW2XzIAVxZR0dGMclB1gan9TFgphzSvEilZReG70I-KKGj0
-Message-ID: <CAO7O_xg9Lv9DQ_4BiT_U02n5bSXChyP2=PcdiD0yRgts6GDHpA@mail.gmail.com>
-Subject: Re: [PATCH v8 07/10] ASoC: rt5677: Provide a bias path for headset buttons
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: linux-sound@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	Mark Brown <broonie@kernel.org>, LKML <linux-kernel@vger.kernel.org>, 
-	kernel-janitors@vger.kernel.org, Bard Liao <yung-chuan.liao@linux.intel.com>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Cezary Rojewski <cezary.rojewski@intel.com>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Linus Walleij <linusw@kernel.org>, Oder Chiou <oder_chiou@realtek.com>, 
-	=?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>, 
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, Takashi Iwai <tiwai@suse.com>, 
-	Yauhen Kharuzhy <jekhor@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Markus,
+The Lenovo Yoga Book YB1-X91F/L uses RT5677 microphone bias for
+TS3A227E headset buttons. Restore button detection after a headset
+swap during suspend and restore the amplifier outputs after codec
+reset. The companion platform series instantiates the detector.
+https://lore.kernel.org/r/20261224232935.572695-1-mauriziocasciano7@gmail.com/
 
-Nothing prevents using a guard for dsp_mode_lock here.
+This series supersedes v10.
+https://lore.kernel.org/r/20261225183728.805928-1-mauriziocasciano7@gmail.com/
 
-The optional DAPM sync needs to complete before acquiring
-dsp_mode_lock, as the PREPARE callback also takes that lock.
+Changes since v10
 
-Moving the register checks into a separate helper using
-guard(mutex) would preserve the locking order and simplify
-the error paths.
+- Drop stale accessory samples on restart or a new jack event.
+  Reserve a bounded retry for failures throughout key arming.
+- Check the RT5677 bias and VAD writes. Use a scoped mutex guard
+  for the register checks after DAPM sync, as suggested by Markus
+  Elfring.
+- Serialize the DSP mode change with DAPM, keep firmware lookup
+  outside the locks and stop the DSP before removing bias. Cancel
+  delayed startup during suspend. Allow jack interrupts while the
+  SPI transfer runs.
+- Keep the legacy SST jack paused until the PM post notification,
+  including late attach and thaw.
+- Serialize codec recovery with suspend and resume. Avoid replaying
+  uncertain GPIO levels and restore output direction on value writes.
 
-This observation still applies to v10. Thanks for pointing
-it out.
+Built the affected objects at each step on sound/for-next with
+W=1 and Sparse on x86. Cross-built the core and codec objects on
+ARM and arm64. QEMU covered jack registration and power changes.
+Separate tests with mocked transfers covered jack
+recovery, failed bias writes, DSP cleanup and amplifier failures.
+
+Tested on a YB1-X91L running Linux 7.4 with SOF. The headset
+microphone was detected and play/pause worked before and after
+s2idle. These were silent tests.
+
+During withdrawal of a one-button headset, the TS3A227E sometimes
+reported key 4 before reporting removal. The interval ranged from
+55 ms to 3.95 s in three traces. Both the base and patched IRQ
+handlers reported volume-down for this input and released it on
+removal in a mock replay. This series preserves that mapping.
+
+SPI hotword operation and legacy SST were not tested on hardware.
+
+Sashiko reported issues in v10. OpenAI Codex assisted with analysis,
+implementation, tests and patch descriptions.
+
+Base commit eaaf7f79bea5c7341e435014631eea2bdba91ee1
 
 With Best Regards,
 Maurizio Casciano
-
-On Fri, 25 Dec 2026 20:36:40 +0100, Markus Elfring
-<Markus.Elfring@web.de> wrote:
-> =E2=80=A6
-> > +++ b/sound/soc/codecs/rt5677.c
-> =E2=80=A6
-> > +static int rt5677_finish_vref(struct rt5677_priv *rt5677)
-> > +{
-> =E2=80=A6
-> > +	guard(mutex)(&rt5677->dsp_mode_lock);
-> > +	if (READ_ONCE(rt5677->cache_restore_pending))
-> > +		return -EBUSY;
-> =E2=80=A6
-> +	return ret;
-> > +}
-> =E2=80=A6
-> > +int rt5677_check_headset_bias(struct snd_soc_component *component, boo=
-l repair)
-> > +{
-> =E2=80=A6
-> > +	mutex_lock(&rt5677->dsp_mode_lock);
-> > +	if (rt5677->is_dsp_mode) {
-> > +		ret =3D 1;
-> > +		goto out;
-> >  	}
-> =E2=80=A6
-> > +out:
-> > +	mutex_unlock(&rt5677->dsp_mode_lock);
-> > +	snd_soc_dapm_mutex_unlock(dapm);
-> > +	return ret;
-> > +}
-> =E2=80=A6
->
-> What did hinder the application of lock guards at any more source code pl=
-aces?
->
-> Regards,
-> Markus
