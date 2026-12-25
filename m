@@ -1,95 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798164065;
-	b=c71HmX8Kfqvj5zf2shV8u7QPp76ruWRd7My3aqA3Ph5TL58l0NieHV4mdYtoT7x6xSzc
-	 41TecEL/+EAyd0/TB5q7Pzd/aZaEl3G98LqOa17w6i7+uHRsjrvRqIXKeBAiPHj+Dxa1G
-	 3XZFedDc1v65H0X1/L/G0jvfigLjPFl6DbSGBLXs7KsNnSYPdMP2uPTZCkxgYZmZjta6h
-	 qqA9tWUHwIS6saqVx74KFk/EJ/5Tqr9FbUyQz/XiMpFZPJ6ja5CVHuOsZH4CuIlye8k06
-	 /KqiTLMO6ISZezqvWEVswD/MU/NzvwB1yKQ0CAbrJ9UBAm/3L3zIzdeVETf+/+KIqtQ==
+	t=1798164230;
+	b=yb+y9s9GgkO3w6S6LFXo6IGGcs9/d3y1XQiVgsAniuhWHFfV55t4zJOafQnwA+Z2P+/0
+	 qmLuIMVHtK+4bNPiFLrf5aw8Z8L2OjMCC/VVdQhq5HeXsv1OraF4Bzb1i+6TsKcp2W9Wb
+	 P6d4o18VIlIukNnfmvry8DoyM0zJwSs8c9JB/JDz5r4QFaoH0AHcpuXAuhHSoH613Tl/q
+	 GZbeoZfMhjEOBfhlNzrR0g3OsEbHEqL01xIdHyai8xYCQEiU4RnnskR3sQ0DThEMWpNfe
+	 oSU3ku9Dhhjvfaphut1TVtMZmXxoQ/ObtvLYWmuaK2NoebOMZx4VHSGe1SCvZbOeQIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798164065;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LMRbnkt2QP/RLO6qLqXC3dhMRrLWz46g1ZQljkv8i4k=;
-	b=xR1g72rccRz4DxBXngo36n2E2gv3LY+UTXBztnfzubfs8WybuVLQWHVOqN4/AMEtnJep
-	 QGCP20G4wjcGHb0dhGtD15iTkiikNndlGqPgCsOOuBYFq/oOpsFn9kT6yLMBYaURdAR7k
-	 i4lDVkzVVeM6VJvRhFeeIWHxqC2eESosNfz2SwrC61MzRhPQpAUVB2WULOl7QfNC5K4VS
-	 faBTUzDWUCyYYJkOZjJA3JuJZaDt29p9HTmM3OFXsxDHnrihue3w9QhmRb95sBisTy0Nc
-	 k7jP4aAxG41FZuClyslmk/WgEGZRK2NIWk1zado3wR6Mk5Jv+jlz2BM4G7LAaxkStJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798164230;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LJrt6Tk9rTtS8jSeGRQhaLRcFX2fNwZsNhNWnPEQULA=;
+	b=Ljj81PH4+EwBJP8fQtcuXq7LOEk/j6nOmw8pP+YCg+nB5QN9f0oPkix4iwvM4VhkiEwE
+	 duZ7WssFC1Eiosy53eu/32v/gzHTTq3G0xYE6V40AXevyi5e43rww2XSuvA2V+4FZugAD
+	 6Lz42E1oLVZssthyhaqmOAEsIDhs+rZ9fbiG+uu7Z2givs/z2vprR0CIzjrEzy4Jkns0k
+	 IZCvGHFUOprdEKI9rNwtXvQKi35EX1nAXLFEqRAoH5zGlzVXBjzH31yndOip8zBaFQ5P6
+	 5J0xlpWPqeZ2F4iggV8ETveiIr6owET19ueIaGbJsll+IeebZNszOO7i62Sc0vStE+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tEz44zkX;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6prreec;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FA2606A31F
-	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 02:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69FA2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12563606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 02:03:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tEz44zkX
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bbf844da7dso853227a91.3
-        for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 18:01:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798164064; x=1798768864; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LMRbnkt2QP/RLO6qLqXC3dhMRrLWz46g1ZQljkv8i4k=;
-        b=tEz44zkXPksOIZ/EFCdFPYQrbILJscPv1z3/eTnK91VOlrEnnyln3i3N9vB0hu4v90
-         xh2POwZJmhXHQvkC1Mm7xYjagxGkzrEYctdd2WVwyVsRJwVADRO9m8M8hhY2fWKHqzID
-         ZES9lbvfcC7HqilO977PlmBwzV0rYUDupYNihlE7W6bJdYWpYndlGCGvw7q684HoX8ix
-         KJC+qZCuBGeut1PVMs7MpboJrsYPCDdQ3wpHoAefbSjAd/XPtDEMs8LG4ls76mVQ1nL6
-         E5KXhTPZtuM636BhSdgm9KbesbzM0fZscfWl/Vr2baWjgdAerBPQlxkWC57LXr3edPSc
-         wA9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798164064; x=1798768864;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LMRbnkt2QP/RLO6qLqXC3dhMRrLWz46g1ZQljkv8i4k=;
-        b=FTqvrDpO6C2v+DvwmPOElUim44kg4Jcc2qf4muXj6FZlqc71eMQ0ZvMXygjcqLRjtx
-         MQrsJTdmvbspd3s7o0BeWX4NM/ehJxb/0vloi9Fsa84pkL/Aq8wF9S3KrdRHP4e3AVB3
-         W9962JFYz+1vJ0o2vEnpNUVIc98z968pD+qo6SNfGChjV7ITmGNPRoSbmQbEL0LO8lOF
-         5CnRKdXnAtVbC2VT76uqFpeb/JNy2uFg0ChfjgHcN4hP/cle+gs57Hpj6J2s7UtXLo8C
-         8QfEHJa6ATIQkF9SpecETA9FeURXUPDhsAAD55DmFXp1CsgSONDEH464udUpZtAhnucn
-         kCrQ==
-X-Forwarded-Encrypted: i=1; AL+hErFjuo3sXFzFqDQzgjuRSV0ajPJDd95u9bO1p4ci+5SwtXvaWv98dy5gjf56bOrfVEHhjvnEskSY0wzMLg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXHQotG3hy2156+EnsoIYjvhInPzJ7Zormvgy0dOOY5z8dYpsM
-	uDHCl46bs3PnxkLAXFqjvgo1f2/XXfGCUfJ+XZbTkAwXjrVfv2OKTqZzcrkN7sjpShU=
-X-Gm-Gg: AZFdTZdlubYALEw8egN6yYJ2D/cHnue5WmR5b635kbx9lsAaoGqCzE8BRt5edBBDuSj
-	XkPjnjigKjkBhrvGRaWtC+XrVx4i0euUQ2AJC2+NcD4ThBQCLOk17hvmjWAexixqhyphZ6jABf7
-	3PxskVwUKjpgryy33l0kD/wzjhrBICP/fxGESkPrXxSXw+YN9QiU//zVIzUDLNoqDtWLBgfzbSw
-	17hkk1oOxpEgmPAip/d2i+kGxL9DHC4L3xOy9ZAAV7vTeWKpU5yjKEpVL7bMgamAjDfYMxfMnIn
-	kT3mcl7I9EK88FElIpkKHEX09hIP1YneRF3UXfqg2vh7woa9g8CzsdvmaXZEWquCrzrGUQ6XEZL
-	n3x3D3pbAE1Mp8EKdMY0JT7LPiJEJCjrAkdBVjwhz3b+PLKaB4dpvr6C9XzBSCulsyNhCciMKwl
-	1Abtr2rRiMIkp3KXH/muWcg156tYxF664MqWwdsMGzOei3Y+hdsz6JLLB8mAGs2JRpZreuSgsGx
-	fkFivN2jRSp3oSsLMNTzm6OpZhAJCDvZfLCxjG/z32a9TmFkNimT1yKty+ciB7SeNFFBbpsSrDm
-	Uh+xxipo0qNTE/COjb8WIYvshsl30bk4Z9E5s/2DDoMkL9JID0XEQ46Wp50MZ+bMSkUL3auuwvU
-	2d1M+mTkiRQV3
-X-Received: by 2002:a17:90b:17d0:b0:3b3:b61f:52a0 with SMTP id 98e67ed59e1d1-3bbbb45135bmr9201367a91.22.1798164063609;
-        Thu, 24 Dec 2026 18:01:03 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b229c3sm30690230a91.7.2026.12.24.18.00.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 18:01:02 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Owen <bobodcf@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Danish Khateeb <danishkhateeb03@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: rawmidi: Don't send data before it is copied from user space
-Date: Fri, 25 Dec 2026 07:30:56 +0530
-Message-ID: <20261225020056.40918-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6prreec
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C6D81F000D9;
+	Fri, 25 Dec 2026 02:03:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798164229;
+	bh=LJrt6Tk9rTtS8jSeGRQhaLRcFX2fNwZsNhNWnPEQULA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Q6prreec7+XG60VejASn4Rxg5sssSobhPAIeP0VFNe/ZPf+LFS3uk2tfJo5z8S1hN
+	 m8b6niBnRzQyFUV9+WNnpLDxqZWWCdnq+DfF3JWikU4ObYvnZ1H20eRlkoOpivkDzy
+	 TvVt516VWyJl+5IHWDDzgKOnIOupzt9XvOEkoAy4c6fTgY2FlDGRTLtQKncvqrMf+K
+	 c31mqNUqwZIB0amzYGJ9lL9R52gpwwENl0eRpY5yCFTfp2MdHSZ2dFK8fy7aoZRWZm
+	 3qv/i6vGNH+72iGog/P7ce05U5KQkyxX2kWsGFOaSkxvdUxsvLLusLE8nv3Kfay5Xw
+	 9r6C64IBXYUFw==
+Message-ID: <sashiko-outbox-287842@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] ASoC: rt712-sdca: clear jack on card teardown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gris Ge" <cnfourt@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261225014939.58599-3-cnfourt@gmail.com>
+References: <20261225014939.58599-1-cnfourt@gmail.com>
+ <20261225014939.58599-3-cnfourt@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,155 +60,130 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 25 Dec 2026 02:03:49 +0000
 
-snd_rawmidi_kernel_write1() marks space in the output buffer as filled
-and drops the lock before it copies the data from user space. If the
-device is already sending, it can send the old contents of the buffer
-instead. This was reported as corrupted SysEx messages with USB MIDI
-when they are written in small pieces, but large writes are affected
-too.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: rt712-sdca: rt712_sdca_component_remove() drains jack
+  work too late
+- [Medium] ASoC: rt712-sdca: component remove leaves SDCA IRQs active
+  and HIDTX wedged
+--
 
-Copy the data to a temporary buffer first, and then to the output buffer
-with the lock held. A write() that fails with -EFAULT now sends nothing.
-Before, it also sent old data.
+commit 4c1b605eac0059d9eaddebdd5721eb960e972506
+Author: Gris Ge <cnfourt@gmail.com>
 
-Fixes: 81f577542af1 ("ALSA: rawmidi: Fix race at copying & updating the position")
-Reported-by: Owen <bobodcf@gmail.com>
-Closes: https://lore.kernel.org/linux-sound/CAOvpnj8nB7sYR_EFw2Oc_h3RVY6s2trNY5_UePqmM3yw2eCT7Q@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
----
+ASoC: rt712-sdca: clear jack on card teardown
 
-Notes:
-    Tested in a VM with KASAN and lockdep, with f_midi and snd-usb-audio
-    connected through dummy_hcd. Batches of 712 bytes of SysEx, as in the
-    report:
-    
-                                  before          after
-      usb-audio, 6 byte writes    32/2000 bad     0/2000 bad
-      f_midi, 6 byte writes       26/2000 bad     0/2000 bad
-    
-    If the copy from user space is made slow with userfaultfd, the data is
-    always wrong without the patch and always correct with it.
-    
-    Blocking, non-blocking, O_DSYNC and O_APPEND writes, the sequencer and
-    amidi work as before.
-    
-    snd_rawmidi_kernel_read1() has a similar window, but only when the input
-    buffer is full and data gets lost anyway, so I left it alone.
-    
-    Owen, could you check that this fixes it for you?
-    
-    An LLM was used to help with this patch.
+This commit clears rt712->hs_jack and cancels the delayed jack work items
+from a new component .remove callback and from set_jack(NULL), skips
+re-arming jack work when hs_jack is NULL, and switches the codec mutexes
+to devm_mutex_init().
 
- sound/core/rawmidi.c | 45 +++++++++++++-------------------------------
- 1 file changed, 13 insertions(+), 32 deletions(-)
+> diff --git a/sound/soc/codecs/rt712-sdca-sdw.c b/sound/soc/codecs/rt712-s=
+dca-sdw.c
+> index c0385644cd221..ef4408b2f7a1e 100644
+> --- a/sound/soc/codecs/rt712-sdca-sdw.c
+> +++ b/sound/soc/codecs/rt712-sdca-sdw.c
 
-diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
-index 630d9fc8e9da..88a4b80cc679 100644
---- a/sound/core/rawmidi.c
-+++ b/sound/core/rawmidi.c
-@@ -1571,17 +1571,14 @@ int snd_rawmidi_proceed(struct snd_rawmidi_substream *substream)
- }
- EXPORT_SYMBOL(snd_rawmidi_proceed);
- 
--static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
--				      const unsigned char __user *userbuf,
--				      const unsigned char *kernelbuf,
--				      long count)
-+long snd_rawmidi_kernel_write(struct snd_rawmidi_substream *substream,
-+			      const unsigned char *buf, long count)
- {
- 	unsigned long flags;
- 	long count1, result;
- 	struct snd_rawmidi_runtime *runtime = substream->runtime;
--	unsigned long appl_ptr;
- 
--	if (!kernelbuf && !userbuf)
-+	if (!buf)
- 		return -EINVAL;
- 	if (snd_BUG_ON(!runtime->buffer))
- 		return -EINVAL;
-@@ -1594,7 +1591,6 @@ static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
- 			return -EAGAIN;
- 		}
- 	}
--	snd_rawmidi_buffer_ref(runtime);
- 	while (count > 0 && runtime->avail > 0) {
- 		count1 = runtime->buffer_size - runtime->appl_ptr;
- 		if (count1 > count)
-@@ -1602,42 +1598,19 @@ static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
- 		if (count1 > (long)runtime->avail)
- 			count1 = runtime->avail;
- 
--		/* update runtime->appl_ptr before unlocking for userbuf */
--		appl_ptr = runtime->appl_ptr;
-+		memcpy(runtime->buffer + runtime->appl_ptr, buf + result, count1);
- 		runtime->appl_ptr += count1;
- 		runtime->appl_ptr %= runtime->buffer_size;
- 		runtime->avail -= count1;
--
--		if (kernelbuf)
--			memcpy(runtime->buffer + appl_ptr,
--			       kernelbuf + result, count1);
--		else if (userbuf) {
--			spin_unlock_irqrestore(&substream->lock, flags);
--			if (copy_from_user(runtime->buffer + appl_ptr,
--					   userbuf + result, count1)) {
--				spin_lock_irqsave(&substream->lock, flags);
--				result = result > 0 ? result : -EFAULT;
--				goto __end;
--			}
--			spin_lock_irqsave(&substream->lock, flags);
--		}
- 		result += count1;
- 		count -= count1;
- 	}
--      __end:
- 	count1 = runtime->avail < runtime->buffer_size;
--	snd_rawmidi_buffer_unref(runtime);
- 	spin_unlock_irqrestore(&substream->lock, flags);
- 	if (count1)
- 		snd_rawmidi_output_trigger(substream, 1);
- 	return result;
- }
--
--long snd_rawmidi_kernel_write(struct snd_rawmidi_substream *substream,
--			      const unsigned char *buf, long count)
--{
--	return snd_rawmidi_kernel_write1(substream, NULL, buf, count);
--}
- EXPORT_SYMBOL(snd_rawmidi_kernel_write);
- 
- static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
-@@ -1648,6 +1621,7 @@ static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
- 	struct snd_rawmidi_file *rfile;
- 	struct snd_rawmidi_runtime *runtime;
- 	struct snd_rawmidi_substream *substream;
-+	unsigned char *kbuf;
- 
- 	rfile = file->private_data;
- 	substream = rfile->output;
-@@ -1681,8 +1655,15 @@ static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
- 				return result > 0 ? result : -EIO;
- 			}
- 		}
-+		count1 = min(count, runtime->avail);
- 		spin_unlock_irq(&substream->lock);
--		count1 = snd_rawmidi_kernel_write1(substream, buf, NULL, count);
-+
-+		/* data in runtime->buffer can be sent at any time */
-+		kbuf = vmemdup_user(buf, count1);
-+		if (IS_ERR(kbuf))
-+			return result > 0 ? result : PTR_ERR(kbuf);
-+		count1 = snd_rawmidi_kernel_write(substream, kbuf, count1);
-+		kvfree(kbuf);
- 		if (count1 < 0)
- 			return result > 0 ? result : count1;
- 		result += count1;
+[ ... ]
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.98.0
+> @@ -345,7 +345,7 @@ static int rt712_sdca_interrupt_callback(struct sdw_s=
+lave *slave,
+>  			"%s scp_sdca_stat1=3D0x%x, scp_sdca_stat2=3D0x%x\n", __func__,
+>  			rt712->scp_sdca_stat1, rt712->scp_sdca_stat2);
+> =20
+> -	if (status->sdca_cascade && !rt712->disable_irq)
+> +	if (status->sdca_cascade && rt712->hs_jack && !rt712->disable_irq)
+>  		mod_delayed_work(system_power_efficient_wq,
+>  			&rt712->jack_detect_work, msecs_to_jiffies(30));
 
+[Severity: Medium]
+Can skipping jack_detect_work here while SDCA interrupts stay enabled leave
+headset button detection wedged across card rebinds?
+
+rt712_sdca_component_remove() clears rt712->hs_jack and cancels the delayed
+works, but leaves RT712_GE_RELATED_CTL1 events and SDW_SCP_SDCA_INTMASK1/2
+enabled.  While the codec stays bound without a card, jack/button events ke=
+ep
+firing; a button press transfers HIDTX ownership to Host (0).
+
+rt712_sdca_interrupt_callback() then clears SDW_SCP_SDCA_INT2 in hardware
+and skips scheduling jack_detect_work because rt712->hs_jack is NULL.  Since
+rt712_sdca_button_detect() is the only path that returns HIDTX ownership to
+the device, and rt712_sdca_jack_init() does not reset it on a later card
+rebind, button detection stays broken until a codec hardware reset.
+
+[ ... ]
+
+> diff --git a/sound/soc/codecs/rt712-sdca.c b/sound/soc/codecs/rt712-sdca.c
+> index d2ca67390b040..6103e9911a620 100644
+> --- a/sound/soc/codecs/rt712-sdca.c
+> +++ b/sound/soc/codecs/rt712-sdca.c
+
+[ ... ]
+
+> @@ -701,6 +710,22 @@ static int rt712_sdca_set_jack_detect(struct snd_soc=
+_component *component,
+>  	return 0;
+>  }
+> =20
+> +/*
+> + * The jack belongs to the card but this component can outlive it: the c=
+ard is
+> + * torn down when any of its component drivers is unbound. Drop the card=
+-owned
+> + * jack pointer and drain the delayed jack work before the card, its DAPM
+> + * context and the snd_jack it owns are freed.
+> + */
+> +static void rt712_sdca_component_remove(struct snd_soc_component *compon=
+ent)
+> +{
+> +	struct rt712_sdca_priv *rt712 =3D snd_soc_component_get_drvdata(compone=
+nt);
+> +
+> +	scoped_guard(mutex, &rt712->disable_irq_lock)
+> +		WRITE_ONCE(rt712->hs_jack, NULL);
+> +	cancel_delayed_work_sync(&rt712->jack_detect_work);
+> +	cancel_delayed_work_sync(&rt712->jack_btn_check_work);
+> +}
+
+[Severity: Medium]
+Does rt712_sdca_component_remove() drain jack work too late during card
+teardown, leaving a use-after-free on jack->input_dev and card->widgets?
+
+In snd_soc_card_cleanup_resources(), snd_card_disconnect_sync() and earlier
+components' snd_soc_dapm_free() run before rt712_sdca_component_remove().
+Until then, rt712->hs_jack is still non-NULL, and
+rt712_sdca_btn_check_handler() never checks card->instantiated.
+
+CPU0 (card teardown)               CPU1 (kworker)
+snd_soc_card_unbind()
+  snd_soc_card_cleanup_resources()
+    snd_card_disconnect_sync()
+      snd_jack_dev_disconnect()
+        input_unregister_device()
+                                   rt712_sdca_btn_check_handler()
+                                     snd_soc_jack_report(hs_jack, ...)
+                                       snd_jack_report()
+                                         input_get_device(jack->input_dev)
+                                           <-- use-after-free
+    snd_soc_card_link_components_remove()
+      ...
+      rt712_sdca_component_remove()
+        cancel_delayed_work_sync(...)
+
+snd_jack_dev_disconnect() frees jack->input_dev via input_unregister_device=
+()
+before clearing jack->input_dev, while snd_jack_report() reads jack->input_=
+dev
+without jack->input_dev_lock.
+
+In addition, CPU DAI components are removed before CODEC components in
+snd_soc_card_link_components_remove(), so their snd_soc_dapm_free() unlinks
+and frees widgets from card->widgets without card->dapm_mutex while
+snd_soc_jack_report() -> dapm_find_widget() walks card->widgets.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225014939.5859=
+9-1-cnfourt@gmail.com?part=3D2
