@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798164692;
-	b=qwlZ/HAcxLbWq70a828x2yz7KBTgk1Xi5HWaA8YbEGZAkGRNKF5BjJQd5LTuzgZzApab
-	 5Zp3mHppZu8MMTZ0tRmOt8gdN2JWd6aR+IAq+hY78fFU4DiTeoQd2pFAGFt4x7b5drLux
-	 fp4776b46JGLK8LEb9Wl3bzlzAQc0Ag8KiJmvbiqb5dwL1Ubke/BmFpE7pvsjtRTRoO1v
-	 ZqVNH5RMpefxB4BVAJQTG5DpmBTlNgdan3gxh7alWq312Q+EewLqQNhZEWGvD3uIEFn4F
-	 7ht2tOK+27xlp7C/TyEx3CwCLwJJ0HFcHl2u27UgqyXDNunT3ThU7X4RklobnCAPhkw==
+	t=1798164747;
+	b=KCXWhfwPSOEz0MH9T1M9w4FSXmuJaXisqBXfYwlOuiCZrgoE3d3mikwRLT+MUaq6TiQw
+	 agmm1BllmuP7OYQmV4abaqSTsspfcb3mwxuKSvaOnTyBDgsP8pmvyJWON1s5qByU0FVN5
+	 fqi/MgdIHLQNoCtDtRmeMOlHPPmEWrGEZtxfQJ8KJKdrC7NegRagDxrabaSWWGFL6IooZ
+	 vtg62Ft9EREKIBNcsKAseEWM+Asrg5C663JQXKZG/zMwyROGRQ4mvwoZ6n4NgKZkVrE6Y
+	 nDbv2jOzraltEVfK+m0bhg0AR0ykr0T5iBLiaOYPPtMMYKDoRi73RzRnk0IsvrQExFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798164692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798164747;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UiLt8l3xMHvLgfbGXramu4gntGGpUGf5/6o1G3SaWRs=;
-	b=PFdZDmi7IodGye7LJtgdl5GncBd45QsdzQ66O/BQlZi90VuvbccQz6/iGCa+zr5xk5j8
-	 RqC0zREyRGOBdKdmazgyMIpAFcyFy2LjC6nPOzJ8UbD0uIgEfIENhtD4wvLtRfxVp2lIo
-	 24CKtH09rmKEXClrz3Admx3OHJ3yx/7Ny3hQ9rcsooBGDnFCBkG5ZCzsf4AotXQa0abqM
-	 E6NYUh2DFiZZay2DEfiiUtTAyHHFJ2hL0zXYz0QEM/hg3z1RiFINK1iQwnWrSNwopSGNY
-	 Vt27ESLmTjsGlUSwMAqqrif8CFRZGce8UezLmRx80wEhov+938RNHN53zRVLtI+kuyQ==
+	bh=9XqGgQG1lAQ/QD4M0c7Pxbk5Ho2B2mE26Rf+Ku6atEE=;
+	b=EuNZXP4BD7/h6pn6SA2gx9Wjcx8AS/+6cS6AVWDRBoJ2BJlTofIs3ryt9smupk+MGjcQ
+	 Fiu6pWkRGOURzUpdMADQv6XiwSjgr9sNIpZLOp4fH7jvTI8uOixvOgT7tL3RupoGg0LRZ
+	 kN+3R+LixxFoCQrOsQ98IdQBCRG4U7IBETbHFc6yTCWtt5daxG3aTv69IC+Q95sltwId9
+	 fWqsfJUzRzhlkvyIl7MXvLcGVOC9pKTEwsiShXAZjuiOfqgfy2be/SdQrwb3rzink98j0
+	 +dPeXBmASl8KrNOviqXqMPEV2t9CTtYZLgA9UTaubdYALx2VgJzvF7OGCCKC6WUcxrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWkRifHk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GorCWATM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 208BF606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 02:11:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F174606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 02:12:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWkRifHk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFF041F000DA;
-	Fri, 25 Dec 2026 02:11:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GorCWATM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56A701F000D9;
+	Fri, 25 Dec 2026 02:12:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798164691;
-	bh=UiLt8l3xMHvLgfbGXramu4gntGGpUGf5/6o1G3SaWRs=;
+	s=k20260515; t=1798164747;
+	bh=9XqGgQG1lAQ/QD4M0c7Pxbk5Ho2B2mE26Rf+Ku6atEE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BWkRifHkoAoRSIusx19K/ujakuNM4ODlByo1/LR5VU5wGEzLYqVQVleQVr9BnzLJ+
-	 5xJVC1XynXitwh68T0MfGEgoo467Txu90W2WBa7c9yiIjV0VBLynXn5h5rG7jGbnoY
-	 VoTdyxAn1Wadz0K61dhutgn2wPp+WRKI/mmWdqHrmrCION7YeK5+EwHAnMMsEVSd5z
-	 U6Y2RFe8nTozhCVMwzF1fTJ5a6eOeLkcROViK5gMH0gzedhkvJr7CV+QZsfmjFGbsU
-	 ujAUKCY2uDLwseVjWuiLlNNfnBc+8F3pZ69Gua65LsdwUVlB1i6SoBvQwJ23A9IFC+
-	 stCCEEM0pXt2g==
-Message-ID: <sashiko-outbox-287849@kernel.org>
+	b=GorCWATMaCvwzHKoHC66WLGTfuWd6UDwwv+40tmhqyOYo8UwwlPXDYJbxzq545+my
+	 YnnJzal3m4npI0tKzQuL/dUPJTi9nZHFOwL6jM49TbEyBeymSzFqXaMBm9HmpaETXV
+	 RFJSR90loYDDEIdKyCtZ+UtABtmOkpedzAZViqW0HWZ27gHBaDkifHhHMY3KvUqMYi
+	 2pjCWrZJwLQn73/ucQHKLWom3NBXThzCZbQUc/YABHa/ZgyAnC1wY7Vc6giJswbOLn
+	 5wuGkRcHtYxkqKKY57LZDJa+f/TvebWBmEBNI8JzsOxkVWlknMnfhR7cp2WNZukWm6
+	 zLmG2d+fP/pOQ==
+Message-ID: <sashiko-outbox-287850@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] ASoC: rt711-sdca: clear jack on card teardown
+Subject: Re: [PATCH] ALSA: rawmidi: Don't send data before it is copied from
+ user space
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gris Ge" <cnfourt@gmail.com>
+To: "Danish Khateeb" <danishkhateeb03@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261225014939.58599-2-cnfourt@gmail.com>
-References: <20261225014939.58599-1-cnfourt@gmail.com>
- <20261225014939.58599-2-cnfourt@gmail.com>
+In-Reply-To: <20261225020056.40918-1-danishkhateeb03@gmail.com>
+References: <20261225020056.40918-1-danishkhateeb03@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,115 +60,147 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 02:11:31 +0000
+Date: Fri, 25 Dec 2026 02:12:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] ASoC: rt711-sdca: late jack work cancel in
-  rt711_sdca_component_remove()
-- [Medium] ASoC: rt711-sdca: hardware jack IRQs left armed in component
-  remove
+- [Medium] ALSA: rawmidi: per-write vmemdup_user() adds -ENOMEM and copy
+  overhead
+- [Medium] ALSA: rawmidi: concurrent write() pins unaccounted 1 MiB
+  vmalloc buffers
+- [Medium] ALSA: rawmidi: vmemdup_user() TOCTOU breaks append and
+  O_NONBLOCK write()
+- [Medium] ALSA: rawmidi: IRQ-disabled substream->lock held across 1 MiB
+  memcpy()
 --
 
-commit 862dc3e7fb988f28c64aa4e963160b5a4da4788c
-Author: Gris Ge <cnfourt@gmail.com>
+commit ef28b25ed003678f1d9f23c707244170df47d2c1
+Author: Danish Khateeb <danishkhateeb03@gmail.com>
 
-ASoC: rt711-sdca: clear jack on card teardown
+ALSA: rawmidi: Don't send data before it is copied from user space
 
-This patch adds a component .remove callback to clear rt711->hs_jack and
-cancel the delayed jack and button works during card teardown, cancels those
-works in set_jack(NULL), guards hs_jack updates with disable_irq_lock, and
-converts the driver's mutexes to devm_mutex_init().
+This commit removes direct user-space copying from
+snd_rawmidi_kernel_write1() and instead copies user data into a temporary
+buffer with vmemdup_user() in snd_rawmidi_write() before copying it into
+runtime->buffer under substream->lock.
 
-> diff --git a/sound/soc/codecs/rt711-sdca.c b/sound/soc/codecs/rt711-sdca.c
-> index 54a3fd0a4e8df..2328437d16b91 100644
-> --- a/sound/soc/codecs/rt711-sdca.c
-> +++ b/sound/soc/codecs/rt711-sdca.c
+> diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
+> index 630d9fc8e9da0..88a4b80cc679e 100644
+> --- a/sound/core/rawmidi.c
+> +++ b/sound/core/rawmidi.c
 
 [ ... ]
 
-> @@ -563,6 +573,22 @@ static int rt711_sdca_set_jack_detect(struct snd_soc=
-_component *component,
->  	return 0;
->  }
+> @@ -1602,42 +1598,19 @@ static long snd_rawmidi_kernel_write1(struct snd_=
+rawmidi_substream *substream,
+>  		if (count1 > (long)runtime->avail)
+>  			count1 =3D runtime->avail;
 > =20
-> +/*
-> + * The jack belongs to the card but this component can outlive it: the c=
-ard is
-> + * torn down when any of its component drivers is unbound. Drop the card=
--owned
-> + * jack pointer and drain the delayed jack work before the card, its DAPM
-> + * context and the snd_jack it owns are freed.
-> + */
-> +static void rt711_sdca_component_remove(struct snd_soc_component *compon=
-ent)
-> +{
-> +	struct rt711_sdca_priv *rt711 =3D snd_soc_component_get_drvdata(compone=
-nt);
+> -		/* update runtime->appl_ptr before unlocking for userbuf */
+> -		appl_ptr =3D runtime->appl_ptr;
+> +		memcpy(runtime->buffer + runtime->appl_ptr, buf + result, count1);
+>  		runtime->appl_ptr +=3D count1;
+>  		runtime->appl_ptr %=3D runtime->buffer_size;
+>  		runtime->avail -=3D count1;
+
+[Severity: Medium]
+Can this hold substream->lock with local interrupts disabled across a
+memcpy() of up to 1 MiB?
+
+resize_runtime_buffer() allows runtime->buffer_size up to 1 MiB, and
+snd_rawmidi_write() now passes up to runtime->avail directly into this
+critical section.  Previously, user-space writes dropped substream->lock
+before copying.
+
+Copying up to 1 MiB between two vmalloc-backed buffers with IRQs disabled
+causes local interrupt latency spikes and stalls hardware TX paths, such as
+snd_rawmidi_transmit() in snd_usbmidi_standard_output(), spinning on
+substream->lock on other CPUs.
+
+Chunking non-append writes into small bounded slices would cap the
+IRQ-disabled lock hold time.
+
+[ ... ]
+
+> @@ -1681,8 +1655,15 @@ static ssize_t snd_rawmidi_write(struct file *file=
+, const char __user *buf,
+>  				return result > 0 ? result : -EIO;
+>  			}
+>  		}
+> +		count1 =3D min(count, runtime->avail);
+>  		spin_unlock_irq(&substream->lock);
+> -		count1 =3D snd_rawmidi_kernel_write1(substream, buf, NULL, count);
 > +
-> +	scoped_guard(mutex, &rt711->disable_irq_lock)
-> +		WRITE_ONCE(rt711->hs_jack, NULL);
-> +	cancel_delayed_work_sync(&rt711->jack_detect_work);
-> +	cancel_delayed_work_sync(&rt711->jack_btn_check_work);
-> +}
+> +		/* data in runtime->buffer can be sent at any time */
+> +		kbuf =3D vmemdup_user(buf, count1);
+> +		if (IS_ERR(kbuf))
+> +			return result > 0 ? result : PTR_ERR(kbuf);
 
 [Severity: Medium]
-Does canceling the jack works in rt711_sdca_component_remove() run too late
-to prevent use-after-free on jack->input_dev and DAPM widgets during card
-teardown?
+Does calling vmemdup_user() on every write() iteration introduce a new
+-ENOMEM failure mode and unnecessary allocation overhead on the common
+path?
 
-CPU0 (unbind)                      CPU1 (kworker)
-snd_soc_card_unbind()
-  card->instantiated =3D false
-  snd_soc_card_cleanup_resources()
-    snd_card_disconnect_sync()
-      snd_jack_dev_disconnect()
-        input_unregister_device()
-                                   rt711_sdca_btn_check_handler()
-                                     snd_soc_jack_report(hs_jack, ...)
-                                       snd_jack_report()
-                                         input_get_device(jack->input_dev)
-                                           <-- use-after-free
-        jack->input_dev =3D NULL
-    snd_soc_dapm_shutdown()
-    snd_soc_card_link_components_remove()
-      ...
-      rt711_sdca_component_remove()
+Previously, snd_rawmidi_write() copied directly into the pre-allocated
+runtime->buffer with a single copy and no dynamic allocations.  Now every
+write allocates and frees a temporary buffer of up to 1 MiB and copies the
+payload twice.
 
-rt711_sdca_btn_check_handler() does not check snd_soc_card_is_instantiated(=
-),
-so a queued 200 ms button poll can run and self-rearm while
-snd_soc_card_cleanup_resources() is in progress, and an already-running
-rt711_sdca_jack_detect_handler() can also reach snd_soc_jack_report().
-snd_jack_report() reads jack->input_dev without jack->input_dev_lock, racing
-with input_unregister_device() freeing it in snd_jack_dev_disconnect().
+Because vmemdup_user() allocates with GFP_USER, small real-time MIDI writes
+can stall in direct reclaim, while writes larger than PAGE_SIZE fall back
+to vmalloc and incur vmap locking and vfree() TLB shootdowns.
 
-Earlier components removed before rt711-sdca in
-snd_soc_card_link_components_remove() also run snd_soc_dapm_free(), unlinki=
-ng
-and freeing widgets from card->widgets and card->dapm_list without
-card->dapm_mutex while snd_soc_jack_report() walks those lists via
-snd_soc_dapm_enable_pin() and snd_soc_dapm_sync() (and can reactivate DAPM
-after snd_soc_dapm_shutdown()).
+Copying through a small fixed stack buffer in chunks for non-append and
+small append writes would avoid dynamic allocation on the common path.
 
 [Severity: Medium]
-Should rt711_sdca_component_remove() also disable hardware jack and button
-interrupts in RT711_GE_MODE_RELATED_CTL and SDW_SCP_SDCA_INTMASK1/2?
+Could concurrent writers pin unbounded unaccounted kernel memory across
+blocking copy_from_user() faults?
 
-Because rt711_sdca_read_prop() sets prop->wake_capable =3D 1, leaving those
-interrupts armed lets jack and button events keep waking the SoundWire devi=
-ce
-while no card is bound.  rt711_sdca_interrupt_callback() then acknowledges
-and drops the event because rt711->hs_jack is NULL.
+Because snd_rawmidi_open() uses stream_open(), VFS does not serialize
+concurrent write() calls on the same fd.  After raising runtime->buffer_size
+to 1 MiB via SNDRV_RAWMIDI_IOCTL_PARAMS, multiple threads can each snapshot
+unreserved runtime->avail and call vmemdup_user().
 
-Dropping a button event skips rt711_sdca_button_detect(), which is the only
-path that writes RT711_SDCA_CTL_HIDTX_SET_OWNER_TO_DEVICE to return HIDTX
-buffer ownership to hardware.  When a card later rebinds without a hardware
-reset, HIDTX ownership stays stuck at the host and headset button detection
-remains broken until reset; a dropped jack event also leaves rt711->jack_ty=
-pe
-stale.
+vmemdup_user() allocates the full buffer with GFP_USER (without
+__GFP_ACCOUNT) before calling copy_from_user().  Stalling the fault with a
+FUSE mapping lets each thread pin 1 MiB of unaccounted vmalloc memory,
+bypassing memcg limits and risking vmalloc exhaustion on 32-bit systems.
+
+> +		count1 =3D snd_rawmidi_kernel_write(substream, kbuf, count1);
+> +		kvfree(kbuf);
+>  		if (count1 < 0)
+>  			return result > 0 ? result : count1;
+>  		result +=3D count1;
+
+[Severity: Medium]
+If another thread modifies runtime->avail while vmemdup_user() sleeps
+without substream->lock or runtime->buffer_ref, can that break blocking
+append and O_NONBLOCK writes?
+
+CPU0                              CPU1
+snd_rawmidi_write()
+  spin_lock_irq(&substream->lock)
+  snd_rawmidi_ready_append() -> 1
+  count1 =3D min(count, avail)
+  spin_unlock_irq(&substream->lock)
+  vmemdup_user()  [sleeps]
+                                  snd_rawmidi_write()
+                                    snd_rawmidi_kernel_write()
+                                      runtime->avail -=3D ...
+  snd_rawmidi_kernel_write()
+    avail < count -> -EAGAIN      <-- returned on blocking write()
+
+Blocking fds can have substream->append set (for example via OSS
+/dev/midi* in snd_rawmidi_open()).  If another writer consumes space or
+resize_runtime_buffer() shrinks buffer_size during vmemdup_user(),
+snd_rawmidi_write() returns -EAGAIN to userspace instead of waiting.
+
+For a non-append O_NONBLOCK write, if another thread sharing the fd drains
+runtime->avail to 0 during vmemdup_user(), snd_rawmidi_kernel_write()
+returns 0 and the O_NONBLOCK check breaks out returning 0 instead of
+-EAGAIN.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225014939.5859=
-9-1-cnfourt@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225020056.4091=
+8-1-danishkhateeb03@gmail.com?part=3D1
