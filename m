@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798213276;
-	b=u1ykxsNByHS8N/a+X+50fCkumyBiN4sk5gjSnkSI6Fyjewb6cujaqpxktU8nRmTdOq9v
-	 Yn/gIGGi9qqWfrcEFIXVHoNu3grtbDiXixdB3Q5/FYUh8HwHT9ANt6hr93Tx/kkkTIeb1
-	 W2h/tU0xpO3luG97jvyDC0sNNiUpUi6q9sQFC0vB6So6OJF+FMZU5p2Ie2h4IkO+Gt3hy
-	 dvCj4Mte7Z1gd4rsYjW/CL1MBFPVtZ7B5IgQBblkele+PnOjBr7zkccC2HzwvCUU8nnXr
-	 DkKJ9LEKlfqc6P0GxVTejMvS4fIaiXkUYXkC3ofOdDsn1X6e9kDTwcRo4HlaFYfWPvw==
+	t=1798213295;
+	b=2FDdMQXUqYbRIZV8U/DwtEJkwVL1oTK3ezvHSeyBS69x8U0SbQxwZ/EvD5tub56AOj81
+	 YbP6tyKXM4db1BtkP78HYTUYqlblPBnm3MrtQDIh6T5BHxqOHDNbLrG9jTasJtd9QITiy
+	 UGi0/XcN0IV4w2MSmmfZNw4Xk3ZeqYJ4IXEUnpX7K3T7BhuX8r2g+YuguZSIQyn9Bmvx8
+	 jQRgpyv/1Jd/L7XLWNUDwJOwE0hLihqL3kcxeZtSLRuw1sI25ksbe+pVXUjEA7xXfslTW
+	 WHKKPjolMbCi/emXWhal0qo4G0n0DvTkuQfQPO7ZCQkOdqW2qtoKfKq7xtRuyjYSyYQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798213276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798213295;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
@@ -29,98 +29,98 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=xfxtyQl7xdnAvsK70GT4l+r6+W3Ft6asmNRKuCdABH8=;
-	b=PAgb0JnY/o8bCkSCPf+iGfw0lsckF5b8rUBRYWS7kXq2nUDTaVbmARR/fvZhVBxWgyQr
-	 v6jKo84nEYTljGAU/oopujY9hPC4Pnbq5Fp33I1cRl8Jt8zLHsQIchUTHqPA4dWYZJq0h
-	 9qqsIDqjY8vQVWNpJQnkcAflLNPLiinyL9B2+duHzDqamdNnM+ulx8fqu/jcJXdERzxZg
-	 YJeF30RMhl8zG+7Z/BjuXlqfxsM/7MUnKFHgoRhLnriNHkAmsjfzQFSx6mcJ4SeFoO8vB
-	 eiDdYocvtcrTXkfBOO5GQBoGxIgisIlct2nRJCJeQAGgB7Wi7rgqtbrZrL6fk1q2cpw==
+	bh=cLIZyoBFsgIO6/MlrhKMvmflj1UPyztPRI30D/jJMcE=;
+	b=fLO0EuWU+KZnh2nNnSfA1xu4Ja1n0tgeVV5Uplv2mnHP0w0PUA0nlKkd3JPoKv8QMQXG
+	 smsRNN283SESeEpxPu6Ln1x4ia6fgUKLNIioscl4y4eO143RPUk4fLPM5Pof0R3SaeKEs
+	 ON3ndEvw/daJoKxUe8R2U0CD0PPow1xHs5HPgmyRcWvWuRYut96iY3G/BhcyjXSlNRSid
+	 tIq0X/ecKabac/WRsgK7ya8tM31r9VsIu08mWdTdIAYyVSTbNVNSUG1EG8qEkHLykUz/7
+	 Ya0qDAkTiv+m8oPM3JdF+Jf1qpt1qfoNQsbT2O4jOufGTnBVaZX5uelCXtiFArbsBGw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=bh3l7vaO;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=UdrNHoFX;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b="X+/Ovhr4";
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=X1N1JRL9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15042606A31A;
-	Fri, 25 Dec 2026 15:41:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15042606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE4E606A31A;
+	Fri, 25 Dec 2026 15:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFE4E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=bh3l7vaO;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=UdrNHoFX
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=X+/Ovhr4;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=X1N1JRL9
 Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
-	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BPCAQWv3354077;
-	Fri, 25 Dec 2026 09:40:36 -0600
+	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BPCAQWP3354092;
+	Fri, 25 Dec 2026 09:41:18 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=xfxtyQl7xdnAvsK70GT4l+r6+W3Ft6asmNRKuCdAB
-	H8=; b=bh3l7vaOzwfSInAxITII8l6SLj9Gsu7lHx5PMaOOkXogG1RXHhO6kxCKt
-	HpV9mnhTgaZTZZTGe3YxmOsv9Gs9izY0VYrhzOdg21rDnRDwCOFh2dL8scBP+jUV
-	4ILbyI2Q0jB+26MMmZSy/5gs9QSDCqV7ZAR8p2o5QPV5DyGP+TvLH4aIsTgB1MHy
-	jO+5I+0XwgIYog8qzfoskTWXmZyzgAdNtny1uIdtDhU2zK+BeP9DHSPt6wtZCzh/
-	dL80XAmkvFpLQpxy5kTmJl/yF96vjqObc07DbwK31pqrOCySSQ3lef00oxHeb1eh
-	sB7cN+j/+5deawaJtpdDhh6FCfQLg==
-Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011062.outbound.protection.outlook.com [52.101.57.62])
-	by m0380145.ppops.net (PPS) with ESMTPS id 4jrxs1eh8n-1
+	proofpoint-05-2026; bh=cLIZyoBFsgIO6/MlrhKMvmflj1UPyztPRI30D/jJM
+	cE=; b=X+/Ovhr4UlmDsc/XOXPWEywN1sNzjwYi5EvbQH+64AnhjIIbepq6d3aor
+	sa87HCgptPiy55VtKmrpk6z72Oh87Yflj7ZQ18cKzQSHnmJJztdoYHVl8Iyb5CgO
+	077+HxXinfIqq1p3dcmouHVzBsRwIuH5z2hl+6D5QvcfvRShEClubgZmiMeXAFKo
+	VzR8X4Wl7AgKx2oG3zptOXdtRAkE0AfRActSI6rigfi2yZd4b8r/GqJElxJG+XJK
+	H02730FnECFXSk5M6mPwXy3FVa1dg6twz6WwWPQyS1RDmkcbajbwI4sQrhfxKMBT
+	xkjoku8OkWqsyr87qiA9WcIR+14Kg==
+Received: from byapr05cu005.outbound.protection.outlook.com (mail-westusazon11010051.outbound.protection.outlook.com [52.101.85.51])
+	by m0380145.ppops.net (PPS) with ESMTPS id 4jrxs1eh9u-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 25 Dec 2026 09:40:36 -0600 (CST)
+	Fri, 25 Dec 2026 09:41:10 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YB4Rodqw5kZl9K7Xc+3JizRSIiRr4CRzo5askAA7oy88+JPGpgZji2XW1I00aAI4IAdhZ6722pcPPjqOIYHyIGqTZ5a8ClbZAEBvLWg/g52Ogi7MIkayoUkTJHy3pRbe3uiPSpWMGlPCloPkfG71IOnK9BlLS/cJgwPwUjwCx19w9ot1zy636iZ3Alj8b0f7Eep2Vq+QqWdnRxVq0kdBtQx93RxE40ePQNXwsqEbjkogyKb+XkxiXFQr5tmFTO82r8xIHoZPgb1I2uTWh3rSTGwFAXpr0GMzCCKT2XEBGThzef65zAnaZhgba2AabesRbv8sy3r7riqih/xP6xQ/ug==
+ b=v+B7YiJ5hzP+dgQPGLPBE08JLSNLlSBwmK1He9rCGe56hs4Jc/Oo5tTji7TIadGB6HBVgwuCBD91U7I+3KEZUTg/vOgI3HHnQlmbkNe9IktxcS/CLnbvsINrN4Z/h/p7xhOamscO0a0yXaVcVIv1X86qRFsQthr4AQF1FiapLhXpW/1KrSucBo2kZ+NH5SwMShJkefOWzOlYRgJmweN42aAWbLhygyDNp4qDVD5f6EDFX1JqYk56KjdjHPC1KgsB+CvI/z2STYEPgdPAWB86KhWdf0t8m3Ssmv93+wcV8gSEcFZHjf7ZqOYiq2VjNg1kzzuqB8s4qg/c88uT62a6UQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xfxtyQl7xdnAvsK70GT4l+r6+W3Ft6asmNRKuCdABH8=;
- b=SVUygMXmp167Qk03pkcFA/syg7gvxwexOn34mhQA3Rl6GK5ml04p9poMnmWkdlqzFLwywbdY8ug61BHPcT03txD98G/7v6fY8oIuqJ7ZAnMvi2kbyH95s6zUWTFDFztLl/C3YRJuE1kzWUmTw5/VpIe8M5ZS7BTO+Zbw5OT2iJZOWZ9XUsy7xmik+lUKLanUqDLRKGoI8hzOVweYNPdTzAJ4Cc1+lw2fXTk4yhYwLEw6VLhtked4+PybapM9oVl2h87CuMroy8TBFgGNsSRpFsu/ijvdc5NetCru4Ubo0pGEC7vrcFc1TQu/dJUUiIVGKD+oxQn4zhMPESCzWjA4sQ==
+ bh=cLIZyoBFsgIO6/MlrhKMvmflj1UPyztPRI30D/jJMcE=;
+ b=t0mNb+jl7FIMgHQvnvRtZsLNBJ6zYGYnKj0143B1LnBx4v+gEVyBapU0hEaCJ/pzJ5b6/3XHlMr2wE+iLAwM2ucT/juIlIUEDN58Hz5WMikG1aJfBExP9BTqS8MLpLUu6KLrznamVvdECKEQ1qXARBw3MxngmGUucNH2vyIz58RxG6mURCh/CAy17epnlfq1d01p9Lo6PxMq2jhZZe72KX7eNpTB7NAJLGahj98O6hJVBG0RS1tSodO0GOaaai1trb9VOGcos5kUGDefGiHuL9vRq5J+OqNM5gq5ohaOjNYt+XXFLRqF4pkWg3hMxWcrzQOnTdl7crQoiqUhY39L4w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=linux.dev smtp.mailfrom=ti.com; dmarc=pass
+ 198.47.21.195) smtp.rcpttodomain=linux.dev smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
  (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xfxtyQl7xdnAvsK70GT4l+r6+W3Ft6asmNRKuCdABH8=;
- b=UdrNHoFXSHCmoNMOBV3HvYrbR+Yj2rC/GTAsYe0nsGQulPwlOOypaW2yF4neFtxYt+CxVwSRYMYAI8WmWKLLlfQ39ldY4NDDA9EWpi4DvYaOm7Pb44FOQE6cdSfobLOHA6i5UvKb4Xw2xLREk7aKDb0u8W7aziLIbv8EMbtX9KM=
-Received: from DS1PR07CA0017.namprd07.prod.outlook.com (2603:10b6:8:44d::14)
- by DS0PR10MB997651.namprd10.prod.outlook.com (2603:10b6:8:313::8) with
+ bh=cLIZyoBFsgIO6/MlrhKMvmflj1UPyztPRI30D/jJMcE=;
+ b=X1N1JRL9zK1SrS0TXa/sIDqLHsBR80skDer3AHcJmg93xR6MIyUhEk7x8wh5NJYlDrk2Gys3e2wAF+bQQheb/ihbUKNEAtgbRmm3Ei6KmzaJ4aOFpGT5JAPZzmiRITShHBqSTAcO/vah4OA6aFluIeaWngprRaU7OlqCkJFLj54=
+Received: from CH2PR18CA0022.namprd18.prod.outlook.com (2603:10b6:610:4f::32)
+ by IA3PR10MB8369.namprd10.prod.outlook.com (2603:10b6:208:582::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Fri, 25 Dec
- 2026 15:40:32 +0000
-Received: from CH01EPF000BE940.namprd02.prod.outlook.com
- (2603:10b6:8:44d:cafe::50) by DS1PR07CA0017.outlook.office365.com
- (2603:10b6:8:44d::14) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 15:41:07 +0000
+Received: from CH7PEPF00000018.namprd21.prod.outlook.com
+ (2603:10b6:610:4f:cafe::2c) by CH2PR18CA0022.outlook.office365.com
+ (2603:10b6:610:4f::32) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.13 via Frontend Transport; Fri,
- 25 Dec 2026 15:40:32 +0000
+ 25 Dec 2026 15:41:07 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- CH01EPF000BE940.mail.protection.outlook.com (10.167.244.132) with Microsoft
+ 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
+Received: from flwvzet201.ext.ti.com (198.47.21.195) by
+ CH7PEPF00000018.mail.protection.outlook.com (10.167.244.167) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Fri, 25 Dec 2026 15:40:32 +0000
-Received: from DLEE204.ent.ti.com (157.170.170.84) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.804.0 via Frontend Transport; Fri, 25 Dec 2026 15:41:05 +0000
+Received: from DFLE205.ent.ti.com (10.64.6.63) by flwvzet201.ext.ti.com
+ (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 25 Dec
- 2026 09:40:23 -0600
-Received: from DLEE209.ent.ti.com (157.170.170.98) by DLEE204.ent.ti.com
- (157.170.170.84) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 09:40:29 -0600
+Received: from DFLE208.ent.ti.com (10.64.6.66) by DFLE205.ent.ti.com
+ (10.64.6.63) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 25 Dec
- 2026 09:40:23 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE209.ent.ti.com
- (157.170.170.98) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 09:40:29 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE208.ent.ti.com
+ (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Fri, 25 Dec 2026 09:40:23 -0600
+ Transport; Fri, 25 Dec 2026 09:40:29 -0600
 Received: from LTPW0EX92E.dhcp.ti.com ([10.249.129.114])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BPFeBJu855190;
-	Fri, 25 Dec 2026 09:40:18 -0600
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BPFeBJv855190;
+	Fri, 25 Dec 2026 09:40:24 -0600
 From: Niranjan H Y <niranjan.hy@ti.com>
 To: <linux-sound@vger.kernel.org>
 CC: <linux-kernel@vger.kernel.org>, <broonie@kernel.org>,
@@ -130,9 +130,9 @@ CC: <linux-kernel@vger.kernel.org>, <broonie@kernel.org>,
         <kai.vehmanen@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
         <baojun.xu@ti.com>, <shenghao-ding@ti.com>, <sandeepk@ti.com>,
         <v-hampiholi@ti.com>, Niranjan H Y <niranjan.hy@ti.com>
-Subject: [PATCH v1 2/3] ASoC: sdw_utils: unset the headset jack when the TI jack DAI exits
-Date: Fri, 25 Dec 2026 21:09:54 +0530
-Message-ID: <20261225153955.1021-2-niranjan.hy@ti.com>
+Subject: [PATCH v1 3/3] ASoC: tac5xx2-sdw: add support for rev_id 0x40
+Date: Fri, 25 Dec 2026 21:09:55 +0530
+Message-ID: <20261225153955.1021-3-niranjan.hy@ti.com>
 X-Mailer: git-send-email 2.33.0.windows.2
 In-Reply-To: <20261225153955.1021-1-niranjan.hy@ti.com>
 References: <20261225153955.1021-1-niranjan.hy@ti.com>
@@ -149,145 +149,348 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE940:EE_|DS0PR10MB997651:EE_
-X-MS-Office365-Filtering-Correlation-Id: fa1e9a27-18fe-4c3b-4946-08df629d6905
+X-MS-TrafficTypeDiagnostic: CH7PEPF00000018:EE_|IA3PR10MB8369:EE_
+X-MS-Office365-Filtering-Correlation-Id: 416974f8-b610-4876-d1fb-08df629d7cc8
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|82310400026|376014|261223233116899003|36860700016|23010399003|1800799024|56012099006|5023799004|18002099003|22082099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261022105027099003|261102123227099003|261102130727099003|261009223027099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|261223233116899003|23010399003|36860700016|376014|7416014|1800799024|56012099006|18002099003|22082099003|261021123027099003|261021121427099003|261102123227099003|261028144727099003|261009223027099003|261009221227099003|261022105027099003|261022075727099003|261026140227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	Md/VXPjOjImcI25gLbB9GFfc+OV3ADcmv+ainxg4bt2uxi7XoEYjSNpcAzfi0BOMuKRntkpkFyqfCMRq3QXM7orRFUNfHIWJB4h0Yc60gTarJG9VSUw8/yAsq0g3pDgF33d7MyAjJQ4ErykO0BsQXWqchEA36FWsnlYeRX6IE5AL14BArlo/1yuCG86Sn1bPrJMxaH/+Dmbic3G9F5LNK6Mq2Z+LNzyf5ZcCh+c44rOAaJxpnFrzdFESKd8M1QxNVXSKYweqjz6QK0AZqlZ3qwLBh/+CEFcG+q0HuD4mFlQI8A6R2T0pO5cXpPUCCKPQBH0Zvp6UdN+wP/NxW2goxCvjyzwYaQicRxd9NBFsUNOf0xoV/d2UjZMfB47Keb6q1ChZhIyXc17rgfa9fH7eNWiKp5GhqGt4de8L8ycTwd3fzSY6VAFlGDF6NG9II9+FEx/IyczCEYGUWMJ3CfpTto07GKnN6DfHkpTliUPGMIYQfxJY4pZ7bqpFMatF+AlQsa9JL/DhVitmPVUHSLoW9Tk1vrxedcc5XW6Dk1LnUd6rzDSgm5rax1GWEi4TWzcNAv8bFGeclWM45oYf1q8iejBG3p2qFRBsvzthZLiFGHqNBKAgFRGptwe1kDTGxJuNv8jRrnj7RfpvfpnNQu12aFyLcLweSIVAd51tSAtOUqtz1VTppvYgyjcTr8BhkmFcMVDmfILnz3ErgGVtzuxruQ==
+	2h2Cn28dfVcI1S3vN4j5obuAOf2L/C+aATzeGAN11NirKxEZAEjJOIyXqBv+OdXOpj3Z9FGO1G+itqcYr++cfZG5/RiM3T0h4yt13qeNR9w1SkKpTvVaT+35hslF4wYF5QBdk9kRhmnkJXA36jCOZZ5nnpIaVhcpS6B7x4Y+AcABYcWG9hntyPGYHUf4kUbwKQdRgHJqzS4JYdJKxeK7hw0C4jZSAYjm/EzryXcWiOvagogR56rPuTQxp1WAghbCBwSKhZFgeOEBmfqGQMtpB3Igi2H2UTpoOrJ89ivMMxLsv4bveYAGL+f7TP2T6cxOk8GCYDr29jVf08jit5Y3Ef3t/jKFmbNbNatq9QZazXNRQrCwf6ni6kiTnyBrQXiGy7JjamQ7D2Na/q7E1lYCOGlVePzxUY05NJ9wDDrE9V/e4kwNqizZyWhIZcg2Gg2wpI8Z/gk1eLZ6XgdfGkVi6wp1vSBVjerlWP4389xKo9EbSBCMUHF6cCWYWyxcfKIqiahtU78huoTfTxg6Odi31SxNdpSfN/+e9+AGSz6ZoVIQRHNaC96awTYU5D+rDSbsdV5Sv/XW2JB6AYSzljA+KxeailOJUAJZ4/zn8AKgPOKTeQ6iwy9L2kfVLDJHqGo4CED8erB4zs/DuZv1kebNnavm1dJhsNErl6wcQKx9zwI=
 X-Forefront-Antispam-Report:
-	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(82310400026)(376014)(261223233116899003)(36860700016)(23010399003)(1800799024)(56012099006)(5023799004)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261102130727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:198.47.21.195;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(261223233116899003)(23010399003)(36860700016)(376014)(7416014)(1800799024)(56012099006)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261009223027099003)(261009221227099003)(261022105027099003)(261022075727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	TBhr4MHXue2zuXHsYK+eEqOtMP8gH95yjwBofyv5PMUcW2TYzsQBfyeYgOKOLexgU2ZzLeMNfQb2m4qsAnn5Fh/zARWQtHuRKEE8NGR12tVhlZnYfNBoKRXzezqTu8KpTIEPq8oNDirY7ANOQVuBSDdLISsqQWjAOVqd6PloWUa09zLDihtwHXaFUOfAmVyMhybpxNJOAakxxMrBYXLzcuXZxnZjrob9JbLRXEkzBP6aZg9k61my+MGtD/2cn4wJX/QS0L/yVEUTZ2RXXJCxoJ3P/GD1MC1f84KLU4UCVrJZo+Kcb+c2ZRn2MRtQ8gnaCb1Azpn4VP3SYLw36keCq8UbI99XBvfw+4jkX+k6TWCpUQK4I2KWuhN333REgOs1bGohxh7zv66wMPNJEa4T88DRV4zdFtvAXw3WeQTYIgiVpLt0P1s3c9yCUVDMcPCA
+	V/zm1CoIpn3qNuUOUJmL+QmBJW631SUw6dHtxMFkbxe+EDiHKrTrBW/MZGdRRUQjQBZoIqvP+GFO36ewUgsgS/0WtZJCw8C/ss4BT2EVUAIc7CGSRniLUSFu2w8GPOTddJfkDBAwEmD2ocV/vSZ6LJqEMzyW7U+dLlVk0hTl0h+tmuOpJBUoCLGucCOvfm0N2paRqq1ScoldZiA/WFjku2vYCfkO1qRxhYEL1GCNFThje9ZdtTuaVOL8OHepWsO+nEBQCPQ/I/lx1/7LcTZXl9ZEuUSAVqWUIkFX7qhXeHXXKK8bI9YD66iY8DqdfplLnW9IsMTOAIVVFr7dCB+nhC4BdVZUwITks0citu5Baz02N5QZz94hZeHAysJYPS1Uz5WqE/yvoDX+OCBPw8Wx8NdJ6vApnd8Q+VMILCrCHpT3BsRyRVqYcN3GHvIkJ58z
 X-Exchange-RoutingPolicyChecked:
-	KRfdCK0MYwm1UvSfLJQguKJDvxOawXyklqchdvUsobTfn92xIfXztH8XmB1c165CftECjBDXKwMiIEv3G/83Zo67x50Bf5UQ2Z0UYg7E5KKTTO1nzxv5E65pU1PtroiMGKV7FyB/x74PSeCA2ffLJ5ByRHgT0CRttLMBxkgu1WawNve5Www5kKacsUmuvP/X0Vmeut8RKvSFQZaAqacgH8oyhUMpcAY+t+5Jalhg+PDSdEalysfVVVa0fVCFsiHNAdhFJS8kEUBaIR7VZ78A/aOwOIstBg2Cd02yS5Tv5VkmuFhzDEitpsOfBinkw40LcCkUhHaqovV5hvENKQRN3g==
+	Ol66FlH4X7ZdCr36BtYN+pDR3dHEpg0ABha8hYOCB1h3WUeoybO7aUePlZh+zajlQ8jE1EkeajE8nEjwPJhaN4bMX9BqqXUxGqgyF0z/I6hMkgCnfG8T5n6RGRRN2ksppgYsNWW5/Mfe5JdWTag2cLOm/86NssuWRT4VzB1ZOU78MFtAX7whNYLb2qoofej/aDgtB049J3CeJ738tMaefrudmTGXvCKUfWOx+v4Kb0Y/n6n4gnkVPWF3oioVLplc2ZVSPSTWmampc9UU2Wgb5VodWzOm2XlWABt63cZ9AmKRWfZjEyBFD600iwBWBybQa7xkB6hfHLXMgras5FJu0Q==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 15:40:32.0566
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 15:41:05.1874
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fa1e9a27-18fe-4c3b-4946-08df629d6905
+X-MS-Exchange-CrossTenant-Network-Message-Id: 416974f8-b610-4876-d1fb-08df629d7cc8
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH01EPF000BE940.namprd02.prod.outlook.com
+	CH7PEPF00000018.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB997651
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA2MiBTYWx0ZWRfX/5p1JiPv9wCc
- AQU6XCUecfGXkcjodjMlg0uLcfsuxPFwUyzGTRamaZ/yAJFbb8C40IdzZQ62TaooZuUQLBre+Vb
- kyDBfrxvp2IXqZwfmZ5quXHIYg6rabp9Rr7RAixRNwJLZyC5e6+GtWiVyITYtv1/72SEAZLW5uO
- 00nPuwxdLQkbsP+4ugdN+yBCDVCmskM40Dty4ItUTquxJbsPv/Sf1gb/qIzNaXRQW4uhiFVf5Jq
- bpnemwUEssx0jxXBd9n43ewXy4kLMzOWyR3TfnfEwOwQW4+cnNAFQicVAwuAQl/ZihlbHk0UkYI
- i6Lrgo5njHQ09/yv/snHaJ+C471ePGqZPcmrWzeTpufr4I3/uOHixdWGmTl5TtvGF0AKKLYJxhh
- kIe4UFV4XiyqgS/IMDEI8z8FqZ7r+3VDtVwhE6u8SL/t0Uc6vxAJxRicN+Fx2/MgjSyuFM+TtjA
- T8KSNNC5nWStTXVDb4A==
-X-Authority-Analysis: v=2.4 cv=S8JMU4sP c=1 sm=1 tr=0 ts=6b2e8e74 cx=c_pps
- a=YV/sJQ11QjtKmCmeYosiFQ==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=gO1vWkAQAl3rybz1DQOp:22 a=sozttTNsAAAA:8 a=CjblLOP6EzAEPVPkyW8A:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA2MiBTYWx0ZWRfX4pLFUtqad1Jk
- ubQjlSne5584De/L9OxOhtwGRoZ+reDNIBf4SBjp0HsoZlEx2dD9NrRtBFAnV/RTV11Sg9cGia6
- 1lqJ1IkddK6ApUgSnuFZEPlI+KR7agg=
-X-Proofpoint-GUID: O6oQa3qcRlD6uXerRvCGagnocmYyTCN5
-X-Proofpoint-ORIG-GUID: O6oQa3qcRlD6uXerRvCGagnocmYyTCN5
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR10MB8369
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA2MiBTYWx0ZWRfX9A0HorBtOYvU
+ jpexzZ06RtolYUuPIwZUFZVQHzFxpvbjKfl97K4DclGgX+60+lCQIBDIFzzFPb8g7Mlx/O6bhNu
+ w1YGtKurNOBovtPBCxrW1aVEloDJ0at90+yelVB3XTk3Uxrd5/4fQUSj1R6prlopoLUll8x7GVQ
+ bI8acMyGFVO0XG/TfayFd8tvA6et+CceTiV7D+gba8KCssH9ZPVFK/1KqEbFtiRLBNIPc3pHeTR
+ zjH0YV9jvQgn593EYTW1EuaVMXh1e1LyXGkIyeGmTDYTNDH1Ln1Uvn1eMMdxbJzoL8vxqhdQEKG
+ 3UthS56d12xQvP/VF2oNzKQc2S+Hy46XnlNniKNNu6YLKN+Tuap5CHJxKezt0sxVJ4NdkYC2hlG
+ SOwPfwaMpeNB8iLhk8SjZdzrIHNoEg==
+X-Authority-Analysis: v=2.4 cv=S8JMU4sP c=1 sm=1 tr=0 ts=6b2e8e96 cx=c_pps
+ a=QABtpIB3qQ7RK8WoHHm5GQ==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=gO1vWkAQAl3rybz1DQOp:22
+ a=sozttTNsAAAA:8 a=aeIfFUYsgeVWsP-DOFwA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA2MiBTYWx0ZWRfXzFgN46nG95XM
+ 9sXoR5Y7AMstRfHO2QF+Si5iUFO3I4MD04PZHrpqtNyaJmZ+LFgvDvrEMEVOtG9fJ02X/f6dDkU
+ tdHbLCC7VzvRWhMuYFoa6y1TgaXdiDM=
+X-Proofpoint-GUID: qoTfnNXYqY-ukOUe7_nB8vyGEajAX0qB
+X-Proofpoint-ORIG-GUID: qoTfnNXYqY-ukOUe7_nB8vyGEajAX0qB
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-25_04,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 spamscore=0
- bulkscore=0 phishscore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250062
+ adultscore=0 suspectscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 lowpriorityscore=0 classifier=typeunknown authscore=0 authtc=
+ authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2612040000 definitions=main-2612250062
 
-asoc_sdw_ti_sdca_jack_rtd_init() hands &ctx->sdw_headset to the codec
-with snd_soc_component_set_jack(). The jack lives in the machine
-driver's devm-allocated context, but nothing tells the codec when the
-card goes away. The codec keeps its jack pointer and keeps the jack
-interrupts enabled, so a later jack or button interrupt reports to a
-jack that no longer exists.
+Rework the interrupt handling for rev_id 0x40 and later:
 
-Add an .exit for the TI jack DAIs that calls set_jack(NULL), so the
-codec drops the pointer and disables the jack interrupts at card
-unbind. The tac5xx2 codec already handles a NULL jack.
+ 1. clear the SDCA interrupt bits first,
+ 2. handle the jack detection right away,
+ 3. handle the button detection from a work item.
+
+Earlier revisions keep the existing flow. All revisions now share one
+button detect helper, which processes every queued HID message.
 
 Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>
 ---
- include/sound/soc_sdw_utils.h        |  2 ++
- sound/soc/sdw_utils/soc_sdw_ti_amp.c | 19 +++++++++++++++++++
- sound/soc/sdw_utils/soc_sdw_utils.c  |  3 +++
- 3 files changed, 24 insertions(+)
+ sound/soc/codecs/tac5xx2-sdw.c | 199 ++++++++++++++++++++-------------
+ 1 file changed, 123 insertions(+), 76 deletions(-)
 
-diff --git a/include/sound/soc_sdw_utils.h b/include/sound/soc_sdw_utils.h
-index 418466438..810d4aae7 100644
---- a/include/sound/soc_sdw_utils.h
-+++ b/include/sound/soc_sdw_utils.h
-@@ -288,6 +288,8 @@ int asoc_sdw_ti_amp_initial_settings(struct snd_soc_card *card,
- 				     const char *name_prefix);
- int asoc_sdw_ti_dmic_rtd_init(struct snd_soc_pcm_runtime *rtd, struct snd_soc_dai *dai);
- int asoc_sdw_ti_sdca_jack_rtd_init(struct snd_soc_pcm_runtime *rtd, struct snd_soc_dai *dai);
-+int asoc_sdw_ti_sdca_jack_exit(struct snd_soc_card *card,
-+			       struct snd_soc_dai_link *dai_link);
- int asoc_sdw_es9356_rtd_init(struct snd_soc_pcm_runtime *rtd, struct snd_soc_dai *dai);
- int asoc_sdw_es9356_spk_rtd_init(struct snd_soc_pcm_runtime *rtd, struct snd_soc_dai *dai);
- int asoc_sdw_es9356_dmic_rtd_init(struct snd_soc_pcm_runtime *rtd, struct snd_soc_dai *dai);
-diff --git a/sound/soc/sdw_utils/soc_sdw_ti_amp.c b/sound/soc/sdw_utils/soc_sdw_ti_amp.c
-index 83b0ce381..50c762eb0 100644
---- a/sound/soc/sdw_utils/soc_sdw_ti_amp.c
-+++ b/sound/soc/sdw_utils/soc_sdw_ti_amp.c
-@@ -233,3 +233,22 @@ int asoc_sdw_ti_sdca_jack_rtd_init(struct snd_soc_pcm_runtime *rtd, struct snd_s
+diff --git a/sound/soc/codecs/tac5xx2-sdw.c b/sound/soc/codecs/tac5xx2-sdw.c
+index 3a043d6d4..eedc9fca5 100644
+--- a/sound/soc/codecs/tac5xx2-sdw.c
++++ b/sound/soc/codecs/tac5xx2-sdw.c
+@@ -20,6 +20,7 @@
+ #include <linux/soundwire/sdw_type.h>
+ #include <linux/time.h>
+ #include <linux/unaligned.h>
++#include <linux/workqueue.h>
+ #include <sound/pcm_params.h>
+ #include <sound/sdw.h>
+ #include <sound/soc.h>
+@@ -156,6 +157,7 @@ struct tac5xx2_prv {
+ 	struct completion fw_caching_complete;
+ 	bool fw_dl_success;
+ 	u8 fw_binaryname[64];
++	struct work_struct hid_work;
+ };
+ 
+ static const struct reg_default tac_reg_default[] = {
+@@ -748,59 +750,78 @@ static int tac5xx2_sdca_btn_type(unsigned char *buffer, struct tac5xx2_prv *tac_
+ 	}
+ }
+ 
+-static int tac5xx2_sdca_button_detect(struct tac5xx2_prv *tac_dev)
++static void tac5xx2_jack_button_detect(struct tac5xx2_prv *tac_dev)
+ {
+-	unsigned int btn_type, offset, idx;
+-	int ret, value, owner;
++	u32 jack_report_mask = SND_JACK_BTN_0 | SND_JACK_BTN_1 |
++			       SND_JACK_BTN_2 | SND_JACK_BTN_3 | SND_JACK_BTN_4;
++	unsigned int owner, offset, next_offset, idx;
++	u32 next_val;
++	int ret, value, btn_type;
+ 	u8 buf[2];
+ 
+-	ret = regmap_read(tac_dev->regmap,
+-			  SDW_SDCA_CTL(TAC_FUNCTION_ID_HID, TAC_SDCA_ENT_HID1,
+-				       TAC_SDCA_CTL_HIDTX_CURRENT_OWNER, 0), &owner);
+-	if (ret) {
+-		dev_err(tac_dev->dev,
+-			"Failed to read current UMP message owner 0x%x", ret);
+-		return ret;
+-	}
+-
+-	if (owner == SDCA_UMP_OWNER_DEVICE) {
+-		dev_dbg(tac_dev->dev, "skip button detect as current owner is not host\n");
+-		return 0;
+-	}
+-
+-	ret = regmap_read(tac_dev->regmap,
+-			  SDW_SDCA_CTL(TAC_FUNCTION_ID_HID, TAC_SDCA_ENT_HID1,
+-				       TAC_SDCA_CTL_HIDTX_MESSAGE_OFFSET, 0), &offset);
+-	if (ret) {
+-		dev_err(tac_dev->dev,
+-			"Failed to read current UMP message offset: %d", ret);
+-		goto end_btn_det;
+-	}
+-
+-	dev_dbg(tac_dev->dev, "button detect: message offset = %x", offset);
++	while (true) {
++		ret = regmap_read(tac_dev->regmap,
++				  SDW_SDCA_CTL(TAC_FUNCTION_ID_HID, TAC_SDCA_ENT_HID1,
++					       TAC_SDCA_CTL_HIDTX_CURRENT_OWNER, 0),
++				  &owner);
++		if (ret) {
++			dev_err(tac_dev->dev, "button detect: failed to read owner: %d\n", ret);
++			break;
++		}
++		if (owner == SDCA_UMP_OWNER_DEVICE)
++			break;
+ 
+-	for (idx = 0; idx < sizeof(buf); idx++) {
+ 		ret = regmap_read(tac_dev->regmap,
+-				  TAC_BUF_ADDR_HID1 + offset + idx, &value);
++				  SDW_SDCA_CTL(TAC_FUNCTION_ID_HID, TAC_SDCA_ENT_HID1,
++					       TAC_SDCA_CTL_HIDTX_MESSAGE_OFFSET, 0),
++				  &offset);
+ 		if (ret) {
+-			dev_err(tac_dev->dev,
+-				"Failed to read HID buffer: %d", ret);
+-			goto end_btn_det;
++			dev_err(tac_dev->dev, "Failed to read HID message offset: %d\n", ret);
++			break;
+ 		}
+-		buf[idx] = value & 0xff;
+-	}
+ 
+-	if (buf[0] == 0x1) {
+-		btn_type = tac5xx2_sdca_btn_type(&buf[1], tac_dev);
+-		ret = btn_type;
+-	}
++		for (idx = 0; idx < sizeof(buf); idx++) {
++			ret = regmap_read(tac_dev->regmap,
++					  TAC_BUF_ADDR_HID1 + offset + idx, &value);
++			if (ret) {
++				dev_err(tac_dev->dev, "Failed to read HID buffer[%u]: %d\n",
++					idx, ret);
++				break;
++			}
++			buf[idx] = value & 0xff;
++		}
++		if (ret)
++			break;
+ 
+-end_btn_det:
+-	regmap_write(tac_dev->regmap,
+-		     SDW_SDCA_CTL(TAC_FUNCTION_ID_HID, TAC_SDCA_ENT_HID1,
+-				  TAC_SDCA_CTL_HIDTX_CURRENT_OWNER, 0), 0x01);
++		/* peek at the next FIFO slot to detect queued events */
++		next_offset = (offset + 2) % 8;
++		regmap_read(tac_dev->regmap, TAC_BUF_ADDR_HID1 + next_offset, &next_val);
++		if ((next_val & 0xff) == 0x1) {
++			u32 next_btn;
+ 
+-	return ret;
++			regmap_read(tac_dev->regmap,
++				    TAC_BUF_ADDR_HID1 + next_offset + 1, &next_btn);
++			dev_dbg(tac_dev->dev,
++				"button detect: next slot offset=0x%x buf[0]=0x%02x buf[1]=0x%02x\n",
++				next_offset, next_val & 0xff, next_btn & 0xff);
++		} else {
++			dev_dbg(tac_dev->dev,
++				"button detect: next slot offset=0x%x buf[0]=0x%02x (empty)\n",
++				next_offset, next_val & 0xff);
++		}
++
++		if (buf[0] == 0x1) {
++			btn_type = tac5xx2_sdca_btn_type(&buf[1], tac_dev);
++			if (tac_dev->jack_type != 0 && tac_dev->hs_jack)
++				snd_soc_jack_report(tac_dev->hs_jack,
++						    tac_dev->jack_type | btn_type,
++						    jack_report_mask);
++		}
++
++		regmap_write(tac_dev->regmap,
++			     SDW_SDCA_CTL(TAC_FUNCTION_ID_HID, TAC_SDCA_ENT_HID1,
++					  TAC_SDCA_CTL_HIDTX_CURRENT_OWNER, 0), 0x01);
++	}
+ }
+ 
+ static int tac5xx2_sdca_headset_detect(struct tac5xx2_prv *tac_dev)
+@@ -961,14 +982,48 @@ static int tac5xx2_set_jack(struct snd_soc_component *component,
  	return ret;
  }
- EXPORT_SYMBOL_NS(asoc_sdw_ti_sdca_jack_rtd_init, "SND_SOC_SDW_UTILS");
-+
-+int asoc_sdw_ti_sdca_jack_exit(struct snd_soc_card *card,
-+			       struct snd_soc_dai_link *dai_link)
+ 
++static void tac5xx2_jack_work(struct work_struct *work)
 +{
-+	struct snd_soc_pcm_runtime *rtd;
-+	struct snd_soc_dai *codec_dai;
-+	int i;
++	struct tac5xx2_prv *tac_dev = container_of(work, struct tac5xx2_prv, hid_work);
++	int ret;
 +
-+	rtd = snd_soc_get_pcm_runtime(card, dai_link);
-+	if (!rtd)
-+		return 0;
++	ret = pm_runtime_resume_and_get(tac_dev->dev);
++	if (ret < 0) {
++		dev_err(tac_dev->dev, "failed to resume for HID work: %d\n", ret);
++		return;
++	}
 +
-+	/* The jack lives in the machine context, tell the codecs to drop it */
-+	for_each_rtd_codec_dais(rtd, i, codec_dai)
-+		snd_soc_component_set_jack(codec_dai->component, NULL, NULL);
++	tac5xx2_jack_button_detect(tac_dev);
 +
-+	return 0;
++	pm_runtime_mark_last_busy(tac_dev->dev);
++	pm_runtime_put_autosuspend(tac_dev->dev);
 +}
-+EXPORT_SYMBOL_NS(asoc_sdw_ti_sdca_jack_exit, "SND_SOC_SDW_UTILS");
-diff --git a/sound/soc/sdw_utils/soc_sdw_utils.c b/sound/soc/sdw_utils/soc_sdw_utils.c
-index b6acf7616..7635439b9 100644
---- a/sound/soc/sdw_utils/soc_sdw_utils.c
-+++ b/sound/soc/sdw_utils/soc_sdw_utils.c
-@@ -121,6 +121,7 @@ struct asoc_sdw_codec_info codec_info_list[] = {
- 				.widgets = generic_jack_widgets,
- 				.num_widgets = ARRAY_SIZE(generic_jack_widgets),
- 				.rtd_init = asoc_sdw_ti_sdca_jack_rtd_init,
-+				.exit = asoc_sdw_ti_sdca_jack_exit,
- 			},
- 		},
- 		.dai_num = 3,
-@@ -165,6 +166,7 @@ struct asoc_sdw_codec_info codec_info_list[] = {
- 				.widgets = generic_jack_widgets,
- 				.num_widgets = ARRAY_SIZE(generic_jack_widgets),
- 				.rtd_init = asoc_sdw_ti_sdca_jack_rtd_init,
-+				.exit = asoc_sdw_ti_sdca_jack_exit,
- 			},
- 		},
- 		.dai_num = 3,
-@@ -209,6 +211,7 @@ struct asoc_sdw_codec_info codec_info_list[] = {
- 				.widgets = generic_jack_widgets,
- 				.num_widgets = ARRAY_SIZE(generic_jack_widgets),
- 				.rtd_init = asoc_sdw_ti_sdca_jack_rtd_init,
-+				.exit = asoc_sdw_ti_sdca_jack_exit,
- 			},
- 		},
- 		.dai_num = 3,
++
++static void tac_clear_sdca_int(struct tac5xx2_prv *tac_dev,
++			       unsigned int sdca_int2, unsigned int sdca_int3)
++{
++	int ret;
++
++	if (sdca_int2) {
++		ret = regmap_write(tac_dev->regmap, SDW_SCP_SDCA_INT2, sdca_int2);
++		if (ret)
++			dev_dbg(tac_dev->dev, "Failed to clear jack interrupt\n");
++	}
++
++	if (sdca_int3) {
++		ret = regmap_write(tac_dev->regmap, SDW_SCP_SDCA_INT3, sdca_int3);
++		if (ret)
++			dev_dbg(tac_dev->dev, "failed to clear hid interrupt\n");
++	}
++}
++
+ static int tac_interrupt_callback(struct sdw_slave *slave,
+ 				  struct sdw_slave_intr_status *status)
+ {
+-	unsigned int sdca_int2, sdca_int3, jack_report_mask = 0;
++	unsigned int sdca_int2, sdca_int3;
+ 	struct tac5xx2_prv *tac_dev = dev_get_drvdata(&slave->dev);
+ 	struct device *dev = &slave->dev;
+ 	u32 headset_detect_chk, hid_detect_chk;
+-	int btn_type = 0;
+ 	int ret = 0;
+ 
+ 	if (status->control_port) {
+@@ -1006,45 +1061,35 @@ static int tac_interrupt_callback(struct sdw_slave *slave,
+ 		hid_detect_chk = SDW_SCP_SDCA_INT_SDCA_16;
+ 	}
+ 
++	if (tac_dev->rev_id >= 0x40) {
++		tac_clear_sdca_int(tac_dev, sdca_int2, sdca_int3);
++		if (sdca_int2 & headset_detect_chk) {
++			ret = tac5xx2_sdca_headset_detect(tac_dev);
++			if (ret < 0)
++				return ret;
++			if (tac_dev->hs_jack)
++				snd_soc_jack_report(tac_dev->hs_jack, tac_dev->jack_type,
++						    SND_JACK_HEADSET);
++		}
++		if (sdca_int3 & hid_detect_chk)
++			schedule_work(&tac_dev->hid_work);
++		return 0;
++	}
++
+ 	if (sdca_int2 & headset_detect_chk) {
+ 		ret = tac5xx2_sdca_headset_detect(tac_dev);
+ 		if (ret < 0)
+ 			goto clear;
+-		jack_report_mask |= SND_JACK_HEADSET;
+-	}
+-
+-	if (sdca_int3 & hid_detect_chk) {
+-		btn_type = tac5xx2_sdca_button_detect(tac_dev);
+-		if (btn_type < 0)
+-			btn_type = 0;
+-		jack_report_mask |= SND_JACK_BTN_0 | SND_JACK_BTN_1 |
+-			SND_JACK_BTN_2 | SND_JACK_BTN_3 | SND_JACK_BTN_4;
++		if (tac_dev->hs_jack)
++			snd_soc_jack_report(tac_dev->hs_jack, tac_dev->jack_type,
++					    SND_JACK_HEADSET);
+ 	}
+ 
+-	if (tac_dev->jack_type == 0)
+-		btn_type = 0;
+-
+-	dev_dbg(tac_dev->dev, "in %s, jack_type=%d\n", __func__, tac_dev->jack_type);
+-	dev_dbg(tac_dev->dev, "in %s, btn_type=0x%x\n", __func__, btn_type);
+-
+-	if (!tac_dev->hs_jack)
+-		goto clear;
+-
+-	snd_soc_jack_report(tac_dev->hs_jack, tac_dev->jack_type | btn_type,
+-			    jack_report_mask);
++	if (sdca_int3 & hid_detect_chk)
++		tac5xx2_jack_button_detect(tac_dev);
+ 
+ clear:
+-	if (sdca_int2) {
+-		ret = regmap_write(tac_dev->regmap, SDW_SCP_SDCA_INT2, sdca_int2);
+-		if (ret)
+-			dev_dbg(tac_dev->dev, "Failed to clear jack interrupt\n");
+-	}
+-
+-	if (sdca_int3) {
+-		ret = regmap_write(tac_dev->regmap, SDW_SCP_SDCA_INT3, sdca_int3);
+-		if (ret)
+-			dev_dbg(tac_dev->dev, "failed to clear hid interrupt\n");
+-	}
++	tac_clear_sdca_int(tac_dev, sdca_int2, sdca_int3);
+ 
+ 	return 0;
+ }
+@@ -1955,6 +2000,7 @@ static s32 tac_sdw_probe(struct sdw_slave *peripheral,
+ 	tac_dev->regmap = regmap;
+ 
+ 	tac_dev->jack_type = 0;
++	INIT_WORK(&tac_dev->hid_work, tac5xx2_jack_work);
+ 	init_completion(&tac_dev->fw_caching_complete);
+ 
+ 	tac_generate_fw_name(peripheral, tac_dev->fw_binaryname,
+@@ -1988,6 +2034,7 @@ static void tac_sdw_remove(struct sdw_slave *peripheral)
+ {
+ 	struct tac5xx2_prv *tac_dev = dev_get_drvdata(&peripheral->dev);
+ 
++	cancel_work_sync(&tac_dev->hid_work);
+ 	pm_runtime_disable(tac_dev->dev);
+ 
+ 	dev_set_drvdata(&peripheral->dev, NULL);
 -- 
 2.34.1
 
