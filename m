@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798162847;
-	b=44RBBVg5zvVGF1nuUdIBCDMSkUE14/YPbWP6bYenwYazcYpinA5kBqUUdWV0LBomJETl
-	 GZDPs2ORoFXpGTIEEOAMaKUVeunOU006keUkgWsTvCBbI1jAlzAjDs4/ZNhMZQyD6QQdM
-	 ZpmFjBCMNBczv8htVbpnOEYNZQQzPXlZEgjubycveHbaiuP7z9nlKAUsW3D9v/HMs/a3e
-	 g7jmWGVJDIgHGYl37PfMsZ8EDZqJ7Mmna80uHj131LWa+ddFCMFxmpxB55oMUS4/snTxc
-	 X4s1NjrKlxGD4XRGiP3eIQnCk3KPDRhMW2CVdWzJaaxQat7crpzh5wP1KrLJdPcglGQ==
+	t=1798163431;
+	b=FFcu7+Hf2HZ2RbNQ6HUxRwEU7BGNbkZj7mHAdNEZwZ+KtFrzyLdcUBu3Cq7lRYwn4p8q
+	 GDkTwXmqYg39Zf5vV5WsPiurzNg2w0DWdHcPuFS4TAl97aH8f9Z2C4d7HRZCLKT9HBFTA
+	 zgT03bFX4192WppvREfvOUq+1XhZSISrRruJTY2m4oRUvkesydIVevmf8Nl/B/XErFVor
+	 p3caCXxyq7zeL5Yhw0dibd2fL9bifyRngDAa2ybGXU+Yxi8J/CfuVoQm/swfs56B3o03U
+	 rtmfO3MGkq9fdO4QR4mW0wYbjSFD+y7EY2tv+0Fzlj6PNlJje3feq340HLYnP4JfceQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798162847;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KTIO2lmYgFSv3vXv0jwk1xfv2oMjDgs5UQeO/0I9qWo=;
-	b=D4v03aZNqvwgTWGoss5aOi97rUj8led7TPuzCjJ1K72JdVhkGfQa2iNwJYp3virJY5zL
-	 nAOJKjYXcCbkwxRYxAkM2jKL8lLUVGszQqBFh2lxYGQEHatXnIO2F4zH5c2liZisel6UJ
-	 gz9VvnSAq+NlThNVmfSFfOSW2S/K7DGIzqfVsAB8hJcpMaQZ0zMrBtCBhpglZvt4n9+LX
-	 XfrQP+SdXMlphqFIBUcIJYPbEFjU3GkRTV2xXPTnpUWrk9d27gLcLEORJ7qUy8zTaJq6h
-	 XxS50vXtueiuWD9B0kb8N1x5KoUzdbJ5ct/EXAk1gtmO6ICD7iF6vBX1KU434j9VtSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798163431;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vTp95irqsSqjhnLoHpAnUurvOoM9jdpRLVTKP2hx0GE=;
+	b=aM80saxDPsrI3XlvqFf0i/ffQVSeavz5fpgy7MlFKH6fpqWPbXZXhOpTQVhgP6mL1SgV
+	 +6Mb56GnKukQ7aKsdJUbueEDQVMDiUMT+1F3/cTdWITwa5mF12PA0eeJPBuPHDKwhxe1t
+	 ovudTowJ2ooYxJJ0Waq1Vc5+cXkSsp/wjOit/tiC0s9v7gGJGwH3E9FML8YCvgBmtwQzv
+	 f3kwwGsFaArjM1TidDNnb95Vy7AaO1SQnxzEWViTa7Z0ALC5TP5/YN+D5aEmpYhMUyvAL
+	 p65aiFJJvu9qklUnClzFjQr5LauDZak5l2GfmV3wnafM2ez/bg/7WWeDrIEFy1p5G9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMkgqQvE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TRg3GLdD;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40620606A31A;
-	Fri, 25 Dec 2026 01:40:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7580A606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 01:50:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7580A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMkgqQvE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94D851F000D9;
-	Fri, 25 Dec 2026 01:40:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798162846;
-	bh=KTIO2lmYgFSv3vXv0jwk1xfv2oMjDgs5UQeO/0I9qWo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UMkgqQvEEECldFSV/sy6jc9QVXX2jqu2TBJErHZgtSImMdI+29P886QWe2bOiYD9d
-	 1XW+HGTirM2fVoc6ykciV/eX3QCR93N5PQmvz7siw75h3zM1eiP2k8Gwm3hjw2PcEs
-	 JhxFdxplvawj5qrKA3XOU3rjBv4C4nnDfd+bRsbFZrVcw5RJEADFnPCU62SvtodQlx
-	 WchLa0H+H/WOYNrSvFxHhNeAdoMHRV5dfjtVNW6Dq5GEQ5yeNzm9MTl9ZI16SElnw1
-	 LXlbP1MxA+BmqkWW7s9pqKYPeor/DT+CYHDfKMzkGtxbFzZYZg0cXpSUZf8ERMA5B2
-	 FV79xWkFQFsdA==
-Message-ID: <sashiko-outbox-287823@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 09/10] ASoC: Intel: cht_rt5677: Resolve board GPIOs
- without codec reprobe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
-Cc: linux-gpio@vger.kernel.org
-In-Reply-To: <20261225011659.702203-10-mauriziocasciano7@gmail.com>
-References: <20261225011659.702203-1-mauriziocasciano7@gmail.com>
- <20261225011659.702203-10-mauriziocasciano7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TRg3GLdD
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38aa42d64daso5289775eec.0
+        for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 17:50:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798163430; x=1798768230; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vTp95irqsSqjhnLoHpAnUurvOoM9jdpRLVTKP2hx0GE=;
+        b=TRg3GLdDP8ccnqvosUKiKEW3KzluyV4z473UvC4mfJdDnDdxoDjJU85k5nSXvQ6M3r
+         bhXt/FgXPqd9QWBsaIjmogguUGCu3gAjlmIaemIm7PyNQuW93PGGp4eIxk6pSCNW0SW4
+         nVXhzHz9K7TzDJFnjc5tVqaxZ6lYCMhDxNmxnZSyoLcrdeb19fp5n9ZsT79DtE6DMfDc
+         EsG0hc+v60Q2VXAZUJYmH3ZKC2+MT8cBZtzLQwB9K5cRMMO9Um5Ot1ZamSRfWcg+9nwP
+         gl9fmHv1nV6b0Y3kp/ihpDXrfo7pwUVaeZzp1MTlJZd+hYVBcYp1nZc6s/u1IyWNHa8X
+         PPSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798163430; x=1798768230;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vTp95irqsSqjhnLoHpAnUurvOoM9jdpRLVTKP2hx0GE=;
+        b=QQdkH7PcMRaq+O3QhaaMVrPtRi2GOS1wg5XEcVQM+rl1FLQ5DdnAdirIvh+yAzD5Ca
+         KSIzXppMke3BdVj6elkoDb7hyIq/E1Fj3GkAygMYMPJDT0i7dV0irMVnHJeXyk21W2WJ
+         axmUzB400QU4ildnRnNtdHHNrdgdg7N3lSlSFTKbvXQ65E58+xkRST6fgAqIc2NWd9d5
+         2NwAHej76pkEN8TEPHbHiacgSjl9LjICmwS6lKZ+QumDL7MK0950zeuY25KMZD4uc7i2
+         IvLAG9j1iArnm8+NjTG8Cjv2eou+hg31sJGr8Dp0R87r+iF17r+/QtvjWrS5T9UsxevO
+         vjtg==
+X-Forwarded-Encrypted: i=1; AL+hErE6timPEKADcT+uFrqqu7FffSpfwyHU++3BbV7/kHnQuDDfZKsmx/2T9eGM1PmFfd2YJa0SBbSEUNTtYA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvGCofMNI3lLa/DbY9jpxC553/23B0ulC9fLW2KMy9xTGBIYAt
+	AsvhkErvhtPdFp2agQRG8scF/eo0O/2YdiITjNmJltrexwAZ2t9oyjpU
+X-Gm-Gg: AZFdTZcNHwkw/boaq0EFj01H7VJ6A0R3HzttWOmVLPm7BCAW8dkHU1D75NH0RXKgC41
+	7Mzkm8UsiQjHt6fz/MRB7qNJdAw5EbiayGRhvfcMFSQoC9kv3KEg+YFN2hEpuaYOxJZV9TZuwHH
+	d9OP7XqV4hA+NqJ43rGM/gypyovV16cs8QT26HRkeAnynHh4it+YpWZe48YNEFGP17Rq30rVVUL
+	pWuyjy3YMb+DoDtS8H7SsNvAqQbmhmTZMCO7qHXDvknStLy9Zpl3lWKUbyDYB4mQzjyAi6d6Vws
+	0353xbxq309ewcl0YJUb4P9vA0wWqOKPEa560/SOvvfQSMMVNrCNq6CCR5u4IwtZSWl3UoG7ByB
+	KEwBPKUJuPghhUyyHqRpf238wTV2XZH7TChRsXTSsw7MQyAFjFkf5NXDqZsk1e4EII+HNA74VW2
+	oTW08nbZ/3vjXHzWaxIH032qfGherV/YhoC4QVXgyfNrU19uMbxqjmrvdqZf+3VPRWrXLGo/puN
+	x1PnTeAS4ndtNVn+HPXdj5LczlYoyWRAqM5G+6kxnVmgMTojvqTp0lsJvPMLIqLVEG88d0/yciT
+	tHe0BZJ3iZX0DJp9+2QYzgr4caC4rMfQQzU8Q8YvTe7eF5PbHWSD6f14/c7bT9jRbeJYe7AathE
+	jqvUW6Pjc6GBPphK74r4TYH3EUYHqdvrdnYg=
+X-Received: by 2002:a05:7300:7486:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-38b182d1fc9mr13902584eec.6.1798163430272;
+        Thu, 24 Dec 2026 17:50:30 -0800 (PST)
+Received: from Gris-Laptop.cdoffice.cucloud.cn ([112.193.201.195])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm32100390eec.15.2026.12.24.17.50.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 17:50:29 -0800 (PST)
+From: Gris Ge <cnfourt@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Gris Ge <cnfourt@gmail.com>,
+	Oder Chiou <oder_chiou@realtek.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org
+Subject: [PATCH 0/4] ASoC: rt711/712/721/722-sdca: clear jack on card teardown
+Date: Fri, 25 Dec 2026 09:49:16 +0800
+Message-ID: <20261225014939.58599-1-cnfourt@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,95 +99,55 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 01:40:46 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: Intel: cht_rt5677: swallowed -EPROBE_DEFER in
-  cht_rt5677_codec_init()
---
+The RT SDCA codecs keep a pointer to the jack object owned by the
+machine card. The card can be torn down while the codec remains bound,
+for example when any of its component drivers is unbound, leaving the
+codec with a dangling `hs_jack` pointer. A delayed jack work item can
+then call `snd_soc_jack_report()` through the freed jack, fault in
+`snd_jack_report()`, and leave the work item marked running. Later
+`cancel_delayed_work_sync()` calls from machine teardown and runtime
+suspend wait forever in `__flush_work()`.
 
-commit 8ca526f257ea5a0059c5eb360623a4852fc98ebc
-Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Clear `hs_jack` and cancel both delayed jack work items from each
+codec's component `.remove` callback, which runs for every card teardown
+before the DAPM context and the `snd_card` are freed. Serialize the
+`hs_jack` update against the interrupt callback, avoid re-arming the
+jack work once the jack is gone, and cancel the work from
+`set_jack(NULL)` as well.
 
-ASoC: Intel: cht_rt5677: Resolve board GPIOs without codec reprobe
+The SoundWire driver `.remove` callback can run before the devm-managed
+component release, so use `devm_mutex_init()` for the codec mutexes to
+keep them valid until after the component `.remove` callback runs.
 
-This commit moves the Yoga Book speaker-enable ACPI GPIO mapping into
-rt5677 and moves board GPIO acquisition in cht_rt5677 from probe() into
-the codec DAI link init callback using a private software node.
+Hardware validation was performed on an ASUS ProArt PX13 HN7306EA
+with RT721 using the combined TAS2783 unbind and amd_sdw unbind/rebind
+reproducer, including `function_graph` tracing, without observing any
+Oops or D-state hang. RT711, RT712, and RT722 were compile-tested only.
 
-Link: https://lore.kernel.org/platform-driver-x86/apLZF6b3F39z6bUc@google.c=
-om/
+Some code and changelog text in this series were prepared with
+assistance from an AI coding assistant. The submitter reviewed all
+changes, built the affected drivers, and ran the hardware validation.
 
-> diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards=
-/cht_rt5677.c
-> index 4dbde8d778b0e..e8e577c5ac5f0 100644
-> --- a/sound/soc/intel/boards/cht_rt5677.c
-> +++ b/sound/soc/intel/boards/cht_rt5677.c
+Gris Ge (4):
+  ASoC: rt711-sdca: clear jack on card teardown
+  ASoC: rt712-sdca: clear jack on card teardown
+  ASoC: rt721-sdca: clear jack on card teardown
+  ASoC: rt722-sdca: clear jack on card teardown
 
-[ ... ]
+ sound/soc/codecs/rt711-sdca-sdw.c |  7 +--
+ sound/soc/codecs/rt711-sdca.c     | 77 ++++++++++++++++++---------
+ sound/soc/codecs/rt712-sdca-sdw.c |  8 +--
+ sound/soc/codecs/rt712-sdca.c     | 81 ++++++++++++++++++++---------
+ sound/soc/codecs/rt721-sdca-sdw.c |  7 +--
+ sound/soc/codecs/rt721-sdca.c     | 86 +++++++++++++++++++++----------
+ sound/soc/codecs/rt722-sdca-sdw.c |  7 +--
+ sound/soc/codecs/rt722-sdca.c     | 78 +++++++++++++++++++---------
+ 8 files changed, 233 insertions(+), 118 deletions(-)
 
-> @@ -258,6 +260,46 @@ static int cht_rt5677_aif1_hw_params(struct snd_pcm_=
-substream *substream,
->  	return 0;
->  }
-> =20
-> +static int cht_rt5677_get_gpios(struct device *dev, struct device *codec=
-_dev,
-> +				struct cht_rt5677_private *ctx)
-> +{
 
-[ ... ]
+base-commit: eaaf7f79bea5c7341e435014631eea2bdba91ee1
+-- 
+2.98.0
 
-> +	/* The codec installed its ACPI mappings before adding the chip. */
-> +	ctx->gpio_spk_en1 =3D devm_fwnode_gpiod_get(dev, codec, "speaker-enable=
-",
-> +						  GPIOD_OUT_LOW, "speaker-enable");
-> +	return PTR_ERR_OR_ZERO(ctx->gpio_spk_en1);
-> +}
-> +
->  static int cht_rt5677_codec_init(struct snd_soc_pcm_runtime *runtime)
->  {
->  	struct snd_soc_dai *codec_dai =3D snd_soc_rtd_to_codec(runtime, 0);
-> @@ -299,7 +341,8 @@ static int cht_rt5677_codec_init(struct snd_soc_pcm_r=
-untime *runtime)
->  		return ret;
->  	}
-> =20
-> -	return 0;
-> +	/* The runtime and its GPIOs are recreated on every card bind. */
-> +	return cht_rt5677_get_gpios(runtime->dev, component->dev, ctx);
->  }
-
-[Severity: Medium]
-Can returning -EPROBE_DEFER from cht_rt5677_get_gpios() leave the sound
-card permanently unbound?
-
-Before this patch, snd_cht_rt5677_probe() acquired the GPIOs before
-registering the card, so -EPROBE_DEFER propagated to the driver core.
-
-Now cht_rt5677_codec_init() looks up speaker-enable during
-snd_soc_card_bind().  If the GPIO controller backing ACPI resource 2
-probes after the ASoC components (rt5677_i2c_probe() does not request
-this GPIO), devm_fwnode_gpiod_get() returns -EPROBE_DEFER.
-
-snd_soc_card_bind() turns -EPROBE_DEFER into 0 and puts the card on
-unbound_list_head:
-
-sound/soc/soc-card.c:snd_soc_card_bind() {
-    ...
-	if (ret =3D=3D -EPROBE_DEFER) {
-		list_add(&card->unbound_list, &unbound_list_head);
-		ret =3D 0;
-	}
-    ...
-}
-
-Because snd_cht_rt5677_probe() then returns 0, the driver core will not
-retry probe, and only snd_soc_component_register() calls
-snd_soc_card_rebind().  When the GPIO controller registers later, the
-card stays unbound and audio never comes up.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225011659.7022=
-03-1-mauriziocasciano7@gmail.com?part=3D9
