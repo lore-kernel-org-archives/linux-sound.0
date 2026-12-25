@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.0
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798186419;
-	b=OmU9sM55EprM9swVWqb/q2NqOmK4x3t2aLSHGR8+MshgZzCrsb5jjpoV3HBs1G0JIdBK
-	 UeskYbXmG5jhnp68JE7MTiZeJ2q5Pj7P9YW0M054ghwGtEy2I5SkIZI/e61ciFGclpbn0
-	 y4Y9rMaXlYUhqapCcR9tNnTKwGI2C/rvNwaQ0I/xJ3Hy4OoOYMYyTapokXhgYviUT79dh
-	 i+gxt6NAGpJHPZE7PGlgXdfVHnORmgxmzipG9QKadr1V+oFtzfXfsktQJrJvnwtA5BEFV
-	 6/elCbJ9z/KJ7c+cVjZWK6LK3TbhiVwQB7Kw81wn6eBUIaOfyGQ1aqqkrc4gmQoo29A==
+	t=1798186816;
+	b=ml1zAkKCZuZiqbHG57o2qjd4ge6rfcy5N12RCj/Ym8xc/Tiewb8BQoU9HmN9juvS4rPK
+	 ccexuerhl7oo09WAsddMVRIVjHrS+PBuxEvQbYuLk6jJVzOWo5/grP6PVCWHK9WX7P7Qq
+	 Dn/HeK3GaGq4XEt+BsFkfxG+D/PTvolRVE10likNWc1xIClY1HPUHrD04BSSzCqKLV2Zy
+	 S+ZXURFqclreMGWl6nQpMFfy4BworOE8oUIuMwPN4122qoX39iyqGR/y/kg5tiSlwfHZv
+	 V/6W5rV8X6jJOC4LE904rdTBhg/+RXFVFOUM0tnD55hUWWfqVZ7lxmWRhdj8O6X4giA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186419;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
-	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=5wyugCBpo8w0ar+PrR1dbp4KbGemU1NhiZjdXVk+HOA=;
-	b=E3tNv8NQtfy4vgL+R0gXDZJEyrtMlN27/KBwlqeV0aflfNh/XAVN6fU4/BtdG56v8Tmn
-	 s1bOSNrWZqgQwT3thbe7XVMmu2ignL/etp8QJfZJ+Uaxl0N6vkBmvaMJ7DuIgfGd9SS7L
-	 2VoIfobanGWQa5qOhs54HkCIzgmv2rZiHcQoloK6rK7oPavekt0y2zyhnQqVyDCJvbHIS
-	 7PSaU6onYiw6aXoYwnjlWOEykpS7HwVnpDxCprHET9KVCAEV/EcUggL0Kad/8yTVpZiuQ
-	 JRew7WKjFH0ZVg8Vx+Xw3FlcceAMArvo8XOVN0pxSTXblvNRcEUZ4bzanfsS2Dh9khA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186816;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4/Q1qtAaeNj0MzmIDXdCwdyG225DPabeSam7D44HEfE=;
+	b=4iEaw6KGezOhBEIFt10RLADA1vyq4BZVcIlY/XgQhzVzE3x/KvWfkVYYvnLI/nS+VH+y
+	 C1iCDS5bbgsJkjRA0d8lsJLSY0yeXLUy14iyC19hUEyic6Z6LElW24rNEtyZS6xfe2YSe
+	 6mSWZCwjWXm8VYLSrhlBdVgA3YaiBPlPZsOzeNrTd3YabTxZ+rZ5Dikhiu1IMiiRQVOLt
+	 z/+1VswCBGoBicjuyVhVxXHiYbo1S8RYm9Emum/Ol8YMuynIf152ONqPRgYkWE9S7ta1G
+	 oRcdXUXE0fTWvyj7Hy2J4A/v9D4yj9OUOaPg8dlobDBctL9NLhR8WdljQ8nQgy6tSkg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VcpVtoTr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="ceRtDaL/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.0
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013000.outbound.protection.outlook.com [52.101.72.0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81CB606A31F
-	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 08:13:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B81CB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0DE606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 08:20:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A0DE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VcpVtoTr
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b7e7436bbeso28076967b3.2
-        for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 00:13:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798186418; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mcT+wvo8e1uiw/8RpUFZS8LSpfgBhGpWNv6Bj8lZ0iHBiB1FJYTQwY0/1UerRLi4aD
-         OHHH/+vGFDrW/9zgG9ecNJrAikNC0CkTVO4VJ35c91p0BruggjkTaIWgLPswHqOjGYd/
-         Fl0G8pn4wTxelmgv+YtFyjrFAHgSOoS2SSdyH1acBsys7IQ625dmKjZ0lXz1ltU+PtlV
-         x2FsiaBuXrhQK37ZYdp8simjvOiErvRBk6Dva7FIEG4lR4pQ+j6iFAYB0PAPrj4dzsWT
-         OuH370I3s2fK7rY38e/TsedF+e8Un2xdlurrGLMv6lPcxKHOWG/aB8bWvXwZ1fSedd8V
-         3N+A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=5wyugCBpo8w0ar+PrR1dbp4KbGemU1NhiZjdXVk+HOA=;
-        fh=F9yxh7akCzdkImB/PIFpFwfTpoaHLf8G4X6tB+7l+go=;
-        b=rnMRZMlXUhA8KXsqGuLJ5Tp8sblnstZ89TgSXUuQOj6/TAYS3iDeBLrgXQePvW2j/6
-         +yQHVLCoowDOXLi6eFLTGPGv/kZ3D4H11wMn7+XFPUAMIAT6tvdlQbuVx8GGQbb88l13
-         cGp64Ro9BQtBrvW6tZVPd5U+eoqQvCxT5YFir3bBGN6XmUlJ2qIiGePbBp+8iyOoOdYG
-         i9pOCZys05k0aQIVd3YwZiBiJuCQsIOv14yXUmqF1dFMP9vAInmlXzSRf5t3CPVyu9f6
-         i+4sbYD3WWNYJmKPOSl+d/jwRQDKTkMFar+Ni+XclWeCeAIXxo3W7JYVpGP2Nri8FyHH
-         G7Zg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798186418; x=1798791218; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5wyugCBpo8w0ar+PrR1dbp4KbGemU1NhiZjdXVk+HOA=;
-        b=VcpVtoTrjFQCAF5k7+jjVviZZTrG/+qmuY2qFqzqP1FskkQRnb+yZztLEe9Br5mqqM
-         CBdf2nnNI5TQrVsLm8Aw4+fVmUsRoDIfgkucY/OBgK1eEQ2+fR0P2gvr9lhkNtfJdC1O
-         HNdbshTCdRMLjpvUMcV+cbM3Bpzdy48iS7AXc9CoQ1uLbWQG8ebcZXxkbr08IEVXAIOM
-         0f59MEqgQBFRPJ0ZMZEEMr/856zS6zDCHmW3sV6ivmuKntfKvKINssyS8bTkyEyPtxDR
-         pbgZp4bGTWU3TbWpa3Mt6naRAZFiYXB3NsHBvRkr/kxXr6xdOCDGdCCtr9rittAXjQyl
-         xeIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798186418; x=1798791218;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5wyugCBpo8w0ar+PrR1dbp4KbGemU1NhiZjdXVk+HOA=;
-        b=agwvRVZB4zfEEhlefusL95d5HO/Jf5sNwZYFb02lsz4gYTrLcJ4szuRdhOnXbd7A6i
-         c2mEmgkIK+2hwdNpG2cjF0aeAGxhVS5Ja19GlZeKV6wwTWtBSXOTDXU7uUPfc8xg+wee
-         4C3FjnmLf54c2olzwAzCkywXZqtbUJId8ZKui06dcJGak7sXV4c5Zc6SMAUrOkdr0ftG
-         RpMv384dIDHuf7y2Q/vNBScCUp99A6tFPAqD9LI0fZoQuBZIDX6ipWBEYOUyykOzPmBF
-         Z9SrQZq2gCwhjaKEkpqKhTQ7klqt7zFUCo+oOI9p9riVBvWCvp+zLT36w2PK03iDDOHt
-         aJBQ==
-X-Gm-Message-State: AB4q+uELNUWuUrBYuXrcNYeASS5YWlEGsf9sXwmBgEBcDBOV7QWveXjy
-	lG9mihmqb0qev1rQIXyxG7+uaB7Ga8bizkzJQ/MA79FUEe+kowgiTYu0tnA3wCYAjTIyKMssM53
-	eVnJOOQJBBMC73G0bsdR6mKJlFZTQoUc=
-X-Gm-Gg: AZFdTZdNYhCmQnu0GC4rwoKR5P11jGyV5Ch5rDUPxmj9/v/s0dyoIerFHByqk6Kl4N6
-	M8g28eYkrLOTQmkv8DCP2OWUinayYqiNZ1e2jfe/EAPipM3MPwrSb8ElIk1xWDxs0FUe8eqhQsg
-	RtPB7ngldJiCxX3bduHIoUeG5VJ5TRVxc1gkl74oKmkNsMMKfPs4dwidnnm3cirMyc+mqVfFOxI
-	eI6zw1dbPATvYodbGeJR1tZS8HOqoNsadIEHadZG+sLqEnIn//E/gwrdGttoVFVxOWTuukI2gxb
-	2WeINDOap31FVgyCQhR+m1T1cKmad3/41OknyPalP73v36jfPxf8ZmwebNfkvkmbPwD+5BScKL/
-	Xaukmt2cJKNvJ1t8HkdV786IkjNpb8xEsiBpVpMbwc/5bTFxORwsovu/Jp30=
-X-Received: by 2002:a05:690c:28f:b0:8b8:ffbc:a49e with SMTP id
- 00721157ae682-8b9192db873mr31466387b3.92.1798186417848; Fri, 25 Dec 2026
- 00:13:37 -0800 (PST)
-Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 25 Dec 2026 00:13:36 -0800
-From: MuXian Chen <a18165943161@gmail.com>
-In-Reply-To: <CA+gYdc0ZKz6V2Tuojpj6Q1bMx+K=E94g-idgoEg+W0Age5gUog@mail.gmail.com>
-References: <CA+gYdc0ZKz6V2Tuojpj6Q1bMx+K=E94g-idgoEg+W0Age5gUog@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ceRtDaL/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=W1Hc9rDe20zTHaey88ZMBwwUr44jEp2YL4JqDAhEKTw5CBGMyI2hZTAhUAGCMXQwRBqYO5B5JtxfOPk8vgLIVVB8/hri+mgDpSCA3PVbw74oiAPDqmSs6cnR31di7dV7GAq84pb02/z7vVs1hD58KmYXRGL/slW8r6t3I+jRiOH/25iXuKZvbSqOysMgXWJYKfT6hoEx48LFfXbJPOniStQAeQqPc9Dw6R8Hp3cxFwevP08EP6Xela+vsYVqqMIjZmOwtZznXnY6AQEn1C9UtnUlqUsE8rGdyECO/6sOrQW9VVAszsLgl1GDJjYhzBxql5VFFZQoaBWUmy+PSA5ibg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4/Q1qtAaeNj0MzmIDXdCwdyG225DPabeSam7D44HEfE=;
+ b=VYjxuJdiYo7J2HWZo8i0iwa81xOH4CWwADze9XmPyFRwt1aL8xYsdjW0DEj4kK0u2S3AUkFUoYoZWh/7ijnjhnracOjpzyLlkRPd8VUT/CcP6DptZqTrYjvjzks5MOIQ6otvuGDH67P/+Qo7/OXLqpyOtJQzDRkvaPKeIH7yk5/fbnk1KsQJeMSDbaxGmiGkgi8AagsKXkcPoikyF2vBEVLJvbQI3bllvpEhJWmHHSyRr9ZP0mkqmp27I33xp+yy1XcBwYlkcZXHiA2jKiZ5PWI01tyGYPIho+Vya+dCfIDpvXjXZ1g12ivq2dg5ctyJTMsvx9MpdBEh7woupn6kIg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4/Q1qtAaeNj0MzmIDXdCwdyG225DPabeSam7D44HEfE=;
+ b=ceRtDaL/JCoYh7W78ftPkN83HsRz4kHZR5xHRkDIaSdZD9SxQz4AShTUXZOs6RQmAWgRIAu95p1ZUISBEPChtuir6q6rbev8fRoudJ0JjxK/Idz2FSxVuboMSkO52WNDJlP8uUVGH1eeuvsLSzNkj9GTb8V2mnJaoQsCXl5S//ESIvP8QIV3fCSQI/8SRD2trO+SXvgvWgVsiKcHuKWtSY3Hoiv3t0TlKn2AJOfKL/XiHnT41dQzV95WWNcyzSO5CY7MxnyyhI0E15kNF7BwObXr1YliMja4wCn6hPA8Je/K0wzj6RZ95cE4TfsCrw0IlmCNpyt/BJLnbAMqvaj/qA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from GVXPR04MB10021.eurprd04.prod.outlook.com
+ (2603:10a6:150:112::20) by AM0PR04MB6804.eurprd04.prod.outlook.com with HTTP
+ via P2P; Fri, 25 Dec 2026 08:20:13 +0000
+Received: from GVXPR04MB10021.eurprd04.prod.outlook.com
+ ([fe80::d247:853:3e16:1994]) by GVXPR04MB10021.eurprd04.prod.outlook.com
+ ([fe80::d247:853:3e16:1994%3]) with mapi id 15.21.0731.011; Fri, 25 Dec 2026
+ 08:20:13 +0000
+From: Chancel Liu <chancel.liu@oss.nxp.com>
+Subject: [PATCH 0/8] ASoC: Separate jack GPIO acquisition from card binding
+Date: Fri, 25 Dec 2026 17:19:55 +0900
+Message-Id: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIACsnLmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyNT3bT8It281IoSXYNk07Qky6QUY4MUIyWg8oKi1LTMCrBR0bG1tQB
+ zeoAcWgAAAA==
+X-Change-ID: 20261225-for-next-0c5fb9bd30d2
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ Chancel Liu <chancel.liu@nxp.com>
+X-Mailer: b4 0.14.3
+X-ClientProxiedBy: SE2P216CA0104.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2c4::8) To GVXPR04MB10021.eurprd04.prod.outlook.com
+ (2603:10a6:150:112::20)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -107,68 +104,125 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 00:13:36 -0800
-X-Gm-Features: Aa3M54rUXU7sNqd5puzUrBbrZYzpxlNfhWuqlQZxJtIbmNGLD0k5umNafA7wB1A
-Message-ID: <CA+gYdc2jyUmcZOuqYWmY4i0HpS-_5kO20LPVCjhWWxCOcEx-Fg@mail.gmail.com>
-Subject: [PATCH v6 5/5] ASoC: amd: yc: allow forcing the ACP DMIC decision
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Mario Limonciello <superm1@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+X-MS-TrafficTypeDiagnostic: GVXPR04MB10021:EE_|AM0PR04MB6804:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: dad7e500-c299-4659-8f00-6dce4c198985
+request-id: 22ce6551-e408-4150-e780-08df625fe5c5
+X-MS-Office365-Filtering-Correlation-Id: 22ce6551-e408-4150-e780-08df625fe5c5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|376014|7416014|19092799006|23010399003|366016|1800799024|56012099006|11063799006|6133799003|921020|18002099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	VhINOWyJSXOGXZD6ON+f1WhH1HR5ldMHqPuwmt+kTVXxVDekCj5Xtc+PEiO0GtE/QJBYBC1bU3lnfpkgMFkREcdg05pRSv81RwhB2ImRaQvBFFvebUYwcI3ezEJXXjLDPGrZNHK3BuYQLKQYhpx44ZSg82c/+y8uQtE37V0B0eUXzbQdAqcHjC4rFFydU3zUGGnmUHD7nKFCPOjivgIdV1XKZMICP8pTJX6qPrqMdM9RezpVTBU5cYK7ZUXqOY0SlbmLy5Vcw48YzPGIWf3pCpkVQtt6FxntFR+LQW+4YxuxpaTYMnhevi0t2BmOP4PA7pq1p657sxGRhYyKPX+Jgq4Br6rGQV0cbEyO1NJZDj/bv0inFTgIRix38xqGDYq/yztN8YZS5fh+XPpQ2wVwCCi9j/2dsVa4LBq4KYqkj9mUIc7v+90/qkeciXLrI5Y/1AihMaQ+XaOK0B2cTjy2hs5MXiHoTITVKYxIQwIkoSXgSFkCJr1P2CIf8/U5CaoWQkN0k9jfduCpfWwiCJiFMUcdp0oUy4T2bglN9JzsEYBUwQi/gwItLV8p4huzRAP4SpsFWrK+Cdsr6NGLeaIS30+cBiYas+o9E20a4AifXYnTBb+hIOX30Lcz9MbR07VmTK+rUIAsOo0UQ9gvlkfyZ8w5D5ozeXu9B6Q5i97hNbHEYrOu4BQAchKGyioB9i5aVOE9Qk4caT8BoF2sXMa0Dg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(7416014)(19092799006)(23010399003)(366016)(1800799024)(56012099006)(11063799006)(6133799003)(921020)(18002099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MTlpZnViRTlMZCthMVk5RmpqbEYyaUh2bzV2NVhtbUMwSHE2RUpUQkErQm9u?=
+ =?utf-8?B?SWJJdnNzVk5uMHgxeW5tNGR3Z3hyWVV1ck9EV0YwVkUwMGVuNmQydjd2OHBy?=
+ =?utf-8?B?eEt6NE1FcFBYM1dMN1pFYnpHczN3UFlyalp4ZDhZZnIvb0dLY0swVUw5Zk1Q?=
+ =?utf-8?B?THZINEVNZSttZFNIek10WXFLOHIxL3JnU04zK0NoSGJvK1owT3liYVNXTWhy?=
+ =?utf-8?B?S1lDbkgwUEtKTDU3UHpMRm9tM2pLMjNzcXJ0ZzJxM0ZMalZTcldleWNKNDJM?=
+ =?utf-8?B?bjUwbCszRkdpZndING8xbjlxYzF5cnBTeFRrNTBRUWFHN28xanJ6VTAvdjFL?=
+ =?utf-8?B?ZHNySU52WG1jczhlckJGTHhldVIrbElFY2k0WTZ2OWk0R21UWVpKSDZrOEs0?=
+ =?utf-8?B?KzlVejd5cHorK2F5QldZcDBOYllBZDF5ZlIzRU5uZ1lQd2JXWmxlcVoyaGZD?=
+ =?utf-8?B?N21qb0xURXhONUdEck5tMDZFTEZ3RzdYTldWM1FtalRBVVhYUlJQVlpEV3VM?=
+ =?utf-8?B?MjVSTFo1ZytiWEZPT1ZxTVpVaWhvUzEzcUZlQTNhT3J2cXZ0ZWp6VmRZTWJ3?=
+ =?utf-8?B?NkdsR3hnWE9neFhSaitmSHlOS25KMUVlcXNhTk44cmFybXZ2NTJVUlpRZWtC?=
+ =?utf-8?B?bTVKT0VVMjlhMXpiVkdnT3kvRXlCNDI4UHlJbnRkMUtrY01XR1d1ZlhHWURj?=
+ =?utf-8?B?cG1TZjk3TTJGTDI5ZUdUaVgrWWRWTVVGZjUrL0NYZFN0YlN5NFBWeXdlTHRW?=
+ =?utf-8?B?NXNLNkhiclUvdEF1SWE0K2xlMG1sSUEvbzdVTmZsU0wrN0htd3VvTEVCV0ZQ?=
+ =?utf-8?B?ZTFodU5OYndBL2dTc0pOenJZVGEwYURPOThCN2I1US9PdDlWdG12SHplT0c3?=
+ =?utf-8?B?QjY0QnMvWmJKRkM4Q0VEMHhnRFFTN0piRUdvNFZXM2NtMFpoWWkzL0l1RHZ4?=
+ =?utf-8?B?ckJZZVdNSlNNY0FwZzV2M3ZYaG1RUmNlN3hQR3plc09vTUZGSHNjcTV0clIr?=
+ =?utf-8?B?alBYSlFnN1dPZW5WaTAzNllyTkpoRktIckVEaWV3bzIvMW5uLzZYcEZaN2M0?=
+ =?utf-8?B?ZlBKclBGUXhuY0ZCUkw1U1A0Q0JaUE8zKzFocHJnME9mTVB0ZWd0SjdxeTBT?=
+ =?utf-8?B?K2lMOVVHL0tNc1RzbmtYV2J6U3l2bWtMRk53Y0owc3F3SGl4YUUreXZUdG5s?=
+ =?utf-8?B?NXJkNGZqeDJVUWFvV2IzdzE1anovNUkzVldacmNEYVNidUdQMFFaVE5YQmJK?=
+ =?utf-8?B?cGpsWmxHcGJjbkErSTFkdnZ3WmlhU0phZHozaXMrVzdDQzU2NTc5VnRDSFZS?=
+ =?utf-8?B?Y2IrL3RTOVc0dlJBRE5pN2V5d1dxTGJjdi9nMmtxa3MvWUhjdzVSbVUwSFdI?=
+ =?utf-8?B?OWdwenNkdEtCTnYxUXk0TTRLcnJuNFZtS0tTRUpDekFwOGgySVQ3aHVlTG4v?=
+ =?utf-8?B?S3RsdCtIbGNtTG43Q1kxNjhWR1RBaFg5UERvdWk3ZmhmYlRZTmxhT2tRWEZi?=
+ =?utf-8?B?QWp5OE9uRGNEWFZvSXlQYTJMamJKOURZZVdZSUNjbDZieDdXdTl5aVpWUWlV?=
+ =?utf-8?B?TW1rRVhudFFCMXVtY0NYZGhBL0g0c1J6QkE0TWJUSHdVamtjUEhPT1NaZXIv?=
+ =?utf-8?B?RlVpeGRkTERxRVNhVVlUMW5LZmloVzRGUXk0OW43eEM0NnVpbldMdThUQ0k0?=
+ =?utf-8?B?ZXY2czNzOUZpR3orcTFvNzd6UVIyQnhyS0ZGcFpNYUZGR0VjSW5OYmJIM2FY?=
+ =?utf-8?B?ajkzS3pyQkVLM3hGLzNJUDhpbUJlYnNINmVIeXljN0M3QzRJdnNsa1lkaEtG?=
+ =?utf-8?B?ZmdPbzkvK21xcm9KaFlPZ1lpenYxdUNBcmFvVFFNQVFLcC9xMW51d1QrdU5p?=
+ =?utf-8?B?dFA3WDFObkg4UmRvRDdCRjVMcFljeVdvblNnNlVpRG9LRWEwUTZSQ0ZqUWlL?=
+ =?utf-8?B?cmJRa3BvTUVtLzRBS3NCWHVzOG9UajBSSDNyaFFRdnFwUW9xNDlIejBBOGVj?=
+ =?utf-8?B?aElLU1BtbWVCQjBCbDVNZkdCUW1QSFI4SEhyYzdNQmsxSjFhelE5QzhlQVpn?=
+ =?utf-8?B?YU9teTFmZ3JzaWt4NVRuSXVJVFVVVUFKL1V5eC94YWJ6dGtxMVlGUGhxWVM3?=
+ =?utf-8?B?cjYwUTBqeENzTGhmM09jQ0VNL0N5b0Q0Q3dvZnN6ZjNROVovaU1MdDRTVTZO?=
+ =?utf-8?B?UFhvSkplK3RhTzRMYnVhUEVwOWVPRDVjQjVtVUN2QWphQldHWXpmVkhrVzh6?=
+ =?utf-8?B?RERJdnFCc2hRaDV5eDdsTGU4V0RCNllpNHRLVnoxOXpmWVpGeUU0ZjF3Tm1F?=
+ =?utf-8?B?ZEdBVERLR2xicmhFdHpQL3RRMUtuQStnektqb3U3TGtVRlppZXl2OGxoUnBQ?=
+ =?utf-8?Q?9OGg6qaHPIePt98jpP1Jar3rhVmA3uwRhNs9B?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 22ce6551-e408-4150-e780-08df625fe5c5
+X-MS-Exchange-CrossTenant-AuthSource: GVXPR04MB10021.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 08:20:12.9010
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UdRwAHaDmAE4dGTx6Z6qY3SA87WoJJMDhmg/+THRUfXfN60HiVp4YL0qXT0Bk902zC3vkGptWD6IViM1rSXNWRGwiPwnXqsR4f34zhXXAgPqAeatelURXY/ZMCJR2oaB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB6804
 
-Board detection can be wrong in both directions: a board may wire the
-DMIC without being listed, and a listed board may have it disabled in
-firmware.  Follow the snd-intel-dspcfg.dsp_driver convention and add a
-read-only module parameter so the decision can be overridden from the
-kernel command line or modprobe.d:
+Looking up a jack GPIO during ASoC card binding can defer the card
+internally while the machine device remains bound. When the GPIO
+provider becomes available, the driver core can retry deferred device
+probes, but that does not trigger a retry of the ASoC card.
 
-  snd_pci_acp6x.dmic=0  auto (default)
-  snd_pci_acp6x.dmic=1  force the DMIC path on
-  snd_pci_acp6x.dmic=2  force it off
+Acquire jack GPIOs before registering the card so provider deferral
+reaches the driver core. Keep ALSA jack creation and detection in the
+card bind callbacks, before ALSA card registration.
 
-The override is applied inside snd_acp6x_platform_has_dmic(), so the
-flag handed to the machine driver already reflects it.  Forcing it on
-initializes a block that shares its clock domain with HDA; that is the
-caller's choice and may break HDA on boards that do not wire it.
+The card and the machine device also have different lifetimes. Keep
+the GPIO descriptors until the machine device unbinds, but stop the
+IRQ, PM notifier and delayed work before DAPM teardown, including
+on partial bind failure. This lets the same descriptors be reused
+when the card binds again, without touching the legacy jack GPIO
+devres records.
 
-Signed-off-by: MuXian Chen <a18165943161@gmail.com>
+Patch 1 adds an early card removal callback. Patch 2 balances GPIO IRQ
+wake references in the existing jack code, and patch 3 factors out the
+attach and detach helpers. Patches 4 and 5 convert the generic cards and
+fsl-asoc-card. Patch 6 fixes RPMsg reserved DMA memory lifetime before
+patch 7 converts the RPMsg jack. Patch 8 removes the unused simple-card
+jack initialization API.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
 ---
- sound/soc/amd/yc/acp6x-quirks.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Chancel Liu (8):
+      ASoC: core: Add an early card removal callback
+      ASoC: jack: Balance IRQ wake references on GPIO teardown
+      ASoC: jack: Support detection on borrowed GPIO descriptors
+      ASoC: generic: Separate jack GPIO acquisition from card binding
+      ASoC: fsl-asoc-card: Defer machine probe for jack GPIO providers
+      ASoC: imx-rpmsg: Manage reserved DMA memory with devres
+      ASoC: imx-rpmsg: Acquire the headphone GPIO before card registration
+      ASoC: generic: Remove the unused jack initialization helper
 
-diff --git a/sound/soc/amd/yc/acp6x-quirks.c b/sound/soc/amd/yc/acp6x-quirks.c
-index 0849df36aea9..588ce5ebfbb9 100644
---- a/sound/soc/amd/yc/acp6x-quirks.c
-+++ b/sound/soc/amd/yc/acp6x-quirks.c
-@@ -18,6 +18,17 @@
+ include/sound/simple_card_utils.h     |  15 ++--
+ include/sound/soc-jack.h              |  13 ++++
+ include/sound/soc.h                   |   2 +
+ sound/soc/fsl/fsl-asoc-card.c         | 106 +++++++++++++--------------
+ sound/soc/fsl/imx-rpmsg.c             |  37 ++++++----
+ sound/soc/generic/audio-graph-card.c  |  10 ++-
+ sound/soc/generic/audio-graph-card2.c |  10 ++-
+ sound/soc/generic/simple-card-utils.c | 110 +++++++++++++++-------------
+ sound/soc/generic/simple-card.c       |  24 +++----
+ sound/soc/soc-card.c                  |   7 ++
+ sound/soc/soc-jack.c                  | 132 ++++++++++++++++++++++++----------
+ 11 files changed, 286 insertions(+), 180 deletions(-)
+---
+base-commit: eaaf7f79bea5c7341e435014631eea2bdba91ee1
+change-id: 20261225-for-next-0c5fb9bd30d2
 
- #include "acp6x.h"
-
-+enum acp6x_dmic_mode {
-+	ACP6X_DMIC_AUTO = 0,
-+	ACP6X_DMIC_ON,
-+	ACP6X_DMIC_OFF,
-+	ACP6X_DMIC_LAST = ACP6X_DMIC_OFF,
-+};
-+
-+static int dmic;
-+module_param(dmic, int, 0444);
-+MODULE_PARM_DESC(dmic, "Force the ACP DMIC path (0=auto, 1=on, 2=off)");
-+
- static const struct dmi_system_id yc_acp_quirk_table[] = {
- 	{
- 		.matches = {
-@@ -894,6 +905,9 @@ bool snd_acp6x_platform_has_dmic(struct pci_dev *pci)
- 	const union acpi_object *obj;
- 	acpi_integer wov;
-
-+	if (dmic > ACP6X_DMIC_AUTO && dmic <= ACP6X_DMIC_LAST)
-+		return dmic == ACP6X_DMIC_ON;
-+
- 	if (!ACPI_HANDLE(&pci->dev) ||
- 	    acpi_evaluate_integer(ACPI_HANDLE(&pci->dev), "_WOV", NULL, &wov) ||
- 	    !wov)
+Best regards,
 -- 
-2.98.0
+Chancel Liu <chancel.liu@nxp.com>
+
