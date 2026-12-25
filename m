@@ -1,56 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798164747;
-	b=KCXWhfwPSOEz0MH9T1M9w4FSXmuJaXisqBXfYwlOuiCZrgoE3d3mikwRLT+MUaq6TiQw
-	 agmm1BllmuP7OYQmV4abaqSTsspfcb3mwxuKSvaOnTyBDgsP8pmvyJWON1s5qByU0FVN5
-	 fqi/MgdIHLQNoCtDtRmeMOlHPPmEWrGEZtxfQJ8KJKdrC7NegRagDxrabaSWWGFL6IooZ
-	 vtg62Ft9EREKIBNcsKAseEWM+Asrg5C663JQXKZG/zMwyROGRQ4mvwoZ6n4NgKZkVrE6Y
-	 nDbv2jOzraltEVfK+m0bhg0AR0ykr0T5iBLiaOYPPtMMYKDoRi73RzRnk0IsvrQExFA==
+	t=1798166810;
+	b=c51WdIR+sGv8c1KPBhwsGgvIoUsKGHu22F3kwdbR2owffPTIM373/8P/tCs4XIgHqFSf
+	 hpVun/KdK2Ip1B5bU/FaO13GyeBxX1M17TUDvkuQmJenBtPLu7TnzagFFSXFVkFPIsCYn
+	 r8OPSuIuYBsMAXatT7PmYrr3VY8/iKeXHDCFbTGcaghZP8s+8az1zGs88od4SXSNIXA2q
+	 m9QBTUTxuaExgSCwfT4NPGKFfDU7OivUncGdFV/bqKNkDr8r8qyvcbj38hyczx3a7nMxw
+	 lCVOEaC+fRmEflt65GrLjT4gj/dsydBI0e2JbGbThX0i/6iQw9/G7n+p2OAHXo+91Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798164747;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9XqGgQG1lAQ/QD4M0c7Pxbk5Ho2B2mE26Rf+Ku6atEE=;
-	b=EuNZXP4BD7/h6pn6SA2gx9Wjcx8AS/+6cS6AVWDRBoJ2BJlTofIs3ryt9smupk+MGjcQ
-	 Fiu6pWkRGOURzUpdMADQv6XiwSjgr9sNIpZLOp4fH7jvTI8uOixvOgT7tL3RupoGg0LRZ
-	 kN+3R+LixxFoCQrOsQ98IdQBCRG4U7IBETbHFc6yTCWtt5daxG3aTv69IC+Q95sltwId9
-	 fWqsfJUzRzhlkvyIl7MXvLcGVOC9pKTEwsiShXAZjuiOfqgfy2be/SdQrwb3rzink98j0
-	 +dPeXBmASl8KrNOviqXqMPEV2t9CTtYZLgA9UTaubdYALx2VgJzvF7OGCCKC6WUcxrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798166810;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=C764hic+iFZdVEE/9OY9jK1cl6IogyI/e2bAlHbgEKU=;
+	b=Xe3coRMLAAVtJWZAY+4W30GecnckvNM6J1Fv3u+Oz2+ddXuVhpB7dIlSGnk6gDCly1Bx
+	 FzLrIgsaqsGCGoCAldgqSt/9EN2Yis1R1KAEjZCrlQear7f+oKBnBHVmJyY7q7RECHA3y
+	 g8pA5/irxNWCAlKRxod9tIV6BefaaFNZxSaNv9RS3WVjymZ/rqKA8XnolmPZ7ug+OG6oV
+	 PoLWOkmhanaychahqhXSkoXLjLEj6bl5VXz8PRR03dTgfG8yIW32Fhzj6ubZ72HixdfcZ
+	 vlaw0767lTXIxhWVdUbvzAzCSX+9jZk7oONYtk02zLwILB2SGRYftWahEXLTM/Wbyng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GorCWATM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kjlfl36b;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F174606A31A
-	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 02:12:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD11606A31A
+	for <linux-sound@vger.kernel.org>; Fri, 25 Dec 2026 02:46:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FD11606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GorCWATM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56A701F000D9;
-	Fri, 25 Dec 2026 02:12:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798164747;
-	bh=9XqGgQG1lAQ/QD4M0c7Pxbk5Ho2B2mE26Rf+Ku6atEE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GorCWATMaCvwzHKoHC66WLGTfuWd6UDwwv+40tmhqyOYo8UwwlPXDYJbxzq545+my
-	 YnnJzal3m4npI0tKzQuL/dUPJTi9nZHFOwL6jM49TbEyBeymSzFqXaMBm9HmpaETXV
-	 RFJSR90loYDDEIdKyCtZ+UtABtmOkpedzAZViqW0HWZ27gHBaDkifHhHMY3KvUqMYi
-	 2pjCWrZJwLQn73/ucQHKLWom3NBXThzCZbQUc/YABHa/ZgyAnC1wY7Vc6giJswbOLn
-	 5wuGkRcHtYxkqKKY57LZDJa+f/TvebWBmEBNI8JzsOxkVWlknMnfhR7cp2WNZukWm6
-	 zLmG2d+fP/pOQ==
-Message-ID: <sashiko-outbox-287850@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: rawmidi: Don't send data before it is copied from
- user space
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Danish Khateeb" <danishkhateeb03@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261225020056.40918-1-danishkhateeb03@gmail.com>
-References: <20261225020056.40918-1-danishkhateeb03@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kjlfl36b
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so9906f8f.0
+        for <linux-sound@vger.kernel.org>; Thu, 24 Dec 2026 18:46:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798166809; x=1798771609; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=C764hic+iFZdVEE/9OY9jK1cl6IogyI/e2bAlHbgEKU=;
+        b=Kjlfl36b9XfL2KzLFQC/wQtMX6zsW85H+zZb9yxf948q3nHuGe6sQ2Zvo/1mEGTRux
+         /s9lEFGsaePxvCfDcD9ab7e2FUChrMfa+JRPVMqj6i1wtrBF7La7Juntx3WWN6Qf5fAd
+         qVqfcKW9LQhJOLGskqw9ItgbtnwYmJShT9wR4Yg+UCLtxFHdvxJzLFEHtEFs66Kj4W23
+         82JHJ/m7ZX9s1WulakTT1XbjSiY2qDtKLLxSyJoHTla5yNISRhqFuSLBjTNfK+kpsxf1
+         Xi99XRImZc2AzpDbhAVf7BOmNucbCq3BaPCBfamJZEJFi3+AxbYl9FW+X8eJu/1Lyv/k
+         ckCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798166809; x=1798771609;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C764hic+iFZdVEE/9OY9jK1cl6IogyI/e2bAlHbgEKU=;
+        b=VWGHe5fHsWI1WBiJEVIv2A0m8iVqy1wFNvNe6RnB/qLkcSUouqrWBhxqQ3ALTMAEbS
+         X7z4apkK1eCwImdSmmZIwXHcbzPp+tzEFSuGqelNuTQRdRoCTrloret9Xbs/zklVj1Zr
+         NF5J9yFI6cEhZWRtFtnnWd2axQCwO+aXuTNgxN3J7O5ZwfinrEkd7EGxL2yyQrjei4av
+         Ul0gQ7XbFUpvKM6ASpHTpPeHyOobCL2LTMV2plxMhsT+iGpkVXKFR6rdEOtuxU5C8oMI
+         8jG/dXcHydHrrOqOLCToWErGdp0ou1mykZpgIp2r+Z5DFbbI+9VpCjgWwJ63EZNN86yl
+         x7Fg==
+X-Forwarded-Encrypted: i=1; AL+hErEhF93vAnun78XW1OLOVbgJo6k1s+F8rklmf7hkjuq9K0BKoZAN1ipMAh8wI0/p84PFyUnew5WDjQ/Sdw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNeE8zPNjAXAYtfOd2piD1J9WywZScvUiuve3MwOZHMsJQgBr6
+	hmdcxIBUit6XAKbcg1eZVel9wEFBHa4iX1MnM3Vt3db5qbINOS+ZgmMz
+X-Gm-Gg: AZFdTZdmQgA1DEbu2ySA6H68aSuiz+jZC8KJbJv/ODELaQGkNXwHLOfPZ3iW4ddq5FX
+	EGHL+aGFDbqQ56tRe0Q/gnuJqvc/x5iAbuF5s4bA8VOKi7qvQvush+Qeszu+1XAXjBBFN1+fU+O
+	I9T6g1z8jPQpOtcuhuKXv6DfSyszn3uHj/e0XGzYXYb8T/k6Wt5n6P3aH2PuBi3irRuFZXmyqrt
+	aHqjseGmgPZzef+ktjQUMhEwA464X4iyhdtTDz75vdHJVcyfSEFfG+gN22Pbca7RvBF/LX6Q4Lm
+	2W8t0LmD+i8VS3y76CYiNXHnXGBQj6ZMvP828SwIf/TWZWDf3V1mqj2h1JPdnD857XuYHyzEPZ3
+	A3pK9E78MTrb2kL8pWsLM/warWcc1IBY+rlQ9Kuc2upQSDDKxBIXqr7uKUktB4db6P9u0b0xy/J
+	ud5UrTyt8F8i02OhXUuMEEqUE67CTBvi+mSa6UFcZnjKaNBsIiPhnvqi0eBWFK81vUqykhRhMUO
+	si5S/xyXYr+5WpfmtegEoT0y5ZRDyvK0RiqPJ5AiEERANQwCnuwydvErUe8iFBV6pp8/g4r/DNw
+	e8Dimpwcad22soEVDejXHwqd2U4LXc/6OePaDP8DxQalMPAzpIOdShM7UWIWc3go5t9L84H3MWK
+	hWDA5J8P6mapgcy3URqUyRalv2F/Dm6WRMbI=
+X-Received: by 2002:a5d:59c3:0:b0:4f1:4989:6efe with SMTP id ffacd0b85a97d-4f1498972efmr9710535f8f.16.1798166808557;
+        Thu, 24 Dec 2026 18:46:48 -0800 (PST)
+Received: from 1Z10 ([2a02:b123:8014:8396:64cf:5a07:cce5:f968])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm41488697f8f.56.2026.12.24.18.46.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 18:46:48 -0800 (PST)
+From: Maurizio Casciano <mauriziocasciano7@gmail.com>
+To: broonie@kernel.org,
+	linux-sound@vger.kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	cezary.rojewski@intel.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	kai.vehmanen@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	jekhor@gmail.com,
+	oder_chiou@realtek.com,
+	dmitry.torokhov@gmail.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v8 00/10] ASoC: Yoga Book headset buttons and GPIO handling
+Date: Fri, 25 Dec 2026 03:46:31 +0100
+Message-ID: <20261225024641.786815-1-mauriziocasciano7@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,147 +108,51 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 02:12:26 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ALSA: rawmidi: per-write vmemdup_user() adds -ENOMEM and copy
-  overhead
-- [Medium] ALSA: rawmidi: concurrent write() pins unaccounted 1 MiB
-  vmalloc buffers
-- [Medium] ALSA: rawmidi: vmemdup_user() TOCTOU breaks append and
-  O_NONBLOCK write()
-- [Medium] ALSA: rawmidi: IRQ-disabled substream->lock held across 1 MiB
-  memcpy()
---
+The Lenovo Yoga Book YB1-X91F/L uses RT5677 microphone bias for
+TS3A227E headset buttons. Restore detection after a headset swap
+during suspend and restore the amplifier outputs after codec reset.
+The companion platform series instantiates the headset detector.
+https://lore.kernel.org/r/20261224232935.572695-1-mauriziocasciano7@gmail.com/
 
-commit ef28b25ed003678f1d9f23c707244170df47d2c1
-Author: Danish Khateeb <danishkhateeb03@gmail.com>
+Please supersede v7.
+https://lore.kernel.org/r/20261225011659.702203-1-mauriziocasciano7@gmail.com/
 
-ALSA: rawmidi: Don't send data before it is copied from user space
+Changes since v7
 
-This commit removes direct user-space copying from
-snd_rawmidi_kernel_write1() and instead copies user data into a temporary
-buffer with vmemdup_user() in snd_rawmidi_write() before copying it into
-runtime->buffer under substream->lock.
+- Finish deferred resume and leave D0 under the jack report lock
+  before ASoC shuts down DAPM on poweroff.
+- Wait for D0 if the card goes inactive during jack reporting.
+  Keep that wait separate from bounded I/O recovery. Allow a
+  resample after an IRQ fails at either latch or a later access.
+- Release held buttons before replacing or detaching an online
+  jack. Preserve the key map of a registered input device.
+- Obtain the external speaker GPIO in machine probe so the driver
+  core can retry when its controller appears. Keep the two codec
+  GPIOs tied to the link runtime across card rebind.
 
-> diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
-> index 630d9fc8e9da0..88a4b80cc679e 100644
-> --- a/sound/core/rawmidi.c
-> +++ b/sound/core/rawmidi.c
+Built each patch for x86 with W=1 and Sparse on sound/for-next
+and cross-built the affected core and codec objects for ARM and
+arm64. Ran Linux 7.4 QEMU tests with mock register I/O covering
+failed interrupt reads, removal on the final retry, late jack
+attachment, held buttons, codec rebind and an external GPIO
+controller that probes after the machine driver.
+Also checked deferred resume followed by poweroff and the loss
+of D0 between a successful register read and a jack report.
 
-[ ... ]
+Booted a Linux 7.4 integration build with the companion platform
+changes on a Lenovo YB1-X91L. Verified card registration and an
+empty-jack s2idle cycle with all three amplifier lines low before
+and after suspend. With a JBL headset connected, verified one
+play/pause press and release before s2idle and one after wake.
+Removal cleared the jack state and disabled microphone bias.
+No additional key events were recorded. No audio was played.
 
-> @@ -1602,42 +1598,19 @@ static long snd_rawmidi_kernel_write1(struct snd_=
-rawmidi_substream *substream,
->  		if (count1 > (long)runtime->avail)
->  			count1 =3D runtime->avail;
-> =20
-> -		/* update runtime->appl_ptr before unlocking for userbuf */
-> -		appl_ptr =3D runtime->appl_ptr;
-> +		memcpy(runtime->buffer + runtime->appl_ptr, buf + result, count1);
->  		runtime->appl_ptr +=3D count1;
->  		runtime->appl_ptr %=3D runtime->buffer_size;
->  		runtime->avail -=3D count1;
+Sashiko reported the issues in v7. OpenAI Codex assisted with
+analysis, implementation, tests and patch descriptions.
 
-[Severity: Medium]
-Can this hold substream->lock with local interrupts disabled across a
-memcpy() of up to 1 MiB?
+Base commit eaaf7f79bea5c7341e435014631eea2bdba91ee1
 
-resize_runtime_buffer() allows runtime->buffer_size up to 1 MiB, and
-snd_rawmidi_write() now passes up to runtime->avail directly into this
-critical section.  Previously, user-space writes dropped substream->lock
-before copying.
-
-Copying up to 1 MiB between two vmalloc-backed buffers with IRQs disabled
-causes local interrupt latency spikes and stalls hardware TX paths, such as
-snd_rawmidi_transmit() in snd_usbmidi_standard_output(), spinning on
-substream->lock on other CPUs.
-
-Chunking non-append writes into small bounded slices would cap the
-IRQ-disabled lock hold time.
-
-[ ... ]
-
-> @@ -1681,8 +1655,15 @@ static ssize_t snd_rawmidi_write(struct file *file=
-, const char __user *buf,
->  				return result > 0 ? result : -EIO;
->  			}
->  		}
-> +		count1 =3D min(count, runtime->avail);
->  		spin_unlock_irq(&substream->lock);
-> -		count1 =3D snd_rawmidi_kernel_write1(substream, buf, NULL, count);
-> +
-> +		/* data in runtime->buffer can be sent at any time */
-> +		kbuf =3D vmemdup_user(buf, count1);
-> +		if (IS_ERR(kbuf))
-> +			return result > 0 ? result : PTR_ERR(kbuf);
-
-[Severity: Medium]
-Does calling vmemdup_user() on every write() iteration introduce a new
--ENOMEM failure mode and unnecessary allocation overhead on the common
-path?
-
-Previously, snd_rawmidi_write() copied directly into the pre-allocated
-runtime->buffer with a single copy and no dynamic allocations.  Now every
-write allocates and frees a temporary buffer of up to 1 MiB and copies the
-payload twice.
-
-Because vmemdup_user() allocates with GFP_USER, small real-time MIDI writes
-can stall in direct reclaim, while writes larger than PAGE_SIZE fall back
-to vmalloc and incur vmap locking and vfree() TLB shootdowns.
-
-Copying through a small fixed stack buffer in chunks for non-append and
-small append writes would avoid dynamic allocation on the common path.
-
-[Severity: Medium]
-Could concurrent writers pin unbounded unaccounted kernel memory across
-blocking copy_from_user() faults?
-
-Because snd_rawmidi_open() uses stream_open(), VFS does not serialize
-concurrent write() calls on the same fd.  After raising runtime->buffer_size
-to 1 MiB via SNDRV_RAWMIDI_IOCTL_PARAMS, multiple threads can each snapshot
-unreserved runtime->avail and call vmemdup_user().
-
-vmemdup_user() allocates the full buffer with GFP_USER (without
-__GFP_ACCOUNT) before calling copy_from_user().  Stalling the fault with a
-FUSE mapping lets each thread pin 1 MiB of unaccounted vmalloc memory,
-bypassing memcg limits and risking vmalloc exhaustion on 32-bit systems.
-
-> +		count1 =3D snd_rawmidi_kernel_write(substream, kbuf, count1);
-> +		kvfree(kbuf);
->  		if (count1 < 0)
->  			return result > 0 ? result : count1;
->  		result +=3D count1;
-
-[Severity: Medium]
-If another thread modifies runtime->avail while vmemdup_user() sleeps
-without substream->lock or runtime->buffer_ref, can that break blocking
-append and O_NONBLOCK writes?
-
-CPU0                              CPU1
-snd_rawmidi_write()
-  spin_lock_irq(&substream->lock)
-  snd_rawmidi_ready_append() -> 1
-  count1 =3D min(count, avail)
-  spin_unlock_irq(&substream->lock)
-  vmemdup_user()  [sleeps]
-                                  snd_rawmidi_write()
-                                    snd_rawmidi_kernel_write()
-                                      runtime->avail -=3D ...
-  snd_rawmidi_kernel_write()
-    avail < count -> -EAGAIN      <-- returned on blocking write()
-
-Blocking fds can have substream->append set (for example via OSS
-/dev/midi* in snd_rawmidi_open()).  If another writer consumes space or
-resize_runtime_buffer() shrinks buffer_size during vmemdup_user(),
-snd_rawmidi_write() returns -EAGAIN to userspace instead of waiting.
-
-For a non-append O_NONBLOCK write, if another thread sharing the fd drains
-runtime->avail to 0 during vmemdup_user(), snd_rawmidi_kernel_write()
-returns 0 and the O_NONBLOCK check breaks out returning 0 instead of
--EAGAIN.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225020056.4091=
-8-1-danishkhateeb03@gmail.com?part=3D1
+With Best Regards,
+Maurizio Casciano
