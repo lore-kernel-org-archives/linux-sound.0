@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798290489;
-	b=YZAUqZRX0CX9rUA6OZ+HMcK8ATkf+DtqSxluSGlupGUdQe+Twjw+pqYF38iEimlPed7W
-	 govUvRK11Wm511bS5h4xNBgyzyKzPiHEwu/j7ezQ6lQoh27AAvbg0/G3bIli56igfqLeR
-	 u/89rcPqfkBgNupgE8t8H3iTqk48V6/KqQPKbTFcmvTLMpTLzljc38kcv7/Bsn/6KNYYm
-	 BxevZdgMiFkVkNMBTsHvxKwZdVqBJxmG/RWIb9KmJy6TuRZZsNCYxuE4sihJ/xF784a6r
-	 /yUXPMi9Zr0zHsCs5jk1typ/lCpmhh495ZJldtzUhzBb+Bc8y+bco3gYxKxLkL9smBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798290489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7xw5weOPGENjmbRaZ9cvRfXkS+tOabRNmV5/U9LTGME=;
-	b=LeKYO5qfHPx/IgyPqf5cfXNodEMQsA9fvQIJN560Jh45KvFo4dS0dxYy9o4cVM8mlNya
-	 U4leL7rs4JA8j8P835Kmxp3B5iU26nvkbKx6YjdIHvVvayjtW/S2xyKwl2ax4iBzirdVc
-	 gBvzt93TSSkAnKvrtnjunRMrOr2fqyhCNlQfoTnPJcqSEI0liEdPb8ZRIrMQHNMy9r3Un
-	 60IawsNcBlWSLrhJq81K1hL3gI2xGPoMdp6GvmiEX/uQrFwdBYj+9kDxywjP92d4+WlZa
-	 gLu5KyQwQZiRK7bSlVvUR414IReYcq1EiCrVnB6hc86FLD8B9JWfN5IgThbyPBTIpiw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1Is+rIv;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798290728;
+	b=1E71E+NMRwCyK5gyE1i/1a1rZfjJ55dN4+RAn7AiPulCP6oj0pNE0OrwYQIfonkezkVx
+	 6qILpNnMxLc7nxwDBpCU+zwJzT26m8ZBY78sDWVlJiMPo2LLHGBLRG7gn5SqUPtiAxaup
+	 k2OOK1NWhC9AdFZQn/jBd5WD3gHBggmJsHrgimbDc3MepYF/lY0aKeHwq0JFVJ/FPWy0+
+	 0PCVqr3DIsEaQ/Fm2dOShlW+fEqBrG6ZWP5OC5kmgLhdRGhzYb4LxmdGYKYq520iiezr5
+	 kZnspk9CmQwo4KQH5m/hedJ68gTtZESOP7GX0HTnW5QTJIbBpyf+UVueOunUswZSaLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290728;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=8CkmhGS+ByJBHqtwTVPzS7VnwgkOVlrxmrDNPnecY3g=;
+	b=m3tUkDGpucq/9VzLuWhdyQzOneF2x5Nyd1A9br2G9Z9raUnVYmlspAqOKetzzuvzkN0x
+	 Z8Y4RWp1LweSr58HpVdcSXJbKu3EIX7P8kH7KfAStVtDh6FuKNrzJZEC6jgiQ1vJhH3ex
+	 1LsA+qfjZEkokvLPjVZWsEEe9BwNrzhRTUUk+Y5ROE6pn6Fytf2OYVaWc5i67WJ42HYRD
+	 Rf5dRjIsYSbITWno3TpFDuwnXRM0tKARWEYKlEi5zlZFo/9zbH102d6gfbkgXTFLu6Lfz
+	 I8WpyQabAFcncS4/88z3XJxGImPBC5ksbcpGA0RjKy6J8K8h3JFSAH+J/+TXAIz+YBg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="pu8lPxh/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.10
+Received: from MEUPR01CU001.outbound.protection.outlook.com (mail-australiasoutheastazolkn19010010.outbound.protection.outlook.com [52.103.73.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A11D606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 13:08:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A11D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C555B606A31A
+	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 13:12:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C555B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1Is+rIv
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so3197969f8f.3
-        for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 05:08:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798290487; x=1798895287; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7xw5weOPGENjmbRaZ9cvRfXkS+tOabRNmV5/U9LTGME=;
-        b=T1Is+rIvpKcHxQW1EOQjPByWfq6+Wdj2DBBtqJ32Et5UilTaoutJ4Tke0KtLTj6GE4
-         mhiffo7ZGDiRqU42AqDMZttbKrT1n+52mi3Ak/0rLBrYLBXKCBaCeKy2V8Ry7FDVy/OF
-         OmQ3EFhfT3m8WOOP5KZbeKYgADh63i/x2Vh4KArypnVVl2v5G6SBwTIFb+cHCqajj7Up
-         mRkNTDWMxBCyh47+KYMrNen5kz93io73yPE6pXrIgSb3CZ8eAoYJFb5/Rk5gVfpxuwfY
-         HGc9ilESUBvxOJcS4WFNsWc4Hn9N6G42oXmnU0k3MuUn0ZkAEk0zsK3sawLyivE83YMl
-         aORA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798290487; x=1798895287;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7xw5weOPGENjmbRaZ9cvRfXkS+tOabRNmV5/U9LTGME=;
-        b=C57ih5leyNTuuUapI7/wj6gYFbwwN2ql8+coDmDz8ZvYNWmmVeXTbZi80Ujg49Apz+
-         Mug5e4oB8mtCERBH/bucpHdYSfuzdXL2dLhOWZvMrrYtPYiM2Y+Fh7jmQamkAxwK2EgG
-         oz112PnbtskBLkNIMrB5Q895SAAjtB1fYCivh550d42ZNeKIHCBD8BDGVmjqxu+FFxNc
-         mIQJAS4GTwhCdJBMGTqNay7y+aCpBsWiIHsR11UcFOCuLKXNtkdwKN727v7LIxz1+Q7/
-         ax7RWUfszKycCeQf/WLi/Ko/6jZDUbu0sWlE/hgfTcLovIRYDqVpD6izho8BR2IIowBt
-         iY3w==
-X-Forwarded-Encrypted: i=1; AL+hErHS6pOxuXZu1R40XBWaaqH98xbJE9djWvkfMVfI8YFhq1aks8T0TElcRlpI4z6MMHV0iCJOcPC/Cz0P7Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtTKWOKxvKVJZR+zGX8KRfh2eaZwYodKn2pFluOSEpJG4wFAVn
-	0W3jGJINmPzMwju8GptTezE0UMeLgFI8d7+wiTyl/84S5Q9AmjmqXgNTKTmDbnADv54=
-X-Gm-Gg: AZFdTZfVeZbg/nNlsN3V2OuHWsU5jkNzw+0Wo98FEMYrD9e3VaTkQZoenkNu2/fyI8N
-	BQhHgw9BeNVJHdUaTO5VrnUNRXYbe+MDr1J6vytCFB6jPsLKS3i1zioatd/vXkjI8jpVy8fWydf
-	dIkwJYRyKkloZlnny1baPIIOiZeVsRg2dhcLz2v+0241CqHCQuwp+qOmX/cCVh9U2EZq7sASsve
-	Vk/2BObgwHE64lzd4u1hmjifhpnv1BjEkLuJTbWL+x9V/MogdX9358VXGpJC7n2XZLmsMAlcj6A
-	tlRCgJYZPbIZXOGSZZgRCr4FaC04iwnC6+Yu7/AVhzDIstajE2UP9/00OWMVJCmVrOXDMvXe1a9
-	QF4BomY850tJgk034gdSEXyWcyU7K2CoHhieqmjwiUoFs34Q2xIvNYvmkgane3L8Bxt8RHQLgv5
-	Ou1g4dVNfRmd3p64By/3jQStsM4L8K6w3X7gjYvuCnLxTi1C2oaPbQoevbWTLhVcY1gymON81vJ
-	zSkE27OvmQjCnvkKhrE3O5NzJ6eg1b0iX/zslwn4UulhwQi+vrXr8dKiANvbMw2eEgyub1hCRMJ
-	H8EEtQWK0TFHocM+j3NWxP6u35Ma7qCkTi0EG4ajIH2U4LLPOVihCAVYBCqLfHTa2R10kfiFQgH
-	1u2M=
-X-Received: by 2002:a5d:64c3:0:b0:4ed:8e9c:3788 with SMTP id ffacd0b85a97d-4f00def1e9dmr22608334f8f.53.1798290487210;
-        Sat, 26 Dec 2026 05:08:07 -0800 (PST)
-Received: from andev-BOM-WXX9 ([88.230.84.42])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm45120128f8f.58.2026.12.26.05.08.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 05:08:06 -0800 (PST)
-From: =?UTF-8?q?Bahad=C4=B1r=20Hamza=20=C3=96zt=C3=BCrk?= <bahadirhamza2@gmail.com>
-To: broonie@kernel.org,
-	lgirdwood@gmail.com,
-	Vijendar.Mukunda@amd.com
-Cc: venkataprasad.potturu@amd.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	=?UTF-8?q?Bahad=C4=B1r=20Hamza=20=C3=96zt=C3=BCrk?= <bahadirhamza2@gmail.com>
-Subject: [PATCH v3] ASoC: amd: acp: add DMIC capture switch for Renoir
-Date: Sat, 26 Dec 2026 16:07:34 +0300
-Message-ID: <20261226130734.22061-1-bahadirhamza2@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=pu8lPxh/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=P5A2oJv/SSKmGcmCUq04bXdgRy0Xz3EgQIO3ZMqxJzw5dO6YpYcQ+q9JLUI0CVelA+b6xihBtLQdf1mCwHRBrIuIEeX1ZdwYiunb+MU6zouS0UdQZk/Zb0ipktfdn5UkgiLiIGplJXIcYWvDo3CIzeU7qRGbwSYKci6dkPRCtW2i/d5twbLlxNejjPF0iVmBqWzYS0/JqDq9ibr1t9Dk7IXCO2GtBe2PDErVurxk35DG8OFfU6zvuG7YgJ+Ypo9khtRXNkyqCPY4hpxaMTikbH86Z6Ropl4+G+fLHF1oewVezjGyP/c9iYtKvOO94i+jcD9oBSHNACUB8JlYwbU+Ew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8CkmhGS+ByJBHqtwTVPzS7VnwgkOVlrxmrDNPnecY3g=;
+ b=lOmMUo4apBWdr1x4ffMJtV8nnNB7hxm2A4l+2YA1OsOWNCRoFERg1LM+lXLWHe3VzcJLpaR8txLtBYFHJCDLgStgoDNP7Q645Is55ngkV/u1MzibuvmecQJfOqG2uQt8jNh+m8zfEgE29BFVT9/c5WZO6q3i0kz3x4hX2WtFAa2xzVkiFW+M/ykUQTOtG4CeapEaKLy0b4HLOwf5LR17yMnCe+dCoehrMrMxXJAaAkCSBJc6+EwRPDby6cRC8alnfOGyj3YWRrfAHcOfo9+1nn5QXjHWVUP6UQNCPHFkFWp8rFGDE1zUCZS2mWZcIpY3R94AxjDpo/9RbNBce+kOdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8CkmhGS+ByJBHqtwTVPzS7VnwgkOVlrxmrDNPnecY3g=;
+ b=pu8lPxh/tXKAgH+tdtKzr6IeTlbEj4Q8WERlAslDl1UXFPPRpv8ybX6nmfXMVF+DlD4HA8sLOLT7eQKUosGX8ZXjmM5deo4hPUV6cxYCHdvjODnPrRUonoYqzUlGlaPymwmDbbco1oXDvkD0SgXxO3E0Hqxcd8uze/hoXuQp22HMjhthHqTN0QxPnjDURyPtIDFn1m5DZhXSm9a/NW1BbnF2csQbmdhYkrTwhhX5qkTTCp/CHRvDsFbq2BIra+n520usCFFEll7JeN6ZJDMXSEhNgPorGVM3LdxVraOXogaPcvwTwi2x2wv/HJPYJm2ryDsCTDbHOagkUywgcGQB/Q==
+Received: from SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM (2603:10c6:10:79::15) by
+ SY8P282MB5214.AUSP282.PROD.OUTLOOK.COM (2603:10c6:10:2b8::14) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.14; Sat, 26 Dec 2026 13:12:01 +0000
+Received: from SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM
+ ([fe80::e599:b4b5:aad4:b5df]) by SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM
+ ([fe80::e599:b4b5:aad4:b5df%6]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
+ 13:12:01 +0000
+From: Jasper Firth <jasper.m.f@hotmail.com>
+To: Cezary Rojewski <cezary.rojewski@intel.com>,
+	Liam Girdwood <liam.r.girdwood@linux.intel.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
+	Jasper Firth <jasper.m.f@hotmail.com>
+Subject: [PATCH 0/2] ASoC: Intel: atom: Fix low latency streams
+Date: Sun, 27 Dec 2026 00:11:37 +1100
+Message-ID:
+ <SYYP282MB1743BAB45E64AF0E07857435DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
+X-Mailer: git-send-email 2.56.0
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261226-atom-sst-92b1621f1d76
+X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MEWP282CA0104.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:220:1cf::14) To SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:79::15)
+X-Microsoft-Original-Message-ID:
+ <20261226131139.869150-1-jasper.m.f@hotmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -101,380 +103,113 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SYYP282MB1743:EE_|SY8P282MB5214:EE_
+X-MS-Office365-Filtering-Correlation-Id: 24fc1b7a-94f1-443f-7fcb-08df6351d450
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|25031999004|23021999003|25010399006|4140399003|5072599009|5062599005|24021099003|6090799003|55001999006|260925184616899003|15080799012|261223233016899003|39105399006|22141099003|8060799015|19110799012|3412199025|440099028|40105399003|30101999006|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?NlNremJjUlFRMFJZamdzOHUzaThCUXRocHVWSUtQK3FwNmFiU01wb09wU1VJ?=
+ =?utf-8?B?SllXamtJdCtkeFpHN0NSWWtXTitCMWJBaGFlRFBySHdCSVpYMG5SdGYwNURt?=
+ =?utf-8?B?WGtuMDZXd2NKV1ZSVmxLcUFBYjlVTVl1VW14YWRIWmhJOEQ0dXhWR0hjSmhH?=
+ =?utf-8?B?VXNmRW90Unk2Q1NkS1lxKytvSDF3YVNmYzQwcEQ3NldxZjlyYkRGdlRmSElU?=
+ =?utf-8?B?TlhoNTY2bkdKL0pDeTJvcmtId3hvdVllZGFISlZ1cndEeksyQUhQeXY3QWpp?=
+ =?utf-8?B?YUh1aWNuZjZFMXEycHpLRk9WM1J4cGVwU0pPN3FheWVPK0NoczZsZ1BjUGpI?=
+ =?utf-8?B?K3BGc2Y3bFpXMm1WTXNRR2ZFLzhxQlgvMGxka3JydllvcE1mQmRNUjRUWUV1?=
+ =?utf-8?B?NzNYKzZzd0tlUkJ4elhQL1BPNHgvakdBUmphVU1pbU5DQ3ZWVCs2anNHTFpp?=
+ =?utf-8?B?TlFtSUtOcjNIY2RlZnVUV24yNXB3WXVSWExzYXJpejdTYzJJOEhMaFRYY3Ra?=
+ =?utf-8?B?RG1STVFvYy94dkdJaUw4SWV2aWluMnhrZlpoNmllenp4Y01HTXM3SlFCSml3?=
+ =?utf-8?B?aVlWWE5udi9VWTUvZllWTnpVTnptdjhqeVQ2blpYU3FZNmRvNGN5ZDdKaFFC?=
+ =?utf-8?B?cWcvZ3dxQ3RuUDZwUmp6eTYzcStZQ3RmY21aSXoyK0RQZ01YWklMcWVPdHVI?=
+ =?utf-8?B?N0Q0SlNkZmFhL29saysrZXBPNFdBbjFpaldvVURPeWt2MVFCQktmcmJPZ0kz?=
+ =?utf-8?B?Q3BPSGVhYnFNdDF6SUxRV0krZEwyQTJVZkZYcTlsdTRXeFlTNVYrdjVMS0cx?=
+ =?utf-8?B?ZHlzb2pHeVlYclo5RmU3cEs5ODNvdGlHbk9HTU0rNldrbUtKZTU3eDJjMGRU?=
+ =?utf-8?B?ZCtYOVNlQXAzVjF6a04yT2FwMW1nZXlObFNtK0N6K0hpa1d5VzlPU2xEZCtv?=
+ =?utf-8?B?dkF2VElxc3l0YS9qVlNOb25GeWgrdUV3aVFBQTgxeGxkRTVhQVVJSEdlaUpY?=
+ =?utf-8?B?SnYvMnA4cStOY1UrdE12NC96cUV4eXZlNm1qaEo4S3M1RnJmZ3lsMDVidXdK?=
+ =?utf-8?B?b21wWWcyQ0cvbG5QNjlsdVVoWkFkNlJVMUZ4Ny95Y1dSVTB3dDNLZXExbHJS?=
+ =?utf-8?B?V05NdHlhWXQ2aHJ5UWtCY2RDUThWenkwY01PbTlKblVNdnVyQ2x0a1JneFZi?=
+ =?utf-8?B?OVV1UjFVQXFUUC8rK1dWTjMvRE0xYzZjR2g4TFlWbE5XUzBSd3JqUmNsdjdi?=
+ =?utf-8?B?MzlaVkk5M1MxdUxOcy9ScGNoM0pxZC90UjhQanhRUE4rS2xONklTejZ2clFj?=
+ =?utf-8?B?Mmt1U0NmSjV5RkZXV1J6bDFVZzRnWVdWZDZSckVIaFA5d2lVaERzb2VuMGVN?=
+ =?utf-8?B?WDN6OEFlM2xmQmszcHpCSFdjZEtSZG9hMzJ5bGVGd2VuWUJqNktCREhkQmJ6?=
+ =?utf-8?B?bVBybGZOTnN6VkVmRkVRUlV1aG5qbUkxbHpqd09pVks2ZjNTNlZaSm9uRnd3?=
+ =?utf-8?B?SDU4NmlVNmtlTm9hdTZ1SVJDOUdaaytRdC9MY1NQd3hnZlZyTU82YWt2Ujdp?=
+ =?utf-8?B?N1RSQT09?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YTljajhia283WEpqOHdUYVBhWGQ0L1d2YjBEeDIveW5XQkJhdHJ4VkowMmtl?=
+ =?utf-8?B?SnJQTWsrak5YU0gwN1NVRXRKREM5UTNma2ZnR3pFdkJkTDJLbDhYZ1RZVlc4?=
+ =?utf-8?B?WjY4ZHcvOVl2YjBKOStyQmFWRHh3eGtmdW9pMFdlQk54bThhdkNtNlVObVZD?=
+ =?utf-8?B?bHVaalZ1SXVuWFNRVXFvYjl3ZFNZdTBsQ01XQW9YcUtqVGlDQzBsOUgzbzhp?=
+ =?utf-8?B?dFZiQWVSUmFSeHNZdlVadlZvQVNNTkx4ZU1uTkVyVVlhV0k0L2RVTk56OWc1?=
+ =?utf-8?B?N1ZlVUpvaGw0a2hndVdBYjFKdGg4N0EzMitFc1hwT2pBd1ZqVnZRMG9TQVBX?=
+ =?utf-8?B?Q0ZHY09HazZwd2hUcEJNemJuN2xDMnVUU3EwQlN1Y2ppSDY0ZjZoNkUxelJt?=
+ =?utf-8?B?dUlNMWZNVzlzd2N2cVA0TkhSRWZPZnpDUHdTWW9WY3F0YUFUMzJjL3J6Ky92?=
+ =?utf-8?B?SDRFRGFDSW13WEI0YlU1Q1ErUmdrOEZ5cExPUXhtZU5adkEzY1N3dlJPYjdI?=
+ =?utf-8?B?bW1kZnlSelVhcVQ3eU0wS25ka1UzK3krRTNrc2QvVjhCU2lJK3VwRzMrUjJX?=
+ =?utf-8?B?RjhPV0Z4enhkcHNpdWJpRi9QUVlQTVhoM1Y1aUc0bUdSVGhuTFJTWUNZOU5w?=
+ =?utf-8?B?Nlo1Ujk0Wk9BWElkeUpPYUVQWmdRWHUwOVcwYTZjcmpIdE1VbWZiWVMzbml5?=
+ =?utf-8?B?cS9ZZDNwRCtRMHp1QlBhK0ppUzVSNjNuWW9XUTRLWE56M0xXbjJuL0FxUm1y?=
+ =?utf-8?B?L00zVkZSc1R3M0lDY0srZUJYbEkxVlRLQ2NKU0d0TG9Ka1JqaWZkN0hCenFD?=
+ =?utf-8?B?WWtTWno5YUFrdXd5R2RBdC83c2NXSnNKWnlaQm9OcDkxbUVhSXF5elVXQmRI?=
+ =?utf-8?B?Ti9PQm04MHRRclZZdE9PdHZsVmNhVDJHNUQrWW9kcHBmdnR3dy9TVTdLZ2J3?=
+ =?utf-8?B?OGYzKzNZR0xzRHM2dDZQbUI2bDVNRFR2dCthd3YwQTNZdXhpMllMS09yU0k2?=
+ =?utf-8?B?ZjJPdU9YbFRxR093RkozeTQyUXJYSW50RDFwMzRzbGhEU3pBdFR2QnlwUi9x?=
+ =?utf-8?B?RUxJcjBpRDdOSXh4RDVYa3U3TVJTenlaNW1tZi9sRWduVmhEanlSQ21NSFJq?=
+ =?utf-8?B?VmFwVzI1MHh3YThpanF3Ly95OHYwK2I3b0R1QTZJNTFiaGZPMWJFNTVFYzFy?=
+ =?utf-8?B?NzJSRVNpcnhhT2pueExiREpUZkFoVTRLeHAvOCtobXovZjRtblVBNGdDc0Fh?=
+ =?utf-8?B?V2tZdWcvZiswQXBqNG45Q2s2eUxadDNXcFFMMmNRM1p0Ykt6NGVIZk9QTjJZ?=
+ =?utf-8?B?MjdHSU5hc3czTXpZSmJicy9xYkxJK3BnakF0cFBMb1Fha1BrUUwxZjBHU2xZ?=
+ =?utf-8?B?RmFIN0tBSnc5cG5XVDFrQ0g2NHprM3N2MkEvSnNwYUNkVk5HWUJuM3E2TDZB?=
+ =?utf-8?B?bmR2VFlZYllaRGZ1bEZ0bWxPMW53TnA4VzlCSXNkSDNiaUlMMlNlaFlLZ3kw?=
+ =?utf-8?B?em5UNkRHL1RoblhUK2Y4QzVDZFBHeVBVZjIxOUZ4QkdtQ2pIVlFDeWZMUkdM?=
+ =?utf-8?B?bXVzZzlTVUhPSWl1cXgwMjRrWlpyaU5acU9XNmJISi8wTFFhdkE3ZEk1QmVp?=
+ =?utf-8?B?anFFZlNOcHp0L0FvNVNGTFRpT2RFWjVITGFpUnAwdE5kSmVhOG9KcVgraGY4?=
+ =?utf-8?B?WGplcXM2VTByWGlHd1htWGF1OEtyUm9JaGN2YmFHRHRwYWlCelRVUlk5TVZ6?=
+ =?utf-8?B?NkR3eGRvM3hmYVVNQlBDdnovQWFobnBmdmtXdHN0M2tEaHBwZGFycThwcDFy?=
+ =?utf-8?B?aXQrNXNxenRobkJvOWVkM0x0MnNYekJtb2ZNMnpCcXFNUktDMGdaaVJZNzd5?=
+ =?utf-8?Q?EIxy4B6QCU5Pg?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-e00fd.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 24fc1b7a-94f1-443f-7fcb-08df6351d450
+X-MS-Exchange-CrossTenant-AuthSource: SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 13:12:01.7333
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY8P282MB5214
 
-On Renoir machines using the ACP PDM microphone, e.g. Huawei MateBook
-D15 AMD with the acp3x-es83xx machine driver, the internal digital
-microphone has no capture switch. User space can only mute it in
-software, so the mic mute LED (platform::micmute from huawei-wmi)
-cannot follow the mute state.
+On a Chuwi Hi8 (Cherry Trail, rt5651) a client that asks for low latency
+makes PipeWire underrun continuously, because the driver does not say that
+its position only moves once per period. Patch 2 sets the flag for that.
 
-The ACP PDM block has no documented mute. Experiments on a MateBook D15
-(BOM-WXX9, Renoir):
- - the gain field in ACP_WOV_MISC_CTRL[4:3] only attenuates (~19 dB)
- - clearing ACP_WOV_PDM_ENABLE stalls the DMA and the stream
- - ACP_WOV_MISC_CTRL bit 5 gates the PDM data input: no microphone data
-   reaches memory and the stream keeps running, but the decimator then
-   outputs a constant full-scale negative value instead of silence
+With the flag alone PipeWire picks periods of 144 frames, and the firmware
+cannot keep up with those: everything plays at 60% speed, without an xrun.
+So patch 1 first forbids periods that are too short.
 
-Add a "DMIC Capture Switch" control. While it is off, gate the PDM data
-input with bit 5 and clear the data captured since the last position
-read before user space is told about it, which turns the gated constant
-into silence. Data reported before that is left alone.
+Tested on 6.18.70 on that tablet only: speaker and microphone, with
+PipeWire and with plain ALSA. I have no Bay Trail or Merrifield hardware to
+try it on.
 
-When the gate opens, the decimator produces a full-scale step of about
-1 ms, so go on clearing for 10 ms after unmuting. Reset the clearing
-state in prepare and on resume, where the byte count starts again and
-the gate has to be set again. When the byte count restarts on resume or
-after a pause, the PCM core also reports the rest of the old lap of the
-ring buffer, so clear that part too.
+The problem was diagnosed with the help of an AI coding assistant, Claude
+Opus 5.6, which also wrote the patches and drafted this text.
 
-Only register the control on Renoir, the only revision on which the
-effect of bit 5 has been verified.
-
-The control does not set SNDRV_CTL_ELEM_ACCESS_MIC_LED: on systems
-where the PDM microphone is a second card next to HDA, an always
-unmuted LED control would keep the mic mute LED off. Machines that
-want the LED to follow the switch can attach it from UCM.
-
-The mute state is kept in the platform data, which is valid from probe
-on, rather than in the PCI drvdata, which is only set after the machine
-driver may already have probed.
-
-The code and this changelog were written with the help of an AI coding
-assistant (Claude). I reviewed the change and tested it on the hardware
-above.
-
-Signed-off-by: Bahadır Hamza Öztürk <bahadirhamza2@gmail.com>
 ---
-Changes in v3 (the first three from Mark Brown's review):
-- Reset the clearing state in prepare and on resume.
-- Only clear the data captured since the last position read instead of
-  the whole buffer. Audio reported before the mute is kept.
-- Only register the control on Renoir, and only if the PDM controller
-  is present.
-- When the byte count restarts on resume or after a pause, also clear
-  the rest of the old lap of the ring buffer, which the PCM core reports
-  as new data. This is needed now that the whole buffer is no longer
-  cleared on each position read.
-- Do not read ACP_WOV_MISC_CTRL on each position read while muted
-  (Sashiko).
-- State in the commit message that an AI assistant was used. This was
-  also the case for v1 and v2, where I failed to mention it.
+Jasper Firth (2):
+      ASoC: Intel: atom: Do not allow periods shorter than 5ms
+      ASoC: Intel: atom: Set SNDRV_PCM_INFO_BATCH
 
-Tested on a MateBook D15 with the patch applied to the 7.0 Ubuntu
-kernel: mute and unmute while recording, starting and restarting the
-stream while muted and 1 to 50 ms after unmuting, pausing before and
-after muting, suspend/resume while muted, and the mic mute key with its
-LED attached from UCM. Build tested only on for-next.
+ sound/soc/intel/atom/sst-mfld-platform-pcm.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+---
+base-commit: eaaf7f79bea5c7341e435014631eea2bdba91ee1
+change-id: 20261226-atom-sst-92b1621f1d76
 
-AMD folks: the question from v2 is still open. Bit 5 of
-ACP_WOV_MISC_CTRL is not documented in the driver, I only know its
-effect from tests on this laptop. Is there a proper name for it, or a
-better way to mute the PDM input?
-
-v2: https://lore.kernel.org/linux-sound/20261204211751.13825-1-bahadirhamza2@gmail.com/
-v1: https://lore.kernel.org/linux-sound/20261204200115.10636-1-bahadirhamza2@gmail.com/
-
- sound/soc/amd/acp/acp-legacy-common.c |   2 +
- sound/soc/amd/acp/acp-pdm.c           |   1 +
- sound/soc/amd/acp/acp-platform.c      | 124 +++++++++++++++++++++++++-
- sound/soc/amd/acp/amd.h               |  77 ++++++++++++++++
- 4 files changed, 203 insertions(+), 1 deletion(-)
-
-diff --git a/sound/soc/amd/acp/acp-legacy-common.c b/sound/soc/amd/acp/acp-legacy-common.c
-index 9c0528a7d..e48cf6f9c 100644
---- a/sound/soc/amd/acp/acp-legacy-common.c
-+++ b/sound/soc/amd/acp/acp-legacy-common.c
-@@ -178,6 +178,8 @@ static void set_acp_pdm_clk(struct snd_pcm_substream *substream,
- 	pdm_ctrl = readl(chip->base + ACP_WOV_MISC_CTRL);
- 	pdm_ctrl |= PDM_MISC_CTRL_MASK;
- 	writel(pdm_ctrl, chip->base + ACP_WOV_MISC_CTRL);
-+	/* The gate is lost over suspend, set it again before the stream resumes */
-+	acp_dmic_reset_mute(chip, substream->runtime);
- 	set_acp_pdm_ring_buffer(substream, dai);
- }
- 
-diff --git a/sound/soc/amd/acp/acp-pdm.c b/sound/soc/amd/acp/acp-pdm.c
-index 1bfc34c2a..d9ee5e6fb 100644
---- a/sound/soc/amd/acp/acp-pdm.c
-+++ b/sound/soc/amd/acp/acp-pdm.c
-@@ -40,6 +40,7 @@ static int acp_dmic_prepare(struct snd_pcm_substream *substream,
- 	dmic_ctrl = readl(chip->base + ACP_WOV_MISC_CTRL);
- 	dmic_ctrl |= PDM_MISC_CTRL_MASK;
- 	writel(dmic_ctrl, chip->base + ACP_WOV_MISC_CTRL);
-+	acp_dmic_reset_mute(chip, substream->runtime);
- 
- 	period_bytes = frames_to_bytes(substream->runtime,
- 			substream->runtime->period_size);
-diff --git a/sound/soc/amd/acp/acp-platform.c b/sound/soc/amd/acp/acp-platform.c
-index f2c885377..7928b3701 100644
---- a/sound/soc/amd/acp/acp-platform.c
-+++ b/sound/soc/amd/acp/acp-platform.c
-@@ -272,6 +272,74 @@ static int acp_dma_hw_params(struct snd_soc_component *component,
- 	return 0;
- }
- 
-+/*
-+ * Mute for the PDM microphone. The ACP PDM block has no mute control.
-+ * The PDM data input can be gated, which keeps microphone data out of
-+ * memory, but the decimator then outputs a constant full-scale value
-+ * instead of silence. So while muted the data captured since the last
-+ * position read is also cleared, before user space is told about it.
-+ * After unmuting, clearing goes on for ACP_DMIC_SETTLE_MS, which drops the
-+ * full-scale step the decimator produces when the gate opens.
-+ *
-+ * The mute state lives in the platform data, which is valid from probe on.
-+ */
-+#define ACP_DMIC_SETTLE_MS	10
-+
-+/* Clear the part of the ring buffer between two byte counts */
-+static void acp_dmic_clear(struct snd_pcm_runtime *runtime, u64 from, u64 to,
-+			   u32 buffersize)
-+{
-+	u32 start, size, chunk;
-+
-+	size = min_t(u64, to - from, buffersize);
-+	start = do_div(from, buffersize);
-+	chunk = min(size, buffersize - start);
-+
-+	memset(runtime->dma_area + start, 0, chunk);
-+	memset(runtime->dma_area, 0, size - chunk);
-+}
-+
-+static void acp_dmic_mute_update(struct acp_chip_info *pdata,
-+				 struct snd_pcm_runtime *runtime,
-+				 struct acp_stream *stream, u64 total,
-+				 u32 buffersize)
-+{
-+	bool mute = READ_ONCE(pdata->dmic_mute);
-+	u64 from = stream->dmic_last_pos;
-+	u64 to = total;
-+	u64 settled;
-+
-+	stream->dmic_last_pos = total;
-+	acp_dmic_update_gate(pdata, mute);
-+
-+	/* The byte count started again from zero, e.g. after a pause */
-+	if (total < from) {
-+		if (mute || stream->dmic_clearing)
-+			acp_dmic_clear_old_lap(runtime, from);
-+		from = 0;
-+		stream->dmic_open_pos = U64_MAX;
-+	}
-+
-+	if (mute) {
-+		stream->dmic_clearing = true;
-+		stream->dmic_open_pos = U64_MAX;
-+	} else if (!stream->dmic_clearing) {
-+		return;
-+	} else if (stream->dmic_open_pos == U64_MAX) {
-+		stream->dmic_open_pos = total;
-+	} else {
-+		settled = stream->dmic_open_pos +
-+			  frames_to_bytes(runtime, runtime->rate / 1000 *
-+					  ACP_DMIC_SETTLE_MS);
-+		if (total >= settled) {
-+			stream->dmic_clearing = false;
-+			to = settled;
-+		}
-+	}
-+
-+	acp_dmic_clear(runtime, from, to, buffersize);
-+}
-+
- static snd_pcm_uframes_t acp_dma_pointer(struct snd_soc_component *component,
- 					 struct snd_pcm_substream *substream)
- {
-@@ -279,7 +347,7 @@ static snd_pcm_uframes_t acp_dma_pointer(struct snd_soc_component *component,
- 	struct acp_chip_info *chip = dev_get_drvdata(dev->parent);
- 	struct acp_stream *stream = substream->runtime->private_data;
- 	u32 pos, buffersize;
--	u64 bytescount;
-+	u64 bytescount, total;
- 
- 	buffersize = frames_to_bytes(substream->runtime,
- 				     substream->runtime->buffer_size);
-@@ -289,8 +357,14 @@ static snd_pcm_uframes_t acp_dma_pointer(struct snd_soc_component *component,
- 	if (bytescount > stream->bytescount)
- 		bytescount -= stream->bytescount;
- 
-+	total = bytescount;
- 	pos = do_div(bytescount, buffersize);
- 
-+	if (stream->dai_id == DMIC_INSTANCE &&
-+	    substream->stream == SNDRV_PCM_STREAM_CAPTURE)
-+		acp_dmic_mute_update(dev_get_platdata(dev), substream->runtime,
-+				     stream, total, buffersize);
-+
- 	return bytes_to_frames(substream->runtime, pos);
- }
- 
-@@ -320,8 +394,56 @@ static int acp_dma_close(struct snd_soc_component *component,
- 	return 0;
- }
- 
-+static int acp_dmic_switch_get(struct snd_kcontrol *kcontrol,
-+			       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-+	struct acp_chip_info *pdata = dev_get_platdata(component->dev);
-+
-+	ucontrol->value.integer.value[0] = !READ_ONCE(pdata->dmic_mute);
-+	return 0;
-+}
-+
-+static int acp_dmic_switch_put(struct snd_kcontrol *kcontrol,
-+			       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-+	struct acp_chip_info *pdata = dev_get_platdata(component->dev);
-+	bool mute = !ucontrol->value.integer.value[0];
-+
-+	if (mute == READ_ONCE(pdata->dmic_mute))
-+		return 0;
-+
-+	/* Applied by the next prepare or position read */
-+	WRITE_ONCE(pdata->dmic_mute, mute);
-+	return 1;
-+}
-+
-+static const struct snd_kcontrol_new acp_dmic_controls[] = {
-+	{
-+		.iface	= SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name	= "DMIC Capture Switch",
-+		.info	= snd_ctl_boolean_mono_info,
-+		.get	= acp_dmic_switch_get,
-+		.put	= acp_dmic_switch_put,
-+	},
-+};
-+
-+static int acp_pcm_probe(struct snd_soc_component *component)
-+{
-+	struct acp_chip_info *pdata = dev_get_platdata(component->dev);
-+
-+	/* The PDM data gate has only been verified on Renoir */
-+	if (pdata->acp_rev != ACP_RN_PCI_ID || !pdata->is_pdm_dev)
-+		return 0;
-+
-+	return snd_soc_add_component_controls(component, acp_dmic_controls,
-+					      ARRAY_SIZE(acp_dmic_controls));
-+}
-+
- static const struct snd_soc_component_driver acp_pcm_component = {
- 	.name			= DRV_NAME,
-+	.probe			= acp_pcm_probe,
- 	.open			= acp_dma_open,
- 	.close			= acp_dma_close,
- 	.hw_params		= acp_dma_hw_params,
-diff --git a/sound/soc/amd/acp/amd.h b/sound/soc/amd/acp/amd.h
-index 73a028e67..5dc8b85a1 100644
---- a/sound/soc/amd/acp/amd.h
-+++ b/sound/soc/amd/acp/amd.h
-@@ -131,6 +131,11 @@
- #define PDM_DEC_64              0x2
- #define PDM_CLK_FREQ_MASK       0x07
- #define PDM_MISC_CTRL_MASK      0x18
-+/*
-+ * Not documented: with this bit set the PDM data input is gated and the
-+ * decimator outputs a constant value instead of microphone data.
-+ */
-+#define PDM_MISC_DATA_GATE      BIT(5)
- #define PDM_ENABLE              0x01
- #define PDM_DISABLE             0x00
- #define DMA_EN_MASK             0x02
-@@ -170,6 +175,8 @@ struct acp_chip_info {
- 	bool is_pdm_config;	/* flag set to true when PDM configuration is selected from BIOS */
- 	bool is_i2s_config;	/* flag set to true when I2S configuration is selected from BIOS */
- 	bool tdm_mode;
-+	bool dmic_mute;		/* "DMIC Capture Switch" is off */
-+	bool dmic_gated;	/* PDM_MISC_DATA_GATE was set by the driver */
- };
- 
- struct acp_stream {
-@@ -183,6 +190,9 @@ struct acp_stream {
- 	u32 reg_offset;
- 	u32 pte_offset;
- 	u32 fifo_offset;
-+	bool dmic_clearing;	/* new DMIC data is being cleared */
-+	u64 dmic_open_pos;	/* byte count when the gate was opened */
-+	u64 dmic_last_pos;	/* byte count at the last position read */
- };
- 
- struct acp_resource {
-@@ -362,4 +372,71 @@ static inline u64 acp_get_byte_count(struct acp_chip_info *chip, int dai_id, int
- POINTER_RETURN_BYTES:
- 	return byte_count;
- }
-+
-+/*
-+ * Gate the PDM data input while the DMIC is muted. Only Renoir offers the
-+ * mute control, so dmic_mute is never set on other revisions. The bit is
-+ * only cleared again if the driver set it. The mute state is passed in, so
-+ * a caller that also acts on it uses the same state as the gate.
-+ */
-+static inline void acp_dmic_update_gate(struct acp_chip_info *pdata, bool mute)
-+{
-+	u32 ctrl, val;
-+
-+	if (mute == pdata->dmic_gated)
-+		return;
-+
-+	ctrl = readl(pdata->base + ACP_WOV_MISC_CTRL);
-+	val = mute ? ctrl | PDM_MISC_DATA_GATE : ctrl & ~PDM_MISC_DATA_GATE;
-+	if (val != ctrl)
-+		writel(val, pdata->base + ACP_WOV_MISC_CTRL);
-+	pdata->dmic_gated = mute;
-+}
-+
-+/*
-+ * When the DMA starts again at the beginning of the ring buffer without a
-+ * prepare, the PCM core takes that for a wraparound and also reports the
-+ * rest of the old lap. That part may hold data captured after the last
-+ * position read, so it has to be cleared as well.
-+ */
-+static inline void acp_dmic_clear_old_lap(struct snd_pcm_runtime *runtime,
-+					  u64 last_pos)
-+{
-+	u32 buffersize = frames_to_bytes(runtime, runtime->buffer_size);
-+	u32 pos;
-+
-+	/* On resume the stream may be open without a buffer */
-+	if (!runtime->dma_area || !buffersize)
-+		return;
-+
-+	pos = do_div(last_pos, buffersize);
-+	memset(runtime->dma_area + pos, 0, buffersize - pos);
-+}
-+
-+/*
-+ * Bring the gate and the clearing state in sync before a stream is started
-+ * or resumed. If the gate was closed until now, the data captured first has
-+ * to be cleared even when the DMIC is no longer muted.
-+ */
-+static inline void acp_dmic_reset_mute(struct acp_chip_info *pdata,
-+				       struct snd_pcm_runtime *runtime)
-+{
-+	struct acp_stream *stream = runtime->private_data;
-+	bool mute = READ_ONCE(pdata->dmic_mute);
-+
-+	if (mute || pdata->dmic_gated)
-+		stream->dmic_clearing = true;
-+
-+	if (stream->dmic_clearing)
-+		acp_dmic_clear_old_lap(runtime, stream->dmic_last_pos);
-+
-+	stream->dmic_open_pos = U64_MAX;
-+	stream->dmic_last_pos = 0;
-+
-+	/* The bit may have been lost over suspend, set it in any case */
-+	if (mute)
-+		pdata->dmic_gated = false;
-+	acp_dmic_update_gate(pdata, mute);
-+}
-+
- #endif
--- 
-2.53.0
+Best regards,
+--  
+Jasper Firth <jasper.m.f@hotmail.com>
 
