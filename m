@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798322987;
-	b=HZQZEL/ZNZ0Xaz7WoSD4xMUvIQpvKwv4Yjxtf5Hw/Xg/PFdCctuA+Jssn3CGGPeeSQky
-	 n7h7S4d1VzdDrqwjrbTo1+N2+szemyTVRCzEEwKw3Z8tPUMuTnmWDuXQ3N6em1uZ1ZHyb
-	 6iNjRltR2XNFRnkuIfWBbV7xa/Sr222eo5jMTBGvl/tI/wFV2WI92tus0GydK8w02fqg5
-	 6wgndKY9bFFGBIyTJI8C0cXOYKMElQXdx48dffaIco7SbP59DiiHk1hmtvovWDyEse8Mp
-	 9uJFg3SUOJv9ay7cDz3LXZA+1JqmoU/NT+dFAog5TLNY4lih3X36gOVRuOu0eFqRt9w==
+	t=1798322988;
+	b=mJRt6g12iDOPig3VW5XTJ9eZhompLaMnfs3dKeuKc+ZC3LGr3l/JpIiRTbaQ2CjXl1ki
+	 50ld8HUgEf8Kbq28lCpQlEbyQzCiKlKV28Q8ga4ufvMsyWlBE81jao0E44ibCl8tthKmy
+	 36aXJmsHZfCUbH98bSAXWJ616G+BRhb93tGxs31aBIvqGatYaTnvFQprk44EUpPlnHWVf
+	 hl5JaZJP+kxw0c4A66XvqdxYJCK/yX0ExTrQym/Ryt+zAI7kWSCNl4E2BQ8mgV3kJb30A
+	 Ro1Rfg7crcJjI/YNYmwH0Ltv/EyleBH3oNmIBmJLK4LTSVFSQOjvAPUCby2eT71RqKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322988;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=u04QWwWHBTUNLYDWmX7eN9hxp8WKSYfEqCrseGvlzik=;
-	b=gfA4laUZI3d94JaV0pLtbyRUkX6idvRL7Wvzch9nQOHIsY6i/EpvslCoI7l+nt/tD+8t
-	 cXIAlkCWs7mGJkXD62KYsPwCT1Dzpd0fDy5xTHpg79CdUjPZCOof5DqL2Yx0CgE6s8CUm
-	 Davyzmh4/3c/IGqrDQ/5QVZdMQNBrVzMjtaNS1khyyxjrkiTrs5ptEg4YPH5mu6C+AcFx
-	 /Z4tkFTeGBgdJjLrgKHcUaG94fnYdmzPgjE/HCO0FaFVF54cU2cyO4/7gWX+PBgMKZBpp
-	 ac53XgzI3AM1pIiPjOaClJtPQWJ92KuQH7r/QycBmnEFbC3Y9a7maS9Jl2rWnz/gOFQ==
+	bh=3O7fR68XV1DmgxDTVk4YzkNAS+rn9KIoXAg4eih6JD0=;
+	b=Kf2Fl77K2RDWbChyETWg7Q+97SHABWe4kV8LwqeY/IxuGdhRs/77B5NAeppMpr5hBmKH
+	 zlHlggnaVt3k9C3Jg4RKgkYXAWlcE/cDc3mcL3cTlpxJ8NxYTB1GqXKoWJ28f+1P33be6
+	 gNe0N7Q0gkkkW2kuvscDkTT8A22TQ39uZkJ3gaTYpaCQWaKjwb8IQPDQao+29TsgUkQy2
+	 VhsafqWWzErtTbkuCkTKHxka7TLVM9KZiUmNFv2vUJRSMHnicx0Sz5sCl0nsEzW4nOjQY
+	 jazZsHnl+GpwXal5c2jQsxnSJsh+9zajqMLF/n50GvVmceteLvYsYCf2u5Muwpt7KsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtGn58wd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmpJdwDn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5E9606A331;
-	Sat, 26 Dec 2026 22:09:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717D9606A331;
+	Sat, 26 Dec 2026 22:09:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtGn58wd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1E31F000E4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmpJdwDn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8C8D1F000D9;
 	Sat, 26 Dec 2026 22:09:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798322987;
-	bh=u04QWwWHBTUNLYDWmX7eN9hxp8WKSYfEqCrseGvlzik=;
+	s=k20260515; t=1798322988;
+	bh=3O7fR68XV1DmgxDTVk4YzkNAS+rn9KIoXAg4eih6JD0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=WtGn58wdYtv+S526v/fNqsQHIRVmXLuimQNicte18B88jT9FQPQ9TRhd4GFuIOAk4
-	 NwEsrTnghtNLIt0fddaqACpYMQaf6z+ZJZvpb/1AqvbmJlq53lbofU13uHMKCzIFs8
-	 ZN/3A8MOoOluHPp9kZFnwi4yj4w/CuYoW9DblAn0s8BGzibwTj2iUgm6+t/+BjZvd+
-	 gFLsTAgGn+eS84773ZnOZUBU096Us3jQ/tKXatSUjhKJCphC+xieclqdU+lwickzOL
-	 NmLsIv+P3aKYp6YV+6T9136xg5RW1enysJoTegU4T/UM7A8LC8ow9hpNAZTlc16OB1
-	 lAULEtZkI5AEQ==
+	b=JmpJdwDnHaFBnB2UqUoEH+L9Xjy3u1z6XrsprEzTANyDphnIl0f4C91/Ut7Yvk3NA
+	 hVzOEkEoCvvvWcGjBQvDPz4j8EShHsvgsAs5MWxe5Q21J2xHa46WxKGd9Nbg1ZNXY8
+	 c1EmLSCzwagHHytBUkUHN+N8Lv2pyND30vDUydQqk4D8KYQ2oReCUj40v3lONMymz2
+	 o1AFWeJ5aZ4VpsvfF6/arcR7WoTDbMU5XFYuBsOY0xX61bjyXWHNbWTLDecL3F+R5b
+	 DgjPFfmDHpdAprdrJsNSW+Sv0/7ZODfODNDSRR6+IE5oPxzajrUJdvgtDncJ91aY9c
+	 g9rzg3t8XQzlw==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id E803A3EE0848;
-	Sat, 26 Dec 2026 22:09:45 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 561833EE0853;
+	Sat, 26 Dec 2026 22:09:46 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, 
- devicetree@vger.kernel.org
-In-Reply-To: <20261224-seca-sndcard-v1-0-5591d3c2f757@oss.qualcomm.com>
-References: <20261224-seca-sndcard-v1-0-5591d3c2f757@oss.qualcomm.com>
-Subject: Re: [PATCH 0/2] ASoC: qcom: Add Seca sound card support
-Message-Id: <179811715190.962067.7436944065280956998.b4-ty@b4>
-Date: Thu, 24 Dec 2026 12:59:11 +0000
+To: Antony Tirel <tirel.antony@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261225122410.376274-1-tirel.antony@gmail.com>
+References: <20261225122410.376274-1-tirel.antony@gmail.com>
+Subject: Re: [PATCH] ASoC: amd: yc: Add DMI quirk for HP OmniBook 3 (board
+ 8EE2)
+Message-Id: <179831296317.962067.493414667647551553.b4-ty@b4>
+Date: Sat, 26 Dec 2026 19:22:43 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,26 +67,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1553; i=broonie@kernel.org;
- h=from:subject:message-id; bh=6Zm2CFAAA6XENC99JY9yQLNvkm7zHw0YwnG9ur8dlvU=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrDVtNy7ldZk/d4+zzvJA3SNee9LzWhpntTx2dpGTd
- /q8btOHjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExESpnhv2fEo3Bh0U08pte/
- KneyvDRSiIg6L/K6dt1B3dnr/kxXYGFkaJcVWfdg666cWTt5ujgnP3y3SOzT39DLh6XWqqz6JPj
- HlBMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1136; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=jgUniM23wF2BFhDZwVGtHM3A1lbQGhJEDbBVIL1WZfI=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrLV+3JdbNu/DldrHJkcPd/J95FO8W5/gW7BY4Pisd
+ R9kXjp4dZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiv+8y/LPYvDzPOjde6c3H
+ YJ8dR3TEpnjnz/i9bv/1NXMsDJXsFf4wMkwV3jdZJ8bX1qPy/2Kn+dUmAp8T0g48q64rMA+/etq
+ AnQ8A
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 24 Dec 2026 12:32:04 +0530, Ravi Hothi wrote:
-> ASoC: qcom: Add Seca sound card support
-> 
-> Seca is a derivative of the Nord board and carries the same audio
-> configuration, so the sound card support closely follows Nord.
-> 
-> This series only adds the device tree binding and the machine driver
-> support. The device tree enablement will be sent separately, once the
-> binding has been reviewed.
-> 
-> [...]
+On Fri, 25 Dec 2026 14:24:10 +0200, Antony Tirel wrote:
+> ASoC: amd: yc: Add DMI quirk for HP OmniBook 3 (board 8EE2)
 
 Applied to
 
@@ -96,10 +85,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: dt-bindings: qcom,sm8250: Add Seca sound card
-      https://git.kernel.org/broonie/sound/c/26af74491dd0
-[2/2] ASoC: qcom: sc8280xp: Add Seca sound card support
-      https://git.kernel.org/broonie/sound/c/41c3f1ca951c
+[1/1] ASoC: amd: yc: Add DMI quirk for HP OmniBook 3 (board 8EE2)
+      https://git.kernel.org/broonie/sound/c/d7970f83a759
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
