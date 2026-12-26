@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798286711;
-	b=Qb0AnD6Ahntb/yf/mRNlx4Q+SfUy2aWA1Xd3isc1l8MYVuIGmhPkoyQfb/P5GqTe1qj7
-	 iUBh8icQQyVzeGIa4eun2fMAOyHfrlNJ/vCt3G5/RlAVzC89GbX0lqY0Tt3DEQzFhNx4y
-	 7pxhc7CruUi9e6KH/fIoY94g0DJaLQDJfOIX6gDMiQsI1QD+ICdJFNDP+1ahF+1f1TsuF
-	 iXBjN3MkHpg/42Z3rJxTXaASj9WK3UnOBx6qd9bhK3eXb+SxqUimAuMpMvoQuGAz40XUr
-	 UQ2yW8seK8FxB4iHPtVmbTIBpPPMf4LXGUX03Swu4r78NLHeUTjs/9MdaUaQwvpbw2Q==
+	t=1798286712;
+	b=QLkDQN2zbJGq+TBnuSjYCSUfvPBgaT3Yl+kP0LI4UfmkC6iPj46wpcYslyoA2LJi0ExJ
+	 uJxoQ4WO0UYFaz9GMSQTCDBRzmHMtzdDLL5xo7z4meX6p8od9/IFZDrD6FkRSlvlKh4vb
+	 DQxjhxv7KFLoKdTTDVm0WvOIkCu65gbqTaqgkFs7RtYti08YmVqrzLhSAMAVbYS+qheaA
+	 9CRAfiUtlTBwrX07RjZsdfNliG7ovLFil7xlI0ZmM6nCNhHMgfsjIz57D6e1dl7O8y3so
+	 G6zH2xKg4R8IStNeFojf20rz1svVB6Gfzny9lKeZ3kTclrV9zE2R8xuFA7DHpUDR0Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798286711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798286712;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rfmC8Y+spfGjbbeNOEwcDJsSB5pBhBtveV4jvTwSyRI=;
-	b=kpPi+eJwOxav2VU4Ul5aVIocgWY3u8A2DI+m8oCKzvk44uUqw1QzH5/g+2bu0pE5Amnw
-	 GextpvME3cYu/mG9lukTageaSekMG7T47DSDkENWneEVwu9RHv51bjPHB7NOwziSMCTYH
-	 /lkomV+uujUVleLzsQUT3lzki8kCNTq2a8SHBSnwGh3wmmrh/HIo5anhHlGTAvkc/AzJj
-	 Te1vhAHrgLdOpRJF5Oj8rigxbIOPl2utiANPWNxbEz6liHDtrIul5Wza/w/5ZvGJ3reNa
-	 F62/TueYkT/ir2Es2zDxTmJkdvnKpujyiF84ZMRMIg9ySdvo0ZX9n6Q0IjxzDl7u0gQ==
+	bh=VU0yxe8SFFRSu9cFzMcF89FP6AjgWaWP0PtBk82SuB8=;
+	b=gkD/nhTPBdiuqrIKKUhdfoN7k/opJoM+BHAyErRZS2SPDVz0x+mNNlAWGL+KuAM3u781
+	 IxipmWmpAG+D43ouZighT+YQ+nzCDyDClFrmJEwKTrGoMN2pt4y+xU/UR9eUflmZ9LmmP
+	 VJ0AgwSnT7/6Pp0rKvevMYEA5phzf0ofgsVKIJng1t5PHAB5DMlj6oiUeK3hmNfUx4zYE
+	 oBoZkHFGpWpUqalZ6/1dp6LSZDAo6ffjC2rezZK4LvGKW0gwATSCp3mgeiNH6T1nuH6EE
+	 fA3c6LeR0Q0o1rYVa6egpSI4pTMwGd7OlKWepkkgG5xXl1NZSpnoR9dtMh2tYXWnJ3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KtZICprT;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PlZUp5uz;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FDE606A31F
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 12:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8FDE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F47E606A31A
+	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 12:05:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F47E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KtZICprT
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so36602545e9.3
-        for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 04:05:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PlZUp5uz
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so26961885e9.3
+        for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 04:05:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798286709; x=1798891509; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798286711; x=1798891511; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rfmC8Y+spfGjbbeNOEwcDJsSB5pBhBtveV4jvTwSyRI=;
-        b=KtZICprTi7pu2lt6kYsfhGUnDZ9ioxGET06Dr70UDEZgpWGiUNhDKmg97RkA/3U/z3
-         DhIYj2ZDjoCYB+UBV/DqTeMiCoKBfYTxGepa747n9hftu+SzEusCZOL4QofNOh21mea5
-         ILpq2QC5yCRa4Bi3f20wGmhNWPLOGmpG5UH6ccg3EQMF9YnWfmj2G7At6nJSAQidunGX
-         S2eaSFZZx0r2qNCi+pHKttb3HmwPWMFXh+9FxmYkF8DBDZ144NWWOLyjiuTizIPjre+k
-         fi0Wxr7ZgMCGX9PnShRPhxp8RdqSKY5HwwnGzH5UgvUXnsVXJ10hF0DjXOhbDwIJ5QS+
-         Dtjw==
+        bh=VU0yxe8SFFRSu9cFzMcF89FP6AjgWaWP0PtBk82SuB8=;
+        b=PlZUp5uz6baaNq+770Rmzj9sclI1lUa5KodprL1gHiNljdFgfi2ZBx1kj0qqVykyye
+         cLKVNSI/kXPpGByzJAzJAsAEZB2hl0yJ/FCbiYgQBAtJIYy1j71XKUnf0GIZfILcwbuw
+         gew+wB0tQAliC6U9BvWOSbPMZ+o3e8Te6uAQnqQFCd9ey5P4cwztDskdZIjwD1Zmn39f
+         y4vjzZfMwinPW5GPKTJLU8PUw3IPs7ei9JIYqUjlRU7vr7R8r+ymrasecpQJWVQSC5gu
+         getNrztI+Tv+0tpsSBIzkuwYR6wogH//7gprBq1l122FHW3waXc7/wmhsivVXlR7+DMB
+         7XcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798286709; x=1798891509;
+        d=1e100.net; s=20260707; t=1798286711; x=1798891511;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rfmC8Y+spfGjbbeNOEwcDJsSB5pBhBtveV4jvTwSyRI=;
-        b=ok9jgSfH27sbXU69BWwPqReCSugMI0kyGStuJ8LoKKxyEWrxIZ9aOXiivejCg7rzi0
-         SGmr9cA3s+9gk8QevA81DN69CR8j8SWXzVWCZPNRZ1eg1/9OBHS+/eVPKUn4fD8dgYtn
-         U9dIIaK6J1v0MF5iHHk9gd0MHv6Sp8q+UeB+lQg/+wgWTfZ4naRaYkCraWWCfKDXWmrM
-         +RK9kq/PIR0u6NRX2wxRwiN7y9pZT1mntT0Tj7BrqHU6HiCeBvoCz3b+ANQuEBPDZiKx
-         tLfaC2A41s7kkB2Fi/qToDAxfFn7QxaU5+fOZTITzHC8kTVdyQi5yzRhvxjBKKnahOh9
-         uAeQ==
-X-Forwarded-Encrypted: i=1; AL+hErG+5+6r7BrB8xgoxCW5a8wV+rRkRaoAiwU+/HzfPqrRNSQ9aJtIks4JHJZu2Gk8R+JJrTqArzICuOtmdg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHG8xcvfgje8wFFlAQv/5mWgKt+8CtlPDrcQBIN9HV408pupxXY
-	tH42pIbrsNanFnYwN3utz5QZrGw+WF6WKQA8VlNjYiZqf4ShhvbKOzQi
-X-Gm-Gg: AZFdTZeB6Dm/FxAhutiUUiHedMv3TqE7pce5Tp4Ip22JUIqS14KyBwVx73vEfH5CQkt
-	Vxula+121wD2EoSVtJ0ik4pYIgHwb5x0E2GiQtuXsT7UXXFfeHbFVMc6fp60NMkQGqIadriPvbd
-	dr0Es1KmnNeJWnZY7R7Vq0DIH0c5rQ5F7Oqjw3lN4x9WM4v5vsqWv8gUSkT3DPd/kCA1x2o9JHV
-	Uw6ZiLl0cUry4DLhZLsulNvArgSygl7ZqjWnv3ojUJs3Hn3iL18xFMg4inJjfA+hikZMBV9RwFp
-	GO/xDrgPOZ/9oxoWdCmLjdpXgCz763f+NTODGLSZO/riME/vcXyPuWbJ1wcaWlkNauhpktxuN8z
-	XiI9AsJrldrlS528ohNzmYszLu3Upr23wy1QBwTN5peIYoBruCUfO5dozVILXwr48wGHzu6ebXD
-	okBEwjPiDxOEBiXHC9fTR4e7GYXEiNXJ21WsU/VLCmI5MQai8Huou/J9Waf+TQ9ISuHrC1hjJm8
-	si6shV6IN7ybHdmOtNt4wT1cr4+JzRhyl2N9wNtv8gOWJkCAC8PNXD9+8oHS2B7+ib30qS+H/Eb
-	N+RLYSttzQS5OfVUBJUPsjOWCHaprGx4XOt52Q+xRcrRyM5qvHHw1suFysA49uwNVsh3MAXJyAX
-	DWZTz2wMKCKicT/LwHOdwinr0uMHe3nZ+ew==
-X-Received: by 2002:a05:600c:c096:b0:4bd:a39f:2316 with SMTP id 5b1f17b1804b1-4bdcf8c0371mr195172635e9.12.1798286708937;
-        Sat, 26 Dec 2026 04:05:08 -0800 (PST)
+        bh=VU0yxe8SFFRSu9cFzMcF89FP6AjgWaWP0PtBk82SuB8=;
+        b=stkYR/N8P6iHA4vdd8nYy2BliKsIdICV1GoNmGxt5IIS3X5XykYi3stdWCAsJ2GFyD
+         uCI0Ectyt64BDtzZRQHW8r1ByI8wtQ5xHthRKUzNfsA9EE/5E3Jg1OaVwPdD0x8vl1Qs
+         A2AF1z4bEGxuNQxV4davb7/mBh4zoKO4muSuJVuK+dtc1UrlxOCNxUUgg5Kh2hsQEF5O
+         bA9NLOU90iOInerpzuEze8eB3OtqVc9VwZHSBVNxI1wlsLwWKxD47Gq/Yn6nU18Zv11h
+         /yE/jKW/mGSoZekODGRau9RZbeDcXpGkLH0qXinqSkwH+7U6o0IoGKSowjdZckEgRYo0
+         jMAg==
+X-Forwarded-Encrypted: i=1; AL+hErFfzSvhF3Ki+xrB3OeEvgQ9x/HD6XgWUkVeu+a9ORalEsTmbCP2IHoCARa04z+vDSqq5kKgykkIgEOOkQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBI0ox7iG9GH8FcKt9FdhWc0cWOMbcFkVi1pX1Nms29KlI6NwJ
+	tu5pp0uCnqtWTRPZClXG0/FmLVPbAfq7QT9b/5nAS1p5Glz7bSbMo2Ed
+X-Gm-Gg: AZFdTZfnKWEdZBdTp1PK35sv4axnZLm045Sh7adDM0iHBwnaBY8pErrLHJLGSdHCVzS
+	fblerCQErWXPIRL88WAssu1Ac8v4eJ/kU2naARgTZ7YDqJu4pMIZ6nYSYO2ryZ/nvuJ5uyxYGAU
+	wwnjRECNpAOyJesU7WIcWrhgkHlCx9WygcXxG6ZVFZDCCL2goOjWrfygDUEam/ZIndX0JQLpiM7
+	hhfXD7e29kCa+BqhjRGAzM22BewCYmk0pV/kgdwAtTGfc5EhaRNmzgiezrGqq1f34gdVsGXWySg
+	ejmWh3wn+HBOy0TWudl7y0oNE3Fl9Re3KPReSXhTlU1uksbfZBpn0H2CbVLW2HZyQ1ZrCswzxGE
+	Q8HgRmRIZ8vqa0SGO4EP+N3gJhGQIqeG+SfA9K9lRYLCnAUqCOEhmHrnbL5dhNpr0AyjOKPhWpz
+	zbjv4NOon4MS52+4d7ta+MGjGsgF6gM1hbTxx6ZwwcszIWDu2n4aC0l62qIubYE6hLl+UI5mCck
+	iTvgqK6OxtKuUoEW6dG91I8ZkDMfhhTrzWEQ3PM5hFPBfkcyZ4O/4PeStv6MtuYUr5pYDd1u7M2
+	WVPWcc2d9dQ3Q8IjW9SYFjWNvWWaLfy6+y9z87q9kQ1HLHsj3S38isuTSel7IXKsyAait03FDbf
+	/NKhgeaIbEQ69NHMiCUWhhYdeIQ3VmU9+vw==
+X-Received: by 2002:a05:600c:a00e:b0:4bd:98d7:bc3e with SMTP id 5b1f17b1804b1-4bdcf8b222bmr262906835e9.24.1798286710830;
+        Sat, 26 Dec 2026 04:05:10 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8040:bb0:fa3f:683c:dd55:aa6f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm235401805e9.4.2026.12.26.04.05.07
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm235401805e9.4.2026.12.26.04.05.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 04:05:08 -0800 (PST)
+        Sat, 26 Dec 2026 04:05:10 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: broonie@kernel.org,
 	linux-sound@vger.kernel.org
@@ -97,9 +97,9 @@ Cc: Markus.Elfring@web.de,
 	linusw@kernel.org,
 	brgl@kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v14 05/11] ASoC: ts3a227e: Check microphone bias before arming headset keys
-Date: Sat, 26 Dec 2026 13:04:04 +0100
-Message-ID: <20261226120410.773986-6-mauriziocasciano7@gmail.com>
+Subject: [PATCH v14 06/11] ASoC: rt5677: Propagate register transfer errors in DSP mode
+Date: Sat, 26 Dec 2026 13:04:05 +0100
+Message-ID: <20261226120410.773986-7-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261226120410.773986-1-mauriziocasciano7@gmail.com>
 References: <20261226120410.773986-1-mauriziocasciano7@gmail.com>
@@ -114,387 +114,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Some boards supply the button ladder from another codec. Allow
-the machine driver to provide a readiness check and a settling
-interval. Check the supply again after settling. An unavailable
-supply leaves keys disabled without losing the jack report.
+The GPIO callbacks rely on the volatile GPIO_CTRL2 register to
+read the pin direction and output level. A failed transfer can
+currently look like a successful read, so a consumer can inherit
+an incorrect state or a subsequent write can modify other pins.
 
-The switch and supplier can resume in either order. Pause reports
-before poweroff and restart once both have resumed. Wait for D0
-without polling the switch or consuming the I/O retry budget.
-Avoid repeating an unchanged jack report when the timer expires.
+Check both DSP data words before assembling the result. Return
+errors from direct access, private register selection and data
+transfers. Also propagate reads on the physical map outside DSP
+mode, as the write path already does.
 
-Cancel stale timers and reset the retry budget on entry to the
-bias wait. Ignore dispatched workers until notified.
-Wait for the supplier to notify the switch on DSP release. Queue
-work from the notifier so DAPM never waits for the switch lock.
+Sashiko identified the DSP path. OpenAI Codex assisted with the
+implementation, fault tests and commit message.
 
-Reserve one bounded resample for settling after the final retry.
-
-Cover bias errors and failed key writes with the final settling
-retry. Let IRQ recovery handle a supplier returning -EAGAIN.
-
-Sashiko raised ordering and lifetime issues. OpenAI Codex assisted
-with code, regression tests and descriptions.
-
+Fixes: af48f1d08a54 ("ASoC: rt5677: Support DSP function for VAD application")
+Fixes: 19ba484d7b15 ("ASoC: rt5677: Use specific r/w function for DSP mode")
+Fixes: 6fe17da00ba7 ("ASoC: rt5677: Fix the issue that the regmap_range "rt5677_ranges" cannot be accessed")
 Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 ---
- sound/soc/codecs/ts3a227e.c | 171 +++++++++++++++++++++++++++++++++---
- sound/soc/codecs/ts3a227e.h |  29 ++++++
- 2 files changed, 186 insertions(+), 14 deletions(-)
+ sound/soc/codecs/rt5677.c | 64 ++++++++++++++++++++-------------------
+ 1 file changed, 33 insertions(+), 31 deletions(-)
 
-diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
-index ec1ee8699723cce7666d8ab4e33bff049f8a7e49..46bedfce38e4819cd64e0a6749728001e96671fc 100644
---- a/sound/soc/codecs/ts3a227e.c
-+++ b/sound/soc/codecs/ts3a227e.c
-@@ -12,6 +12,7 @@
- #include <linux/input.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/notifier.h>
- #include <linux/regmap.h>
- #include <linux/acpi.h>
- #include <linux/workqueue.h>
-@@ -32,12 +33,18 @@ struct ts3a227e {
- 	enum {
- 		TS3A227E_IDLE,
- 		TS3A227E_WAIT_CARD,
-+		TS3A227E_WAIT_BIAS,
-+		TS3A227E_SETTLING,
- 		TS3A227E_ARMED,
- 		TS3A227E_RETRY,
- 	} phase;
- 	unsigned int retries;
-+	bool paused;
- 	bool suspended;
- 	struct snd_soc_jack_detector detector;
-+	const struct ts3a227e_bias *bias;
-+	struct notifier_block bias_nb;
-+	struct work_struct bias_work;
- 	bool retry_queued;
- 	bool pending_report;
- 	bool resampled;
-@@ -272,13 +279,14 @@ static void ts3a227e_done(struct ts3a227e *ts)
- }
- 
- /* No subsequent interrupt is guaranteed after a read-to-clear access. */
--static void ts3a227e_recover(struct ts3a227e *ts, int err)
-+static void ts3a227e_retry(struct ts3a227e *ts)
- {
--	dev_err_ratelimited(ts->dev, "jack I/O failed: %d\n", err);
--	if (!ts->jack || !ts->online || ts->suspended)
-+	if (!ts->jack || !ts->online || ts->paused || ts->suspended)
- 		return;
- 
- 	ts3a227e_release_buttons(ts);
-+	if (ts->phase == TS3A227E_SETTLING)
-+		ts3a227e_reserve_retry(ts);
- 	ts->phase = TS3A227E_RETRY;
- 	if (!ts->retry_queued && ts->retries < 3)
- 		ts3a227e_queue(ts, 20 << ts->retries);
-@@ -290,6 +298,13 @@ static void ts3a227e_recover(struct ts3a227e *ts, int err)
- 	}
- }
- 
-+static void ts3a227e_recover(struct ts3a227e *ts, int err)
-+{
-+	if (err != -EAGAIN)
-+		dev_err_ratelimited(ts->dev, "jack I/O failed: %d\n", err);
-+	ts3a227e_retry(ts);
-+}
-+
- static int ts3a227e_enable_keys(struct ts3a227e *ts)
- {
- 	unsigned int events;
-@@ -342,8 +357,34 @@ resample:
- 	return 0;
- }
- 
-+static int ts3a227e_arm(struct ts3a227e *ts, bool settled)
-+{
-+	int ret;
-+
-+	if (ts->bias) {
-+		ret = ts->bias->check(ts->bias->component, !settled);
-+		if (ret > 0) {
-+			/* Only the supplier should restart a bias wait. */
-+			cancel_delayed_work(&ts->key_work);
-+			ts->retry_queued = false;
-+			ts3a227e_reset_retries(ts);
-+			ts->phase = TS3A227E_WAIT_BIAS;
-+			return 0;
-+		}
-+		if (ret)
-+			return ret;
-+		if (!settled) {
-+			ts->phase = TS3A227E_SETTLING;
-+			ts3a227e_queue(ts, ts->bias->settle_ms);
-+			return 0;
-+		}
-+	}
-+
-+	return ts3a227e_enable_keys(ts);
-+}
-+
- /* A positive result means the latched keys belong to this accessory. */
--static int ts3a227e_update_state(struct ts3a227e *ts, unsigned int acc)
-+static int ts3a227e_update_state(struct ts3a227e *ts, unsigned int acc, bool settled)
- {
- 	bool plugged = acc & JACK_INSERTED;
- 	bool mic = plugged && (acc & EITHER_MIC_MASK);
-@@ -359,6 +400,9 @@ static int ts3a227e_update_state(struct ts3a227e *ts, unsigned int acc)
- 			return 1;
- 	}
- 
-+	/* Cover every failure through the final bias and enable checks. */
-+	if (settled)
-+		ts3a227e_reserve_retry(ts);
- 	ret = ts3a227e_disable_keys(ts);
- 
- 	/* Run bias notifiers even if the subsequent key enable fails. */
-@@ -375,7 +419,7 @@ static int ts3a227e_update_state(struct ts3a227e *ts, unsigned int acc)
- 		return 0;
- 	}
- 
--	return ts3a227e_enable_keys(ts);
-+	return ts3a227e_arm(ts, settled);
- }
- 
- static int ts3a227e_process_events(struct ts3a227e *ts, bool work, bool *handled)
-@@ -418,7 +462,7 @@ static int ts3a227e_process_events(struct ts3a227e *ts, bool work, bool *handled
+diff --git a/sound/soc/codecs/rt5677.c b/sound/soc/codecs/rt5677.c
+index 847d2f4c23a8203ea0e717a29226e01ebfce2cc1..4f13f401f506e2c501af708f7f0d6d6986f4d5b9 100644
+--- a/sound/soc/codecs/rt5677.c
++++ b/sound/soc/codecs/rt5677.c
+@@ -644,8 +644,14 @@ static int rt5677_dsp_mode_i2c_read_addr(
  		return ret;
- 
- 	*handled = true;
--	if (!ts->online || !ts->jack)
-+	if (!ts->online || !ts->jack || ts->paused)
- 		return 0;
- 
- 	if (!ts3a227e_card_ready(ts)) {
-@@ -433,7 +477,8 @@ static int ts3a227e_process_events(struct ts3a227e *ts, bool work, bool *handled
- 		if (ret)
- 			return ret;
- 
--		ret = ts3a227e_update_state(ts, acc);
-+		ret = ts3a227e_update_state(ts, acc, work && !changed &&
-+					    ts->phase == TS3A227E_SETTLING);
- 		if (ret <= 0)
- 			return ret;
  	}
-@@ -491,8 +536,9 @@ static void ts3a227e_key_work(struct work_struct *work)
- 	if (delayed_work_pending(&ts->key_work))
- 		return;
- 	ts->retry_queued = false;
--	if (!ts->online || !ts->jack || ts->suspended ||
--	    ts->phase == TS3A227E_IDLE || ts->phase == TS3A227E_ARMED)
-+	if (!ts->online || !ts->jack || ts->paused || ts->suspended ||
-+	    ts->phase == TS3A227E_IDLE || ts->phase == TS3A227E_ARMED ||
-+	    ts->phase == TS3A227E_WAIT_BIAS)
- 		return;
  
- 	ret = ts3a227e_process_events(ts, true, &handled);
-@@ -505,7 +551,7 @@ static void ts3a227e_restart(struct ts3a227e *ts)
- 	bool handled;
- 	int ret;
- 
--	if (!ts->online || !ts->jack || ts->suspended)
-+	if (!ts->online || !ts->jack || ts->paused || ts->suspended)
- 		return;
- 
- 	ts->pending_report = false;
-@@ -566,6 +612,37 @@ static void ts3a227e_ready(struct snd_soc_jack_detector *detector)
- 	}
- }
- 
-+static void ts3a227e_bias_work(struct work_struct *work)
-+{
-+	struct ts3a227e *ts = container_of(work, struct ts3a227e, bias_work);
-+
-+	guard(mutex)(&ts->lock);
-+	if (ts->phase == TS3A227E_WAIT_BIAS && ts->online && ts->jack &&
-+	    !ts->paused && !ts->suspended) {
-+		ts->phase = TS3A227E_WAIT_CARD;
-+		ts3a227e_queue(ts, 0);
-+	}
-+}
-+
-+static int ts3a227e_bias_ready(struct notifier_block *nb,
-+			       unsigned long event, void *data)
-+{
-+	struct ts3a227e *ts = container_of(nb, struct ts3a227e, bias_nb);
-+
-+	/* The supplier may be completing work awaited by DAPM. */
-+	queue_work(system_freezable_wq, &ts->bias_work);
-+	return NOTIFY_OK;
-+}
-+
-+static void ts3a227e_unsubscribe(struct ts3a227e *ts)
-+{
-+	if (!ts->bias)
-+		return;
-+
-+	blocking_notifier_chain_unregister(ts->bias->ready, &ts->bias_nb);
-+	ts->bias = NULL;
-+}
-+
- /* ALSA disconnect precedes DAPM shutdown, link exit and widget removal. */
- static int ts3a227e_disconnect(struct snd_soc_jack_detector *detector)
- {
-@@ -574,11 +651,13 @@ static int ts3a227e_disconnect(struct snd_soc_jack_detector *detector)
- 	guard(mutex)(&ts->lock);
- 	ts->online = false;
- 	ts->jack = NULL;
-+	ts3a227e_unsubscribe(ts);
- 	ts->buttons_held = 0;
- 	return ts3a227e_stop(ts);
- }
- 
--static int ts3a227e_bind_locked(struct ts3a227e *ts, struct snd_soc_jack *jack)
-+static int ts3a227e_bind_locked(struct ts3a227e *ts, struct snd_soc_jack *jack,
-+				const struct ts3a227e_bias *bias)
- {
- 	int ret;
- 
-@@ -597,8 +676,20 @@ static int ts3a227e_bind_locked(struct ts3a227e *ts, struct snd_soc_jack *jack)
- 	if (ts->online && ts->jack)
- 		ts3a227e_release_buttons(ts);
- 
-+	ts3a227e_unsubscribe(ts);
-+	if (bias) {
-+		ts->bias_nb.notifier_call = ts3a227e_bias_ready;
-+		ret = blocking_notifier_chain_register(bias->ready, &ts->bias_nb);
-+		if (ret) {
-+			ts->jack = NULL;
-+			ts3a227e_stop(ts);
-+			return ret;
-+		}
-+		ts->bias = bias;
-+	}
- 	ts->jack = jack;
- 	ts->pending_report = false;
-+	ts->paused = false;
- 	ts->buttons_held = 0;
- 	ts->reported = -1;
- 	ts3a227e_reset_retries(ts);
-@@ -614,11 +705,59 @@ static int ts3a227e_bind_locked(struct ts3a227e *ts, struct snd_soc_jack *jack)
- 	return 0;
- }
- 
--static int ts3a227e_bind(struct ts3a227e *ts, struct snd_soc_jack *jack)
-+static int ts3a227e_bind(struct ts3a227e *ts, struct snd_soc_jack *jack,
-+			 const struct ts3a227e_bias *bias)
-+{
-+	guard(mutex)(&ts->lock);
-+	return ts3a227e_bind_locked(ts, jack, bias);
-+}
-+
-+/**
-+ * ts3a227e_set_bias_jack - register a jack controlling its microphone bias
-+ * @component: headset switch
-+ * @jack: jack, or NULL to detach
-+ * @bias: machine-owned configuration valid until detach
-+ *
-+ * Return: zero on success or a negative error code.
-+ */
-+int ts3a227e_set_bias_jack(struct snd_soc_component *component,
-+			   struct snd_soc_jack *jack, const struct ts3a227e_bias *bias)
-+{
-+	if (jack && (!bias || !bias->check || !bias->component ||
-+		     !bias->ready || !bias->settle_ms))
-+		return -EINVAL;
-+
-+	return ts3a227e_bind(snd_soc_component_get_drvdata(component), jack, jack ? bias : NULL);
-+}
-+EXPORT_SYMBOL_GPL(ts3a227e_set_bias_jack);
-+
-+/**
-+ * ts3a227e_pause_jack - stop jack reporting while the bias supplier sleeps
-+ * @component: headset switch
-+ * @pause: true before card suspend, false on card resume
-+ *
-+ * Return: zero on success or a negative error if the switch cannot stop.
-+ */
-+int ts3a227e_pause_jack(struct snd_soc_component *component, bool pause)
- {
-+	struct ts3a227e *ts = snd_soc_component_get_drvdata(component);
-+	int ret = 0;
-+
- 	guard(mutex)(&ts->lock);
--	return ts3a227e_bind_locked(ts, jack);
-+	if (!ts->jack || ts->paused == pause)
-+		return 0;
-+
-+	if (pause) {
-+		ret = ts3a227e_pause(ts);
-+		if (!ret)
-+			ts->paused = true;
-+	} else {
-+		ts->paused = false;
-+		ts3a227e_restart(ts);
-+	}
-+	return ret;
- }
-+EXPORT_SYMBOL_GPL(ts3a227e_pause_jack);
- 
- /**
-  * ts3a227e_enable_jack_detect - Specify a jack for event reporting
-@@ -633,7 +772,7 @@ static int ts3a227e_bind(struct ts3a227e *ts, struct snd_soc_jack *jack)
- int ts3a227e_enable_jack_detect(struct snd_soc_component *component,
- 				struct snd_soc_jack *jack)
- {
--	return ts3a227e_bind(snd_soc_component_get_drvdata(component), jack);
-+	return ts3a227e_bind(snd_soc_component_get_drvdata(component), jack, NULL);
- }
- EXPORT_SYMBOL_GPL(ts3a227e_enable_jack_detect);
- 
-@@ -777,6 +916,10 @@ static int ts3a227e_i2c_probe(struct i2c_client *i2c)
- 	if (ret)
- 		return ret;
- 
-+	ret = devm_work_autocancel(dev, &ts3a227e->bias_work, ts3a227e_bias_work);
+-	regmap_read(rt5677->regmap_physical, RT5677_DSP_I2C_DATA_MSB, &msb);
+-	regmap_read(rt5677->regmap_physical, RT5677_DSP_I2C_DATA_LSB, &lsb);
++	ret = regmap_read(rt5677->regmap_physical, RT5677_DSP_I2C_DATA_MSB, &msb);
 +	if (ret)
 +		return ret;
 +
- 	ret = devm_request_threaded_irq(dev, i2c->irq, NULL, ts3a227e_interrupt,
- 					IRQF_TRIGGER_LOW | IRQF_ONESHOT,
- 					"TS3A227E", ts3a227e);
-diff --git a/sound/soc/codecs/ts3a227e.h b/sound/soc/codecs/ts3a227e.h
-index 3565e5931ca633890177d7a858ffd7ac8199a2b5..16cd2dc4611737b0a2048b8e5a548c7bd58f7b43 100644
---- a/sound/soc/codecs/ts3a227e.h
-+++ b/sound/soc/codecs/ts3a227e.h
-@@ -8,7 +8,36 @@
- #ifndef _TS3A227E_H
- #define _TS3A227E_H
++	ret = regmap_read(rt5677->regmap_physical, RT5677_DSP_I2C_DATA_LSB, &lsb);
++	if (ret)
++		return ret;
++
+ 	*value = (msb << 16) | lsb;
  
-+#include <linux/types.h>
-+
-+struct blocking_notifier_head;
-+struct snd_soc_component;
-+struct snd_soc_jack;
-+
- int ts3a227e_enable_jack_detect(struct snd_soc_component *component,
- 				struct snd_soc_jack *jack);
+ 	return ret;
+@@ -682,7 +688,8 @@ static int rt5677_dsp_mode_i2c_read(
+ 	int ret = rt5677_dsp_mode_i2c_read_addr(rt5677, 0x18020000 + reg * 2,
+ 		value);
  
-+/**
-+ * struct ts3a227e_bias - machine-owned headset button supply
-+ * @component: supplier valid until jack detach
-+ * @check: sleepable readiness check under the switch mutex, before and
-+ *     after settling. The second argument permits repairs only before
-+ *     settling. Return zero when ready, a positive value to wait for the
-+ *     supplier, or a negative error for bounded retry. Do not call back
-+ *     into the switch.
-+ * @ready: supplier notification after a positive check can be retried
-+ * @settle_ms: minimum time between successful checks, in milliseconds
-+ */
-+struct ts3a227e_bias {
-+	struct snd_soc_component *component;
-+	int (*check)(struct snd_soc_component *component, bool repair);
-+	struct blocking_notifier_head *ready;
-+	unsigned int settle_ms;
-+};
+-	*value &= 0xffff;
++	if (!ret)
++		*value &= 0xffff;
+ 
+ 	return ret;
+ }
+@@ -5002,45 +5009,40 @@ static int rt5677_read(void *context, unsigned int reg, unsigned int *val)
+ {
+ 	struct i2c_client *client = context;
+ 	struct rt5677_priv *rt5677 = i2c_get_clientdata(client);
++	int ret;
+ 
+-	if (rt5677->is_dsp_mode) {
+-		if (reg > 0xff) {
+-			scoped_guard(mutex, &rt5677->dsp_pri_lock) {
+-				rt5677_dsp_mode_i2c_write(rt5677, RT5677_PRIV_INDEX,
+-							  reg & 0xff);
+-				rt5677_dsp_mode_i2c_read(rt5677, RT5677_PRIV_DATA, val);
+-			}
+-		} else {
+-			rt5677_dsp_mode_i2c_read(rt5677, reg, val);
+-		}
+-	} else {
+-		regmap_read(rt5677->regmap_physical, reg, val);
+-	}
++	if (!rt5677->is_dsp_mode)
++		return regmap_read(rt5677->regmap_physical, reg, val);
+ 
+-	return 0;
++	if (reg <= 0xff)
++		return rt5677_dsp_mode_i2c_read(rt5677, reg, val);
 +
-+int ts3a227e_set_bias_jack(struct snd_soc_component *component,
-+			   struct snd_soc_jack *jack, const struct ts3a227e_bias *bias);
++	guard(mutex)(&rt5677->dsp_pri_lock);
++	ret = rt5677_dsp_mode_i2c_write(rt5677, RT5677_PRIV_INDEX, reg & 0xff);
++	if (ret)
++		return ret;
 +
-+int ts3a227e_pause_jack(struct snd_soc_component *component, bool pause);
++	return rt5677_dsp_mode_i2c_read(rt5677, RT5677_PRIV_DATA, val);
+ }
+ 
+ static int rt5677_write(void *context, unsigned int reg, unsigned int val)
+ {
+ 	struct i2c_client *client = context;
+ 	struct rt5677_priv *rt5677 = i2c_get_clientdata(client);
++	int ret;
+ 
+-	if (rt5677->is_dsp_mode) {
+-		if (reg > 0xff) {
+-			scoped_guard(mutex, &rt5677->dsp_pri_lock) {
+-				rt5677_dsp_mode_i2c_write(rt5677, RT5677_PRIV_INDEX,
+-							  reg & 0xff);
+-				rt5677_dsp_mode_i2c_write(rt5677, RT5677_PRIV_DATA,
+-							  val);
+-			}
+-		} else {
+-			rt5677_dsp_mode_i2c_write(rt5677, reg, val);
+-		}
+-	} else {
++	if (!rt5677->is_dsp_mode)
+ 		return regmap_write(rt5677->regmap_physical, reg, val);
+-	}
+ 
+-	return 0;
++	if (reg <= 0xff)
++		return rt5677_dsp_mode_i2c_write(rt5677, reg, val);
 +
- #endif
++	guard(mutex)(&rt5677->dsp_pri_lock);
++	ret = rt5677_dsp_mode_i2c_write(rt5677, RT5677_PRIV_INDEX, reg & 0xff);
++	if (ret)
++		return ret;
++
++	return rt5677_dsp_mode_i2c_write(rt5677, RT5677_PRIV_DATA, val);
+ }
+ 
+ #define RT5677_STEREO_RATES SNDRV_PCM_RATE_8000_96000
