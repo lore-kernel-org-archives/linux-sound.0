@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291379;
-	b=gUIL7G3U/aKZzqEhLkLZHCQPX3IbenliCqA5/yk3TJrO/Oo/FF24VLSK687oaxKnShz8
-	 OJGabKn5yga8uiiOLVjPemFUmgwAyv2IxgeRqENyxTomVdRHSLSvk+G4fLChneVzKykx8
-	 AxLXIurjXMEbavFFEif1HrA1L5vR5kfZuDXFQTR41bAcn2t544igSpr2kEK9ZOyD3CrMO
-	 eiyHxK8m3PXT9/hRcb5TMib6g2xLU7Ujp1E+USLRRVcMaXnMJhGYxM5apnBvGXO1S062o
-	 nr4QKFkhWH75fKtVjAT7K1tcfVue5vbo384Hd0oPkE6cqYICFSq6T+28iVsLCe29LTw==
+	t=1798292102;
+	b=cTNZuaqAyNpNiir312POHDe16Scb5P48k7EhONQisCweUNKTK2Dm4M2Yz3l1x/+FiYwB
+	 giwPurpVhWFPt/zhwMBKfV4ve5JMZfHiL1WHtU//8aJ/CZih6dTMgEb8fyLio7AWZLinW
+	 PUtrLQP9zGNAdLgU+ZZN/WLcQJWPtz4jTQWLIvTYOFmxGniHJc00WdA/dV/lcKUcj2vEy
+	 ipjEQ+2/09HtUZHolhOkOvvDhPPS1LYCFNYHsDASTuhY2GimAI/sYndIqkI1ioI/KMmQx
+	 rR+Hkl1HnWtkg2jDV/wz8v0mLs/XSgfgVlSJxtWfcCn0oIiNiVEWwhSHj+koUACviDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291379;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yzHIjvC+ByJd9CMLugGytqIxDqk7HTS3/5bK2ST7jWo=;
-	b=PIQlUgWeqQIiGkxME5m3Wgw1b6dL0iL+uZozt8iWhchHjH5tUF+pAvLzb0av6d+qv+HB
-	 6M3UQGbqwpUWoWG6xqhC1/9BRHtwgPPQFC9/PzagNedbBLUMH52/YnnX+spaM0aAE6gCo
-	 UzCytza3AyPMQbIvZt9oVqJsQi3hpu6A7C6Kk1VPmIGfWY16MomomoKl+InN4yQKb0hs9
-	 9PTmu+NerdDKg1PoCPyAyFYlapB16KJa3t6ChQwDCMZkVFYsoPuZRCMdmJqGc04owRb+Y
-	 ocPyAaFO5BKKWK/ZSpLljN+iVSlLIDP0S+OgN3epZQuofADOg+aQQ14TN8PsoyCEhHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292102;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WmAUOhodh/p0jnPqjusvEv3SGPEQfW83fBPu1stk0SI=;
+	b=sFo2GQV4LEk27OtZrWDZasF/lqdBoD1CY7qhUI6y+kU6nnactO66NbRCQZbCVtvgZ3LM
+	 C4WHfA8S2PMLCL8ab7BBd0ZRT+h4EvKWfVqZFHTHmmE+che4wbi5f4XJ1C5uwpBIuBDEm
+	 BoCpJ1Og+S4uTD8Ov9oSE8sbdFwAfbP0AKblvEJ4m//so8C6LGeNw7WNyWrpt7Ps0VuFa
+	 ee4xLU0nZWPoUfztqTO483azFpaa3qZGMG0NHkYsBk9f42rWKKeCxfuLzJVuIQ1kdXEKj
+	 ti8IsoIShQQwCjWZ5oE1WJemrzTzNBdFHNr8obcNitFsESmSw7MCMVwq4sGOHQc4yMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMkjRTdL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xSUtfXID;
+	arc=none smtp.remote-ip=95.215.58.152
+Received: from out-152.mta1.migadu.com (out-152.mta1.migadu.com [95.215.58.152])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E647606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 13:22:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E382D606A31A
+	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 13:35:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E382D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMkjRTdL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283F11F000D9;
-	Sat, 26 Dec 2026 13:22:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798291379;
-	bh=yzHIjvC+ByJd9CMLugGytqIxDqk7HTS3/5bK2ST7jWo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZMkjRTdLlZiEG0Vknyd/nyp1PLmPpybZCUfTb37r47pzPLddLlMsZVJaUoY6vuuFj
-	 Zm+g7S/ciJ7gsnWiRI8//aihCgR5q46riu0Y0GNtq2iZqN/PHgJ5IEUDPIv/HbgET1
-	 lNgAtuH5xIeUedwSctscmCGoxhFI7z4R0QaXlAF4KqFomTfvyFmTQy0YK6G2bjHty4
-	 BAHlo4gBe9OWONyoW+1XFIqzGsdD99wjiM4Ed0BeaYE3TZ7HS3RPf8Grz+YUIdO1Uc
-	 5eSvQ+aMMPDcD1hwzaUXkusZdIwDnjmgtS3tN0SzVqkVHU2bblcnOZT2H9ZpxEGm6l
-	 IfXabgidy+LOw==
-Message-ID: <sashiko-outbox-288965@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ASoC: Intel: atom: Set SNDRV_PCM_INFO_BATCH
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jasper Firth" <jasper.m.f@hotmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <SYYP282MB17439A21BD1B0E44BD2185B0DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
-References: <SYYP282MB1743BAB45E64AF0E07857435DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
- <SYYP282MB17439A21BD1B0E44BD2185B0DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xSUtfXID
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fi3Qn+xGPYj0QmjEoa4ysGzcQoDBCpY4tboRSCKN9zo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798292098; v=1; x=1798896898;
+ b=xSUtfXIDiaprQ8cKcQBCZXlDLj2HaO5FLYe006sGkfLB9FDQGaLEO5Tu2ZWQmut7wa8tcd2c
+ GWMvK1T9YfeOm03+chpiwxPSKShSyLe0jQeI33zxOvDVeEsmd9R3ggN1Al5hoXLxKzBnOc9daOQ
+ l91slf25h1Zn+xmVUAiCDUOY=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 884c478acc2b2369;
+	Sat, 26 Dec 2026 13:34:58 +0000
+X-Mizu-Trace-ID: 884c478acc2b2369
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <6a5bf10e-3159-48fe-b5a4-05c715c8a602@linux.dev>
+Date: Sat, 26 Dec 2026 14:33:06 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,41 +58,31 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 13:22:58 +0000
+User-Agent: Mozilla Thunderbird
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Subject: Re: [PATCH 0/2] ASoC: Intel: atom: Fix low latency streams
+To: Jasper Firth <jasper.m.f@hotmail.com>,
+ Cezary Rojewski <cezary.rojewski@intel.com>,
+ Liam Girdwood <liam.r.girdwood@linux.intel.com>,
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Kai Vehmanen <kai.vehmanen@linux.intel.com>, Mark Brown
+ <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org
+References: <SYYP282MB1743BAB45E64AF0E07857435DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
+Content-Language: en-US
+In-Reply-To: <SYYP282MB1743BAB45E64AF0E07857435DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: Intel: atom: missing Fixes trailer for commit d927fdae5cb2
---
+On 12/26/26 14:11, Jasper Firth wrote:
+> On a Chuwi Hi8 (Cherry Trail, rt5651) a client that asks for low latency
+> makes PipeWire underrun continuously, because the driver does not say that
+> its position only moves once per period. 
 
-commit 1380c183e3ae1a5eb3c4eda4b09f363e29aaf4ed
-Author: Jasper Firth <jasper.m.f@hotmail.com>
-
-> ASoC: Intel: atom: Set SNDRV_PCM_INFO_BATCH
->
-> The position reported for a stream only moves forward once per period:
-> the DSP updates it when it signals the end of one. User space cannot
-> tell, because the driver does not set SNDRV_PCM_INFO_BATCH.
->
-> PipeWire and PulseAudio check that flag to keep more data queued. Without
-> it a client asking for low latency makes PipeWire underrun continuously.
-> On a Chuwi Hi8 (Cherry Trail, rt5651), "pw-play --latency 256" gave 621
-> errors in about 15 seconds.
->
-> Set the flag. sst_media_prepare() overwrites the info field, so set it
-> there as well, or it is gone when the parameters are set a second time.
->
-> Tested on that tablet with both patches built for 6.18.70: the same test
-> gives no errors, and playback and capture run at the right speed.
->
-> Signed-off-by: Jasper Firth <jasper.m.f@hotmail.com>
-
-[Severity: Low]
-This fixes continuous underruns caused by omitting SNDRV_PCM_INFO_BATCH
-in the SST platform driver.  Should this include:
-
-  Fixes: d927fdae5cb2 ("ASoC: sst v2: Add mid platform driver")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/SYYP282MB1743BAB45E=
-64AF0E07857435DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM?part=3D2
+That's not quite true, just take a look at sst_soc_pointer(). The
+position is updated every ms and available through a mailbox. The
+position update does not depend on the period completion or DMA updates.
+Using the INFO_BATCH flag wouldn't be aligned with how the position is
+reported.
