@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798305445;
-	b=U55t5qTaYc51bVE5QzQrv0H2hSBHowk4KaChU75M5QztJSL5e/35NaXxhYb66e7tel4u
-	 xNs/L0C2DsiTniToTly57ySddKEt4UjTkLeld2g1ccCbEHLvj4ThDDXlzYNcZDsfp4NX/
-	 3e030wYRO5DRvYQr4FDK9skc6JDfCR8eFA0C1x5v3qaItPFPI2uepHIG/absIU0z1m/3c
-	 3N8pB3iZy8AMNXcVWNoxbyfTPBbr2Qccj5tJpOg4DrmE/kgP9dIDzAPhwQpzDGJ0QDHGI
-	 WbCrGyQEbxwqZC8lCVCr2yOM/jFdf/aFcC7j1b1ZfME0EevLDhLetOMvUHBFDwKkRgA==
+	t=1798305447;
+	b=uCnn3NCr8X2rfOjVWq//d3HKSy3h6Ful3rufuGlPREnclkk+NvGnpfsVgdQkE7oWwUTK
+	 LKsIeaZ4fg+RHsoTZyGR7HOAliAPbz4/Y8MDSHWZbVBnACqYnweofJHhULgD+bh7LRm9I
+	 23yKMhNPYeSN9qnFc/MEhTDnXDnXrQm+HqiLstdr2lTgdYT1PauQVjHwTFsKcBQVwJArx
+	 moiUBanXDbokK7sCl6CuyZCZt2aqk+vf0Tmwg4+16pbL14kT/i/U1jZNceeq2bw2pY+Pf
+	 k03om/nzpUTcptlfImGXJ2VeywJQLMsKUJ8BDCnQtfDOQeIKHfWUq5/KT1ei0dqk4RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798305445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798305447;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mRu8YnPkNebqC1LLC01f6W2JRjIG269tEeF/HjC0boY=;
-	b=Na2iIgGOV9D1G+RECIvVbXuBTDmz3aDriosJZtNKBjvzZUazMkG8pY6owDkQ5vRPA2pE
-	 6lm+Qk9IvSYrsC9IzNCXqWTvvW4kRQddJB436LfNrqgxR7bbFHQMxm6jXpM8Boq+rcsCP
-	 AgDpHfVc4JtiM4Fq3NuPhQEWMXP+552pPnDe23w1lG+ujwKCRI41a+vWcJzr+KNGPuB5Q
-	 HZ6cXYcIEi3dadOTGltNuZ/Huc0ubvD9PZFzbWr2kiIb/UeS0awWNOX9+UOnOGpSE0T1D
-	 BVjUm6xXxjnetMd9Fd5yntEOdBCNQ4U3BvlFEhM4FZ4sQes7h2oKlkp6mBrbin+A9KA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=I3xRYfq626XF+NO5g1Egbd1bvt7kMdKtwZeBEK0h9GE=;
+	b=iNw+qByU4AwvhBo/rtA4WCz8Oarc9Aw5rcEKrZx4FPEEd8/n/ZjVKwIfsDsVluenZmg7
+	 0AhDoiOktTjtTtChFlb6ktC/IPYDI5nFfebmCi1TnzV6NkzkujNmozJfF46ZquUiD6Dwl
+	 v1XQcEvma7Hk9mZaoVi4BLsBSdDR0swQ9W1duuZ9JHQOKOfr2hPOKajGd5lY88q56oMmc
+	 HY1wM3Bt3ER+p3SL0xdID7mVcfTwWCgtBBPq0gsimTf50i9/8nXENoEm+2Pfc27/6jofN
+	 D/FhuFG3X9LcheyLNT2+aXnXyjp8OxyArlVB9MFmel2BPMmQ+dFJEQoE+n61lwXPT+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dHFl2Iex;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mq07wTVT;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2551606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 17:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2551606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B5A606A31F
+	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 17:17:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B5A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dHFl2Iex
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so34263305e9.3
-        for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 09:17:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mq07wTVT
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so38551535e9.0
+        for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 09:17:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798305443; x=1798910243; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mRu8YnPkNebqC1LLC01f6W2JRjIG269tEeF/HjC0boY=;
-        b=dHFl2IexAErrgEaF6+kYBaeHSGNCwj7P7YNzHbcGzg/oK6LYHRp05+ZZge/SLOjeZb
-         USvKb/mUuAVL9eVa90FVcyjYzJCnlm7fEuQ/Kw4m5GpYBfOTjGmaHTCQBX6Lufh4+zMM
-         w0Ng1stLD7gFuP4wAVuZQthk+klxpvpEsw5rtUbtFlORxiS2/DVSHuyyVJNn+f9deEP7
-         cRvRuXNwHc2X5+VAgoIelYu8cPSVhihxf7qLCPIAp1FqNZ30aIhnhEpPKcADEtRB1hxy
-         9ZcrA8cBvh+WtOJ2kQfo2arKGgkuY6H44kCyXO01nkMrm124Fz+WaRsoaWvco7m/mxgl
-         Y1hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798305443; x=1798910243;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798305445; x=1798910245; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mRu8YnPkNebqC1LLC01f6W2JRjIG269tEeF/HjC0boY=;
-        b=tPHKR0tTg+uZl8uEA20g75MjSpMR404Jao5ietXHsH4xjREbowYOnnQN+0/gSFdJjT
-         YICEp6utTVneCLlXrfu8okAeAZO71Mclsq931bZHd+LY4qUG7o4sVa+ZDAMFY13BQD/o
-         LaCQWmgP9aEoKEP4v1+KbUp2dcqXDG/jB2rVxJP40DotRiaufQF5VnLeb1H5zkUC0knj
-         8W4bC4JqSo/5RZRZQjdWP6PqW9wFWaQFsNgSjqpQW05jF83x7uZnz6CuZi43rZ5j4l6E
-         zfFy2raJrrJOdUoyv2OJAUgTDgzY06qpfEcdz8QhH34WEmVAeBW+qZvtTkj3NaATG3Ao
-         WamQ==
-X-Forwarded-Encrypted: i=1; AL+hErF6lHn5X+oN0G7Y+XKrGz6K1ofHV1C/GQo5WtMYOow+WWun64oc8F/2Uy9JlE34Evgj30NhTEJNqtbBfg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uELscCkG4GRHEoua6fxVA+wrg1BZq0zsBDY0cIJyEry52O3PH1d
-	bNhjujcLEOhH5+CpsoWEeWmU69cNrPhdusN68FM6XHaX2jyNvcW/Veq2
-X-Gm-Gg: AZFdTZduJtA9NAohevo/OfVaXuYG58FZSMEPTryo1FEzDPkXSZ6UyxN4DOAE4cfx/cA
-	JN2839U3SxCnoIIr124Hw1XS3SjxjjCvDJdhH8UGRJSkUPKPdVPLqkdpYfAPpstOvj/ZXm+0pMa
-	sBb9MdGOD5mjO0aD3Cvi7q16nQPfZW7+xSiLChkJJSniSCpwI2l7EgOIAWZ/RF785DETJm2Jfdu
-	z4QwlRy08kR8diPLeEJe69w1xmklExokp0fZ4RLsV571BlA8sQ5jil8Zp+zsLmOZW6c+NuVvm3r
-	8MFmNi1yIKIVlRTrGTsM+hcDA1aUuIITaVAbL7Pn+DiS39sPgP+5un86z593YHfrrCgeqviMRRi
-	4eCyjeR2z31cNW+UD7AF0OgVRHdbRbAgFyuEDiLZDTX0HrWuSzeW5Gs2IW7kjvwTvdXPwxWyHEO
-	yRNbEYgS/4AUDe8PqRnXvxGiMGBjuqPkglFvoY7R6WtTrXs4ilNOKZK4vtpE2w7wCCziqelccNl
-	dj7h+QvT6leUbQ6ScRQw+okxX7YyKh/z4TfK359To5XeAiiteiKzvcTjzdEgzsANL26Z1EzSoIY
-	5XLbjPYfAmG0V0hmshe3giiLbnwVLkeAkY9L+nqmKer+tBa4zSfMp8i14Ox1AI3AwMB2A0jgjKZ
-	jv5jhastI/lYvpYSQco2kjlTkbd61om+v/g==
-X-Received: by 2002:a05:600c:a00e:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bdcf8b5779mr256536275e9.20.1798305443041;
-        Sat, 26 Dec 2026 09:17:23 -0800 (PST)
+        bh=I3xRYfq626XF+NO5g1Egbd1bvt7kMdKtwZeBEK0h9GE=;
+        b=mq07wTVT6Ibt2kiBV/HWuYxg7kwI1GB3B2EshTNiEe9ZbRP1rTHKa8OfXg17HQgkvg
+         ikZXrHGu81/FVGhQV5PIUt3DnrmM1c+iD3TOW0nIT05Vdbu4O30GDp4lj1qNmRvjKpTS
+         2LKZwAPKthvGK+bKACy2rEjfV2vOmD+R3eG+GRLmoXhcG1ZVRBEt/v3lrNdOcpmtnWcL
+         tzIRhV1zBHVkrKAa4jFTtTP6XcN2KAJuxrgcCPEY4KVFzXtEZuZNS0XdWXmcNLqwA0c2
+         jYoD3VLjK8NZxFuE7jFvHLYIK/hLh0TwoGeunAhwwq9vNdnxb0k4idJ6s+6wNaA+YNfX
+         SKSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798305445; x=1798910245;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I3xRYfq626XF+NO5g1Egbd1bvt7kMdKtwZeBEK0h9GE=;
+        b=Tmemt0oLZ15mVL98SGisc289HY8Am0U59BL2J3o+u1jumCIOm3r2LgJq4b3kpiEe2h
+         /xNcGO2SBp6V3QD9Boa2AutT/SZleLp5ZFnMfUb5RRJvJSSHvY8AYogBgpT1+2o+eR/C
+         u2wM81l43zHAF16v2G8cgK5AJ38wyBVwwzbXDeY0PslK7G2TOFxnGYzJjAULdUIJal6V
+         XsSuWVBv4MG91qWV2cROsBfIzzAw5ievlQvtRTU17aKryM5al95JDags4f8ShI8IjSXC
+         La3bZVlocgXTuan3EW7SWCci7D28pSBNmws0kdp2lyOW/TgVMbFZ6eDt177WAr8aueig
+         bj5A==
+X-Forwarded-Encrypted: i=1; AL+hErHyOUDIhFQmuI2glk89Y3YG4vkHfRdCUfwybOXya3g6ihEGhvu6hMwj6kBRoRyECYBmYzRKvf6r0AKuxg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYj5c6u5Iioe58b12fTum0BJuWg+witYn8dCr+1PsxdNhHVTmK
+	3RZ0GVTXP5T1jUQSTpfKsyZ2dcAP6YsXcglJ4Kslt/79mg62vUPFySDc
+X-Gm-Gg: AZFdTZfAdI7jvBAUj2p4pKrrkhCWmwzoucNQgaKI45kZ2e1EIH/a/QCu4WFr+K7TWBR
+	n6xaji96K9O6o/Xa8mJFMYx3jks/qRL6PHvWYLtJs8h5YWyRw219NTHuC7x/R12slicYkmuxHeS
+	xaqYnpCr+1BPbDk/YEy0zPczgdlspwL+Z8QLVpTkD9dX4UnfADXKm/LDKtSgAMPh9PlkJQt7P+h
+	4aXUTQPRmRI37dqg6NEbiajn5EDWKxJEoSx9DikWQvJmRL+55pUp7Bk/567ZLPbdjUHpxC9p0zw
+	NjWfyA8TW1hZZufRmQFta5JsxHdKAgCuLtp4uyADI/Y27n0OlVBtcaCBIkBMNmI8qsgJAyyZj6N
+	zO+20TcbH6X0/zLNJbzrdeasC8tTZ4gNtk1PC0I1rqvv9oqEmTPT5iDcfu/AgNMmptR8yMw8uZn
+	c3aGOdRws13LOKpLpJdThjHjy5qvCcHjX0bvrjh4MomlmkGqclH6CWoQmN22YzH+kITMzQTOjtG
+	oQhA+F7DP5g3jTyN37RPJSHG1lN+v4+E3pVYghe4ylPt5cAxbdMJwZCwZFO+4V15YHQFSufPxQ2
+	FrgypJ1MOicDxxkMNNKfYFAcQ1jfEE/Q1Qoq/UGMe0PIfznWcFUmMEKAkmJLv0p3viuyXMM7Dz7
+	FWP81tO2x55/3bmQP6ibuR3W0BNvF+o9k3w==
+X-Received: by 2002:a05:600c:a06:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bdcf8b5dc6mr229801685e9.24.1798305445300;
+        Sat, 26 Dec 2026 09:17:25 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8012:ea9:d9e0:b35c:f5e0:8f1e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm403242095e9.1.2026.12.26.09.17.20
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm403242095e9.1.2026.12.26.09.17.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 09:17:22 -0800 (PST)
+        Sat, 26 Dec 2026 09:17:24 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: broonie@kernel.org,
 	linux-sound@vger.kernel.org
@@ -96,10 +97,12 @@ Cc: Markus.Elfring@web.de,
 	linusw@kernel.org,
 	brgl@kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v17 00/11] ASoC: Yoga Book headset buttons and GPIO handling
-Date: Sat, 26 Dec 2026 18:17:06 +0100
-Message-ID: <20261226171717.1271512-1-mauriziocasciano7@gmail.com>
+Subject: [PATCH v17 01/11] ASoC: core: Allow workers to check for completed card bind
+Date: Sat, 26 Dec 2026 18:17:07 +0100
+Message-ID: <20261226171717.1271512-2-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261226171717.1271512-1-mauriziocasciano7@gmail.com>
+References: <20261226171717.1271512-1-mauriziocasciano7@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -111,76 +114,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Lenovo Yoga Book YB1-X91F/L uses RT5677 microphone bias for
-TS3A227E headset buttons. Restore button detection after a headset
-swap during suspend and restore the amplifier GPIOs after codec
-reset. The companion platform series instantiates the detector.
-https://lore.kernel.org/r/20261224232935.572695-1-mauriziocasciano7@gmail.com/
+A jack worker started during ALSA registration can see an instantiated
+card before the last bind-time DAPM sync. Waiting for the registration
+lock while holding the jack driver's lock can block disconnect.
+Trying the global lock also delays jack detection during activity
+on an unrelated card.
 
-This series supersedes v16.
-https://lore.kernel.org/r/20261226152027.1039334-1-mauriziocasciano7@gmail.com/
+Publish completion on the card after the last bind-time DAPM sync.
+Pair the release with an acquire in the worker and clear the flag
+when unbinding. Callers must still serialize with disconnect and
+keep the card alive while checking it.
 
-Changes since v16
+Sashiko flagged direct use of the card mutex by a codec driver.
+OpenAI Codex assisted with the implementation and tests.
 
-- 02 serializes the D2 transition with active jack reports.
-- 03 samples the accessory at bind instead of requiring a successful
-  probe-time read. If the last interrupt read fails after clearing
-  a change, check live status. If the headset type is unchanged but
-  key detection is off, use the reserved retry.
-- 07 preserves live DAPM widget bits during deferred bias shutdown.
-  Drop the DSP mutex between groups of four SPI bursts and check for
-  cancellation. Account for a leading 32-bit word on unaligned bursts.
-- 09 serializes bind, PM entry and unbind in the core. Allow SOF
-  quiesce to fail before D3 and keep the SST notifier path. Quiesce
-  the parent IRQ before non-Yoga power-off only if we acquired it.
-- 10 drains both GPIO banks before reset. Preserve the direction
-  sampled at request until gpiolib can initialize the descriptor.
-  Keep explicit amplifier direction writes so rollback can restore
-  direction and level after an uncertain transition.
+Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
+---
+ include/sound/soc-card.h |  1 +
+ include/sound/soc.h      |  3 +++
+ sound/soc/soc-card.c     | 24 ++++++++++++++++++++++++
+ 3 files changed, 28 insertions(+)
 
-Patches 01, 04, 05, 06, 08 and 11 are unchanged.
-
-Validation
-
-Built the affected objects at each step on sound/for-next with W=1
-and Sparse. Cross-built core and codec objects on ARM and arm64.
-Also checked builds without jack input and without PM, with GPIO
-enabled and disabled. QEMU passed 120 checks across 11 guests.
-GCC and Clang tests covered failed latch reads, PM and unbind
-ordering, IRQ ownership, interrupted SPI transfers and GPIO replay.
-
-On a Yoga Book YB1-X91L running a Linux 7.4 integration with the
-card hooks adapted for 7.4, s2idle passed with the jack empty and
-with a JBL headset attached. The microphone was detected before
-and after resume. Each play/pause press produced one press and
-one release. On removal, microphone bias switched off and no
-extra key was reported. Playback stayed muted with outputs off.
-
-The only change after that build was the SPI chunk alignment in
-07. I rebuilt the series and repeated the software tests, including
-both supported word alignments and lengths from 1 to 32768 bytes.
-The headset path does not use this DSP firmware loader.
-
-Limitations
-
-- Partial withdrawal can make the TS3A227E report volume-down
-  before disconnect. This also occurred during removal in v15.
-  The event can look like a real press while the plug is still
-  reported as connected. The mapping is unchanged.
-- Repeated I/O failures can exhaust the recovery budget. Jack
-  status or keys may then need another event or resume to recover.
-  Failed cache sync can delay bias readiness. A GPIO that fails
-  all restore attempts may need a later consumer write.
-- No physical tests of volume keys, SPI hotword operation, legacy
-  SST or non-Yoga rebind. The silent checks do not verify audible
-  output.
-
-Sashiko flagged PM, bias, IRQ and GPIO issues in v16. I used
-OpenAI Codex to trace those paths, revise the code, build fault
-injection tests and prepare the messages. I also used independent
-reviews with review-prompts to check the changes against v16.
-
-Base commit eaaf7f79bea5c7341e435014631eea2bdba91ee1
-
-With Best Regards,
-Maurizio Casciano
+diff --git a/include/sound/soc-card.h b/include/sound/soc-card.h
+index c8d0cacbee731952f4d2f9d76d06a2b351c2b358..cabab99c4208f803ff2a02b9a69cc69e4656733e 100644
+--- a/include/sound/soc-card.h
++++ b/include/sound/soc-card.h
+@@ -91,6 +91,7 @@ void snd_soc_card_dapm_mutex_unlock(struct snd_soc_card *card);
+ void snd_soc_card_dapm_mutex_assert_held(struct snd_soc_card *card);
+ 
+ int snd_soc_card_is_instantiated(struct snd_soc_card *card);
++bool snd_soc_card_is_bound(struct snd_soc_card *card);
+ struct snd_soc_dapm_context *snd_soc_card_to_dapm(struct snd_soc_card *card);
+ void *snd_soc_card_to_priv(struct snd_soc_card *card);
+ void snd_soc_card_set_priv(struct snd_soc_card *card, void *data);
+diff --git a/include/sound/soc.h b/include/sound/soc.h
+index b8703e4ee66bfe283f95b2a7446e4650cbc27813..c4ea38e4727f63f6aaacec31363208615c2d3599 100644
+--- a/include/sound/soc.h
++++ b/include/sound/soc.h
+@@ -1049,6 +1049,9 @@ struct snd_soc_card {
+ #ifdef CONFIG_PM_SLEEP
+ 	struct work_struct deferred_resume_work;
+ #endif
++	/* Published after the last bind-time DAPM sync. */
++	bool bind_complete;
++
+ 	/* bit field */
+ 	unsigned int instantiated:1;
+ 	unsigned int fully_routed:1;
+diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
+index 5cb6d11ce60ca8ecf3ba202ade4b403ac2e721a3..ec79e51b6641db4feedbe17c2de1b299b52dce6d 100644
+--- a/sound/soc/soc-card.c
++++ b/sound/soc/soc-card.c
+@@ -924,6 +924,7 @@ static void snd_soc_remove_device_links(struct snd_soc_card *card)
+ void snd_soc_card_unbind(struct snd_soc_card *card, bool reuse)
+ {
+ 	if (snd_soc_card_is_instantiated(card)) {
++		WRITE_ONCE(card->bind_complete, false);
+ 		card->instantiated = false;
+ 
+ 		snd_soc_remove_device_links(card);
+@@ -1107,6 +1108,9 @@ static int snd_soc_card_bind(struct snd_soc_card *card)
+ 		if (!snd_soc_component_active(component))
+ 			pinctrl_pm_select_sleep_state(component->dev);
+ 
++	/* Publish bind-time setup to workers in snd_soc_card_is_bound(). */
++	smp_store_release(&card->bind_complete, true);
++
+ probe_end:
+ 	if (ret < 0) {
+ 		snd_soc_remove_device_links(card);
+@@ -1225,6 +1229,25 @@ int snd_soc_card_is_instantiated(struct snd_soc_card *card)
+ }
+ EXPORT_SYMBOL_GPL(snd_soc_card_is_instantiated);
+ 
++/**
++ * snd_soc_card_is_bound - Try to observe a completed card bind
++ * @card: Card whose registration triggered asynchronous work
++ *
++ * Registration callbacks run before the final DAPM sync. Workers
++ * scheduled there cannot wait for the registration lock if disconnect
++ * needs a lock held by the worker. The caller must protect the card
++ * lifetime and serialize with disconnect independently.
++ *
++ * Return: true once bind has completed, false otherwise. This does
++ * not pin the registration.
++ */
++bool snd_soc_card_is_bound(struct snd_soc_card *card)
++{
++	/* Pair with the release after the final DAPM sync in snd_soc_card_bind(). */
++	return smp_load_acquire(&card->bind_complete);
++}
++EXPORT_SYMBOL_GPL(snd_soc_card_is_bound);
++
+ #ifdef CONFIG_PCI
+ void snd_soc_card_set_pci_ssid(struct snd_soc_card *card,
+ 			       unsigned short vendor,
+@@ -1299,6 +1322,7 @@ int snd_soc_register_card(struct snd_soc_card *card)
+ 	INIT_LIST_HEAD(&card->unbound_list);
+ 	INIT_LIST_HEAD(&card->rtd_list_head);
+ 
++	WRITE_ONCE(card->bind_complete, false);
+ 	card->instantiated = 0;
+ 	mutex_init(&card->mutex);
+ 	mutex_init(&card->dapm_mutex);
