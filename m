@@ -1,77 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798305652;
-	b=tXRnfZatEl9Fksfu+y0mrN0MnWM9NhelkYVPx5KANOIGY+XtTh8tEPlvAIr1I0JLfqPQ
-	 bjkZfr3VtrboqRwIaJfqcuqoWtV9DeNiF4tQUe/Za+SDVs6aN5pCwb9y2XxI1vvcNS3AY
-	 RUTrqV+wwD8qdIi7HNfBEtCm64sSyeedgumTNhkgani9G0SWoXibYCe2whjXCBSzH75th
-	 I8Kl23X+N96n3PQzprp0iBKCywYEIQnTe9DV4GJbfFx0rpPag6twk+XIyoquiDSR3UwB0
-	 UqlaJCNiHNmPuwbey+iHhjdt1MbrTE68mlIc8wxgEBWFLAOAjZ/f+pyZqbVyjUtM3Kg==
+	t=1798306630;
+	b=Yu4A/i8BSMNbTVTzJV3gms8EZQ9u0KLOPLMYyR9ZJQj9t1f4FxaYWwv4+5TmkVj1Ii7C
+	 dw959Zmbq/lujmuH1M//MCdNWIhj4yE4CCpSwiLPmUSbXwkAFuakxK4RIjlNlL6fG4TfN
+	 llSCRA2B/Dfsc/NMu3rk2eyTdEEFLMHjD1GGaPSogODpP0FFAAexIrqGVXKN/LZEgtwFC
+	 FqK1kd9auGYB+/Iwrt817hynLSvtyIXEtmVMaobTPUHgusWFrD2Yc1EDlACBo1OpVcbQS
+	 U1iC/3vpkYGjQ2HSjMZMyzyzBkPmoWBoXy5zRDGrM7KjLWopv1TKrSxaRRy/qW72qkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798305652;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:Cc:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=5KasIWb/fcIHV2hcllv4rqiY406ICYUmQgKNJ5QJ3fw=;
-	b=Srr01QO1WTBnfyTNtCUAAhvNqA1tXh+92FedmD7q+30XTN/5ut4bwcJcAkB3d893ayVi
-	 T9B3bZ1iknAysD/3pkXFbt6oveu6fKkGvDevlRq7NOpSzJW6V3Rb0qnXHlblgd4LC+yks
-	 Ot+5VdMbfLK5cZtgYEcudVC+oWeqi6TR5+K/qV463pLrEaZoyAPQ2unq1OAvSKeXgOYTR
-	 tA5yscF/SrQxqJQwvYfPY3vVAUynYTqc/HtXWLelHMdh1dlCeeJ7zCnPpmakbc8ctNI9v
-	 QOBEERm/GPMkLwjTkC6Iyw/lVsNO6kEZ0+JZRJxUreLrZAakayXqMWZXGBk1fVCWGgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798306630;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qzdeqpZXAlzkoGvm4U9T1/Q8hogAtmcFzWYf0hN3Wvo=;
+	b=3SvAhtPj2sOQbaRkc/WGuzFaiEHDtFzucSvjaVK2FJl4ISXMTxHiI2IpOqo32fwj+Eyp
+	 XFRpk0WMqvp2bWfpFP+M47/GQBanVkHjOIoRoY4b+xbclu2Rryi/MD2P1hhP4sjICKbV4
+	 TZ5mpbBDeeirXw8cEdg/XGVVdGyCJK+Cj+g4V7g86Iln7hcGaSbBFZLRIwyl+7lN/p6Y+
+	 IC6QVY1QEuT3vnADyDVdA2fjzZjLnQcXUsPNpSpAp0oXSjkT5LL+xkS+FtvSvzpRN/x7U
+	 //eWKqcAjvxO0J4NTTC6M4VpiVUm8FNplnJxdYPd1G0ND7PKnUmtP2fpYvAofx5HQTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b="nNzq/GXS";
-	arc=none smtp.remote-ip=212.227.17.12
-Received: from mout.web.de (mout.web.de [212.227.17.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkPtoe1R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D531F606A334
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 17:20:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D531F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DE8606A31A;
+	Sat, 26 Dec 2026 17:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=nNzq/GXS
-DKIM2-Signature:  i=1; m=1; t=1798305650;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
- d=web.de;
- s=s29768273:rsa-sha256:QFRo9Ri1kRvWWcTvWcTIHw5lprJn
-   51D0e8H3F0AMo4ZdhkxyIUaMLmmk554AANJP66O8/lYlcsz03mF4/c+hMTBcqFyTfDwJIhdkqaS
-   OokmT59Atv8l/dOAnBxN0ivqsreOlgpL9vfTPcXrMcvIGZn7w9vXhzQMDO4b8HtNQKgsrkYt9ax
-   2e9sSoGDbqxavoWOyHCAJJ1XXVGGV4KIgBw60vabvs0Hc0NvHRl7UUk1G9xirCO73wdXhZvjnkS
-   fBsRbgxAEFMSrPhcMmtXpeV0cx2Iay7PcDaolSqw1Gv+M1TIWAZPLkuwNngzf92q4GPiHSAgHsq
-   0SQm31C6RCITOQ==;
-Message-Instance:  m=1;
- h=sha256:
-   qelUKn2O3sh7ZG7KUU/AmNFLjmRO4BO3CPIqZeoIjD8=:
-   lKDrDbEfvNT9mGDCpJN+YvBVwUPLSfq7Ejej/awWukk=,
-  sha512:
-   WWDZLrXZGt5RO8MHezVxcocC47ouHfrmVBhLfgjXd9jmfZ/TeiGnKxqS77S1KaSHL77pXyRnXR3mRJYk6w1dog==:
-   w7q5wjMQxnJ8yWru8zJj61yjsX6CV80EHI0rkluKwd5vsTVB184UdJC9gsKOUqm/VToH2pNdRXjK5h3BPNB9VQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798305617; x=1798910417; i=markus.elfring@web.de;
-	bh=5KasIWb/fcIHV2hcllv4rqiY406ICYUmQgKNJ5QJ3fw=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
-	 References:From:Cc:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=nNzq/GXSY+zMJDJSyXvM/rzTzvT8AsVgcyr+UzywuJkKUTePEVWhQ+jWyz25LKTT
-	 HSzmnD5poPQmXbV0NUhxntmh4IdX59O2pTkJVVSO4loTrEdZxZqfuwHx+GuYrw6pT
-	 bWtc6jKp38Xyog/D07KWuTCde9iQACjLwwq/8NHtpK6lEFZ+B5MsS3qgONN5R8/y9
-	 R6ObM27cez5EXq/tudM/X/fOmpgex2G88rp4I0P/66IdRjkBJpIAlyY2LMVjrkTzy
-	 mNP4hS85k+3ew3RNE26ZiD+VSF1o9v1pqMWDVLWZoeuIK2Kcyyc39xOlRRTlAnD25
-	 yxVKUdWXUoYjsB4XfQ==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1Mo6Jl-1y96283yKB-00qZpS; Sat, 26
- Dec 2026 18:20:16 +0100
-Message-ID: <1664d06f-f20b-4c36-a05c-cb4162163be7@web.de>
-Date: Sat, 26 Dec 2026 18:20:12 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkPtoe1R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EDB51F000D9;
+	Sat, 26 Dec 2026 17:37:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798306630;
+	bh=qzdeqpZXAlzkoGvm4U9T1/Q8hogAtmcFzWYf0hN3Wvo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bkPtoe1RKBLnvPMpTpL+aN6YsMJA0QHpn10oEl7r/AasmxU8nWICZwFfgREOxMvaG
+	 tqoBl633u/O+qL8pOGNUlrXlhJTQDLyfR0G4UuokQLe5ZIuFwNHHkEt0qAFexpl7lM
+	 c38rlJQRV0o7qqhZFFZIlIPscOwTVJQMmrE7ffVb+SIAkl6oDFzFo85jNOJK4TAIm0
+	 0U0aVf1gALxOJTJm+0tk9w4Xo5EbYpJhkcDpginjlREWRP0OFKx2bFFStoktHgV2Ip
+	 /H0B5MfwFpbUoMrNKzWpf6qAHuv22B655nG0cMBfhaROxmxaPkpSXpY6ZcrqRCdKev
+	 jRuUaAbC6Hv9Q==
+Message-ID: <sashiko-outbox-289131@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v17 03/11] ASoC: ts3a227e: Recover jack state after
+ failed register reads
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261226171717.1271512-4-mauriziocasciano7@gmail.com>
+References: <20261226171717.1271512-1-mauriziocasciano7@gmail.com>
+ <20261226171717.1271512-4-mauriziocasciano7@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -81,149 +61,119 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14 07/11] ASoC: rt5677: Provide a bias path for headset
- buttons
-To: Maurizio Casciano <mauriziocasciano7@gmail.com>,
- linux-sound@vger.kernel.org, linux-gpio@vger.kernel.org,
- Mark Brown <broonie@kernel.org>
-References: <20261226120410.773986-1-mauriziocasciano7@gmail.com>
- <20261226120410.773986-8-mauriziocasciano7@gmail.com>
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Bard Liao <yung-chuan.liao@linux.intel.com>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Cezary Rojewski <cezary.rojewski@intel.com>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jaroslav Kysela
- <perex@perex.cz>, Kai Vehmanen <kai.vehmanen@linux.intel.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Linus Walleij <linusw@kernel.org>,
- Oder Chiou <oder_chiou@realtek.com>,
- =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>,
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- Takashi Iwai <tiwai@suse.com>, Yauhen Kharuzhy <jekhor@gmail.com>
-In-Reply-To: <20261226120410.773986-8-mauriziocasciano7@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:SOAkfLX5sMR6MoEg0gCrSamFTIPus6MELJHN7hEMJ7/mlw5QLZz
- 5LPnziYp2lBUCPSQaDOfru54ywBUbbAahARQfSb/goOasgX0++gMa+3EtrIuBwZ8BWutdax
- WbBJ+OqTIe6/tSMDq7WwRc0bceWwmHI1FM5UWYD3XUNlUJxI5tBCC4rWRmI/m1GpDl84b4V
- wKy6oux1Jy0iWjRM7XARQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:Ps4FJsAp8jg=;O6eFXcG9giIAXoPy4A0NIHbcVVK
- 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
- +lw=
+Date: Sat, 26 Dec 2026 17:37:09 +0000
 
-=E2=80=A6
-> +++ b/sound/soc/codecs/rt5677.c
-=E2=80=A6
-> +DEFINE_GUARD(rt5677_dapm_mutex, struct snd_soc_dapm_context *,
-> +	     snd_soc_dapm_mutex_lock(_T), snd_soc_dapm_mutex_unlock(_T))
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: ts3a227e: retry-3 fallback compares against unreported
+  jack state
+- [Low] ASoC: snd_soc_jack_add_detector() kernel-doc omits locking and
+  context rules
+--
 
-=E2=80=A6
+commit d5a1efc87fa26a5d96b158d249dea5aea5834079
+Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-Can a similar macro call become helpful for further software components?
-https://elixir.bootlin.com/linux/v7.4/A/ident/snd_soc_dapm_mutex_lock
+ASoC: ts3a227e: Recover jack state after failed register reads
 
-Regards,
-Markus
+This patch adds ASoC jack detector lifecycle tracking and rewrites
+ts3a227e jack handling to serialize detection with card power state
+and retry after failed I2C register reads.
+
+> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
+> index dfd16ac19469f..0d41e7b8e790b 100644
+> --- a/sound/soc/codecs/ts3a227e.c
+> +++ b/sound/soc/codecs/ts3a227e.c
+
+[ ... ]
+
+> @@ -166,67 +241,405 @@ static void ts3a227e_jack_report(struct ts3a227e *=
+ts3a227e)
+
+[ ... ]
+
+> +sample:
+> +	if (work || changed || ts->phase =3D=3D TS3A227E_RETRY ||
+> +	    ts->phase =3D=3D TS3A227E_WAIT_CARD) {
+> +		ret =3D ts3a227e_read_state(ts, TS3A227E_REG_ACCESSORY_STATUS, &acc);
+> +		if (!ret && latch_err) {
+> +			bool plugged =3D acc & JACK_INSERTED;
+> +			bool mic =3D plugged && (acc & EITHER_MIC_MASK);
+> +
+> +			if (plugged =3D=3D ts->plugged && mic =3D=3D ts->mic_present) {
+> +				unsigned int setting;
+> +
+> +				/* A same-type replacement clears key detection. */
+> +				if (mic && !ts->resampled && ts->phase =3D=3D TS3A227E_RETRY &&
+> +				    !ts3a227e_read_state(ts, TS3A227E_REG_SETTING_2, &setting) &&
+> +				    !(setting & KP_ENABLE))
+> +					ts3a227e_reserve_retry(ts);
+> +				return latch_err;
+> +			}
+> +			ts3a227e_reset_retries(ts);
+> +		}
+
+[Severity: Medium]
+Can this retry-3 fallback drop a pending jack state update when ts->plugged
+and ts->mic_present already match the hardware, even though ts->reported
+does not?
+
+On resume, ts3a227e_restart() clears ts->pending_report and resets
+ts->reported to -1 while keeping the pre-suspend ts->plugged and
+ts->mic_present values.
+
+If TS3A227E_REG_INTERRUPT fails through retry 3 while the fallback read of
+TS3A227E_REG_ACCESSORY_STATUS succeeds, this check treats the jack as
+unchanged and returns latch_err without calling ts3a227e_update_state().
+
+ts3a227e_recover() then sees retries at 3 with pending_report false, so the
+ALSA jack state and micbias update are lost until the next plug/unplug or
+suspend/resume.  Comparing the live state against ts->reported (treating -1
+as changed) would avoid skipping an unreported update.
+
+[ ... ]
+
+> diff --git a/sound/soc/soc-jack.c b/sound/soc/soc-jack.c
+> index 78910c6343009..3e9468c7b5562 100644
+> --- a/sound/soc/soc-jack.c
+> +++ b/sound/soc/soc-jack.c
+> @@ -16,6 +17,118 @@
+
+[ ... ]
+
+> +/**
+> + * snd_soc_jack_add_detector - Track a jack detector across bind and res=
+ume
+> + * @jack: Jack to configure
+> + * @detector: Zero-initialized storage with ready and stop callbacks
+> + * @keys: Nonzero input key codes in descending ALSA button bit order
+> + * @count: Number of key codes
+> + *
+> + * Serialize attachment and removal with card setup and teardown. A dete=
+ctor
+> + * can be reused for another jack on the same card. Its ready callback r=
+uns
+> + * asynchronously and must recheck card power before reporting. Stop runs
+> + * synchronously before jack disconnect or on failed card setup.
+> + *
+> + * Return: Zero on success or a negative error code.
+> + */
+> +int snd_soc_jack_add_detector(struct snd_soc_jack *jack,
+> +			      struct snd_soc_jack_detector *detector,
+> +			      const unsigned int *keys, size_t count)
+
+[Severity: Low]
+Should this kernel-doc document the sleepable context, locking, and
+serialization rules for snd_soc_jack_add_detector()?
+
+It allocates with GFP_KERNEL in snd_device_new(), updates card->devices and
+detector->card unlocked, and takes card->jack_pm_mutex in
+detector_register() when card->registered is true.
+
+Callers therefore need to run in sleepable context, order any detector lock
+outside card->jack_pm_mutex (and not call it from a jack notifier), and
+serialize against card teardown and snd_soc_jack_remove_detector().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226171717.1271=
+512-1-mauriziocasciano7@gmail.com?part=3D3
