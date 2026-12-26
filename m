@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.6
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798290729;
-	b=lpvJjD1OgFnsCDiah2zlTGsq3o7e96YsHsAanpCni1PY129WGjjjYXGJ23VKU2jmhf/V
-	 I44FtIT1ucFwxZ3NTXjLCOc5na685uc8Kjzg+ZKzKXerjtyn+i9r0hPPrILK0q/QZJkky
-	 8ungMSkoQBq/ZvMMM+M5loVF4tUOVm0ywJftoYJ0oDOEoqgwHLTgN0s+bL7mPbJA1VLPp
-	 eaRxJjDSrSj1cwg6e36Z3bpthMRgUUzuCO4j6/7WuarVIjhEFgs2kauIQMqHXrnlH6Phe
-	 fKnNJWLUQommUm2Z9BbSX9IAGNClHIFze4w3LI0jKE9mhqdpyVgYG7IJZu2Ul5V04UQ==
+	b=ACjc5AOZdCU0IjBNlCjOrRHOiaj68Rdyr3/yOrf18JmwRXn74pfaJprAyfqiVUqDJZTA
+	 y4YPFlk7exEhcCbDSu38if98BhMxQ//6feeQIHdLR4r3UOl8FHKoXbpFihDOYS4Uq0TN3
+	 F7t/mNDaq2gIjx/HxeJG3biru74tEZSuL3/Kxt71w4bffp1WL7e3UtYKW5uA1Jm4nPcMl
+	 FsOcIN6Swl56SKeH/DibOZC3QNa2DldcfYBvcZihEl/AlFhK8JfWvhVcaTRhk93m1VLsh
+	 hBD516J+Z2/JfRwvYciOSrwLCOLpZ0qLdUqdfif0X6VyZG1A2McqGMlvtfknulrxQug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798290729;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
@@ -24,50 +24,50 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3CMrNSvikD4jhP1pJ0NAWAYQ31vQ9Oa0/ZKdIPSEJ5I=;
-	b=Vpv2a2vmWFkSGai9NJGtCjuRRDNvUPFljLYtoh5uzh450KGHLPIXRbNZaC7PI8KRSoy6
-	 UVvmIAaXI9AhBahUkW5nEel/+bmTAaBHMKO/94K1dtYCnRhO8OvO+muqiAjinYfoa5w6j
-	 jJJvx/dFjkhle5ObvgOdE9ZnQB54brt9wUELxoCB2oGV6VyPTmjrVfY2Bod7ruJzshD4l
-	 kBj7ZIOXBaj5j6jHsBwUhRxq9iG/fqZCaPtxoLJFz2D2VlAFARGdXIGwv+MybKv2AjnK3
-	 hO2KJ2yRr9lUBn+trUPPA4HiAMPrxMHj7cwNb1Db2zaaUl8IkeDhD6wfeTc+HvaqZ8g==
+	bh=n4gmUxEohMN4/etBqUIqlEVy9qxNz+9Chp43iLnN4P4=;
+	b=OBky3HksJA5VYU9bb9Dr/Me5jDB7UUdP+cv5jn9yGkL6GNWKju6Lt5BegguZuqN3X/rh
+	 ylEkMxRXh7ZQ0kMqNVH+eqCHYb3R1zti+3ij3/1r/EXRhM81Awa2+eQU7OExixUKY4A9n
+	 JR97p/h1E1FxeKAgc4Lpps2svve6Q4046+GoVSq4P+cbumvnF8nJRVxytQglFHnFe1tUZ
+	 4276CGyL3Iy8ZckA3SCK9ZcKL73kvaIqXW5ITznJpIckZDRBM1yKaOylwU3n5eCDLlSyF
+	 Rr8k6qmdFHLyCGHjVrNJu0sM0YNGuUFXfHNkKV0Lco2q5pxYRaJE6ydmV151Yt5L23Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hotmail.com;
 	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="vGjCSb/c";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.10
-Received: from MEUPR01CU001.outbound.protection.outlook.com (mail-australiasoutheastazolkn19010010.outbound.protection.outlook.com [52.103.73.10])
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=bqLDGA4w;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.73.6
+Received: from MEUPR01CU001.outbound.protection.outlook.com (mail-australiasoutheastazolkn19010006.outbound.protection.outlook.com [52.103.73.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A59BF606A321
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 13:12:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A59BF606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E64606A322
+	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 13:12:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52E64606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=vGjCSb/c
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=bqLDGA4w
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xkwwvoKnHDKXoRVzzwa3D4yZJhiP/samEkWH7b+c2v193KWqD2hdAXLAr9NdSIjws6S3cev02EivZfChrLGM56Jb2d8WqRjJiNCVvlV9O3hwrTDpAzeAVroD8IGMjRH9+BPKr8ceTbW0DNQKjJlr7GHducaGHMybvBtm8sH/YsXUXdQo7mI86wiGVH493ad2yyetqnrdAh6obkUOfM3J6hY3uusyA/L/Mv6i6GJv4QOjdTDLwLxXW6qNBCcXssqYggwkbwa2oDU9DX7PyXo7Bur+8xE3T2tmMOgDOzL5U+5Ws74BI3eNdepnovOz8H5TvkwaAB1dmgKoxnDM1iej2A==
+ b=ZE0YADs6LVJQfUJMI6ujTOBKwOpXe+tBR+b+p4q+5NT9RFej+5MqoDQ8d54Rrk4ctquDaDh8Hs1ASU0Ct07phIBaW0hWeaoask08a6S/JwvwwxdW0YhIMhVR/nXPBuNfDZpy59lNB0r1UM2PZKFGX+7W9PjZwjrSxh657igT9NY1IT4R5CcorKMi3TVNNsvdVFt7P9GTs18beTCS9BWvWqvLOCN7vW4+k2HLheA1BVF79BrpjqA1vcZkc8d4zSUSSEoWFOtDk63uJLmykclGbFGQxxn+MyLBriOzGVxEbt7lZsuAbyguEBiC6bvRVkH97AjrWToQ6V6VZxSh6JNCPw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3CMrNSvikD4jhP1pJ0NAWAYQ31vQ9Oa0/ZKdIPSEJ5I=;
- b=qvW4IPeaFn535yU0/iiAbuuvBJSfjHlk77lOUGcTDi3i/GqRqE9Vm2VdNszkCh9r4VsLID2zLzoW3Tp0h7wyXb5aimlfvqoj6zgoVwZZW+D+puvjIPavkjbHK6k9PHQs8ftAsJvHUygmB05rpQ+0mHjJBe2qOi3YFOk+G2rA1hjwsWZKrVFO0fUBP2oRsGPTV9U/PfTk80wp282hKKr7m9H//WCdSABv38NePe6bP1JMZlT2TFIcJ8HdS1U4zCTD8ILQMuPsJkiv7OJHMR46L+1JnNNxpbELuRaBtRkCDSMV5KSvm0pt6aQuVG0XzO8UJSHNMdWNlNpwgQGMmka0og==
+ bh=n4gmUxEohMN4/etBqUIqlEVy9qxNz+9Chp43iLnN4P4=;
+ b=F2VOqsuXnMSHcjfclrZKr0ZZCyY/sys56NPu+yGOG7Z3NnHdhMLwS7cM/Le8OI2rEbtC8zhbXkag/aleKSZK/4FvSwpDeS+SqsMijUeupNzXI0nQj9e3CFCZD92BizTtN8AbfAtj09MybdpRdTTFW/LS7HVdqSN8NmXGVqSpKDO/W97dL5xz87xrzoJYu8aUeb1khjEmPyK8lckuGwBN/UZawmheWlEYuNJ1ivnDAX8AzGJWYqDeB9gRnidNjnzn4sOZkTpFQxfMzHubFi4P5tg3zUFKBaNvexqJK8BHbmVquJvcltBnHQV+N4gJPc3oc2frlkZnQ9JB059O6Yvtsg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3CMrNSvikD4jhP1pJ0NAWAYQ31vQ9Oa0/ZKdIPSEJ5I=;
- b=vGjCSb/ca2f+SJZ275ju0bRWOM6muwkjIOzmN8HQWYsrWxz0eulJXIvVn7cZbNiu2tg7KjaI0aXoEwYgfqNXp6gpRd6+SSllJoqTamFHqz5Yas24ptAh1kcnLuToU4SpAGeiRfFAd0K84AXAlKbD9HfHfGj9eZ4ptLei4V/tP35BarnBomTLT0wVp1nhW8QW3oBPjhNjwbyXutaXb4rgWE6OFKYdtwrKEjqECRYUe3gsIAmLy82IzUoM2DerBeWc9oNk6kximQIA7GUiRvacbCxHQpxPJikOEzfu63fgWpnBYoItMGaCdO9A1reqBVdrc5d4j8EI6b2LGMt+v1aaxA==
+ bh=n4gmUxEohMN4/etBqUIqlEVy9qxNz+9Chp43iLnN4P4=;
+ b=bqLDGA4wMckEfEI/VxjCRqabXYa7G34g26JtOJuIsGzF9M848jThs1pCVKYyjAFT4cIKU5T55JCtIbHYOeX0eNBEKDFhJRX7apeeG5xoB2PmQLDcM0+RMfhZsjGY9ihiocDX5R6Vjb4yUxxp2cviariT32atuTd/V/s4KGy5fGyWg7GKLjEE6y2JN4WLKnrKe6TgTU1OgVxm6WCrqPxYejBRuK4xwaGqjeola22U13fql4weHX/2v5k59ppd1L4/h4SVBvl0DKNpaCvBofzaNWkXT0KuPHzKR3NKDaj4YSCiBz+svSdG9aduB3mghh/i/mgNbLL+3sftR0oidyNADA==
 Received: from SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM (2603:10c6:10:79::15) by
- SY8P282MB5214.AUSP282.PROD.OUTLOOK.COM (2603:10c6:10:2b8::14) with Microsoft
+ SY4P282MB1436.AUSP282.PROD.OUTLOOK.COM (2603:10c6:10:d3::7) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.14; Sat, 26 Dec 2026 13:12:02 +0000
+ 15.21.755.14; Sat, 26 Dec 2026 13:12:03 +0000
 Received: from SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM
  ([fe80::e599:b4b5:aad4:b5df]) by SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM
  ([fe80::e599:b4b5:aad4:b5df%6]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
- 13:12:02 +0000
+ 13:12:03 +0000
 From: Jasper Firth <jasper.m.f@hotmail.com>
 To: Cezary Rojewski <cezary.rojewski@intel.com>,
 	Liam Girdwood <liam.r.girdwood@linux.intel.com>,
@@ -80,10 +80,10 @@ To: Cezary Rojewski <cezary.rojewski@intel.com>,
 	Takashi Iwai <tiwai@suse.com>
 Cc: linux-sound@vger.kernel.org,
 	Jasper Firth <jasper.m.f@hotmail.com>
-Subject: [PATCH 1/2] ASoC: Intel: atom: Do not allow periods shorter than 5ms
-Date: Sun, 27 Dec 2026 00:11:38 +1100
+Subject: [PATCH 2/2] ASoC: Intel: atom: Set SNDRV_PCM_INFO_BATCH
+Date: Sun, 27 Dec 2026 00:11:39 +1100
 Message-ID:
- <SYYP282MB17433267DC487E9DE1050207DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
+ <SYYP282MB17439A21BD1B0E44BD2185B0DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <SYYP282MB1743BAB45E64AF0E07857435DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
 References: <SYYP282MB1743BAB45E64AF0E07857435DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
@@ -94,7 +94,7 @@ X-ClientProxiedBy: MEWP282CA0104.AUSP282.PROD.OUTLOOK.COM
  (2603:10c6:220:1cf::14) To SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM
  (2603:10c6:10:79::15)
 X-Microsoft-Original-Message-ID:
- <20261226131139.869150-2-jasper.m.f@hotmail.com>
+ <20261226131139.869150-3-jasper.m.f@hotmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -106,130 +106,126 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SYYP282MB1743:EE_|SY8P282MB5214:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5353ea38-de7f-45c1-98c3-08df6351d4c4
+X-MS-TrafficTypeDiagnostic: SYYP282MB1743:EE_|SY4P282MB1436:EE_
+X-MS-Office365-Filtering-Correlation-Id: e6e24ea4-3562-43d0-faae-08df6351d521
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|25031999004|23021999003|25010399006|4140399003|5072599009|24021099003|6090799003|55001999006|260925184616899003|15080799012|261223233016899003|39105399006|22141099003|8060799015|19110799012|3412199025|440099028|40105399003|30101999006|1710799026;
+	BCL:0;ARA:14566002|55001999006|15080799012|12121999013|24021099003|25031999004|23021999003|25010399006|260925184616899003|8060799015|5072599009|19110799012|41001999006|6090799003|261223233016899003|51005399006|40105399003|30101999006|3412199025|440099028|1710799026;
 X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?WmkrYkZkUlZSdkVPbWxwc0ZBWHlBMHMrbkhWcUtsbitIRnJRbzRPNTJpMHA3?=
- =?utf-8?B?bjNLS1E4TkxMMWdpSnMrc3phTlB6eG50VUNtWGJYdmxzL25iQ3QxaXpoQUxx?=
- =?utf-8?B?Nkl5OHJDL2J0cURRRFRscGhZNzZGblVIU29rNU9rNU5sZTFtTG1zOThObzRh?=
- =?utf-8?B?R0lLOUlTOWVxWlVNRnZSZ0k1Uk0yM1JSQXdsVTAvdkE5V082d0pWK3c0WURt?=
- =?utf-8?B?eUtEdW15a2JSSTJOUkh6b085NERnaXpZRnJuVmwvbjV5MXpQUEtiQUcxOGJx?=
- =?utf-8?B?LzFObi96VWlLZlpnWWFieFd5LytiSmNjUzNxOGFOYnp5NWFnQXNrMFJvaTlI?=
- =?utf-8?B?ZnA2ajErN01LWFBsOE1tcVFRRHZCUVo5Z1cvWjRzekxEbkhhSW51S0tyZkdJ?=
- =?utf-8?B?YnNPTk5kRmxrOUhiS1kvY0I0QUhSL3U5SDJsZWNyRTdxV0E3dGg4TlpwbGs0?=
- =?utf-8?B?UWowOHFPQTR1aHV3WDQzWmF2Y0F4RnlSQ2g0ZW9qTitOZ3lpY3JBNGpjNjdN?=
- =?utf-8?B?dUNMMzgvbGlXTlF0WnpKMC92ZEpwZDMzNEt1OFVsekV3SHIyOGpNa3VZNm5q?=
- =?utf-8?B?eStFMlowZUY5NGNEZkY4OWpKaFVCc1Z3Zk94bVFpYmdrOWtELzlVcThISHZE?=
- =?utf-8?B?b1NPOWZKRFBUUkprbTBoT2xGb0dLZTVIZzlaNXhKUEFsK1RWWDduMVZaeW82?=
- =?utf-8?B?OXdHUWwxVEhxaTkwMXRGREtjaEJ6WGk5dVlydzNQcWhuUUtjRHFDSytZRDZP?=
- =?utf-8?B?VWVKQ3B3aHIwV1B0RldzY0tqbHNaYjRnbDQ2MXovaHBTTVBWQjB0dk9aUkNr?=
- =?utf-8?B?cUk1STJoSks0YTFyZmZYZDhxTTU4QjFzUzRONEpNK1BubkNldlh3bnZBSjR3?=
- =?utf-8?B?MUV0cVNRRFlmMlIyV3d5SVlUSVZGOXhKZUd4b0tMc1ovN1pXN3BIVW96OWlx?=
- =?utf-8?B?VmNDaG1nNEJOTWVjSFNUTTU5eFAyY2FtcFkrMFd0ekE0RnhKQ0tTZWlXeUNu?=
- =?utf-8?B?Q3FBdzFBWlR4emtkcFA1MVA0eG1obUZEaHpkb2haaDh2NVhYTzRqRnBBbkhs?=
- =?utf-8?B?bmlTVWhWZmxkbFlVQzFiTkEvb1Q4bWpxc21HdzdmSUdkL04wQUVuR1Fibkg1?=
- =?utf-8?B?SkkyeUxORGxTRWtpNEc1ZENqQ3ppakhxQmVNc0NWQzloa0pRbGs1R0xrWEU4?=
- =?utf-8?B?ekxTRTU0SjYzUEl1YlFNbDI4NFd3bGMrdllteEJwSXRRUDh1UXVPRm1mb0ht?=
- =?utf-8?B?ZHhCalV3c3dJNDM3SkFhZi9DSDUvREV1RmtSQjV5SmxTRURXNnpyYURkZWUy?=
- =?utf-8?B?R2lHZ2dSSWIrcElqUGlEUlhBVWpxSTJUekJVbm5HaXRyTUZLWWRFVFlza0No?=
- =?utf-8?B?cytuNVorUHB3RkIzbkxzL1RRaWhNVFR1U1NUUld3Vlc0S1ovazNlNHl0RTJy?=
- =?utf-8?B?bU5HclZoYTNuK1VYR0ZlQVBDNFBjcUJyN1A5ZU9RcEpsditieHdHam1hcUVa?=
- =?utf-8?Q?JBlplKZ0DYr0WImFTtcHPKiRP2N?=
+	=?utf-8?B?NmppTXBLV0Ftczh0aUVtVnJ6Z1g3ZXUyWmt1eFhDTlgzMXVLbzFaSVV5eWl6?=
+ =?utf-8?B?SzNPVS9jSVhBYVlzcVpHS2FMMlNpRUR2Si9pYUR2ckJvQm91SkFNcTloUVVm?=
+ =?utf-8?B?d2NNaEl5ZStDRzdZeTgyQm4xblFCUG9YMzBnTVlYMnJ1TUd3cTc5NFI4Sld4?=
+ =?utf-8?B?MXBDYnJoVGxlOWFBNkhVUnZpMWYrOUV1dXJzK0E1aWhpbncvdVU1cXRNVi9H?=
+ =?utf-8?B?RExONXJyc2NzazVWZDVpY3M3T1A5STgxdEhKdG5WekJ2dG9RakY3NVRNY2ZJ?=
+ =?utf-8?B?dGFMVFJHOVJhUUJGK0dsQ3QxL2J0OVlPMHM4NDg5NkVaY1phSHZrdWtJNHpv?=
+ =?utf-8?B?cStIMDFETFpidFBLaHNqUzI2NUt0aCtPd2pyQi9OMks3NVJHU2JuVlQrdEdZ?=
+ =?utf-8?B?eUJsZDNTNlE1Z2o5dk1yOHJBbGtaS1VYelZtOERoUmlSZXN2aHMrVXQzN2x4?=
+ =?utf-8?B?YVlCaHc1RkpWckVDbmNoMnlkK0REa0M5Y210WitNMUpPNnlyZUIxTmJ6Mk00?=
+ =?utf-8?B?R2wzaTE5SnhyRVRpbTE5bmwwSWkvc0tmc1ZpY001QjBMem5rdkhhRloyMmNR?=
+ =?utf-8?B?RERyT1U1eUdxSkJ1T2VTOWhPRjI0YkRDVUFObVJxK1VhRXRDTXhuQitRWDl1?=
+ =?utf-8?B?QjBrQ3ZJamVOeVBOZFlJV002Z2tFc1pKZjBKR3Y3STQ5a0dxdTBMcERIWDky?=
+ =?utf-8?B?Q1RMd0hlSXA2NjZ4dGZJWS8vNWJzaCsrdWhWd25GeVlpY0RpSytyQnJaUlVP?=
+ =?utf-8?B?Vk5pR012MU9ZeEN1anlSMmRvajI4QlIxZ2VOUjc5NmZoT1JDWVRtQTFwU1JG?=
+ =?utf-8?B?eVdqb3dTeld3cDB1bFJPbGVDVEw4ZmxKNDV6azNYQWxmUUg3RzhzeGg5V1Jh?=
+ =?utf-8?B?Ykc0NXpvQVBuSlFhYjc2d1UyUmhOMlMxQThQTitYMi9SQmtqaGV3TG5BR1pv?=
+ =?utf-8?B?aWNaTjY2Z0JFK3dLT3h4UkN6MjFPWEp3a2l4WnpkRlZ5SS9Fb1BHcEJHSm5h?=
+ =?utf-8?B?TmsyOENtYlEvbmxXU3g2Y3REa2xDOGlaWXlDdlE3cGFkeStYREt2MnVRNzN1?=
+ =?utf-8?B?a3ZkRGRMbDFJaU1UcllxYnFvdnpxSGJFdXpjZ0E3dG53ZG15L2NOSlg3b01T?=
+ =?utf-8?B?QTJRM1U3cWFUUzMzNFhWMUlMdWdydXI5V0xMOWpZdE9mcVFYenJqVnErb2E3?=
+ =?utf-8?B?bWVxNERmNHlndWlIT3ZGdEgxRWk1U1B5Nkt5b0s5dk12NStWMVZGTnBMeFNP?=
+ =?utf-8?B?eEhzK1Y1U3NTUXJjSzRwYUo4N0Z2Njc5TEFJeUUybzdFYUlZR1AxTXd6djI2?=
+ =?utf-8?B?Q21PV3NFSFRjdXJId3dQYzJpUkNWOWtUOG9uSUhVVmpUaTRsVU5ZUXRTTFhF?=
+ =?utf-8?B?RUdVU1hRVTE5ZDByOEE4ZXN6akRCWDNMdmR6Z21vMTZYeHREcmVLT2N4VFFh?=
+ =?utf-8?B?aTVmcUxmUVRybnRCK0N2bDlRT1FkWXk0NVFmaTVBdklwYnA1THdnOW9Delht?=
+ =?utf-8?B?TnpuR1JFZVpLbzM2VGxVbVhzT2NvNUMzTmNLRVM0L1kzVHRpdkFVM0VSTWVz?=
+ =?utf-8?B?bit1UT09?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?OEpwU0wvYVpMOTB5enFuaU12ZURyK3ZIZTBJM1lIQzNYb0lTTVgxdmd6NzRJ?=
- =?utf-8?B?Y1UvYXJrTS8zKzkrSFBkQWJJMXYxZDFJRmdBMEJnaTd2aHhpNFllaDNtTFE2?=
- =?utf-8?B?RHJNM1dPSEZHZ3B2T2RRVTdkS25sT3NNOVF5TzFtM3I5UjRsUThYSVc0a1RJ?=
- =?utf-8?B?TS9mMkExSjhTeTJ4RWo1dVI0WVJGS21PdGtqNE5GQnFQay8zY2d3VXJoSkpn?=
- =?utf-8?B?WEFXcUV3emViTWpmRkNjbUM5K0ZIR0Q2a0NFbDJTK01OTWt2VU9ITXZVUFlH?=
- =?utf-8?B?L3JFTk5EemVlQm5ab2dEQkxYcFhZSFdaeTUremNVNFBqZXdZS3VvbjFiWHly?=
- =?utf-8?B?aW9ja2Z6aHpBclhHS2FBdG9PbTF4cys3SXBUNjlTZFZMUHZHTTk3eFFmRWMw?=
- =?utf-8?B?dGpxdVdSeTJmM2FwMzZaM0czMmt5cUFLNktQRDM0a0FSaFNuZVJ5OVlsODBt?=
- =?utf-8?B?RzJTdGRMUjd3ZjQ0bHlpWEtGM0c3eGZEdTExVWRoM3NHWW5zclFUZ1UzYTVO?=
- =?utf-8?B?eDh4S3dUZFEwZHhGbFRqTEVoSnBsSW5DRmlNUENGamZReTlRQjNzMTlFM2hx?=
- =?utf-8?B?MFZyQnYrWmg4VVN2ak9aUENkQ2U5dDJsb2E5SFQ0Tk1FWGlGcE9qY3lmZm5r?=
- =?utf-8?B?d0xyeFNOTGhjalJIWHpzOEJBOHZXTGpVUFlIN2JvcHNIODV4ZjhlaUVnbXZv?=
- =?utf-8?B?RHJBdFJGYm9Md0JJemhlTjQrQXZlbWFZVnpGOWkydnhPQUdiellzSXJ4aC9k?=
- =?utf-8?B?VHFKMzBac1ZvVmZQditKODlLMkRwYUNEQ1llYTU5WTQ2cm1CSlRTZmNiZlhl?=
- =?utf-8?B?d0t2SUxiYmZobnduUkVXZjFWTjBlemJDZVpBWFh1S1RicjcvakJSNzZ3SCty?=
- =?utf-8?B?a1VSNTduNmFjZW1aTmwyMTN2clF1c3E2ZkpQSHhpbHdCclJ1MlJ0bEFTR2lU?=
- =?utf-8?B?SFJxVHJSQmZ6RTdCTTV4TnpLNGIwalByQzVCS01BVkpMQWpKNGJLMncrWHds?=
- =?utf-8?B?K1U5NnV4RVB1M0lhRkRmcE9ObHpENDVpN0l0UzRBdWhFc2RMeG5ZS0ZyamQv?=
- =?utf-8?B?Rzc3dFppVDZiWVc3Tzg5N0J5TlRhTE5nU0dJbkJRa2c5a1d4NW16eEVTQmVG?=
- =?utf-8?B?cmhLZFF1NTRzWDV1SFkxOER6UFpqOWpici9WMlFkNXJMdThBd2JxR1FoNktI?=
- =?utf-8?B?aEM0UXl1MjFSZXFKNHdwZWVJbFJGMVZhMzcrQXJRSW9yLyt4c3NmQklWQjh1?=
- =?utf-8?B?YmkxeGs3a0UyNjdiNU13WGpjc2tkTk5vQ25kbXlLcGFqaGRzYmVEdUVEaldC?=
- =?utf-8?B?SWpTZi9IaEdld1JLMThhWHFGSHpOT05BODdpMEpuUFAwc2drWFp5U0RpbVJO?=
- =?utf-8?B?UWdjOUcvK2YzaGhpT3JGeXpiYy9xa1YveDlzVExEV0l5Zi85WFV2MkVVS1p1?=
- =?utf-8?B?RmFhWngzZVdoQUpWNHFNaTJlVWE1MGtwRTgzRTVBQnlNbGRTeXRRSW1SVlI4?=
- =?utf-8?B?S2s1Yk9abm1rZzltY1lWMzRCa25Id1FLNHVRRzRwQjZXdmRmTyt4NU1jaFpt?=
- =?utf-8?B?NWRCVHVMMlRVbllIM3lkQkNtMkpxYnoyMFl3SlpXOTZTKzQyN0pISTQvTzBE?=
- =?utf-8?B?ak92dXdSNGJHY2dCSjBzN0dPeENSeDI0WVMzUklKcHY4UlBJY09GTlZlNkdN?=
- =?utf-8?B?TXlnOG8wcHRUcHJTNXJIaytoNHFkVmFGV0dWNDBsRmwyMzZyank3c3BrOVRy?=
- =?utf-8?B?QnZxRVUwYlVvT2lkSG13SCt6V2ZyUVNFRnAyaElRNGREQ0NOMDY4ZnFFTC9n?=
- =?utf-8?B?VkF4Vzg0OFJTKzFpclNHbkIySEdaZVQxSVBIM1A0TkdBQ0VPN3pkUDN5M0NZ?=
- =?utf-8?Q?I1mTkQAi97zTN?=
+	=?utf-8?B?Yjc5L2xFcnZuWGs3TjBKT2RwNUpMVVdCdm1ka2pDYmVibGlGQlpIN1hqN3Zu?=
+ =?utf-8?B?UEg3VENnSE1Ha0x0eFFZOGtzN1h3c2cvT3RKcGgrUUoyVTNJNHpxeU1zb292?=
+ =?utf-8?B?UHc0NDVTelN4eVAwbktrTEIrVG9HK3dnMThQMFIraVpOa0FUenVUZFdnSUY4?=
+ =?utf-8?B?SDdPNG9zRDludVV6Wkg1RTQxdzlGUGNENEtSSk93WGtDVXF5YktSSXcxRmNP?=
+ =?utf-8?B?R3RoUURudVlqZE1pVnZ1RWZZRHhPQ3d2dlZpRDRwcHVzaVYxTWZsZEdtTGVC?=
+ =?utf-8?B?YmlEVnVDcWVBVkYwcXFueGZmOGdUTTBSRFR2TUYyZnFVOXBHSHZicmh4S2ll?=
+ =?utf-8?B?UUp0QlBBYjBNcktMYjdxeTdlaTltMUFjTGVkOGJuWVJsODcxMFlaTGZoazZv?=
+ =?utf-8?B?SWU0NEpWN3lUaU9nT0RYU3gzdk5pcjdLQmhlblNXWktydU1WWGRUc3ErSWZw?=
+ =?utf-8?B?VDA0ZDQydy83cnRPTmpEQ01GUmFPRjdBWmwvZ01veHZYUkYxSWt2UDVxaDFm?=
+ =?utf-8?B?UTMyWm1RWG5EUGNmbFFzWVVqdklwRlJGb0NuQkNqbXJ0akRCSXBUTDNJVzNE?=
+ =?utf-8?B?cDIydGtUOExRZFlhZ1F3NjNFUnh3YUlnYVVHMXM5a05OTHJOWkliblZNNE8r?=
+ =?utf-8?B?MENnWEFwMHA5RnB2WWVzR2JRT2lNOUdwQzRucXRlTEdLWEt5S2hiYWdYTmZq?=
+ =?utf-8?B?a0Z5T2ZKd2FqS0ErREFDUGw3b1p1djhrWmFJM2tSRi84b3kxTFgrdmFRS0Rw?=
+ =?utf-8?B?NnBlVHdhSm52RDhOOWdwRUowbjkzRlh3ME8wb3FCbHV1ak5BM3dFa0NQWndQ?=
+ =?utf-8?B?Y0Y3UFFxamJGOW96VGh1YzBvY1lQSkxZMzNZVEdCTDVXVkFjRmRJdmQ0UVJi?=
+ =?utf-8?B?aUwxc3c4ZWVlVnJnTzF1VXRyTlkzYUtqUFVYOUhMWHhUeU9iSmpRbzUrczZV?=
+ =?utf-8?B?cHFMMitoeUhrUzVvNDdrcit0Z1BQdmxXTGlxcmMwT2Vta0RxL1FucTJqRjY3?=
+ =?utf-8?B?L2tWcm1jSERSeDcwVWJKd1JUOGxERmdITHVWa1NlZTBsSWE3bmFxdm4rb2lW?=
+ =?utf-8?B?Q3lBcndkaE5USXdueEY0SWwrQW9jdmhFNVBxRXIwUktMUnNHaXZ3TjVOR2th?=
+ =?utf-8?B?WDdXdlM1VUNFYlZEV3h6YzZMVGVXOG1UQTV2d3MvU2lXVEx6V2dib1RwbVEz?=
+ =?utf-8?B?eWdGQ3F2eWV4ZmxiQjdpRHBqOVdXWmVMSHZCL0hoVDlhQ0h0Uk9zUmJSc1lt?=
+ =?utf-8?B?THM3TVliSlZoTTZpTlZySkVmMld5d0hEaVBSQmpEV1F0QU1SckhoTDFXdUEv?=
+ =?utf-8?B?UERXQ1k2WUNBMFZuN3JDVGM2bUFLSWwrS3JYeWpFdjZ2akQyWmJ1S1RhWi8w?=
+ =?utf-8?B?OFRTRjJhclZTQ0NVMjVGOG1lN25oTnJCTEdCWitPSW1KaG83d2EyQmQ1TlZ0?=
+ =?utf-8?B?NGtTMzJ0cVFhREFyQ2hSYTNRT1g0VmZsTHZWTE9CYXBQSytsODNHZ0pGOC84?=
+ =?utf-8?B?Q1NNR1FjbGZwWElRb2RoaEhjRWIrSFRBY1RyR3ZubHNoUDVUcS9mRzRWZ2hz?=
+ =?utf-8?B?d0JjOEV6ZzdZaC9sOEwrVDlsQnVFS25MSjhTc2ErZ29MdWFPZlcrTHJnU0Fy?=
+ =?utf-8?B?c0V5RG5TK3NpNlZRR1dIU0R2T1phWTU1T00vcDIvemdRTks2NFVUYnRKU3J5?=
+ =?utf-8?B?WkR5MnA0a0JhZWY2eU15V1ZxaTM2K0ZHUEQxdGVwUnhjQ3I2RURBQUZhY1lh?=
+ =?utf-8?B?NXNHUHZvbmhiQ0xnYlUzbnZ6aXEvelZTampwOTEyZTVCZ0dIcmF3UEtnMFhz?=
+ =?utf-8?B?K2kyRjAwcVRzaWRVa2NKSWNidWtRd28yUzBZcjYwNUJ3dDdscWJoMm1jeVlk?=
+ =?utf-8?Q?kOBUwcYu/sWWi?=
 X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-e00fd.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5353ea38-de7f-45c1-98c3-08df6351d4c4
+X-MS-Exchange-CrossTenant-Network-Message-Id: e6e24ea4-3562-43d0-faae-08df6351d521
 X-MS-Exchange-CrossTenant-AuthSource: SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 13:12:02.5183
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 13:12:03.1275
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY8P282MB5214
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY4P282MB1436
 
-The driver accepts any period that is a multiple of 1ms, but the firmware
-does not complete more than one every 5ms. With shorter periods the stream
-runs too slowly, and nothing reports an xrun. On a Chuwi Hi8 (Cherry Trail,
-rt5651), measured at 48kHz, the same for playback and capture:
+The position reported for a stream only moves forward once per period:
+the DSP updates it when it signals the end of one. User space cannot
+tell, because the driver does not set SNDRV_PCM_INFO_BATCH.
 
-  period   speed
-      48     20%
-      96     40%
-     144     60%
-     192     80%
-     240    100%
-    1008    100%
+PipeWire and PulseAudio check that flag to keep more data queued. Without
+it a client asking for low latency makes PipeWire underrun continuously.
+On a Chuwi Hi8 (Cherry Trail, rt5651), "pw-play --latency 256" gave 621
+errors in about 15 seconds.
 
-Set the minimum to 240 frames. Like the existing 1ms rule this counts
-frames at 48kHz.
+Set the flag. sst_media_prepare() overwrites the info field, so set it
+there as well, or it is gone when the parameters are set a second time.
 
-This also prepares for setting SNDRV_PCM_INFO_BATCH, which makes PipeWire
-choose shorter periods: 144 frames on this tablet.
-
-Tested on that tablet with this change built for 6.18.70: a request for 48
-or 144 frames now gives 240, and all streams run at 100%, on the media and
-the deep buffer device.
+Tested on that tablet with both patches built for 6.18.70: the same test
+gives no errors, and playback and capture run at the right speed.
 
 Signed-off-by: Jasper Firth <jasper.m.f@hotmail.com>
 ---
- sound/soc/intel/atom/sst-mfld-platform-pcm.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ sound/soc/intel/atom/sst-mfld-platform-pcm.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/intel/atom/sst-mfld-platform-pcm.c b/sound/soc/intel/atom/sst-mfld-platform-pcm.c
-index bbd43d1b5..bf70159af 100644
+index bf70159af..c8c8a8e7f 100644
 --- a/sound/soc/intel/atom/sst-mfld-platform-pcm.c
 +++ b/sound/soc/intel/atom/sst-mfld-platform-pcm.c
-@@ -328,6 +328,14 @@ static int sst_media_open(struct snd_pcm_substream *substream,
- 	snd_pcm_hw_constraint_step(substream->runtime, 0,
- 			   SNDRV_PCM_HW_PARAM_BUFFER_SIZE, 48);
+@@ -74,6 +74,7 @@ static const struct snd_pcm_hardware sst_platform_pcm_hw = {
+ 			SNDRV_PCM_INFO_MMAP|
+ 			SNDRV_PCM_INFO_MMAP_VALID |
+ 			SNDRV_PCM_INFO_BLOCK_TRANSFER |
++			SNDRV_PCM_INFO_BATCH |
+ 			SNDRV_PCM_INFO_SYNC_START),
+ 	.buffer_bytes_max = SST_MAX_BUFFER,
+ 	.period_bytes_min = SST_MIN_PERIOD_BYTES,
+@@ -394,7 +395,8 @@ static int sst_media_prepare(struct snd_pcm_substream *substream,
+ 	ret_val = sst_platform_init_stream(substream);
+ 	if (ret_val)
+ 		return ret_val;
+-	substream->runtime->hw.info = SNDRV_PCM_INFO_BLOCK_TRANSFER;
++	substream->runtime->hw.info = SNDRV_PCM_INFO_BLOCK_TRANSFER |
++					SNDRV_PCM_INFO_BATCH;
+ 	return 0;
+ }
  
-+	/*
-+	 * The firmware handles at most one period every 5ms. With shorter
-+	 * ones the stream runs too slowly, without an xrun.
-+	 */
-+	snd_pcm_hw_constraint_minmax(substream->runtime,
-+				     SNDRV_PCM_HW_PARAM_PERIOD_SIZE,
-+				     240, UINT_MAX);
-+
- 	/* Make sure, that the period size is always even */
- 	snd_pcm_hw_constraint_step(substream->runtime, 0,
- 			   SNDRV_PCM_HW_PARAM_PERIODS, 2);
 
 -- 
 2.56.0
