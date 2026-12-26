@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798285748;
-	b=xUJK9y9OLjaC5bQ2Abauxo6hpXD3SZBOs8kxTBP/q4SKaMalLU9Cg7aSpGNQXTZfad1b
-	 FzrDhpplcu3miYcP3Uw3gVQ5ggB1TlqP99T8W0E4hiUsVywrE0SXP1L+4QSuNitZ0BNlj
-	 sSHuIL0dudScVXHEEzBlkIaxQav6tssz/8pcf7kT8fgvtsbX2md2OHpde2qgYVqI/FqPi
-	 R31yl8raeAhz9orcHlWfPcCeBbCmsg4R/pkDeDGbUpsSSg3PJUgDVu6/GnUasyyfXUGW1
-	 fWIDdFQiqcn5RemVbrduaRxA7C/Mvvw7ZmP6u0mt8dYqEF0cnm4TiKv1OOlqn7+DuAg==
+	b=Qed0z3dvyXArt0nyc9brSH3kpO7ArO6pMCV+KC+JxdZlc7zslVpO2cs2YrahXb/3Xn+R
+	 f57TBUXASRyPb5w+5xzctLyZXnZOz9Hb4VNm26yRxaEB6cnqYdjbr5uvizgf33cNVBcn8
+	 GkNBCLyJfPfLcR7xcCjnx9VbVFwYj+Dl1tjI+hrn5r8Y437Vgg4jcTI1Nvjghrb7G2bNv
+	 IUpDKBn+u9OJP6BQ2c4cYDWwAsbGZ6ByGEdLdOLUPSsg6cpnZ91wA4smE+7E49oBF0XW8
+	 pEdtQ2eNBjV9iZKPpD8eaj28Nv+aGJNVcRXcAUC7KoQvcncw3Etg74egqu4NCTahbfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798285748;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=EaoTwFU/fxYxZhvDLnnKvyLlsGd2yy2CLQaD11AuM4g=;
-	b=a4oEmWih+DW1lI1NZhy7crAlWVOscXlwj7+xZeVTsFL80qs71yH51L2p2loiYwbBL3JZ
-	 7JN3gpfoCIgFdVtUdiYKFcmTr1mjhWyGD55McUpIbJtgFWQH8tJBlQ5bMTArphwLt15nB
-	 7AC8hpOayChN5a9yHmNB8Fc+xdg5AuTFwADZKEae8+m9AYgEtGpGnuigDQLoARXoM5sAI
-	 8Acr87iXCHjJFxmBXiEToZwRBCLMXweZ/SXc6BqKal8UsZPrLEYtfL7ru69xgkNgotaFr
-	 hbViOsZN15yaJ8T1FkcmbUPYBYYLM5w5uPSUb/dzrUsimOFgnaPY5vbK+7Y3QEdnc7Q==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=A/nGDr1fM8pIhqgPmhRSgUu/qY8d3hYWCUlxVXROY/g=;
+	b=oucR/HWWlFLwctQnXX3lCPJlwREyJTYR2A6fFE2w7p+FbA1wBOiVivdXAjRUDLiNOXtO
+	 g1hAuHBmLdhv8JCjOihHWXT0umsv3eNK4Bx3ZqXft3LBRQRWjHi7cZCd23+1OsNjSo/Lk
+	 7Z1Un6hql09xKoRhsAtueik8CuboCg5MvbPeQtRv0/PTvpQVvQkrFR57uvPV8x2FZLt/E
+	 huXB5Ev1iIpQ0klTovp0q0y3IBIRspxYH41dIheBoTWD2sNIxvTWVih7d31LaSFEEeFrp
+	 tv8g4o4/1sgX69Uy/nyxg+yDKfpf3i7ZZi+eJ4+jXvXPVjUEk08tmpENQMrCCNgW1Jg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3dAKKhG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDMfUPeo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFD0606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3949606A322;
 	Sat, 26 Dec 2026 11:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3dAKKhG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDMfUPeo
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798285748;
-	b=ymeO3z9LV8ZwavrDFZZimTaka1ZwB4yy2yNbwhVtbhIwQShXYU6DFawl0l/am10D8Pus
-	 m1h1Cd48uo6L4FTHkLBZWI5uEBw72IvMuQolE9SiLjde08o7EiTd8Vr5eiBHNQDSVVnr4
-	 0tKCPge9eNMfwaj+EfUYFUAj7eTVyU5PHWk4CJHtyO0TVvUHeeFDXXVEUYqNmI9tw4D3y
-	 S+pWT0pzJkVNd4/sbbi6wKlb79EdhBovniCtWX3QrNqnfkUvocYdbc7GPVV4AkvHSnGTg
-	 nOExsuckOeLIePFyVEwD+RXUvCcGPnKtRs9KOd8D3IKu52F79G0+Da6LFfYq4goLNJA==
+	b=jD4ldZmsEK2D5CJoaXzql00c6gJNa2k6DEH0v8LOICUM4jSGGUsxnOXIDPfUbdf2zMIW
+	 CP9E4LocWWsRzO8h0FZhn1C1HOY5oM7MRMwFc98+fdBGrojmS+d5G/VPzFOxTwDlFvZ9x
+	 yKnzD7YaJ+9+CBcleM2uSt3uAnaFwGmF6+8Ly+tPr7/AGTqUTa/gu0hzNqiz3OTNbRf5l
+	 RPDG41V4Zb8PmatoV/LUx6hCsRV60rPuOblt8+Z19cTLsjsMpuqpU3oP5kNveyS1z5EWP
+	 PcUk+VpgLwxuzBXZqqp0EbGXsgw5N5zTjlZjUxoeZuNsgp8Bfnjz2YVCJriaDDvu/Ww==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798285748;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=EaoTwFU/fxYxZhvDLnnKvyLlsGd2yy2CLQaD11AuM4g=;
-	b=f3rcEYBzrds680zIFTws9Hc/8dfpEL8EgMnZ1lRZYcLeHWCsLSRZPdIKT1Fh+7BEsNZW
-	 99HkOEEA43epYMisbxDdaAPFCktqXQe1kJFb63Y5XMn5LL8WVdBMuhQxkhFDJbcN+J39w
-	 ZEP+rZRckiEco5hEnouGS9JP2RYIEmX6KziavdVOK8sk3w8V7TxbeGtq/kf3/IBaWO9J+
-	 gXS+xJH5oY6FKlAKDKopr9G0VDORZCqLKL1JCTEZEHP25p90nW3h8BBYzeht//hnvHm5S
-	 pD6MxMq54Ad/fSz5jwmJCDY47ZLBy8QiF+8xNKS9YWA8vDYa5BPEQt8hfOd0H7jqqlA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=A/nGDr1fM8pIhqgPmhRSgUu/qY8d3hYWCUlxVXROY/g=;
+	b=3oRk/smHbszU4dsZKe5jI8QIN1pAPeo6pmrTh/frxUokYadzf7OA3qHhPJ+ZiTc1Vuen
+	 JPQ1vuvSS/r5f584QWILaGdYOmY/ml1PQy9QJCRTVm3ln/Gh6qfwLKvZ+xfo3O/tPrlIS
+	 8HzT8KT7XN/Qm6yXwwoEuDZM5UU2shjlq2bm3dXcHf/Tl87LQcLmEsQiQOn5PDwWvliC2
+	 NxoIeSTje7H9++1ufI8RY1i9XngKtGowlo9LilgcWJEivYUmHLSgRwVvSSSruLNOb2lIP
+	 C4C5TX/XLs1/lrDOJPUjZq64HTwQR0zHPQ283nktylfiMYkSViw5IGc9p/cXhUWeEpA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E2D621F000D9;
-	Sat, 26 Dec 2026 11:49:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2723E1F000DA;
+	Sat, 26 Dec 2026 11:49:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798285748;
-	bh=EaoTwFU/fxYxZhvDLnnKvyLlsGd2yy2CLQaD11AuM4g=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=R3dAKKhGDLZUN9PYevH3n+w1S/ArJrYHO+JgkuL3ulLzARI3MxoRcrU2iln6kYrcJ
-	 y7bb95D+ODpOD8SE99+5BQGJtmaTawMNHDOcDJ6vCcBYCNdnSI3PfG2S7WSfI2909F
-	 EWaThHvJ+L1eeC5Wo8nRGBHqWgzuNlO7GnGt9fZigh4Mv3SowgaRgwLgg8aKxOxnkC
-	 9YZactqqWh+kWW/tIo6SW0rUMVi4Gv7QOREjlUGV5F2LxjlIT6WX11fBlxdts0FBS4
-	 NGrRUS7jliFdA4y/0SNj4etY0Frq9lA594ThdcFL2NiTHnOyPcldFsDXlP7Xr1OjtG
-	 AAh7e6Yi9sVIA==
+	bh=A/nGDr1fM8pIhqgPmhRSgUu/qY8d3hYWCUlxVXROY/g=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fDMfUPeo60RB3QePBSMTipr+jA9pp6cw6zhmY476GhhaSO3TT+tpd24Ob0vOlQFbH
+	 NNYtd0iWJmoDvQ1WF3OReJ/2epFFjfhyxrLy9cSZsB3Y19Ixuj3e0Lqzusrv8nyqvS
+	 BkNAHqt4wR6iATn3FPFQlPgTsacDORm3nPkF+zfsSWK9fSQFY/O3BNi11aTMusnifQ
+	 F56iIxQ4opV5BpHUzcvoeHJ0nWTUexpJ1Nr2xG1g4ggA5eb09cj2BSFR8+7AI0y0AI
+	 rqAPF7MnPYc9exNNmpo0F8poSxvV8I1PBBKpQ37QYm5hnqC797U5B7tkVFU/2vOiAJ
+	 mdziFYhu93SSw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6F9CA57C46;
+	by lkml.kernel.org (Postfix) with ESMTP id A86AB57C58;
 	Sat, 26 Dec 2026 11:49:07 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Subject: [PATCH v5 0/2] ASoC: Add Maxim MAX98505 speaker amplifier support
-Date: Sat, 26 Dec 2026 11:49:05 +0000
-Message-Id: <20261226-asoc-max98505-v5-0-d1981aeb8303@gmail.com>
+Date: Sat, 26 Dec 2026 11:49:06 +0000
+Subject: [PATCH v5 1/2] ASoC: dt-bindings: maxim,max98505: Describe the
+ speaker amplifier
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,90 +84,114 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Py27CMBBFfyXyuq4cP+KYVf8DsRiPx+CqITQOE
- RXKv9cJXaBIZXmlOefeubNMQ6LMdtWdDTSlnPpzCeatYniC85F4CiUzKWRTSyk45B55BzfXGmF
- 4o1xsyAsKPrLCXAaK6bb69odHzlf/STgukr+Lgb6vpWh8nDEPmTj2XZfGXSVQerRkbWxBl0YTm
- gDKgtBtSZFsCNqT1Gyxn1Ie++FnHT/Vq+yfnVPNBW8RjFIqolPwcewgfb2X2tU0yZe0LDTousx
- p0USntrR6pustrRZalh9IWh9i2NL6Ja0LrQBDUE5adPaZnuf5FwbhvATCAQAA
-X-Change-ID: 20261220-asoc-max98505-639f6eb0edbf
+Message-Id: <20261226-asoc-max98505-v5-1-d1981aeb8303@gmail.com>
+References: <20261226-asoc-max98505-v5-0-d1981aeb8303@gmail.com>
+In-Reply-To: <20261226-asoc-max98505-v5-0-d1981aeb8303@gmail.com>
 To: krzk+dt@kernel.org, conor+dt@kernel.org, robh@kernel.org, 
  broonie@kernel.org, lgirdwood@gmail.com
 Cc: perex@perex.cz, devicetree@vger.kernel.org, tiwai@suse.com, 
  linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285745; l=2923;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285745; l=2210;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=FpMTiEGkCZvESfpsZPgTLvMT4Dq/2rJhft0VchhdIa0=;
- b=YpaHRRr/DXKQXTE2dGWpd3q/SBza7XNQDvdqKny2fJUrTnB3iNTVwZc1NkNZxZR/bhNWAysg6
- VQHvdSw9AfIBVBCerS3hdFKrAP7hLUk7iy/+qjdeNj/Uorz1hL3zrDP
+ bh=a8Oa932AIFfNVrZ6igVaIgzpKkUFut5xf7UJr6nJnR4=;
+ b=O/IVFS0G82YDZuLUzwni1RhVNrkjZJWoSL/1/sHERegy18bbgtXs/LrrKjnyJUzkBhswggwRW
+ 6nROUFVzCw5AbQkgNeZ+rfqJhDeYyiNXqgJjz+SdbG8dtiOER7XVOc5
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add an I2S playback driver for the MAX98505 with a DAPM-controlled
-mono output and speaker gain control. The codec consumes the serial
-clocks. Its reference can be BCLK or an external MCLK.
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Changes in v5
-- Use regmap_write_bits() and mark cache dirty on failed DAI/probe writes.
-- In BCLK slave mode, stop programming the MCLK MDLL/M/N dividers (matching
-  max98926); keep MDLL/M/N programming for MCLK mode (matching max98925).
-- Reject MCLK selection when probe found no MCLK, and manage MCLK across
-  active BCLK/MCLK clock switches.
-- Guard amp_disable() when already inactive, keep active/hw_dirty state on
-  quiesce failures, and unregister the ASoC component before latching
-  shutdown and running devm teardown.
-- Guard live speaker volume writes in max98505_spk_vol_put() with
-  dapm_on && active && !hw_dirty so deferred volume changes apply on the
-  next power-up or sync.
-- Keep clk_id and missing-MCLK checks effective when set_sysclk() is
-  called with freq == 0.
-- Serialize DAI callbacks and component probe with the codec mutex.
-- Link to v4: https://lore.kernel.org/r/20261221-asoc-max98505-v4-0-3acdd3927c97@gmail.com
+Describe the MAX98505 mono amplifier, its supplies, interrupt and
+optional external reference clock. Boards using the serial bit clock
+do not need to provide MCLK.
 
-Changes in v4
-- Keep MCLK until the output has been muted and powered down.
-- Quiesce the amplifier for sleep and restore the requested path and
-  gain on resume, including after a failed I2C transfer.
-- Drop a redundant include and collect the binding review tag.
-- Link to v3: https://lore.kernel.org/r/20261221-asoc-max98505-v3-0-a27a0e27bdfd@gmail.com
-
-Changes in v3
-- Enable supplies before the first I2C access.
-- Manage the optional MCLK over the stream lifetime and select the
-  source together with its dividers, independently of set_fmt().
-- Cache configuration across system sleep and mute on shutdown.
-- Link to v2: https://lore.kernel.org/r/20261220-asoc-max98505-v2-0-a411258c5f93@gmail.com
-
-Changes in v2
-- Describe the supplies, optional MCLK and interrupt.
-- Validate the signed volume before conversion and accept clock release.
-- Separate DAPM locking from power-up rollback and name the I2C ID field.
-- Link to v1: https://lore.kernel.org/r/20261220-asoc-max98505-v1-0-8ca5333fc93a@gmail.com
-
-Sashiko flagged issues in v2 and v4. This revision has not been tested on
-hardware.
-
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
-Jiang Tianyou (2):
-      ASoC: dt-bindings: maxim,max98505: Describe the speaker amplifier
-      ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
+ .../devicetree/bindings/sound/maxim,max98505.yaml  | 67 ++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
- .../devicetree/bindings/sound/maxim,max98505.yaml  |  67 ++
- sound/soc/codecs/Kconfig                           |  12 +
- sound/soc/codecs/Makefile                          |   2 +
- sound/soc/codecs/max98505.c                        | 884 +++++++++++++++++++++
- 4 files changed, 965 insertions(+)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261220-asoc-max98505-639f6eb0edbf
+diff --git a/Documentation/devicetree/bindings/sound/maxim,max98505.yaml b/Documentation/devicetree/bindings/sound/maxim,max98505.yaml
+new file mode 100644
+index 0000000..f25e1ab
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/maxim,max98505.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/maxim,max98505.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Maxim Integrated MAX98505 Class-D speaker amplifier
++
++maintainers:
++  - Jiang Tianyou <jiangtianyou189@gmail.com>
++
++description:
++  Maxim Integrated MAX98505 is an I2C-controlled Class-D mono speaker
++  amplifier with an integrated boost converter. A single digital audio
++  interface receives stereo samples for the mono output.
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    const: maxim,max98505
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: Optional external MCLK input. BCLK can be used instead.
++
++  vbat-supply:
++    description: Battery supply for the boost converter.
++
++  dvdd-supply:
++    description: Digital supply.
++
++  pvdd-supply:
++    description: Power amplifier supply.
++
++  vioc-supply:
++    description: Digital interface supply.
++
++  interrupts:
++    maxItems: 1
++
++  "#sound-dai-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - "#sound-dai-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        amplifier@31 {
++            compatible = "maxim,max98505";
++            reg = <0x31>;
++            #sound-dai-cells = <0>;
++        };
++    };
 
-Best regards,
---  
-Jiang Tianyou <jiangtianyou189@gmail.com>
+-- 
+2.98.0
 
 
