@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798286722;
-	b=DgC3f1XJLRrmGGXlmy6CqzVz5jISTWYKLBsYrpuCl2SGd83eazfBWEUUnK8ozdGUG5MM
-	 +umUQ+9uq7nbg3XZCPkuXlmS8tfYvpu4YLMF8U5GLe04GVq+uolFWV/6EEd5rewh4I2v7
-	 tIASJovT7doerG6QWzk/nfTAHJ7fyvWBGnpsRBUmIPz0+viVSSQyjuncWHaj9M06M6Tyb
-	 cg3J6H2WfSDXWOdXjMYOZW/t4ZQNiqz10ItQiBbjee6SL7rMBjvPZhOXdO1XFid3WtWb5
-	 T1yZWmqqxUkeHjhZmeCKElilfsA3UUHBLfJm9cTppI8B20sD4FGemqhq4BmUnPM1Ujw==
+	t=1798286845;
+	b=rjpQRCnvN5mXnx2fiAxsT/l54jJOpjYYApZHDNw2WYsjhwb+TXomzb+wltLnaEu2CoDT
+	 rrl27UkwYHq1NUfXAomlAFzUcpriUlCNpp/HCez0gNft9FFsV/A9ufctpG912MgQHgxlG
+	 ieOSPP+tvaYDzG5lha2tnHeMM9ZVgz1kzTrTIppHteUFero2iw/yZJDYjskOjlSE6tOwb
+	 o4SsnpB1K9zSzyoyu4lAZqN1rsIum7xCYHJoNu9Zmq8ajUBpy0PwP7MxZ/G5iKQZehdfN
+	 vzK2kiv9QcQUndXZH4rispHPJ1LfjIdRsOILgmP6iQPTFn/aW4W7lTPLDj2KSSUa+Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798286722;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HBujfVxlAnZpJ9GBAyGDV1rCAETq+DBfvLatjEtrdbc=;
-	b=kx23/CYHIFuh2d3vpje18OEVDDldIvK+s3lvTSukHQfTxIkVIySDZKCCg5eFtboW5qg6
-	 9HEYdHWQOFQUfAIPbbnnYUiTL8BsHrCwh1rRP/47I0NBD7OMY2M+Y0QmlmrXBtH/h12/4
-	 YU1KCbZUVgmNtW25nMg3ru1mdp1Yw4+NIrZfi2Hm9jgV5XLDJxT8Kd15SjPLr+j8QTMmK
-	 +Io5D4ADEN4T994ZYG4QvUC6kkj/kZoMXjAP3Tny94odzVtLdzKEOdOjSi935xjwFUa8T
-	 4uw05sU+K5/1FoMMmyA7wsCXpedf7XFMwm+cKrVRwsCpW9Dk4CZsmNB2qjCmRkILlhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798286845;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WRq0HFW4FqlTh5SfVDr/LFPD+8BOxWGO4QFT2Am2tSg=;
+	b=zFsodUW9FWHlrgKnqKesXtyYUjeb00l4h6seYW5GI/m2d7ArbkuIn+LJBqZ4udhc8u3S
+	 gX1DV22nx4gRcW5PBguqws/JaV8A5HExhqa2WOacUuHazS3Rw3mV4h+cg5ovkpBnDhAZl
+	 p92T2JWKAd5fBslvmGkLNcw7Tx1tBZp+I+KwrBp6whZ8hUzZJ7OJsekLoLmf2l8OBG4SB
+	 Cz7ExHlzhg5etc7/9JSq/NeufMFSQ/eCvlh2Lrn2P3Fst+UU/s6fP5t1t7/FZWE74iFf9
+	 SlW/+tqvQpZA54HWVex0RAmWEOVgeZgdHIJaLJ45eJso/3fyvfMfMEAlR3vhJrMR2Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WlyUfzcx;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GQQ/e0/I";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870EE606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 12:05:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870EE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F34606A31A;
+	Sat, 26 Dec 2026 12:07:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WlyUfzcx
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so29164195e9.0
-        for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 04:05:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798286721; x=1798891521; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HBujfVxlAnZpJ9GBAyGDV1rCAETq+DBfvLatjEtrdbc=;
-        b=WlyUfzcxFx4fAy+r5FfXNJv0RpiNXN9J8hieshkI6XIT/fxed1SJrEcvxYHRRP5DLL
-         q0V2KX70EimtyxoDKwJaBekOh3Dy7EvJhhxxdooCE6DHwui5glMrRz0o97SCoxiiMA3d
-         UjO75CKx5HbmaBuBL88k0cJNyQkqkMJBQlYg1jeFAIvmDyPcQDZl6I+qeGgI/N+J6tp4
-         MbAc1ELKM3/G94p7YHMNyCN7eeuXX4smuLtuxSmEPOlO5XFvgCuFjafjRo30ZdhotjPU
-         8KHPrVTtpF9E/KOq/iBlkaKfvmPFN2+wofZ2IWsflhA6pb0tjG6QYSrqjYk+WmNgGq+5
-         /3GQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798286721; x=1798891521;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HBujfVxlAnZpJ9GBAyGDV1rCAETq+DBfvLatjEtrdbc=;
-        b=1g8ZgWGI0sxU1Qj0fP8U33Q6ow8SOqcHNg7fm655hc9zjxkGutUcBb3bt3bnqSKF8Z
-         uaWeDIqcWFtYdWy6DJuSouSe/DMFUIivBQL+LQDXsIbrqMNySTP0FaY9QRRLhFoYnt9t
-         nhK1paVpT9VXIZOFyInHM35CSdpxkT8RKZ0CU41LnSZioMWq2RVbZAb+Ab1s0V/62fCm
-         RIrpmi6MuZvrpXO7/lVrfshDLAkwBrbr64n/rxiXbolhHjkwwdLqZrBKpXjfx9EmjIyM
-         Lz4Bn/QVRisI5RtYuaFMzlZDeYYjBZ+TAWFfyFlQOPjJTXge5bdUg4cxP836049IynVJ
-         QrnA==
-X-Forwarded-Encrypted: i=1; AL+hErHko6M8k8+qkLjLYlDG+g250L/Ey/qSh7dQWZQAJvUANHJDB3CYkI2ruKorDI6pXsaBaKD1/bxWpSWHOg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTGXKV+0Eg3ubWIFrVl2arW1sDcPuXJOMxCIP9FXY1tIElt9In
-	Jj4VwZAulsLo9puo2OoRwjl7AKxmpThq1vFGkNnMEAH7HhlBf+53HrJF
-X-Gm-Gg: AZFdTZfCpnr8kBqeugOeYtBKhLRb9fH/OB+K0AcWqJ1S81PxuX3Hp4CCposXzPgLGx2
-	d1dVnpkU2Ualiy3pkTyXJ+oUAmiJ8jMlwaIFVdt/SeN5tPQAPHjGBlXXogZM03R5wKdL6fFphRj
-	GJIdrSAWw044mpH4ksY+CKltlKqomrF52aayZeSnqV3LGBuxw8SAz4Ck+Jwhd8Xf0NCoN6anAE1
-	mDj9q+/cOfofPDbyL0qKqRopJYkeQ7444Mv5VCPFbQvAWlT0kUTMsiJBHzrJm183mDdRHdWpSg3
-	N/ZA9Oy/8FD3VJ7JwWutQqSD0JFk/VhDsX/jCbptPgvRhfhI5wYE3yRZ86LC5OsJXSlIcEgvrnq
-	U2a2gan5oIhTdrkC3zRLB9wsl1gZR32IygdkIwduiSIiqaaTgdZ3u4bVnMke/sofl87VfkITC7j
-	bjbDCMw9NkBEj/aw6r5EjA2Klm+7pbk/qCipyFSW9JxX057M05ykZJp0Rad3/ZY/Wj0uT/r/iwi
-	ZAGD9Diivmyu0WD+RzycYrOdMTwbU6yrdHS6UsPbk1doRFc34v3CoH3DTiUhJpr9MBw8Za/yEr0
-	D/rzne+A7LMpwen+LgV0Vr+lT/j6uVWmz+sP/OW0uJhmgbDXbMNhrz4N25glSWHKs0BZ+VIlaXr
-	gDDXm+en4kdkJiTbirILCrdVuj3+Iw99ZgQ==
-X-Received: by 2002:a05:600c:46c9:b0:4bd:c706:71c6 with SMTP id 5b1f17b1804b1-4bdcf895a1dmr247906655e9.7.1798286721009;
-        Sat, 26 Dec 2026 04:05:21 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8040:bb0:fa3f:683c:dd55:aa6f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm235401805e9.4.2026.12.26.04.05.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 04:05:20 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: broonie@kernel.org,
-	linux-sound@vger.kernel.org
-Cc: Markus.Elfring@web.de,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	cezary.rojewski@intel.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	jekhor@gmail.com,
-	oder_chiou@realtek.com,
-	dmitry.torokhov@gmail.com,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH v14 11/11] ASoC: Intel: cht_rt5677: Undo failed amplifier enables
-Date: Sat, 26 Dec 2026 13:04:10 +0100
-Message-ID: <20261226120410.773986-12-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226120410.773986-1-mauriziocasciano7@gmail.com>
-References: <20261226120410.773986-1-mauriziocasciano7@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQQ/e0/I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0241F000D9;
+	Sat, 26 Dec 2026 12:07:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798286845;
+	bh=WRq0HFW4FqlTh5SfVDr/LFPD+8BOxWGO4QFT2Am2tSg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GQQ/e0/IQ/mFwe+xqMeXH2x0Xyj+hyPPzNKKGLeFeUBgT0h3whCviIhBKwIwT7uAd
+	 MdxQm0rOaSBD+UcFnxM7fieVc/SO5uiRgR6wa00esMIgCSj1XqTaLCxzNLrK5KQtn+
+	 TMG7kIHeRYG2+854OnmEjLMJXmOzlUlw6M+MXTZr2H42rZ40zBT/o7CdwBkitm7t85
+	 5BskaDgqWlHKT0LQ+/Agxv89Mqs+8EfoKcg96brid2GY8Zaq+oaBQdEwOdyHTCUdvv
+	 mcPu6h34RtEeEoN4lmP4A467FIFPC0vJj0oV3JSnNh3oROObjvARvMMUhV34tHxIfE
+	 iWSBhO9UWCnbw==
+Message-ID: <sashiko-outbox-288909@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/2] ASoC: codecs: Add Maxim MAX98505 speaker
+ amplifier support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261226-asoc-max98505-v5-2-d1981aeb8303@gmail.com>
+References: <20261226-asoc-max98505-v5-0-d1981aeb8303@gmail.com>
+ <20261226-asoc-max98505-v5-2-d1981aeb8303@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -112,64 +61,80 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 12:07:24 +0000
 
-The codec may apply a GPIO write even when the bus reports an
-error. The headphone path then leaves the amplifier enabled.
-The speaker path turns off the boost but can leave the second
-enable asserted.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: max98505: stuck hw_dirty skips volume writes after
+  active DAI error
+--
 
-Drive the affected enable low after an ambiguous error. Preserve
-the original error and warn if cleanup fails. Always attempt to
-disable the boost even if the second GPIO cannot be cleared.
+commit 5fe5e01739522fd7a8aef55e1447e9daef529810
+Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Fault injection in the DAPM callbacks reproduced both cases and
-checked recovery on the next power cycle. OpenAI Codex assisted
-with the change, testing and description.
+ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
 
-Fixes: 5a0c90cb911c ("ASoC: Intel: Add Cherry Trail RT5677 machine driver")
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
----
- sound/soc/intel/boards/cht_rt5677.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+This commit adds an ASoC codec driver for the Maxim MAX98505 Class-D mono
+speaker amplifier over I2C, supporting I2S playback with MCLK or BCLK
+clocking, speaker volume control, and DAPM/PM power management.
 
-diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards/cht_rt5677.c
-index 1b1ba41e16edffe738017a60bddf14064a08eefc..a374f1394e772ed7df77d27c1bc253c84d835835 100644
---- a/sound/soc/intel/boards/cht_rt5677.c
-+++ b/sound/soc/intel/boards/cht_rt5677.c
-@@ -128,9 +128,17 @@ static int cht_rt5677_hp_event(struct snd_soc_dapm_widget *w,
- {
- 	struct snd_soc_card *card = snd_soc_dapm_to_card(w->dapm);
- 	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
--
--	return gpiod_direction_output(ctx->gpio_hp_en,
--					 SND_SOC_DAPM_EVENT_ON(event));
-+	bool enable = SND_SOC_DAPM_EVENT_ON(event);
-+	int ret, err;
-+
-+	ret = gpiod_direction_output(ctx->gpio_hp_en, enable);
-+	if (ret && enable) {
-+		/* The failed write may have reached the codec. */
-+		err = gpiod_direction_output(ctx->gpio_hp_en, 0);
-+		if (err)
-+			dev_warn(card->dev, "disabling headphone GPIO failed: %d\n", err);
-+	}
-+	return ret;
- }
- 
- static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
-@@ -163,8 +171,13 @@ static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
- 		goto disable_boost;
- 
- 	ret = gpiod_direction_output(ctx->gpio_spk_en2, 1);
--	if (ret)
-+	if (ret) {
-+		rollback_ret = gpiod_direction_output(ctx->gpio_spk_en2, 0);
-+		if (rollback_ret)
-+			dev_warn(card->dev, "disabling speaker GPIO failed: %d\n",
-+				 rollback_ret);
- 		goto disable_boost;
-+	}
- 
- 	msleep(50);
- 
+> diff --git a/sound/soc/codecs/max98505.c b/sound/soc/codecs/max98505.c
+> new file mode 100644
+> index 0000000000000..40e6d310dd26e
+> --- /dev/null
+> +++ b/sound/soc/codecs/max98505.c
+> @@ -0,0 +1,884 @@
+
+[ ... ]
+
+> +static int max98505_spk_vol_put(struct snd_kcontrol *kcontrol,
+> +				struct snd_ctl_elem_value *ucontrol)
+> +{
+> +	struct snd_soc_component *comp =3D snd_kcontrol_chip(kcontrol);
+> +	struct max98505_priv *max98505 =3D snd_soc_component_get_drvdata(comp);
+> +	long sel =3D ucontrol->value.integer.value[0];
+> +	int ret;
+> +
+> +	if (sel < 0 || sel > 31)
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&max98505->lock);
+> +	if (max98505->volume =3D=3D sel)
+> +		return 0;
+> +
+> +	if (max98505->dapm_on && max98505->active && !max98505->hw_dirty &&
+> +	    !max98505->shutdown && !max98505->suspended) {
+> +		ret =3D regmap_write_bits(max98505->regmap, MAX98505_R02D_GAIN,
+> +					MAX98505_SPK_GAIN_MASK, sel);
+> +		if (ret) {
+> +			regcache_mark_dirty(max98505->regmap);
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	max98505->volume =3D sel;
+> +	return 1;
+> +}
+
+[Severity: Medium]
+Can a stuck max98505->hw_dirty cause max98505_spk_vol_put() to silently
+skip writing MAX98505_R02D_GAIN while the amplifier stays active?
+
+max98505_set_clock(), max98505_dai_set_fmt(), and max98505_dai_hw_params()
+set max98505->hw_dirty =3D true on any regmap write error, but none of them
+clear it or sync the dirty regcache on a later successful retry.  Only
+max98505_quiesce() and max98505_amp_enable() clear hw_dirty.
+
+On a DAI link with use_pmdown_time, snd_soc_dapm_stream_stop() defers
+power-down to rtd->delayed_work.  If hw_params() fails transiently and is
+retried with prepare() within pmdown_time, __soc_pcm_prepare() cancels the
+delayed work, so max98505_amp_enable() never runs.
+
+hw_dirty then stays true for the rest of the session: Speaker Volume
+updates (including mute) return 1 without writing MAX98505_R02D_GAIN, and
+dirty DAI registers stay unsynced.  Flushing regcache and clearing
+hw_dirty on a successful active retry would avoid waiting for power-down.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-asoc-max98=
+505-v5-0-d1981aeb8303@gmail.com?part=3D2
