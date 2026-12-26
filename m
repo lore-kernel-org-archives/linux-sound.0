@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798303601;
-	b=bmEMkOYt56y2gm09QmYL7Z+XvLP2tQ9ypcjp1qzpR1M9N+NKuJe1qPOMrbWT0N/EVxiq
-	 6lXeJSFfQY0RbgP1XIw0Cqw6TlkrFGAu0gbV88F5VFo7F+CmSaSZS/jZorNkhrC+rYJrl
-	 +WGziV24+bLnV8yZAgK2hLkhQJTBPCukYGqSXRacd7nb0Xrfq+wmPqtZyYTsAmn368SPr
-	 R+y9R3gAblW3ek6h+xgbXHwPFJBOPThTFL5zCSZyK8jv9uWgvtBb+tMdwYDZqezdCJxz+
-	 m53S3kZyO5ElyL3v5WpSDofMCLNkAn4wv/FdmpjRknp+E9wIa/8YO4HLwZopQQVgIYg==
+	t=1798303685;
+	b=svhw0c8Q/EQuCBA3ODwPR9CLNh3gdNpWNQ5axVEOt+P6HEBw0bBd9+MlWWk2volo3lc7
+	 lfFCXSB1eYozDvo/zqFPr3O/u4lRAFLKKNdEJBjclu59FMG/czXHqPReQ8OijGdUKw6X4
+	 LgE2DQm2BDWHH4lL+2nr2j1yCnKxgugYNeVcAK/xbUIBrM/jIlGOanuKDBTfeZjnfO+Jh
+	 GBSYMT+VChG0hNLUjtR+DzAzsuwoTt04dTuCbcAHQkFrrYaYTtd1BZorf/zPh2hsgpon/
+	 7Rd4NMgyhGmYdRJvCyhyog3fc5eYZKVw5bX9vyZRIKD8gfq+1/2Ko57L5eJ1IV1nDKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798303601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798303685;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,71 +24,71 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4nXSMKfsBqIR+z4tCpBO+nksO9c+7WUZzDn55mR2OOg=;
-	b=bxRSV5psfAqR49kXjNHX/fsJjRSxQta7UWEvfMsfR21jsTll40ACujnKbcq8MXMXkHwQ
-	 7K3VPUxkZvcf3731Q2M6eUAyz1ei9GSOek6hux1UjGs2l0mgp3+tXmbM67xqt2nfkWe8W
-	 hkFb77h2Dph7aXzLoeFTVeEfEh8duY8kDsey7d6NArNSYaaz1thXl9ia9ENPqMSIafovH
-	 IvJjUG/kMOPxKibgvpuN+eBbvFzU0T5Kh3OrODXLQO2cg5pFeBwVTNC42O6z4B0CFcgk7
-	 TUi2voBUeeLAOMn3aiLaEV+qZHx4GjbfktaejwS358Uv+zOzW9Ya2KMP9NFmNch+PFA==
+	bh=Mrdf7IcKlLE59hw8ymbyk1sXYnFypEVype+NbsRM/a4=;
+	b=CmILkdnXFuDysKS6cyKuNsAy3cs0RpJyQOxx2ww4EAoaFyfFScdW+mq888mrpdV5pArU
+	 MkbU8Fq3SSgqAV3HrfWmauoji7dyRIzDp4BBCGmgYClTIsDURJPV4Jm2hm2cTardXPHis
+	 4a5bzUE71cJNkAojEhibtrepVnpUfs20JcdeHRpxuJsTGuXwQXuAkBDpB4MItbYX53JVu
+	 aceF0rh7WraAeQPb3QzyuwU5L4l3/MNpNGV2oFhglXA1GjJqRyFobhgbD3ypYlbYTuCeg
+	 lpbjh+IGqpzgEgTcesm1+gG8I+YH25NV/xu9abOjmgQR6quhJ0QIpLSUPMhL+lZjBpg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JMzV0RYJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.1
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010001.outbound.protection.outlook.com [52.101.61.1])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MsCu5tAu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.11
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012011.outbound.protection.outlook.com [52.101.48.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0C0606A31A;
-	Sat, 26 Dec 2026 16:46:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0C0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A275606A31A;
+	Sat, 26 Dec 2026 16:48:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A275606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JMzV0RYJ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MsCu5tAu
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BKzhYMj1IEZKDI9iuEnOO161NE3vBdmlDqdwzzSO4q1SG1W9/Q6AqvnY8ZWUyUpr+SgPVIosWFlpnzn7LhcSlIX3Kk6Jy+WD2aArk0jQH5BcgM/1nZZDQpYV+LhxbVe+JdRkV4xNMThz5/KYcnr6tmPkNfJWpsfee4jzO1xc0Z9EL+hzODBaUDAd5hVm6UC8IGMbfZ955S6Eitxb1qeld/vlK+CqFTQ4IRxnCNqJxEgTltdk/YMpKECq9RBvJClL5I8l/YEWw75jpB6MQS1A5+Sm03GvsAZCd5EsFUsS0mElUkuqY72q+xF+kFDQnLuq57O0qFItIt/N4w86AjjqPg==
+ b=RqOw32DYYFBahj4yj1Uvv2BWYVt9DX9WcTEqcDuKzPU+KEbwpJ8NRSpRwVnfer8WhUEoFLhHOxnAHAkoKG2pAU/RPqGSXpfXaSf4+xAWnsL5U4/2Nuj4temnmF+OhkVFnI6dbbJU83MoAmVuq+dV4MiPZbKqafuvnmFezqiR76UBNcy/3xdypsR3IdpaXMoxFNq5bieHQv9RIhvX8OFBVKpwFgQfE5OqVIE1xCXDKCbj8GCa062/SBPo5d/xDDyp2ts3DAr2RzcOkNctG3KDfiRR+nvl1EKEoFbMCcoJXnp8sKEnNA1tWni9fCNMTowFpnnNlB3tGiYXLEz4ldztSw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4nXSMKfsBqIR+z4tCpBO+nksO9c+7WUZzDn55mR2OOg=;
- b=po5wAKmhfKoYYIDmsGyuE2gq6QvA3YUpCaFySLDcKpYN1JnPfGmhF4eMqPnhle7q7TNlN+C75QjUbBEDgjl7ZQLstbwy1ylLdssEdnHLHKTW50oV7EJUE5JccWi6g1fdXTUFMcWXOML5YKFZRZ5/47h2LQ7Gzwuxkqeat9RvQUgONlvKS/lfbZEZ45uDzI4ZXwu9f33BwfaA88BC7+xystov7itvYshb15XTpqm27lhGuvIRZi5QksOx1Ix/Sw/phAmoO/Gpagw7JIzL3PQPPvlK7PFq8Pz6Z6WjAWpQJGaPJxgbelTy5aMYJrql0gOw5bBNL3aansoUGYzIq1JGVQ==
+ bh=Mrdf7IcKlLE59hw8ymbyk1sXYnFypEVype+NbsRM/a4=;
+ b=gM7PHVAL3y56QUHzoYuGKs4gAGs7zRRGxjasdtbHUISn2NrMGj8J8QJrSiEVUKjmomc02l5QgJT9H8r5ITa2WZNs9iNh4u+UX1Ng4MS6V0wvX1kOBW7L3hf8nXx2O+WmawgGIw5u13hoQbZDMnNZ/wx4l7hUr1SUtBAmruFeDXsJ753ssIiQRRJhfNNYCPAsl603i/gLN63a+3TJ6uK3DEFlPOuyTTbQdqvSUpC5rvcvfIjMkvBZdkVzgwI5nW4VTxBNhnqJP1qVGpJ7nvm0fhLMb9Sm1h97Xh0+iNAh0aYG4pccH0a/2AHr7a8GqSPcubuUBkl18v/26YEav20M/w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4nXSMKfsBqIR+z4tCpBO+nksO9c+7WUZzDn55mR2OOg=;
- b=JMzV0RYJ+qhhZBDW9AKjoQLC2OUrycmwAuVy44evJ3jizmRv5E9qW+VIw5S2F9R46oaSjhQ8sSezGJ7C7i7Z9e+ipswb+cRbwxeuZ5sQWMrR4SsJLZw675QWowiyBrU3534hO1qEXg0jJfXcLtd2AOxndQN3m2kBUW4SSXxuA40=
+ bh=Mrdf7IcKlLE59hw8ymbyk1sXYnFypEVype+NbsRM/a4=;
+ b=MsCu5tAuV/kxTizGcqjAecg2GibT9BFobVWDZScghvtMJWjF7JOF9Ddxld9v3wQFpUfYGf4cUutU/3tnEaOB5lhVo366gTSY7dMVAIWQNoztDFUJak2ra5QWpwySZjn4b9An0WfiI55wRwCS/jzGCSbmY2MPnTxuKtJolG75VKM=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
  by DS7PR12MB6312.namprd12.prod.outlook.com (2603:10b6:8:93::6) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.14; Sat, 26 Dec 2026 16:46:37 +0000
+ 15.21.755.14; Sat, 26 Dec 2026 16:48:02 +0000
 Received: from CY5PR12MB6252.namprd12.prod.outlook.com
  ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
  ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
- 16:46:37 +0000
-Message-ID: <10437e7d-48bd-4cb9-89f1-2cc4c0bedcb6@amd.com>
-Date: Sat, 26 Dec 2026 22:15:15 +0530
+ 16:48:02 +0000
+Message-ID: <b2370e0d-a697-46cd-92f1-9ddbdb894fda@amd.com>
+Date: Sat, 26 Dec 2026 22:16:40 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 00/23] soundwire: amd: SoundWire manager driver bug
- fixes
+Subject: Re: [PATCH v5 00/11] soundwire: amd: introduce hw_ops dispatch and
+ split driver into revision-specific files
 To: vkoul@kernel.org
 Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
  Sunil-kumar.Dommati@amd.com, venkataprasad.potturu@amd.com,
  Syed.SabaKareem@amd.com, Mario.Limonciello@amd.com, Poojitha.N@amd.com,
- deep.harsora@dell.com, lee@kernel.org, Richard.Gong@amd.com,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
+ deep.harsora@dell.com, Richard.Gong@amd.com, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261217111137.3576904-1-Vijendar.Mukunda@amd.com>
 Content-Language: en-US
 From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
+In-Reply-To: <20261217111137.3576904-1-Vijendar.Mukunda@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0253.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:223::17) To CY5PR12MB6252.namprd12.prod.outlook.com
+X-ClientProxiedBy: MA5PR01CA0249.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:223::10) To CY5PR12MB6252.namprd12.prod.outlook.com
  (2603:10b6:930:20::17)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -101,308 +101,195 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|DS7PR12MB6312:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7f2a4fe0-535a-41ac-a647-08df636fcee0
+X-MS-Office365-Filtering-Correlation-Id: 9b4cd088-e270-44ec-59f9-08df63700168
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|261223233116899003|22082099003|18002099003|10067099003|261026121527099003|261021123027099003|261022113327099003|261022075727099003|261021121427099003|261022105027099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|6133799003|56012099006|11063799006;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|261223233116899003|22082099003|18002099003|10067099003|261026121527099003|261021123027099003|261022113327099003|261022075727099003|261021121427099003|261022105027099003|261009223027099003|261102124527099003|261102123227099003|261026140227099003|261028144727099003|6133799003|56012099006|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	VOamKh2WMFDZsavnEE0X1idsNdmj92a5A5N/1HPN9vv2g8+g4G1TsNJdD7aHmU09MYmqlCIz0N6ZJBai5ojIm7w8yWxBp7ORMGPWnXJxHZ8FqlPjouL7rV83CyKEuQgZTEp3EOLE5yjCXeYJ5n2/BlrSzUaswESK2DQ7bj3kQleHtKeuGXKCtBx0BZUIO7EEy29jqJdd7fku55JrA/mnS1Iz5JID4daU+xt8Ne5qeC6QYcs8DTg7um74e7fHMfFH8hWoO32fGVWilx0jS5tln3dYOhZbzZNzMZq8gO1Hae/Zue0C7aLqIxz1S/RJxVXqxejMl5FPsUX9/nnYHxRvKRVGyYxCPY+S64UYZP6AGEFJ7zSAtXxN2j5hsyHJnPk9bsmeYTvVtyVmNeofCdfWmUNXxdLpn1HpXGhT7n12UKmQzA1JTEFeiemH68fFTHiHQSdILOVUgb1bFfy55zSaC/jIA0ifEoXCEYz0Wqhar2AL8Z/yVhl7CVcR461hw34K3lOGevrS01fuaTlvKTwHM48ylgun2dmQhtzo6YPIPGF9XHhvk9Rwk0pzBTH/37Bi6SoHeVhx5DAJoCWZlsCrb4xpVRbbgp7iWZYBO1MYmAvTu/IghPC8NgGROA2rffzR
+	ubi0nzcgoKKgE/r3u69CxyrYtQXREazp2cnzcozzV2/QrR/1OF0GGfcrm+41ghq+9Yjn66q1oCGPlxt4cQnfrrCuT33i4FSZwq67xsxzqKGcOMFYkhRXjovmxkWfVr8OZjqVpgYrVnO6J+kL/HGmP/BDzbnbkQOMrCvqTco6j9HJCl6v9Kmn4xt69QuLrCO5a9Qc4PlI/saNfdo4zy7vF283i3CdPpDWYvk+fIgjA890ubAtySPhRTQ/XC42hO3vYre5wr5MpAse8kM4JIGOnsXWiVvmTRcnF+wkAyeyTdhVnOjZKQJtO8631XZBxnoQbWrX2TsOyxMv3zBL98UAaxGXgCe900O1rXzxXv5gIdj41lReJsdDqk3Vvs74tJxVd75fDRrNFYfMgti5cXPFTtNstIdnIeWJ7c5yZwBTPRI2UiP2w9sb3riDUBhyXe1JPn+m/VB+zZ3DGmGd9F8KtE+BEdY+1Gn3WFhMURulY3PdZGEcpPgiPpcVjbOEZ7/H+FT1PQcJQmmIOnzPlmBGYo0tU/2G7I1QycxdX1wlAs0r+YiVp4eOQsJtzKNEo7YvfAXQSwubGBadyufnCS4Sl4mAe/+rLeBYbj1S3G6PFkLnRwF+qXlV9RfVPFo0aXHh
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261021123027099003)(261022113327099003)(261022075727099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261021123027099003)(261022113327099003)(261022075727099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102124527099003)(261102123227099003)(261026140227099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QktEbzJ3SEk0eTVnVXBTY3hsZk9IenBaYURXdTdPMnpXaklzVEFSeDJWRzVB?=
- =?utf-8?B?Qk1pMmVSUHJsNTFQcHBFZHRpdXBoM1VtdlA0SDhrQ3RwK0Fndi9obDFUOUEy?=
- =?utf-8?B?Nmh1ajVvSFVwQ3NrcmpDRzZWM2cvYkZMU3BHQXNrNi9hUXFkME95VW01MjNH?=
- =?utf-8?B?S2xkZFp4cFVUVjNXdnI1ZHhJeVRHZ3lpQlh0Rk5GN0ZHazhOVkRzYzlENjlO?=
- =?utf-8?B?MU1VcCtxV2w0VHNQanlEWFUzZVdEYk9SQ1BydG5yWXIwZTVoeDdmZm5LNGFh?=
- =?utf-8?B?bWlqalJ2UE5SSFlrZzRWWmQzOElOUjNxdHdWOWJwdG9EWExwZlN3ZTVEdDFu?=
- =?utf-8?B?SEdTU1RCNzlLSUMrbFIvRDhiRVlEQlREUEZ3bHh3NndkcVNuYmsrd2tlWFFF?=
- =?utf-8?B?WDNyMWhaZ3VJd0tSWWh3QlhnZTJYd2FyUE9lTDcwY0tCNG9ZTm5vL0FzTEt4?=
- =?utf-8?B?YUlQVkQ3Z1QzcmttQkRTdE1NUmRmNU1ETDlEMXFkNlZkRlJrZWNKdkFReHh1?=
- =?utf-8?B?MXh0WlFOWmFLcHYxeDBkMzhxaXMxRWQrR3JDNW5DUmUyWSs5SE5HM0ZqYlZX?=
- =?utf-8?B?VVJ3OUdlVjRwK1ZxOENQREU4dE1Bd3ZncTc4alZlbjd1WU5WOWVVbmVKTFZo?=
- =?utf-8?B?dnVPTHJ0NjlFcUxFV25lcVAvdzRNSDFPZEpFdm0zbHZ3V0tnbEVlS1I5SGJG?=
- =?utf-8?B?V1MraWNGWUhGTGEwYnQ4dURab1p1aE9RY1Eya1FyWnVXaHdveU40ZTNaU25s?=
- =?utf-8?B?R0s5SFNZR3pCZmM0TkZyd0t5OWJ6RmlCYkd5MFFZVFdDc3lWTHFFNUNsUk9F?=
- =?utf-8?B?aEh2OTYxczlWVk9xQWRxMmVSckVHMjdzN2hzUVIrbXcyL1R6Q2Q4OXlZTGRy?=
- =?utf-8?B?Y3kzdzBtMHlFS3dtY0VmR0NuMndtUkl0aCttN2Q5QkJzb1AzNEhmbEJwRlRC?=
- =?utf-8?B?eUV2V3hDWGxXdWN2VXdVd3l3dWkrTHZBeEMxTjZaOHZRcUNSM3B6RUtVSDJ6?=
- =?utf-8?B?RDV4RFB6dGtsNjFrYmIwblpMNEgrdDdNZS9ObWMyOTZYQ1MvMVlqckV4NGJG?=
- =?utf-8?B?ci9vbkh2Y1E4ZTdYb3pqUzN6KzVzNVAwN2gxNFo3Y0hPcUdYYmRpYXQzUm8y?=
- =?utf-8?B?eGEvQ0xZYlNnN1ovUHdvR3FxbGxmYngweVczRk15a05lMitoWnR0cEhNNHF5?=
- =?utf-8?B?M0h1a1BIL25QUWlNaHg5N0p4V25VWTJ1YjY5aExmNUJhM21acFRvTXN5WnZ4?=
- =?utf-8?B?VzU3Z09uMlRiY05POXd0KzdleWdiazBLcHhCY2JydXR0R0JsWW9TenpGSTBE?=
- =?utf-8?B?aFlZM3RTZnBXMFpjUWROeW5RU1VoOEg3OGlYOWxST2xoR3Jab0FFSkphMHZD?=
- =?utf-8?B?TGhZTjhrczdGN0t6c2gzdkVsekc0aVR6MFIrSStVT0EzbGdpUUUxTFhZU0Q2?=
- =?utf-8?B?RkNKbXFlVkQ0WGIwUFY5Q0lRNHJxL2lvVkdNc2xGckdhbFpYTjhhWElCeGQz?=
- =?utf-8?B?YVZYejNXYVNLRWx1T25IcDI1bFFtaTEvMkZiOERESVh3VzhzS2hGbC93STFO?=
- =?utf-8?B?cUxVTTgxUm9TaEJ6eWY1UUV6d0R5bmdyeStRUHhheU84WFR1RVZyb2d2RVRm?=
- =?utf-8?B?V3dkVGVybnRyWHcrQWNEZzhoa3FaVzNweS9oQnF5YS9WUExybFROT0Fic1hC?=
- =?utf-8?B?TkpSZWREUEhzSzYvZTFxaWNvcHJhY2lWckx3UzlZSjYzTURZQjg5ckUwemFp?=
- =?utf-8?B?SW9pUFNLRytmUVR4b0VFeVFEaUVLcmFwRFVxZUkwMDJXcDhic2JQTnJVcFFO?=
- =?utf-8?B?SGxDK0o5cjVZRVd3bGhSWWx4UEhLNUhKeVJqWWhwVTFiamxncWIzZFdISGUy?=
- =?utf-8?B?UDhTVnhFSkxZU3BsVEZrdWdBSVhZVmQ2ZW03QXFGcC9xUVNiOUpLRWwxUVNo?=
- =?utf-8?B?b0d5b3BXY1JhZW5xTFA0c1lxVkx6YTBSUGpVZEE3bnM0QUM0c2hjNXhuTjRl?=
- =?utf-8?B?OVd1WDIwMExkb2MwVE4yUnRIRWpWdE9qeStaVHd6Q0J2cG1Ick9Uekt2UnI1?=
- =?utf-8?B?M2U3R2kzQ2RJbVJ6djhkYmttUy83NjUyZGNidURwN2hoRXNaZThvVzBEUXV6?=
- =?utf-8?B?UWEraENjZFUzTkIwZm1heEhMbmhzamNPVEczSWJBbUZnL3JZeXlwS1I4TDBt?=
- =?utf-8?B?M3lGT0xLZ29MZVB3VjZ3eHV4RTEzNTZHalFGUjBhbEwva0wvd3A3c0p4RDJK?=
- =?utf-8?B?cWg4bkE5NkF6R2lvUmJzYlFZaUdneGpodVRrVllLY1h1TnRJQ3EzU1NTdTF1?=
- =?utf-8?B?QlkrUEVxcXNsRnJoL0Z3MDVVa2JMUEFrN0h0NzlBZDAxemswaFlPUT09?=
+	=?utf-8?B?UUhuVE5UZmVseVZxQUdWbjQ2aVNhdFRhN0M0VHNNb3RzVXAyTTFRcEh3diti?=
+ =?utf-8?B?NWdtdVVOUHpRZVJXVkNLZVUyRWF0dW9ua3QzUWdqYlJ6TTZ5UW1LTkdSc1Jt?=
+ =?utf-8?B?SUx6RG9UbjBydFlIQ3hLck9VSzdHWGZQRXhUWjhXUnQwOTg0dFJ0ZjVwNXB6?=
+ =?utf-8?B?azM4RnYzZDJvWitlMFdEYjdxekRYRnJmU3ZnbGxXd09YZFJFNDB6TEEzWmMy?=
+ =?utf-8?B?TDRaZ3Z4UzRLUjVSWngvVjlkdHdBQVFTM1dOZzN4aTBLc2kxQ2pXbzE4emlS?=
+ =?utf-8?B?SGFLQUV1MVZwSlYrVXdPZU5vNk43NS9kTmYyZzd6d0VYMnBCM1R5MFpPdEZT?=
+ =?utf-8?B?UUMwNDBZT1ZlY1ZsME5vMCtTRXNURUZTcllIRzlHdXIrb29iZ1ZPNkZIbDhX?=
+ =?utf-8?B?SE9rOGs4M2RzcXExN0dYMTlpaFp0Yzd6TVIyejg2ekFlb3padzY2NXhzRGRw?=
+ =?utf-8?B?NmVhVjZiZXBINWJzRWdxMHp6M2R0emlRcG5HWjFaRXNEOVpTVkdIcUhGaXND?=
+ =?utf-8?B?RGs5TVZhTDI0ZC82N3RwYmk0Zys5NEpTN0E4eS9LbG9tRnJtSmFjUkczb21E?=
+ =?utf-8?B?TXdDd3FQYThEdzhkU3NKQ0EzMGZvOHVydUlLMWZUaU0rU003SE1ickZPaUVG?=
+ =?utf-8?B?Y1ZEK1o0R29rbndXaHh1UWZyTmpIOFhLdzh5bE9EU2FubjRCRmRQWHVhWmpF?=
+ =?utf-8?B?V2FyTkVrMTdubDdra2ZLVTNqd0xLWkRkckNqNmI5OHN1WDhVS0JZZkhmVkE4?=
+ =?utf-8?B?cWlUclpZQjYyb1dqQWxucmZvVTVwMzFpUFgzemlIU3hkb0lLTDJmVXE0bHZF?=
+ =?utf-8?B?TVNwM3pmSG1xb2VqWVBLSUU2Um5HTndXNVdWUHgyRmNnYmhnVHN0RC90VXRS?=
+ =?utf-8?B?RDJRSGZFK3JLZTNmSmtBcXV1anUyZUxWbzVVbzc5MFN1YjBFMnNpN2RZOG5U?=
+ =?utf-8?B?U0pqNHNxOHRITk5NVjFDaFovZVBiejh5Q1Fqa1FwU2VJaW9jTXVyQ2NmTDFi?=
+ =?utf-8?B?NENPSktvRSthM3pZOXpFdUNNck8rWUdRYjgwKzl1TWFOSnlKaWdoUVdnQnVa?=
+ =?utf-8?B?UVhMY2xyejdTMG1jTGFXUllmT05LQk5WRXUxN3BWMGt4YkFETkV3V3kwMlVJ?=
+ =?utf-8?B?V2V1aDB2SVEzMktJc2JKdXlzejZkZFFxdU11WVBIdVJ5cmtQMHJ5aEltUTY2?=
+ =?utf-8?B?VUs4K0hEMDBWNEpEZzdrdnVEQWZUN1IxNktlWG1xQmV3YmZXMXN3RXlSOHlH?=
+ =?utf-8?B?cVdwSzVDWk12MnFkd2F5aFpibElwQjhkRm1JME5FZXpoWlI5RkxkbXEwanR2?=
+ =?utf-8?B?alU1VW93V3hGUE44bUxadzhwdWJVeE43UGdpOE5MMHZxTkxRelBvK2tRdlJI?=
+ =?utf-8?B?UzJ0Y1hrV28zMzdwcWd4RTArNGN0SlV1NDQrblZYM0UzRzExd0FKZDlZWDQ2?=
+ =?utf-8?B?VHlJblRpaXhiL3dmNUZ0QjNUL3ltZnZETWtHZXZnQVVrc2R1UC95amVTTEMz?=
+ =?utf-8?B?cmxKd213R3RVSTU5Rjlxd1NuNXg3K3FRK0VOais4Wk5KYlgrQ29xSlZqZHNk?=
+ =?utf-8?B?R0VxbERxR01QWnRIT1VIL3hsQWxlQXQ0K2o4RGs0OGFUZTd4dkJsOXFKK1dB?=
+ =?utf-8?B?eCtOU21uSjcrS3NoVHF5TmhNNDgzanhnMlAyN2Y4ZDIxbmVNU1AyakFpOU5I?=
+ =?utf-8?B?QnZjbUtmdFczS0dxQWZEc2xnbW5qdmNza3VjNU5OdWxaNlBBREc1RHhBZncy?=
+ =?utf-8?B?RUQycGUvRW5mUElhQUpVTDF2b1JwYlM1VkFlejRUNHBjclBZRXdtcGZJTG1U?=
+ =?utf-8?B?Ti9MMzNyUWpZVUs1bnZ0bkpyVmFCNzJCQVFvK0tCTXU4YnZac1B6d2hGb0dj?=
+ =?utf-8?B?Y2hQOHJCeTNFNWl2Rm5yendWWkNialNZandBVWpkd2FXM0I2QkhjUDZBNzNO?=
+ =?utf-8?B?SVllVitUMXdtdjF6YU1vcTZxQzdGUDNWdm1Rd1F3cjJyTmJKUHJDdUtxU1Jl?=
+ =?utf-8?B?YUlnTklidmZ3cWN2THIxTGthd2pWaXN2cXZjYjJLUHc2RWloc2U4akkvenhR?=
+ =?utf-8?B?a29sbUFxREFiMEFOYzZuZEVFYnFEK0Z5SVZOMktEUlBsTmVOOVF0eDFJOWZW?=
+ =?utf-8?B?b2QvNjllaU8vR3BuMjlWNXFKQU1YVVpxQzhmZ082S2dLcE5Hd3lKcFcrRE9t?=
+ =?utf-8?B?REpuczJiUVBYcGJoYVVWRXY0NDNFdnpGMFdOaEhyM2lWa1o3MjZCd1U1SEl5?=
+ =?utf-8?B?amFheUNpUTZuVjFtYVFPOVVzYzRDUEl5OWt3TkhJb2tPQTNabEN1RVNsQlJj?=
+ =?utf-8?B?RnB0L3N6NnQ2Rms0L3BRSmJvanhQVkE1dElORTJwN1pZSnZ6WkxuZz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7f2a4fe0-535a-41ac-a647-08df636fcee0
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b4cd088-e270-44ec-59f9-08df63700168
 X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 16:46:37.4881
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 16:48:02.3918
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Q9ZCokPb59NON7XgQf6ijIj5QAei2CBdhSGYuWOVJsBlOJ5D3xlcBzSYFc0Qar6pQ74UuI9ELpDq6xi/PjfEKw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: TaUkdmrIyx6kS1x4Dk2COp7rBNPBmDZ0XrtlKRoj1+BkQZ/cRCtRAQHGf3W6ZSQQzHNSVw+EzmWHSk4auLgRMA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6312
 
 
 
-On 12/17/26 16:25, Vijendar Mukunda wrote:
-> This series collects bug fixes for the AMD SoundWire manager driver
-> (ACP6.3/7.0/7.1/7.2). The patches address correctness issues across
-> six areas. Patches 9, 12, 13, 15, 20, and 21 fix issues reported by
-> Lee Jones <lee@kernel.org>.
+On 12/17/26 16:40, Vijendar Mukunda wrote:
+> This series refactors the AMD SoundWire manager driver to replace
+> direct calls to ACP6.3-specific hardware functions with a
+> function-pointer dispatch table (struct amd_sdw_hw_ops). The goal is
+> to make adding support for new ACP revisions a matter of registering a
+> revision-specific ops table rather than scattering switch/case
+> statements across the driver.
 >
-> Wake interrupt handling (patches 1-8): fixes reported on OEM platforms
-> running ACP6.3/7.0/7.1/7.2. Consolidate pad register macros into
-> amd_init.h, add correct SCHMEN/OE programming for ACP 7.0/7.1/7.2,
-> introduce D0/D3 PM pad helpers, track full pad teardown across
-> suspend/resume, fix missing wake interrupt and group wake-arming calls
-> in runtime suspend, fix the IRQ thread dropping STATUS_0TO7 on
-> simultaneous wake and state-change events, remove the spurious
-> STATUS_8TO11 clear in amd_sdw_process_wake_event(), and fix a missing
-> wake interrupt for ACP6.3 in POWER_OFF suspend.
+> The series also consolidates probe-time revision-specific assignments
+> into explicit switch blocks, replaces fixed-size arrays in
+> sdw_amd_ctx with dynamically-allocated ones sized from the ACP
+> revision, and cleans up a few stale symbols and redundant
+> initialisations.
 >
-> Command response handling (patches 9-11): fix silent widening of
-> -ETIMEDOUT to u64 (reported by Lee Jones), cache the last successful
-> PING result to avoid spurious disconnect warnings on transient timeouts,
-> and add lockdep_assert_held() to enforce the msg_lock contract.
+> Background:
 >
-> Work-queue and driver lifecycle (patches 12-16): fix drain ordering in
-> the remove path and defer dev_set_drvdata() until after INIT_WORK() to
-> close a concurrent-remove window (both reported by Lee Jones), guard
-> pm_runtime_disable() against unpaired calls, guard IRQ work execution
-> with the interrupt_enabled flag using WRITE_ONCE/READ_ONCE, clear stale
-> ACP_SW_STATE_CHANGE_STATUS registers before re-enabling interrupt
-> delivery, and add explanatory comments in amd_disable_sdw_interrupts()
-> and amd_sdw_irq_thread() (reported by Lee Jones), and fix *sdw_ctx leak
-> when sdw_amd_startup() fails. Companion NULL-check patches are already
-> merged in Mark Brown's ASoC tree:
->    commit 34ea81a7f284 ("ASoC: SOF: amd: guard adata->sdw dereferences
->                          with NULL check in IRQ handler")
->    commit 41e06aaef9c0 ("ASoC: amd: ps: guard adata->sdw dereferences
->                          with NULL check in IRQ handler")
->
-> Power management (patches 17-20): propagate amd_init_sdw_manager()
-> errors on POWER_OFF resume, drop amd_deinit_sdw_manager() in POWER_OFF
-> suspend, replace the open-coded >= ACP70 comparison with an explicit
-> switch/case, and fix interrupt-gate and work-drain ordering in PM ops
-> (reported by Lee Jones).
->
-> Drvdata and register safety (patches 21-23): add a NULL drvdata guard
-> in sdw_amd_startup() (reported by Lee Jones), and fix shared-register
-> read-modify-write races in amd_sdw_set_device_state() and
-> amd_sdw_host_wake_enable() by holding acp_sdw_lock.
+> The AMD SoundWire IP block was introduced on ACP6.3 and is shared
+> by ACP7.0, ACP7.1 and ACP7.2 with minor register-level differences.
+> The driver previously used a flat, hardcoded naming scheme
+> (amd_sdw_*) with no mechanism to swap hardware implementations per
+> revision. The amd_acp63_* prefix and the hw_ops dispatch table
+> introduced here make the per-revision nature explicit and provide a
+> clean extension point for future platforms.
 Hi Vinod,
 
 Could you please review the patch series?
-
--
-Vijendar
->
-> Changes since v9:
-> - Rebase on latest next branch.
-> - Drop patch 24 (soundwire: bus: use pm_runtime_get_if_active() in
->    sdw_handle_slave_alerts()): posted as a standalone fix independent
->    of this series at:
-> https://lore.kernel.org/linux-sound/20261217104236.3493427-1-Vijendar.Mukunda@amd.com
-> - Patch 10: drop Fixes tag (the caching behaviour is an improvement,
->    not a fix for a specific regression); add commit message paragraph
->    explaining the CLK_STOP_MODE scenario where PING timeouts are
->    expected and the cached value accurately represents the topology.
-> - Patch 15: expand in-code comment in amd_disable_sdw_interrupts() to
->    explain the ACP6.3 POWER_OFF_MODE gate-open path: STATUS_8TO11 and
->    STATUS_0TO7 are cleared and the SoundWire clock is stopped before
->    the gate is reopened, so STATUS = 0 at gate-open time and no
->    interrupt fires regardless of the MASK register values.
-> - Link to v9:
-> https://lore.kernel.org/linux-sound/20261124085033.682755-1-Vijendar.Mukunda@amd.com/
->
-> Changes since v8:
-> - Patch 24: correct Fixes tag to commit aa79293517b3 ("soundwire: bus:
->    fix io error when processing alert event"), which introduced
->    pm_runtime_get_sync() into sdw_handle_slave_alerts(); rework deadlock
->    condition to check manager PM state via
->    pm_runtime_get_if_active(slave->bus->dev->parent) instead of slave
->    state: if manager is not RPM_ACTIVE return early to defer the alert,
->    avoiding dropped alerts when slave is RPM_SUSPENDED but manager is
->    active; replace pm_runtime_get_sync() with pm_runtime_resume_and_get()
->    for correct error-path PM reference accounting; add have_mgr_ref
->    boolean and mgr_put: label to track and release the manager reference.
-> - Link to v8:
-> https://lore.kernel.org/linux-sound/20261123170520.1380924-1-Vijendar.Mukunda@amd.com
->
-> Changes since v7:
-> - Patch 15: expand beyond the interrupt_enabled guard to also clear
->    stale ACP_SW_STATE_CHANGE_STATUS_0TO7 and _8TO11 registers in
->    amd_enable_sdw_interrupts() before re-enabling interrupt delivery,
->    add STATUS clears in the ACP6.3 POWER_OFF_MODE wake-re-enable block
->    in amd_suspend_runtime(), and add explanatory comments in
->    amd_disable_sdw_interrupts() and amd_sdw_irq_thread(). Rename to
->    "guard IRQ work with interrupt_enabled and clear STATUS".
-> - Add patch 24: fix deadlock in sdw_handle_slave_alerts() caused by
->    pm_runtime_get_sync() blocking when the parent manager is in
->    RPM_SUSPENDING; replace with pm_runtime_get_if_active() conditioned
->    on pm_runtime_status_suspended().
-> - Link to v7:
-> https://lore.kernel.org/linux-sound/20261118104353.331556-1-Vijendar.Mukunda@amd.com
->
-> Changes since v6:
-> - Patch 7: drop Fixes tag; the STATUS_8TO11 double-clear is an
->    irq-thread logic bug not attributable to a single introducing commit.
-> - Patch 16: change approach to publish *sdw_ctx = ctx before
->    sdw_amd_startup() and reset *sdw_ctx = NULL on startup failure before
->    calling sdw_amd_exit(); update commit description to match. With this
->    ordering *sdw_ctx is visible before amd_enable_sdw_interrupts() so the
->    IRQ handler window between interrupt enable and ctx publication is
->    closed.
-> - Link to v6:
-> https://lore.kernel.org/linux-sound/20261117070906.803139-1-Vijendar.Mukunda@amd.com
->
-> Changes since v5:
-> - Drop patch 10 (return response on IMM status cleanup timeout) and
->    patch 11 (clarify bad-state guard poll omission in IMM_RES_VALID
->    path): dropped after review feedback.
-> - Patch 2: rename disable_oe to needs_schmen_oe for clarity; update
->    Fixes tags to cite ACP 7.x introduction commits instead of the
->    ACP 6.3-only refactor commit:
->    commit 2c0ae8ef1e5e ("soundwire: amd: add support for
->                          ACP7.0 & ACP7.1 platforms")
->    commit 34b1cb4ec286 ("soundwire: amd: Add support for acp7.2 platform")
-> - Patch 4: use "POWER_OFF_MODE runtime suspend" instead of
->    "wake-armed runtime suspend" for precision.
-> - Patch 5: add commit description explaining why the early return
->    before wake-arming is correct when amd_deinit_sdw_manager() fails;
->    update Fixes tag to commit dcc48a73eae7 ("soundwire: amd: change the
->    soundwire wake enable/disable sequence").
-> - Patch 8: update Fixes tag to correct commit SHA.
-> - Patch 9: drop dev_err_ratelimited() calls for ping status timeout;
->    the error is already tracked via the cache introduced in patch 10.
-> - Patch 14: update Fixes tag to commit ed5e8741b8db ("soundwire: amd:
->    refactor amd soundwire manager device node creation"), which introduced
->    the partial-init startup sequence that makes the unconditional
->    pm_runtime_disable() incorrect.
-> - Patch 15: add WRITE_ONCE() for all stores to interrupt_enabled and
->    READ_ONCE() for the load in amd_sdw_irq_thread(); restore
->    interrupt_enabled in the ACP6.3-specific wake-re-enable block in
->    amd_suspend_runtime() POWER_OFF_MODE; guard IRQ work execution
->    instead of scheduling.
-> - Patch 16: simplify to single-problem description (ctx leak on
->    startup failure); remove the concurrent IRQ handler race rationale.
->    Two ASoC companion patches addressing the IRQ handler NULL dereference
->    window (adata->sdw dereferenced without NULL check between
->    amd_enable_sdw_interrupts() and *sdw_ctx assignment) have been posted
->    and merged in Mark Brown's ASoC tree:
->      commit 34ea81a7f284 ("ASoC: SOF: amd: guard adata->sdw dereferences
->                            with NULL check in IRQ handler")
->      commit 41e06aaef9c0 ("ASoC: amd: ps: guard adata->sdw dereferences
->                            with NULL check in IRQ handler")
-> - Patch 19: add WRITE_ONCE(interrupt_enabled, true) in the ACP6.3
->    wake-re-enable block in amd_suspend_runtime() POWER_OFF_MODE.
-> - Patch 20: expand description to explain the redundant
->    amd_sdw_wake_enable(false) calls and clarify CLK_STOP_MODE
->    interrupt handling through D3.
-> - Link to v5:
-> https://lore.kernel.org/linux-sound/20261107154659.3358223-1-Vijendar.Mukunda@amd.com/
 >
 > Changes since v4:
-> - Add patches 1-8 (OEM-reported wake interrupt fixes for
->    ACP6.3/7.0/7.1/7.2): pad register macro consolidation, SCHMEN/OE
->    programming for ACP 7.0/7.1/7.2, D0/D3 PM helpers, pad teardown
->    tracking, missing wake interrupt in runtime suspend, STATUS_0TO7
->    race fix (promoted from patch 12/13 in v4), STATUS_8TO11 fix
->    reworked to a targeted removal of the clear in
->    amd_sdw_process_wake_event(), and ACP6.3 POWER_OFF wake fix.
-> - Add patch 11: clarify bad-state guard poll omission in
->    IMM_RES_VALID path.
-> - Add patch 15: defer dev_set_drvdata() until after INIT_WORK().
-> - Add patches 17-18: guard IRQ work with interrupt_enabled flag;
->    delay *sdw_ctx publication until after startup succeeds
->    (supersedes v4 patch 7 ctx-leak fix with a more robust approach).
-> - Add patches 23-25: NULL drvdata guard in sdw_amd_startup(), and
->    shared-register RMW races in amd_sdw_set_device_state() and
->    amd_sdw_host_wake_enable().
-> - Drop v4 patch 7 (fix ctx leak when sdw_amd_startup() fails):
->    superseded by patch 18.
+> - Rebase on latest next branch.
 > - Link to v4:
->    https://lore.kernel.org/all/20261026044507.2310694-1-Vijendar.Mukunda@amd.com/
+>    https://lore.kernel.org/linux-sound/20261117071927.830373-1-Vijendar.Mukunda@amd.com/
 >
 > Changes since v3:
-> - Add patch 12/13 to fix IRQ thread dropping STATUS_0TO7 when a
->    wake event and a device-state change arrive simultaneously.
-> - Add patch 13/13 to fix STATUS_8TO11 double-clear race in the
->    wake handler introduced by the simultaneous-wake fix.
-> - Add lockdep_assert_held() to amd_sdw_read_ping_status() (patch 4/13)
->    to enforce the msg_lock contract machine-checkably.
-> - Add return response on IMM status cleanup timeout (patch 2/13).
-> - Update patch 11/13 (fix interrupt gate and work drain ordering in PM
->    ops) to also fix amd_sdw_wake_enable() ordering in both CLK_STOP_MODE
->    paths: move the call to after amd_enable_sdw_interrupts() so the
->    unconditional interrupt mask write does not clobber the wake bit.
+> - Rebase on AMD SoundWire fix series v6 (23 patches) in place of v5
+>    (25 patches); all context lines and base commit SHAs updated
+>    throughout.
+> - Patch 6: expand @suspend_runtime comment in struct amd_sdw_hw_ops to
+>    describe how it differs from @suspend: runtime suspend arms
+>    host-wake interrupts so the hardware can wake the host, whereas
+>    system suspend disarms them.
+> - Patch 8: drop dev_err_ratelimited() from
+>    amd_acp63_sdw_read_and_process_ping_status() and
+>    amd_acp63_sdw_read_ping_status() for ping-status timeout; timeouts
+>    are already tracked by the cache introduced in the fix series.
+> - Patch 9: keep amd_sdw_fill_slave_status() static in
+>    amd_manager_common.c; remove the declaration from amd_manager.h
+>    (the function is called only within amd_manager_common.c).
+> - Patch 10: use local dev variable in dev_err() call consistently with
+>    the rest of the function.
+> - Patch 11: drop the second switch/case block from
+>    amd_sdw_clock_stop(); ACP_SW_WAKE_EN is valid for all supported
+>    revisions so the wake_en_mask write does not need per-revision
+>    dispatch.
+> - Link to v3:
+> https://lore.kernel.org/linux-sound/20261107161345.3411491-1-Vijendar.Mukunda@amd.com
 >
 > Changes since v2:
-> - Update comment for ping_slave_stat variable description in patch 3/13.
-> - Split the remove path work drain and pm ops guard patch into separate
->    patches (patches 5/13 and 6/13) to improve clarity and maintainability.
+> - Add patch 10: guard DAI PCM caps by acp_rev in register_dais();
+>    replaces bare stream->rates and stream->formats assignments with an
+>    explicit switch/case returning -EINVAL for unrecognised revisions.
+> - Add patch 11: guard clock-stop register access by acp_rev in
+>    amd_sdw_clock_stop(); replaces open-coded accesses with an explicit
+>    switch/case returning -EINVAL for unrecognised revisions.
+> - Patch 4 extended: also rename pad control helpers introduced by the
+>    fix series (amd_sdw_pad_ctrl_supported to
+>    amd_acp63_sdw_pad_ctrl_supported, __amd_sdw_oe_update to
+>    __amd_acp63_sdw_oe_update) to the amd_acp63_* prefix.
+> - Patch 8 updated: rename amd_enable_sdw_pads() to
+>    amd_acp63_enable_sdw_pads() in amd_init.c; the CLK_STOP_MODE path
+>    in amd_acp63_sdw_suspend() now gains the same interrupt-gate and
+>    work-drain sequence present in the POWER_OFF_MODE paths;
+>    amd_sdw_host_wake_enable_by_rev() is called in CLK_STOP_MODE to
+>    disable wake signalling before clock stop.
+> - Patch 9: commit message reformatted as a bullet list for clarity;
+>    amd_sdw_hw_init_ops() dispatch wrapper documented explicitly.
+> - Rebased on top of the AMD SoundWire fix series v5 (25 patches).
+> - Link to v2:
+>    https://lore.kernel.org/all/20261013100306.2921771-2-Vijendar.Mukunda@amd.com/
 >
 > Changes since v1:
-> - Rework patch 1 to fix the u64 return type properly via out-parameter.
+> - Patch 4 subject updated: "rename hardware backend symbols" (covers
+>    functions, op-table instances, and the register-offset constant)
+> - Patch 6: removed the forward reference to "subsequent patches" from
+>    the commit message; dropped WARN_ONCE guards from dispatch helpers
+> - Patch 7: commit message corrected; #include <linux/workqueue.h>
+>    addition dropped (available transitively)
+> - Patch 8: amd_sdw_hw_init_ops() now uses a static const
+>    struct amd_sdw_hw_ops instead of devm_kzalloc; amd_sdw_hw_init_ops()
+>    moved after amd_sdw_manager_remove() with a forward declaration before
+>    probe to resolve ordering
+> - Patch 9 (new): splits amd_manager.c into amd_manager_common.c
+>    (shared revision-independent functions, analogous to cadence_master.c)
+>    and renames what remains to amd_acp63_manager.c (ACP6.3/7.x register-
+>    level backend, analogous to intel_auxdevice.c)
 >
-> Vijendar Mukunda (23):
->    soundwire: amd: consolidate pad register macros into amd_init.h
->    soundwire: amd: program pad SCHMEN and OE control for ACP 7.0/7.1/7.2
->    soundwire: amd: add pad ctrl helpers for D0/D3 PM transitions
->    soundwire: amd: track full pad teardown across suspend/resume
->    soundwire: amd: fix missing wake interrupt and group wake-arming calls
->      in runtime suspend
->    soundwire: amd: fix IRQ thread dropping STATUS_0TO7 on simultaneous
->      wake
->    soundwire: amd: remove STATUS_8TO11 clear from
->      amd_sdw_process_wake_event()
->    soundwire: amd: fix missing wake interrupt for ACP6.3 in POWER_OFF
->      suspend
->    soundwire: amd: fix SDW command timeout return value handling
->    soundwire: amd: cache ping slave status to avoid spurious disconnect
->      on timeout
->    soundwire: amd: assert msg_lock is held in amd_sdw_read_ping_status()
->    soundwire: amd: fix work drain ordering in remove path
->    soundwire: amd: defer dev_set_drvdata() until after INIT_WORK()
->    soundwire: amd: pm_runtime guard in remove path
->    soundwire: amd: guard IRQ work with interrupt_enabled and clear STATUS
->    soundwire: amd: fix *sdw_ctx leak when sdw_amd_startup() fails
->    soundwire: amd: propagate amd_init_sdw_manager() error on resume
->    soundwire: amd: drop amd_deinit_sdw_manager() in POWER_OFF suspend
->    soundwire: amd: replace >= ACP70 with explicit switch/case in PM paths
->    soundwire: amd: fix interrupt gate and work drain ordering in PM ops
->    soundwire: amd: check for NULL manager drvdata in sdw_amd_startup()
->    soundwire: amd: fix shared-register RMW race in
->      amd_sdw_set_device_state()
->    soundwire: amd: fix shared-register RMW race in
->      amd_sdw_host_wake_enable()
+> Dependencies:
 >
->   drivers/soundwire/amd_init.c      |  76 ++++--
->   drivers/soundwire/amd_init.h      |  18 ++
->   drivers/soundwire/amd_manager.c   | 376 ++++++++++++++++++++++++------
->   drivers/soundwire/amd_manager.h   |  10 -
->   include/linux/soundwire/sdw_amd.h |  15 ++
->   5 files changed, 391 insertions(+), 104 deletions(-)
+> This series applies on top of the AMD SoundWire fix series (v10,
+> 23 patches) posted at:
+> https://lore.kernel.org/linux-sound/20261217110108.3531886-1-Vijendar.Mukunda@amd.com
+>
+> Vijendar Mukunda (11):
+>    soundwire: amd: rename AMD_SDW_MAX_MANAGER_COUNT macro
+>    soundwire: amd: allocate pdevinfo and sdw_pdata by ACP revision in
+>      probe
+>    soundwire: amd: allocate sdw_amd_ctx pdev array dynamically
+>    soundwire: amd: rename hardware backend symbols to amd_acp63_*()
+>      prefix
+>    soundwire: amd: remove unused AMD_SDW_MAX_FREQ_NUM define
+>    soundwire: amd: introduce struct amd_sdw_hw_ops dispatch framework
+>    soundwire: amd: dispatch irq/work handlers to per-revision functions
+>    soundwire: amd: populate hw_ops and wire all call sites through
+>      acp_*() helpers
+>    soundwire: amd: extract shared functions into amd_manager_common.c
+>    soundwire: amd: guard DAI PCM caps by acp_rev in register_dais()
+>    soundwire: amd: guard clock-stop register access by acp_rev
+>
+>   drivers/soundwire/Makefile                    |   2 +-
+>   .../{amd_manager.c => amd_acp63_manager.c}    | 936 ++++--------------
+>   drivers/soundwire/amd_init.c                  |  54 +-
+>   drivers/soundwire/amd_manager.h               | 259 +++--
+>   drivers/soundwire/amd_manager_common.c        | 809 +++++++++++++++
+>   include/linux/soundwire/sdw_amd.h             |  11 +-
+>   6 files changed, 1238 insertions(+), 833 deletions(-)
+>   rename drivers/soundwire/{amd_manager.c => amd_acp63_manager.c} (53%)
+>   create mode 100644 drivers/soundwire/amd_manager_common.c
 >
 
