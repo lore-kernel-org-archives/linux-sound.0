@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798322054;
-	b=Zuuc89AJX3DhogwnwmAx10jN+Zpy6kJzt8oep7QcKc/L9WjVqBM9EfVhbvIt04EK9TQa
-	 x+u8KDeunuq1yNFNoVy0yK6z1A8qe5RpTO2bF2ePQmuwYX4VWcfLIBG4JpYslNEjRVVQL
-	 zWS2YyrpvP5w5kf9kBSmJ8cSXDmMYlBUJ9+5nIY1iP5cXRZ0WF8LbjwwFohL6cUYDOe2U
-	 J1NHmYep/Jn2U/zcYYinE8RXmP7w87wiTxxmtYVOJzSREkIqHCRVT1lcIrH2G1GhyzKon
-	 e0g1XvMGf81PzHCvB/8eKdvzMl8s3lRNRPHyRb7HzoSm0yd469hZP8iLUUqUtsPKDoA==
+	t=1798322060;
+	b=zkaBP3neriF0FHWNxotk2vGh/aj4VMVmCutGGMliLFsvoyk1GirT3mYpp5L5h+7D7se8
+	 QuEMrTTNXi15aSAiLbNLUSzG+RTSNYEcGygTn88y9YlPeT6lQ0gHPy75o+z/TQG+/Scqj
+	 GuPdjztNLVWtLde6EcXFFR6a6PDCpwAsaK70AlSlxVVKBK/9GK+Hefeh6VarbusrKeMe5
+	 C5jS1rqUZdhKn3wvm06gN8hL60smfusKHsuZBDNcbiQhJpbQ7c9kAISL//nGg0wKQLodq
+	 phpZ4JHD5dJa5ATTrN44+QsZ9mRLmhPxQ1yb7y51Kh/B8alg0VDewjhI+dq6dgcBVwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322060;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=j8uaBaWM8L40hFh1c301CLAU+50Q/K16lofcx2gQ+AU=;
-	b=DucHRAiPkOPo82NGmCpg5Bx+d8mJB50esFE1yCyizTs86cMJaTPPP8oEr7jBSaAbPsex
-	 yXt0RIwFnrl0EEW5dzWlIvq78RVx27Xu7BQgcr2c++jEQ+aDI3c858YYVNDsOCEkU9A6Y
-	 mVyp+6xyQ7RRmhZC+EQ/BdmSx3eBZp5ORyMU58WFYcLu0A83/BAnhQWZoYdjhRXpOPxWh
-	 CzFIa5LjnK+zYS/Sn3XTmiCZUaDhaS4LTXy57dnOi7QF1G7DiCMP6k5SUn2iAIIUPpH2z
-	 VO0DgUnZdUAIFE80WUBkQj3MzFi0/mufQ2m5WXEh47YqwvnjGt9v1YEx407WX6GHm8Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vMnootoWIKQPiAwsh5zn6E7Ovz83vgvS8qjZLa3Cw68=;
+	b=IjgFHot+gYtY+PP+71cW7LjFvr3MzZWv21ljtM+7am97DlHuLO2b9PfyH/xFOnazgP6m
+	 5UY2kKtCP+AuXrAwfQZe0eTYs2CQWGH1xkw1TzAZkXw/EQGogDVpGiN21jDpJy8OL0aSH
+	 KnvCYyM9OMbhKt7hqWiFEtGPetIlPhr0unKtGDootksXThYOA4m9qfu5GPrLBXa7mpaEv
+	 nhitXM3fnGS+jd/txjCjf6C7IfoqfAuVYlgcp6yTOZxgpp6rmXhcFHOKI9loYrvS03rq+
+	 Z+ozcJcw6diZebup4PYVscoqQ5pUM+gdvzjlHODPEqJQSeuH+tjkcPuKZmKF4kCQv/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gAZo3SBH;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YYoOy4S1;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5CA606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 21:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C5CA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60031606A31A
+	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 21:54:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60031606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gAZo3SBH
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so2690295f8f.1
-        for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 13:54:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YYoOy4S1
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so29669525e9.0
+        for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 13:54:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798322053; x=1798926853; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j8uaBaWM8L40hFh1c301CLAU+50Q/K16lofcx2gQ+AU=;
-        b=gAZo3SBHGy9rPfEXJuE0zgzZ8RVK5aI+LrzVZ5IUfHKemn0MTa50r9XkP4IWYRTHx2
-         uj+8EvFn7txe9bNeQnmcMu6ib8Z5INZgTtOpOlVPef41ysrv7E6tOd74z+5IR6jy5f2L
-         zvsSxAaghwVsHfNDpyP+rGBv1CI0Vz7npk62OS6OJuREX0mULHqNg9v88q0puM5YHI74
-         2YyoarEkC2n7fw702Xx/pVVzVuih/E/UicfwRCrPTmGtqjyzlOW7oBfNOcl8+swdN+iK
-         QqOdjdZeSXb1PqKt7KCW3gjPbwk2JaWogQQWbIWwHJi+tLq76Tc4GUtEd18iNYplZn1x
-         rhgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798322053; x=1798926853;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798322059; x=1798926859; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j8uaBaWM8L40hFh1c301CLAU+50Q/K16lofcx2gQ+AU=;
-        b=KQR3oB0BT/wGnJR/coGlXKrNIbTB4K/8lB/L50gw+pYvhwGTtdFA0SMkdX1KJ9CCUA
-         cN/om4zeTCI2hNYKP3TpvBgl1sVxMn+sSTqiF1IPhaKeLNwpI379n+ZWsgAYUw2ujUnh
-         YdCvQNPyWK/eWJvUivQIwOP7uWA8sbvXgShX5SszFdND2H9uWyDE7DdmQGi9rQEgMLEj
-         axt/HzMTxZP99727HwRH23WKDHd/6m6BJKy9g5u0tLeSk53yHmKPtkfVzYn8oOipXbJ9
-         gAzPuwV65519leuZAFFKbNvlvL7LFQaVfqqdGZdWPFiUo4nhUe8td8VKPyVCnfpOZppk
-         lHIA==
-X-Forwarded-Encrypted: i=1; AL+hErFVclo8cLGOt3K5v/TlkXssv2dirWkrVap7I/lNlV31H8+PiD6o8raWz3N2qJ1PTMZWDBw+rfJy4oJIjA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpn3zGwF/GBelP6zh3pFD+P7hOjSHN2FxaRkZPn6VJ8IF06leZ
-	sFZHeRCGXscglibWH/+p686Iod+4urXANWr18A5TL2FsK69u+hCzodA6
-X-Gm-Gg: AZFdTZdLXN/n7C9jnef4ugEtefc2PBoYZnB/SJjJtEPzfRMt+6AD01YZ83t0UMKNuIX
-	C55JOVwlKyt+Zu8+meemJY8ENcPHT4euMAQ7c2Vk5tB0eFylhEISWlKbaowJZcksOnsydLdn1Cq
-	a0AdziUII6ZI9Eml8E3v3md758LxpQfbgmG1n4pfRnPGOJciCupvukZuP+OAOtZBycIrHVuu9/v
-	lLnGbrzc/4P5+4Bwio16e0UEavcHI2yN3CwwMYd7jO+aK+ZUVKbC36GbiUKnoosqG/hRmYnx9kH
-	+3FF5PS5SwTR8+91/kCl/WCqyV0pvj1ltQRizohLqmk/lOwZgnGzv6oE1ejEVAgkjG9Y0SLmekB
-	U11IWo2ya2CvkpkRlZt0e09ieO4Hoi+JR5jwX0IrzY6aV09Sksy0fCWoHj8dy4La0Gjjfm3sMiU
-	yThhkw+EWIvG39y3GklugrBRke9g2pYnpLeLFZ8KHKpjV4bxrAY5MSb3/JY0BgTGmOLbe6Ulnx5
-	9aU6Y44yOEwwf5gE157b/7o6OEM6TjX6ETb4bWELzCwe9gO3mO7FegGmrQF7qzv92Rt9E3+v+yu
-	yl9eg1L6gktBzjNH5tgLkR7oEdhA0hSrydh+ojEAMT8tvX0xAHWDFp1L+dTiDBtFdZl1NVQtFBu
-	Txw/Ii3pCYqIMFolm7EwWHgJAxAF8xTT+oC0=
-X-Received: by 2002:a05:6000:430e:b0:4ee:223e:c7eb with SMTP id ffacd0b85a97d-4effbcc6e93mr20393900f8f.23.1798322052519;
-        Sat, 26 Dec 2026 13:54:12 -0800 (PST)
+        bh=vMnootoWIKQPiAwsh5zn6E7Ovz83vgvS8qjZLa3Cw68=;
+        b=YYoOy4S10xVXGO/OIjwdolnxCDF1odl1nUVCcDItj1KwMiH/pYKjcb8vT1HCQkk3Lf
+         kRjosvdgYjQ2WZl4Es4hv7QKxcw3vbBfLC9wa1v7BNRg6xTli7AbDyKaJ4WO1iS7qV0u
+         OaArtk+8bgJ0BqdQ3v+O6nJi7oYMZPzRzOSzIh4fy7I84ncZJ6P4VZuT79Ial/EVUqEx
+         oLtZks5fNK0oNOoKNi0qquul0yW/IsovPdQBpeLhq3ShmS7ue9TvapJ+hY++aCb2sLq4
+         FfdTJ7SKmr++Xw78EKyZuWUF/XHUVyDHCmcC9BwRKP714za7M34/DTZKygd5Dm2EDWVY
+         mUrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798322059; x=1798926859;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vMnootoWIKQPiAwsh5zn6E7Ovz83vgvS8qjZLa3Cw68=;
+        b=hwQedBO/UfR3uBEr2jHZPga69DWHAiTJrrKmlnVBB/E0dz0ZgK9M+bXl1p4PdidW9k
+         xZPPVjwk3xpsi2A0svNSPQU+NpvgJA8lpP//XwBsLJ0wviDQZ/ODEnXWVwzjLJi6tpkB
+         78WMlmfdQ/DolWzUkqtWA/P/hZa977CVGLBJ7flT/nkgjd9u4XN/xfnE58IVnEeUx/ey
+         AfROQTpO90Zy1nTwI4IinwdBg6zXinRvDYaWf0TOZMC8hjC04JzhHlYBs3qy3LgXeiwp
+         9U/sj7qgn1nUce8tFYACli6lNNoyDBZlQB45Ohla8e+LIs1E7RiqJzFukFWMVHbZzdSA
+         siug==
+X-Forwarded-Encrypted: i=1; AL+hErHq3Ho7X4ahXZOZcuQyXY2PDtzQMcFc92iNAXTueVj481QdX2pCa5sax0XSVDuaM5PuLc28O4w9G9uCUQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEk+agsO3tww4Ue+/UKhiJpVDSEVihONzHycS4MqGQXOqn1Qwwn
+	khXxBviVIDF0hmJaOPEbtlSTATh66Uhkt0bMdxS0AeoN3xwl5iynGax4
+X-Gm-Gg: AZFdTZeoqjF/fv2Evk7CrzloIlfwQq4y0D4xfMiNiqotjMZVKJhGcm5GL6yrwgWWjjr
+	MQ6tStXepKOebgGN/tm68CALQV79oMLgCIDn9UTXhEnQPguShB5uPL98D+qb0GNTuOyuJiozi+a
+	LBe9t2s0KMvzozWd2cUksHbQeyNpwB/IVD0OwvNY1fFQTVFL+hZqqY9NswMNTE+ZxKDJH80UoxM
+	U7VrlCpB7Jm450bNvsfV59M3VvewSFUXKsjG3xdTttUJtZ+SEgXV1HHbpiKL9IvfBMJdFZuv58p
+	AJs6GSnRiQQJCZyvFqxiFYDs0FzcM/7dXloD2zpnxECRwHZFmn11g412XvcTU1EiWKKGuacTymB
+	44KstGlw91QQ+Z6WRjRlqtHqrCrKeeSZY0kyEx/ZTtRad61Anz5bs7sooK/y21S7XIGUFiKsWXd
+	yrsZzrUYlyKMWM34WIuq8xW/pv7uXw9dNA/gwvVFfeYda/zclvZb07JaFQ0uYNze76K1JahOvJc
+	Q2/QpfHR7q67YjLRS8cVflOfOH2/orSYAJlvFZ5xW1mT+Xd0pIFmDnJ99QSLorpnhnQ8/mij5/N
+	eU9dQw3MU+Ffa0nGfmn3b1BKW3+rzNkGiQYPpq5VzrSRPCORWO3u/D3rESSxFvD3VuJPMmqgncg
+	FCxOwAhwq137A3RF0IZpYu1MsS8aixfqxTVrI
+X-Received: by 2002:a05:600c:46c9:b0:4bd:d23e:5ad9 with SMTP id 5b1f17b1804b1-4bdd23e5f27mr252474065e9.29.1798322058823;
+        Sat, 26 Dec 2026 13:54:18 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8013:be8d:c8bc:b9ea:5d20:cf2f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm46787370f8f.21.2026.12.26.13.54.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm46787370f8f.21.2026.12.26.13.54.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 13:54:11 -0800 (PST)
+        Sat, 26 Dec 2026 13:54:18 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
 To: broonie@kernel.org,
 	linux-sound@vger.kernel.org
@@ -96,10 +97,12 @@ Cc: Markus.Elfring@web.de,
 	linusw@kernel.org,
 	brgl@kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v20 00/12] ASoC: Yoga Book headset buttons and GPIO handling
-Date: Sat, 26 Dec 2026 22:53:52 +0100
-Message-ID: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
+Subject: [PATCH v20 02/12] ASoC: jack: Serialize active jack reports with suspend
+Date: Sat, 26 Dec 2026 22:53:54 +0100
+Message-ID: <20261226215405.1641970-3-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
+References: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -111,77 +114,192 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Lenovo Yoga Book YB1-X91F/L uses the RT5677 microphone bias
-supply for TS3A227E headset buttons. This series restores button
-detection after a headset swap during suspend and restores the
-amplifier GPIOs after a codec reset.
+A button held across suspend needs a release even if the machine
+driver has already suspended the card. Reporting the full jack
+state also runs board notifiers, which can power up the microphone
+bias and synchronize DAPM again.
 
-The companion platform series instantiates the detector.
-https://lore.kernel.org/r/20261224232935.572695-1-mauriziocasciano7@gmail.com/
+Allow a driver to clear its button bits under the jack lock and
+report the resulting state to ALSA without repeating plug events.
+Trace these releases just like full reports.
 
-This series supersedes v19.
-https://lore.kernel.org/r/20261226204914.1546866-1-mauriziocasciano7@gmail.com/
+An IRQ thread can pass a D0 check and then sleep on a register
+read while the card suspends. Add an opt-in report helper that
+checks D0 under a per-card mutex and holds it through the notifier
+and DAPM sync. Drop the mutex before calling driver PM callbacks
+so they can drain IRQ work without lock inversion. Existing users
+of snd_soc_jack_report() are unaffected.
 
-Changes since v19
+Serialize entry into D2 as well. A restore callback can run from
+D0 without a preceding freeze callback to block jack reports.
 
-- 04/12 keeps the retry count at its limit when reserving a final
-  sample. Distinguish a reservation from a queued timer and check
-  for same-type replacements separately from report reconciliation.
-- 06/12 preserves the outstanding sample when microphone bias
-  settling replaces a retry timer. Clear it when cancelling recovery.
-- 11/12 blocks GPIO6 writes and register-backed direction reads
-  while cache restoration is pending. GPIO6 uses GPIO_CTRL3 and
-  previously bypassed checks protecting GPIO1 through GPIO5.
+Hibernation can go from thaw to poweroff without another
+snd_soc_suspend(). Flush deferred resume and leave D0 under the
+same lock before shutting down DAPM. Waiting for D0 instead could
+block indefinitely if the card is already suspended.
 
-The other nine patches are unchanged.
+Sashiko identified the suspend ordering issue. OpenAI Codex assisted
+with implementation and testing.
 
-Validation
+Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
+---
+ include/sound/soc-jack.h |  2 ++
+ include/sound/soc.h      |  3 +++
+ sound/soc/soc-card.c     |  7 ++++--
+ sound/soc/soc-core.c     | 14 ++++++++++-
+ sound/soc/soc-jack.c     | 51 ++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 74 insertions(+), 3 deletions(-)
 
-GCC and Clang each reproduced 12 writes and four direction reads
-during blocked recovery on v19 in a 24-case GPIO model. None got
-through on v20. The Yoga Book uses GPIO3 and GPIO5, so GPIO6 was
-tested in software only. Simulated switch reports, key events and
-timer behaviour matched v19 over 480,000 steps. I also checked
-settling interrupted by an IRQ and recovery after a failed latch
-read on the last retry.
-
-I built the affected objects at each step on sound/for-next with
-W=1 and Sparse, cross-built for ARM and arm64 and checked builds
-without jack input and without PM. Sparse reports the same signedness
-warning in soc-core.c as on v19. QEMU passed 120 checks in 11 guests.
-
-On a YB1-X91L running a Linux 7.4 integration with the card hooks
-adapted for 7.4, s2idle passed with the jack empty and with a JBL
-headset connected. Microphone detection survived resume. Play/pause
-produced one press and release before sleep and another after wake.
-Normal removal cleared both jack switches and disabled bias and key
-detection without extra keys. The test image included the separate
-LED fix and unsigned and out-of-tree modules.
-
-Limitations
-
-- Partial withdrawal can produce a volume-down event before the
-  switch reports removal. It can look like a real press.
-- Persistent I/O errors can exhaust recovery. Jack state may stay
-  stale until another event or resume. Lost button transitions
-  cannot be reconstructed, and rearming can consume the next key.
-  I simulated transfer failures in software.
-- Failed cache sync can delay bias readiness. Persistent pin write
-  failures may leave an interrupt disabled or a GPIO unrestored.
-  A DSP power write that takes effect but returns an error may leave
-  the DSP powered after startup cleanup. I have not confirmed this
-  case on hardware.
-- The hardware checks were silent. Userspace can restore a different
-  volume on insertion. I did not test playback, microphone capture,
-  dedicated volume buttons, SPI hotword operation, legacy SST or
-  rebinding on other boards in this run.
-
-Sashiko flagged the v19 issues. I used OpenAI Codex for analysis,
-code changes, test harnesses and patch descriptions. I repeated
-both functional reviews using review-prompts after correcting a
-retry reservation lost during settling in an earlier local draft.
-
-Base commit eaaf7f79bea5c7341e435014631eea2bdba91ee1
-
-With Best Regards,
-Maurizio Casciano
+diff --git a/include/sound/soc-jack.h b/include/sound/soc-jack.h
+index 3a81d4b8ca8a220c81fe8f31f6730ffc314a6e78..afcf464278615d3319ba91f34de805dc8d8b48b5 100644
+--- a/include/sound/soc-jack.h
++++ b/include/sound/soc-jack.h
+@@ -89,6 +89,8 @@ struct snd_soc_jack {
+ 
+ /* Jack reporting */
+ void snd_soc_jack_report(struct snd_soc_jack *jack, int status, int mask);
++bool snd_soc_jack_report_if_active(struct snd_soc_jack *jack, int status, int mask);
++void snd_soc_jack_release_buttons(struct snd_soc_jack *jack, int mask);
+ int snd_soc_jack_add_pins(struct snd_soc_jack *jack, int count,
+ 			  struct snd_soc_jack_pin *pins);
+ void snd_soc_jack_notifier_register(struct snd_soc_jack *jack,
+diff --git a/include/sound/soc.h b/include/sound/soc.h
+index c4ea38e4727f63f6aaacec31363208615c2d3599..a45f34a41cdf948df9cd7e5985aa4145763941c1 100644
+--- a/include/sound/soc.h
++++ b/include/sound/soc.h
+@@ -966,6 +966,9 @@ struct snd_soc_card {
+ 	/* Mutex for PCM operations */
+ 	struct mutex pcm_mutex;
+ 
++	/* Serialize opt-in jack reports with the D0 boundary. */
++	struct mutex jack_pm_mutex;
++
+ 	int (*probe)(struct snd_soc_card *card);
+ 	int (*late_probe)(struct snd_soc_card *card);
+ 	void (*fixup_controls)(struct snd_soc_card *card);
+diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
+index ec79e51b6641db4feedbe17c2de1b299b52dce6d..1f4b7a6d114b5e2b151b0b0f9c2805fa8c32628d 100644
+--- a/sound/soc/soc-card.c
++++ b/sound/soc/soc-card.c
+@@ -99,7 +99,8 @@ static void snd_soc_card_resume_deferred(struct work_struct *work)
+ 	dev_dbg(card->dev, "ASoC: starting resume work\n");
+ 
+ 	/* Bring us up into D2 so that DAPM starts enabling things */
+-	snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D2);
++	scoped_guard(mutex, &card->jack_pm_mutex)
++		snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D2);
+ 
+ 	snd_soc_card_resume_pre(card);
+ 
+@@ -122,7 +123,8 @@ static void snd_soc_card_resume_deferred(struct work_struct *work)
+ 	snd_soc_dapm_sync(snd_soc_card_to_dapm(card));
+ 
+ 	/* userspace can access us now we are back as we were before */
+-	snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D0);
++	scoped_guard(mutex, &card->jack_pm_mutex)
++		snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D0);
+ }
+ 
+ static void snd_soc_card_resume_init(struct snd_soc_card *card)
+@@ -1327,6 +1329,7 @@ int snd_soc_register_card(struct snd_soc_card *card)
+ 	mutex_init(&card->mutex);
+ 	mutex_init(&card->dapm_mutex);
+ 	mutex_init(&card->pcm_mutex);
++	mutex_init(&card->jack_pm_mutex);
+ 
+ 	guard(mutex)(&client_mutex);
+ 
+diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
+index 3f1330e9749ac1695e21b709fd0f69bd883ec12a..51c70a741ded902a0258e1152a79370a2ea3695e 100644
+--- a/sound/soc/soc-core.c
++++ b/sound/soc/soc-core.c
+@@ -462,7 +462,8 @@ int snd_soc_suspend(struct device *dev)
+ 	snd_power_wait(card->snd_card);
+ 
+ 	/* we're going to block userspace touching us until resume completes */
+-	snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D3hot);
++	scoped_guard(mutex, &card->jack_pm_mutex)
++		snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D3hot);
+ 
+ 	/* mute any active DACs */
+ 	snd_soc_playback_digital_mute(card, 1);
+@@ -1091,6 +1092,17 @@ int snd_soc_poweroff(struct device *dev)
+ 	if (!snd_soc_card_is_instantiated(card))
+ 		return 0;
+ 
++#ifdef CONFIG_PM_SLEEP
++	/*
++	 * Hibernation can call poweroff directly after thaw. Finish the
++	 * deferred resume before blocking jack reports through shutdown.
++	 * The card may already be suspended, so do not wait for D0.
++	 */
++	flush_work(&card->deferred_resume_work);
++	scoped_guard(mutex, &card->jack_pm_mutex)
++		snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D3hot);
++#endif
++
+ 	/*
+ 	 * Flush out pmdown_time work - we actually do want to run it
+ 	 * now, we're shutting down so no imminent restart.
+diff --git a/sound/soc/soc-jack.c b/sound/soc/soc-jack.c
+index 05985ccec571af71328a66e5f71652ffd26ca909..78910c634300919c2a8ac187b04182245802bb8d 100644
+--- a/sound/soc/soc-jack.c
++++ b/sound/soc/soc-jack.c
+@@ -76,6 +76,57 @@ void snd_soc_jack_report(struct snd_soc_jack *jack, int status, int mask)
+ }
+ EXPORT_SYMBOL_GPL(snd_soc_jack_report);
+ 
++/**
++ * snd_soc_jack_report_if_active - Report only while the card is in D0
++ * @jack: Jack on a registered card
++ * @status: Detected jack state
++ * @mask: Bits to update
++ *
++ * Serialize the entire report, including notifiers and DAPM, with the
++ * transition out of D0. Suspend drops the lock before driver callbacks.
++ *
++ * Context: Sleepable. Do not call from a jack notifier.
++ * Return: true if reported, false if the caller must resample on resume.
++ */
++bool snd_soc_jack_report_if_active(struct snd_soc_jack *jack, int status, int mask)
++{
++	guard(mutex)(&jack->card->jack_pm_mutex);
++	if (snd_power_get_state(jack->card->snd_card) != SNDRV_CTL_POWER_D0)
++		return false;
++
++	snd_soc_jack_report(jack, status, mask);
++	return true;
++}
++EXPORT_SYMBOL_GPL(snd_soc_jack_report_if_active);
++
++/**
++ * snd_soc_jack_release_buttons - Release held buttons during suspend
++ * @jack: Jack whose button detection is stopping
++ * @mask: Button bits owned by the caller
++ *
++ * The card may already be suspended. Keep the jack and input state in
++ * sync without running machine notifiers or powering DAPM widgets.
++ *
++ * Context: Sleepable. Takes jack->mutex, so callers must not hold that
++ * mutex or invoke this helper from a jack notifier.
++ */
++void snd_soc_jack_release_buttons(struct snd_soc_jack *jack, int mask)
++{
++	if (!jack || !jack->jack)
++		return;
++
++	mask &= SND_JACK_BTN_0 | SND_JACK_BTN_1 | SND_JACK_BTN_2 |
++		SND_JACK_BTN_3 | SND_JACK_BTN_4 | SND_JACK_BTN_5;
++
++	guard(mutex)(&jack->mutex);
++	if (jack->status & mask) {
++		trace_snd_soc_jack_report(jack, mask, 0);
++		jack->status &= ~mask;
++		snd_jack_report(jack->jack, jack->status);
++	}
++}
++EXPORT_SYMBOL_GPL(snd_soc_jack_release_buttons);
++
+ /**
+  * snd_soc_jack_add_zones - Associate voltage zones with jack
+  *
