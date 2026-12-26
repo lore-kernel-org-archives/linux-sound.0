@@ -1,60 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798265495;
-	b=cp7Vzfbun4prPcCmrNgnUvkrcN13ODV7kOz29ji3ytbeV3jgtb3j6skcVwU1sr1zbssj
-	 H75Hg9H72t7c7myZAEyZZZgdIcOu4VIEogeRYwgh5iZjS0JOFGDhji3pzZG93BdL9bETk
-	 0X0TcVaF87vAjQTl0kFuFd8zEgN5Eheby+KaEVPcCkITv+h9S8pJnUMzuLBTmYkzsB7Or
-	 nd9AJNOHGHir5Z4UWSjTzRhxfOR5wEnR4NTuiLY6OxmOUn7ajYAeoFlf+WdLX3ZegwOrm
-	 uuCum96F2Aw5Q4ar6zQcg4bCF98GnuJverFcF/JYkPnIBFrucK1kkZXXjxjGRI7Crow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798265495;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=NQ1R1u/irCrERXk3hQpDrEBFBqkYFI9Tc3+zIeSfLKs=;
-	b=nRHokhIcac5WDDRBymQvh7N5a9OuygK95exyZvEPYd8LDXom5L+zj4akd3QMClUhayW/
-	 XmcwirxTDyA2vNTdQIsd/PnZM0AGXBxuV/O/e9+MBT+mWxYR7eh810NT9S6A3+PJnTPR/
-	 qDnWuNe+1XaG78UoddJ7vVtzmscGXf9IEX11JayVIvZx2h+bFxzDMp0/7jVheeGXmY5s9
-	 y1aEEKM6v3WsA7dpDiiNe1pfAXW8AgzcQllVlU6bkraBvwt3/ZlsvwpU7JHZPrdBnG6kP
-	 FtIZbGiiRBOFM1wKf8XhdzRKpS0mzEG4ThFyK+kEIegu6oTmrI2LLFKY9vEC7e7m6qA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=LejDwQZm;
-	arc=none smtp.remote-ip=79.135.106.120
-Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.1
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798267024;
+	b=knf6QJ0LPZRBtrVc8tNEg4PwSvQ/MWPNXVRI7qv0JeJiMAMsn0+j8m6/wHSlI6HFd1ZI
+	 rrk4B9reH1k2GLRA72NlR/U5+CTxpHByFv7YhqOgKYO26yq9WrQ+b1PQCPSjbLHTXNvJa
+	 yPPc4pYiNY1JM2A9ZOPkSjRVWtlGpE0TBj8Dri+NnPAAFrCzKlOExCw19kFvRi0u52yxo
+	 Qk2szS+TZhnXZRE3stdhsgF82OoWO+UsgrBGHkbOW4rSgJwyerAckTZoMdNIV6h7EGs9M
+	 CZeW9Q9YASyj27w7SD4DZ2QgTVZnD5P45TLXf1GwzDOkTQH/V8Uzok7g1Z07CUtxJ0A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798267024;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=IFOcTQ9GdILQxU4Q4Biq7K7qwb4ZFgA7R1ASf3pz4rM=;
+	b=gttM55kasdzN/m7flHuesE+tq4nntJBaa2N25yZzNekSQO2RRgccKDf6AiqZ2E7bvRXE
+	 HH+grz/RjR0TLd3uYsi7MnJ6sYQ/qwuwoVZ0UhIeg/VYNJKfj6unQV+mwbuhCNvSHVWky
+	 UnJTIF5b6HHSR8WjtE6IhG7ZSXwn1Mm/xYvEVWIGr7z0LHfo5NteXAnqytxChZ2W8JQMI
+	 q3sQPxT4NcFjLG3J1nvQV9Ap1RqofDn54P5kvce4ajoq8OUxyzMcMbqZ+Gr87qDjBmSQW
+	 fYBqcVbdeulUjqB+Evua3wzgCmxcYR2DxAtGDQOO4219iVsMhzF/K4Qs63DwSS2Pm5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=hH2yRsVl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.1
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010001.outbound.protection.outlook.com [52.103.43.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32EE606A31A
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 06:11:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D32EE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5554606A31A;
+	Sat, 26 Dec 2026 06:37:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5554606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=LejDwQZm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798265492; x=1798524692;
-	bh=NQ1R1u/irCrERXk3hQpDrEBFBqkYFI9Tc3+zIeSfLKs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=LejDwQZmwvHvNPCaRsB6S0yIAgHCWShIY41V2KxFZFicVP8Dc2RPe46tKx8NtoAJ2
-	 yb0ZODGhjl70tVvagKNkH6Uu0/8x+XnYenCpm6QAiz7K+UgmPCgP6O6QKcZgT7Ya/Z
-	 /SFbdguQb5/ImknOartxGZD97FAeHiF/w3mWShtz86nP31yRLCmgK/BwrqUoCz832L
-	 aDBc+DvuB6acdV/8kcKXbFBZTZV3VyblH+K8c19nXAJyFUO0E6HVIUS16fNRBJYTlk
-	 toyn0vsp9tcET+f6N0BJwaBwctMCCmAzvlnZn8TMhBlleXXcfwVQioixr+jHEgMs78
-	 xNQJ/a+BCcYYg==
-Date: Sat, 26 Dec 2026 06:11:28 +0000
-To: broonie@kernel.org, lgirdwood@gmail.com
-From: jasonfastner@protonmail.com
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ASoC: dwc-i2s: restore stream config on prepare and trigger
-Message-ID: <179826548557.7097.987343940024642911@homeserver>
-In-Reply-To: <179826298169.7097.14256682018475045622@homeserver>
-References: <179826298169.7097.14256682018475045622@homeserver>
-Feedback-ID: 38137374:user:proton
-X-Pm-Message-ID: ab1aa8248fcc38c90886a926be1f75b8ebb9a5b6
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=hH2yRsVl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=invbdSzW2lvRw5olujzaf6gcOwWG2P3CRmhyqyC1Bc9EjJHGbW/zTcc/uahXIShw0SkMuO6fSK4s87hFCSS5dcsqoy3JOdo8clgxzzSdsEw6CCFuy7s7TcD/Qjaw9lAzsmVgNwipnMAu6onL1CGYVHKy5X24OhJO5U7pQeyDwuA3IF27Q8RPujdpfoIii1KO3ERaUjWV+xb4PvGSX68elY9vWSmC+PNVGIc0c57J5/tGdbQ6P9LAwB9/+TWoF3lgz3D8tYfbm1aFIjyzMrdaCYXsfGpREPWtH4vZ0SVF3OFWpnZKCXZU9mOvbdb4OFIQudAQHGsgMNxKIpaUja5drw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IFOcTQ9GdILQxU4Q4Biq7K7qwb4ZFgA7R1ASf3pz4rM=;
+ b=drTBIwsqCj8Ue/LmWX8LdYdC/dwbu86Gpw1FgTKnQ9920xE5iUzR3vjeKGgMDuFPrpGkHmEXiPPq80kggV6fDpVE1IjEb+6xeHXdqWsyFSaO9bqzsLweF0YMo0A+ro7qocQJngCt4dVlasxh0dQ0O4D/JxEs5Pq9gkT3uvkghXcvbOMJnDE5AyupwcHzY9xoVWa+NFwtFKbDBaFL6tNB1jzSdQ+gQauTWD5IwIZh0S/ow6M8PvNSP5reyWDBBtotfcCdL7oSLYrH3OP4RcaN7F276mG/liC5J2/QqSVRcAucUbzS4I8g492Ahr+SZPLmqrtJylFXm3VZiYXbRW+ZhA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IFOcTQ9GdILQxU4Q4Biq7K7qwb4ZFgA7R1ASf3pz4rM=;
+ b=hH2yRsVl71rv0kfRvcwAfa/rWxYmYgCcLYV9pvSVpQzHOFi5n+PtM/UgicwZDgtWPVCal6q1T93Ea/O6AsPzbXJDcknnfP2Oy8GtSADSbxZOoPpGR7a/9tWlFCdCwPbXfMbca9uPg9oGxk6rk1mbZ7uML+ony3swEmZ2UYUUcdAOzmFt3qBEjwVNUWd1sK6xWRVHu2eLK+hmNWmgAWesviGOlPqEjGfaalWKfXZgOJ+vRvB36ICEWlGL2uf0vdh47zFLcxr7WKZWyM1NtwH6/+t5q68KbjpCGJqQ3sEAofFuTqE3C2QijN/asOi3GjSGPEw4YU0u/bnPBrlqcGuCKA==
+Received: from TY6P301MB1768.JPNP301.PROD.OUTLOOK.COM (2603:1096:405:35b::10)
+ by TYYP301MB1526.JPNP301.PROD.OUTLOOK.COM (2603:1096:405:30c::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sat, 26 Dec
+ 2026 06:36:59 +0000
+Received: from TY6P301MB1768.JPNP301.PROD.OUTLOOK.COM
+ ([fe80::e352:413e:9676:b46e]) by TY6P301MB1768.JPNP301.PROD.OUTLOOK.COM
+ ([fe80::e352:413e:9676:b46e%6]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
+ 06:36:59 +0000
+From: Lam chunyau <chunyaulam@hotmail.com>
+To: "srini@kernel.org" <srini@kernel.org>, "lgirdwood@gmail.com"
+	<lgirdwood@gmail.com>, "broonie@kernel.org" <broonie@kernel.org>
+CC: "perex@perex.cz" <perex@perex.cz>, "tiwai@suse.com" <tiwai@suse.com>,
+	"linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Lam chunyau
+	<chunyaulam@hotmail.com>
+Subject: [PATCH] ASoC: codecs: wcd934x: refcount MBHC mclk requests
+Thread-Topic: [PATCH] ASoC: codecs: wcd934x: refcount MBHC mclk requests
+Thread-Index: AQHdlQOCr8ZHfnSW9EOv0tCCnbjvzQ==
+Date: Sat, 26 Dec 2026 06:36:59 +0000
+Message-ID: <20261226063651.98642-1-chunyaulam@hotmail.com>
+Accept-Language: zh-HK, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TY6P301MB1768:EE_|TYYP301MB1526:EE_
+x-ms-office365-filtering-correlation-id: 3a188374-fb21-4b73-bb8e-08df631aa4c0
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|24021099003|41001999006|38102599003|8060799015|25010399006|19110799012|8062599012|31061999003|12121999013|8022599003|25031999004|15080799012|261223233016899003|3071699003|102099032|3412199025|440099028|1710799026;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?LIoqbftCSu8v/NqvWKTW3Y3jZvgQPYBtbesqiBbuO6FLjkR0+puaXvo2CS?=
+ =?iso-8859-1?Q?WIWSjHdSx5comfRVsLle5oxYiY8H9T4gFfDqeEW4iEsFY4Gn/CLDiXU1bg?=
+ =?iso-8859-1?Q?hSv0PPn31LFy0PS1t5OIQB+oRYux0BHK/Tx09MdBVkKLsRaAyV0MUpC/7x?=
+ =?iso-8859-1?Q?xVrZ6i7VcP1+T6FH9x7cwa5l1VLga21u0MuLep/+bUoFJV57PP8tdVv81a?=
+ =?iso-8859-1?Q?O/4eVvzxGLvAx6lTqLD+Hq1VoclPYwOqBFBigbHf9OJ/UzLProwMD5OIMP?=
+ =?iso-8859-1?Q?wonOo/l+xUMt1niMxzj+hLzV5Jz/CCvXPA5GvsMd4oz7TGgvK7i00DICNo?=
+ =?iso-8859-1?Q?q0hbqmBdNdt1TjnxxTNVOcMP9KMifSz8JC2AhTtG8sUVxlWmeTATLynUmA?=
+ =?iso-8859-1?Q?BAuimgHe821m7QAe5D9YbRrZ9sT8l76C2VaB5dG9cImaggjz4RBbCZlQEv?=
+ =?iso-8859-1?Q?OPkNi9NAy1YOhbbipV6IX1K869v5EViQICs9TJvAvPjurBrO053MMht3gS?=
+ =?iso-8859-1?Q?FhuI2VGRwCvTiRFitsBzbdzs5bnQnwmZ8kG+0L5+BaAdNUOFia4XBpJ5vu?=
+ =?iso-8859-1?Q?gTrhQxaAfU0IYkxuySopBtygbc9hQvYosJbkMQojsQVLleC00hBBKiG/P7?=
+ =?iso-8859-1?Q?PWXD4dgpJ877uL6z0S3U8vWJT3mqGnPRW1XvMBmLxzMZkmIbRwlQlmZTCs?=
+ =?iso-8859-1?Q?Y9X13wrb2fCtFCWDGNDlWJ5QQT6sIN+jYQBfGoANA9+nOKLlgyS4QpVE0/?=
+ =?iso-8859-1?Q?iZxZoFbpz8bnVTcM8QTT5oS8f2L/TKyWtu3vqmh8HRd43cCV2P5A74gEJM?=
+ =?iso-8859-1?Q?70K8mi4ydLPVg1V0+ybqhVj5F15ofWm8HnkoG+oFqpF3Vxih/f/YI8gz0/?=
+ =?iso-8859-1?Q?Hxhhus95b8nYPI8h069vWUcurLFwDKAyiZYmW+gi/cnqP+Mmc5fh9k2Amj?=
+ =?iso-8859-1?Q?uKJjiouMj2GJiYV4FDZIGO/+UOrGNavq6Yc1l0ah8kCrRrtxnoLPty/rzk?=
+ =?iso-8859-1?Q?UqBEpPT9uPTxKjutQ6/WNjrwlHOVRf/RPOKPBGfFhimtiG+kMl45c/bFpV?=
+ =?iso-8859-1?Q?aCfHV3M4Q1FSFx1w2wKJIb9iWUKrNsM76CXoh/Yi+TMCVPOWddyPZ9qY0a?=
+ =?iso-8859-1?Q?YmJk15PQ=3D=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?r25asj895l6EqXpOO+eo5xfZ885a0vQCtNkh3WrlhJabbJCDmzeyQn8TYT?=
+ =?iso-8859-1?Q?DTKp19rPwq3fnUvlVYCnNREE7YCHjR0l35yCKC50ZD4enPEHOzit2cBhkN?=
+ =?iso-8859-1?Q?5N9vqeyfwkXaFn97I7/3CoeC6m0EVSWw1zgTImxrNK0AzBor28UJ9miotP?=
+ =?iso-8859-1?Q?JG9+cpQh4KtBrIAkRFpABHF8cBKAgvAGiLgclYPs7pphE/DS9Mtk/W7ldR?=
+ =?iso-8859-1?Q?DBwz7chNrMaqHdk1LIMPmFlJ4+gOrr2qCiuY/DExi4Wt8Oi9oBuFEt1Sl4?=
+ =?iso-8859-1?Q?eW/a7gmdQvAf8P7oGbb6NN0PqF5XdB/3sFDWiJFAz3dJbh0/JvNBCWJkYR?=
+ =?iso-8859-1?Q?NYQFfi5X9UDxar0lcxH2SQVzQusXpFEMFkgPepFtbnmFMeHA7tes9G9ma3?=
+ =?iso-8859-1?Q?Fyt3cG3Q3jbX9KDndRWs1PSFqgWpghTjVLxc7p9t+8eOStWc2c5enfwPUO?=
+ =?iso-8859-1?Q?dBuxAl4AuR0jX+dbWTxNLfnAEH7nVA2bbpAZ8LhRtZ8ACT4YXNzhmZMCB7?=
+ =?iso-8859-1?Q?8YTClLjvg7cOFt2ziyb7gIjDGR0mseY6Y4SLdvD+ysxaaV/wTCU00mDSFp?=
+ =?iso-8859-1?Q?7ZsaH8dsxlWPkiFomNsnhH1P36/yfV+sFpwe6r5vMNOdv7Ty84BxQWLCMF?=
+ =?iso-8859-1?Q?PmYPG7dt+W4HWkdCayyzSIApAOWr3i6poSaA2CORuM/7Bbg+Km7inWCknP?=
+ =?iso-8859-1?Q?BP/u+n4pPztqlTu38HuId6nAih1Lom7t2yzL+xDFTHxBCXTxKx/TCD8MOg?=
+ =?iso-8859-1?Q?GEs7FCtV3WYBLqyJ8sEG7FLl+XtW39ftKc8+N3NZD1qX5/VaoexHg71Yg2?=
+ =?iso-8859-1?Q?0jTXpNjWGaUBBhICzJLn1aR9nkSyHXw7AWkvNH5VAcvRGLvfIXVCXAIJ+3?=
+ =?iso-8859-1?Q?coDu2iEY3d26yrS9kTYCBA8hsCqs7TjfIAqO6pkg+4kNeQfpmhSdWh9oTy?=
+ =?iso-8859-1?Q?m0Oyrqp1PfrLsJgoKJW1vClnpRTMEIryfctGfUDNvnPTYe/swuKTLVfi22?=
+ =?iso-8859-1?Q?hDg9GWVtUB4j/ROS6C8auCN8Vq+CfepJ9tlR3rpAk8pmsqfmeKYHH8OWlR?=
+ =?iso-8859-1?Q?+fHvzQfbsOpEkhQFHPUfklaMbubiFYC8ND8p2uxwyMbQWwtFf/V08UAedu?=
+ =?iso-8859-1?Q?daeSpbyX44lxLBVtZnIRL6rdl7XjGhUItt7OyEeCjooJwjfLGSb8ZUOHPZ?=
+ =?iso-8859-1?Q?iPIT/QrVZFS+1byZxvQ5tUjAf2XxAZe0uQfPNfRGJrRCHBqi8p2Ff1nIKA?=
+ =?iso-8859-1?Q?07VQpMfhn711LCkVJMUiAvjwLMih9TDfiFcaasHS+ApUp4fIezzEbsmaFR?=
+ =?iso-8859-1?Q?1Nly52j1+Au0Z/DguzXvgZAin0tdWs5ZC4bYGA8QJM7XCq+fXg4hGrypBX?=
+ =?iso-8859-1?Q?CroW/RLArWmWHvCiDwI6Wk0d3a4Wvo9kmYlHwbh4a0/C6DFkpDI37K7wdH?=
+ =?iso-8859-1?Q?aaQEzDfeXS5uugHu?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,184 +151,97 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha256; boundary="------3bf13fd6da3623a017d310ecef5cace4d21f0197e6f19fbe43c1036aa9e7a814"; charset=utf-8
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-a91ca.templateTenant
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TY6P301MB1768.JPNP301.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a188374-fb21-4b73-bb8e-08df631aa4c0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 26 Dec 2026 06:36:59.4087
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYP301MB1526
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------3bf13fd6da3623a017d310ecef5cace4d21f0197e6f19fbe43c1036aa9e7a814
-Content-Type: multipart/mixed;
- boundary=ffe6f79b6200c7392459f6b54bdd522dad2aab91010085119f55d9448a2a
-From: jasonfastner@protonmail.com
-To: broonie@kernel.org, lgirdwood@gmail.com
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- [PATCH v2] ASoC: dwc-i2s: restore stream config on prepare and trigger
-Date: Sat, 26 Dec 2026 07:11:25 +0100
-Message-ID: <179826548557.7097.987343940024642911@homeserver>
-In-Reply-To: <179826298169.7097.14256682018475045622@homeserver>
-References: <179826298169.7097.14256682018475045622@homeserver>
-MIME-Version: 1.0
-
---ffe6f79b6200c7392459f6b54bdd522dad2aab91010085119f55d9448a2a
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-On platforms such as AMD Stoney Ridge (acp_audio_dma + designware_i2s +
-cz-da7219-max98357a), S3 suspend/resume triggers acp_pcm_resume() ->
-acp_init(), which soft-resets the ACP block and reverts DesignWare I2S
-registers (such as TCR0 from 16-bit WLEN=2 back to its 32-bit reset
-default WLEN=5, and CCR) to their reset defaults.
-
-dw_i2s_resume() does not reliably restore this state: it never writes
-CCR, and as a deferred resume work item it is not ordered against
-acp_pcm_resume(), so the ACP soft reset can wipe the registers again
-after dw_i2s_config() has run.
-
-When userspace (e.g. PipeWire) then recovers an open PCM stream via
-snd_pcm_prepare() or a trigger (START/RESUME/PAUSE_RELEASE) without
-re-invoking hw_params(), the hardware keeps 32-bit word length on an
-S16_LE stream (with BCLK locked to 64 * LRCLK), consuming two 16-bit
-samples per channel per frame (2x playback speed / +1 octave pitch and
-continuous XRUNs).
-
-Measured on a Lenovo 14e Chromebook (Google Liara
- rev6, AMD Stoney Ridge,
-Coreboot UEFI) with an S16_LE/2ch/48000 Hz PipeWire stream held open over
-S3: after resume hw_ptr advanced at ~96,077 frames/s with XRUNs every
-~21.3 ms, while hw_params still reported 48000 Hz. Restarting PipeWire
-(re-running hw_params) restored 48,001.4 frames/s with 0 XRUNs without a
-reboot.
-
-Add dw_i2s_restore_config(), which re-applies CCR (when no stream is
-active) and the channel configuration registers (TCR/TFCR or RCR/RFCR)
-programmed by hw_params(), and call it from dw_i2s_prepare() and from
-the START/RESUME/PAUSE_RELEASE trigger paths.  Covering START and
-PAUSE_RELEASE also handles streams suspended in PREPARED or PAUSED
-state, which never receive TRIGGER_RESUME.
-
-The channel enable registers (TER/RER) are deliberately left alone so
-that platform code which selected a specific channel, such as AMD ACP
-CAP_CHANNEL1 using RER1 for headset capture, is not clobbered.
-
-Tested on the Lenovo 14e Chromebook above: playback resumes at normal
-
-speed after S3 with no XRUNs.
-
-Fixes: 0032e9dbc5d8 ("ASoC: dwc: reconfigure dwc in 'resume' from 'suspend'")
-Signed-off-by: Jason-Marshall Fastner <jasonfastner@protonmail.com>
----
-Changes in v2:
-- Restore only CCR and the channel configuration registers instead of
-  calling dw_i2s_config(), so TER/RER channel selection (e.g. AMD ACP
-  CAP_CHANNEL1/RER1 headset capture) is preserved.
-- Also restore on TRIGGER_START and TRIGGER_PAUSE_RELEASE to cover
-  streams suspended in PREPARED/PAUSED state.
-- Correct the commit message explanation of the resume ordering and
-  add the Fixes: trailer.
-
- sound/soc/dwc/dwc-i2s.c | 40 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
-
-diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
---- a/sound/soc/dwc/dwc-i2s.c
-+++ b/sound/soc/dwc/dwc-i2s.c
-@@ -344,10 +344,48 @@
- 	return 0;
- }
- 
-+/*
-+ * Re-apply the stream configuration programmed by hw_params().
-+ *
-+ * Some platforms (e.g. AMD Stoney
- Ridge) soft-reset the I2S block
-+ * during S3 resume, reverting CCR and the channel configuration
-+ * registers to their reset defaults.  Userspace may then recover an
-+ * open stream via prepare/trigger without re-invoking hw_params().
-+ *
-+ * Only the configuration registers are restored here.  The channel
-+ * enable registers (TER/RER) are left alone so that platform code
-+ * which selected a specific channel (e.g. AMD ACP CAP_CHANNEL1
-+ * using RER1) is not clobbered.
-+ */
-+static void dw_i2s_restore_config(struct dw_i2s_dev *dev, int stream)
-+{
-+	struct i2s_clk_config_data *config = &dev->config;
-+	u32 ch_reg;
-+
-+	if (!dev->active)
-+		i2s_write_reg(dev->i2s_base, CCR, dev->ccr);
-+
-+	for (ch_reg = 0; ch_reg < (config->chan_nr / 2); ch_reg++) {
-+		if (stream == SNDRV_PCM_STREAM_PLAYBACK) {
-+			i2s_write_reg(dev->i2s_base, TCR(ch_reg),
-+				      dev->xfer_resolution);
-+			i2s_write_reg(dev->i2s_base, TFCR(ch_reg),
-+				      dev->fifo_th - 1);
-+		} else {
-+
-			i2s_write_reg(dev->i2s_base, RCR(ch_reg),
-+				      dev->xfer_resolution);
-+			i2s_write_reg(dev->i2s_base, RFCR(ch_reg),
-+				      dev->fifo_th - 1);
-+		}
-+	}
-+}
-+
- static int dw_i2s_prepare(struct snd_pcm_substream *substream,
- 			  struct snd_soc_dai *dai)
- {
- 	struct dw_i2s_dev *dev = snd_soc_dai_get_drvdata(dai);
- 
-+	dw_i2s_restore_config(dev, substream->stream);
-+
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
- 		i2s_write_reg(dev->i2s_base, TXFFR, 1);
-@@ -367,6 +405,7 @@
- 	case SNDRV_PCM_TRIGGER_START:
- 	case SNDRV_PCM_TRIGGER_RESUME:
- 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-+		dw_i2s_restore_config(dev, substream->stream);
- 		dev->active++;
- 		i2s_start(dev, substream);
- 		break;
-
---ffe6f79b6200c7392459f6b54bdd522dad2aab91010085119f55d9448a2a
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"; name="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"
-Content-Type: application/pgp-keys; filename="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"; name="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"
-
-LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCkNvbW1lbnQ6IGh0dHBzOi8vZ29w
-ZW5wZ3Aub3JnClZlcnNpb246IEdvcGVuUEdQIDIuMTAuMAoKeGpNRVl3b2JpUllKS3dZQkJBSGFS
-dzhCQVFkQXk3OW1FdmtUQUtnYTFYMDc5aXRqVis1M0FTSGF6dElmYlZnVApLcE91bExYTk9XcGhj
-Mjl1Wm1GemRHNWxja0J3Y205MGIyNXRZV2xzTG1OdmJTQThhbUZ6YjI1bVlYTjBibVZ5ClFIQnli
-M1J2Ym0xaGFXd3VZMjl0UHNLUEJCQVdDZ0FnQlFKakNodUpCZ3NKQndnREFnUVZDQW9DQkJZQ0FR
-QUMKR1FFQ0d3TUNIZ0VBSVFrUTJlc2pjZzFoTDFzV0lRUkI1cGxlS3ByblhNb3NDei9aNnlOeURX
-RXZXOVpUQVFEMwpjdW5MYmRtalZFV0d3VS9CZVhFL1JRYkZ2Y0ZqcUR4aTFHRUpmYkJvUXdEK09N
-dW1lT1Vmc3JJSGNDM0dmclIrCmROSGJobTFLQUpEaFNKSXFxdllMSVFUT09BUmpDaHVKRWdvckJn
-RUVBWmRWQVFVQkFRZEFJeEFkMFVSMzRzbFcKdWpxNzIvSFlVcTdrWWNWSzVsWFltaVhvUEtuTkFU
-VURBUWdId25nRUdCWUlBQWtGQW1NS0c0a0NHd3dBSVFrUQoyZXNqY2cxaEwxc1dJUVJCNXBsZUtw
-cm5YTW9zQ3ovWjZ5TnlEV0V2VzQ3SEFQMGZWNnVCQU0xWU4rNkYvM1BlCjlDallBcVBCUlp0M1V0
-MDlJelp6TmxDZDhnRC9ZSmVLcEQrRDJkdzFqL3d1UXdIaWpjbSt4Nk51Mm1JR3pYNjIKcG9kUjRB
-ST0KPXJTY0oKLS0tLS1FTkQgUEdQIFBVQkxJQyBLRVkgQkxPQ0stLS0tLQ==
---ffe6f79b6200c7392459f6b54bdd522dad2aab91010085119f55d9448a2a--
-
---------3bf13fd6da3623a017d310ecef5cace4d21f0197e6f19fbe43c1036aa9e7a814
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wqsEARYIAF0FgmsvWpAJENnrI3INYS9bNRQAAAAAABwAEHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmcK+KVggwKTuQjPXl/1KNh4FiEEQeaZXiqa51zK
-LAs/2esjcg1hL1sAAGj6AP9AT4quv/R/BTICwoD122ZH5+cnfI+QsEsTIkDM
-iYqoawD8Cm0pLQCk4J1jxMPJfg4MZAXzJTylCTPxFJxZAGF+kwY=
-=QvHM
------END PGP SIGNATURE-----
-
-
---------3bf13fd6da3623a017d310ecef5cace4d21f0197e6f19fbe43c1036aa9e7a814--
-
+wcd-mbhc-v2 can issue unbalanced MICB_DISABLE calls through=0A=
+->mbhc_micbias_control() during headset hotplug and plug-type detection=0A=
+(via wcd_micbias_disable() and the exit path in wcd_correct_swch_plug(),=0A=
+paired with MICB_ENABLE in wcd_mbhc_adc_detect_plug_type()), while=0A=
+wcd934x_mbhc_request_micbias() unconditionally forwards every=0A=
+MICB_ENABLE and MICB_DISABLE call to __wcd934x_cdc_mclk_enable().=0A=
+=0A=
+On Samsung Galaxy S10 (SM-G9730 / beyond1qlte, WCD9341), repeated 3.5mm=0A=
+headset hotplugs trigger unbalanced clk_disable_unprepare() warnings on=0A=
+ln_bb_clk2 and subsequent MBHC over-current (OCP) buzzing loops.=0A=
+=0A=
+Track MBHC's mclk requests with a dedicated mbhc_mclk_lock mutex and=0A=
+mbhc_mclk_users counter so __wcd934x_cdc_mclk_enable() is only called=0A=
+on the 0 -> 1 and 1 -> 0 transitions. A separate mutex is used because=0A=
+__wcd934x_cdc_mclk_enable() acquires wcd->sysclk_mutex internally.=0A=
+=0A=
+Also check the return value of __wcd934x_cdc_mclk_enable(wcd, true)=0A=
+before incrementing mbhc_mclk_users.=0A=
+=0A=
+Tested on SM-G9730 (WCD9341) with repeated 3.5mm hotplugs: no=0A=
+ln_bb_clk2 warnings, no MBHC OCP errors, and clean impedance detection=0A=
+(HPH_L =3D 36 Ohm / HPH_R =3D 34 Ohm).=0A=
+=0A=
+Signed-off-by: Derek Lam <chunyaulam@hotmail.com>=0A=
+---=0A=
+ sound/soc/codecs/wcd934x.c | 25 +++++++++++++++++++++----=0A=
+ 1 file changed, 21 insertions(+), 4 deletions(-)=0A=
+=0A=
+diff --git a/sound/soc/codecs/wcd934x.c b/sound/soc/codecs/wcd934x.c=0A=
+--- a/sound/soc/codecs/wcd934x.c=0A=
++++ b/sound/soc/codecs/wcd934x.c=0A=
+@@ -552,6 +552,8 @@=0A=
+ 	struct wcd_mbhc_intr intr_ids;=0A=
+ 	bool mbhc_started;=0A=
+ 	struct mutex micb_lock;=0A=
++	struct mutex mbhc_mclk_lock; /* protects mbhc_mclk_users */=0A=
++	int mbhc_mclk_users;=0A=
+ 	u32 micb_ref[WCD934X_MAX_MICBIAS];=0A=
+ 	u32 pullup_ref[WCD934X_MAX_MICBIAS];=0A=
+ };=0A=
+@@ -2457,13 +2459,27 @@=0A=
+ 	struct wcd934x_codec *wcd =3D dev_get_drvdata(component->dev);=0A=
+ 	int ret;=0A=
+ =0A=
+-	if (req =3D=3D MICB_ENABLE)=0A=
+-		__wcd934x_cdc_mclk_enable(wcd, true);=0A=
++	if (req =3D=3D MICB_ENABLE) {=0A=
++		mutex_lock(&wcd->mbhc_mclk_lock);=0A=
++		if (wcd->mbhc_mclk_users =3D=3D 0) {=0A=
++			ret =3D __wcd934x_cdc_mclk_enable(wcd, true);=0A=
++			if (ret) {=0A=
++				mutex_unlock(&wcd->mbhc_mclk_lock);=0A=
++				return ret;=0A=
++			}=0A=
++		}=0A=
++		wcd->mbhc_mclk_users++;=0A=
++		mutex_unlock(&wcd->mbhc_mclk_lock);=0A=
++	}=0A=
+ =0A=
+ 	ret =3D wcd934x_micbias_control(component, micb_num, req, false);=0A=
+ =0A=
+-	if (req =3D=3D MICB_DISABLE)=0A=
+-		__wcd934x_cdc_mclk_enable(wcd, false);=0A=
++	if (req =3D=3D MICB_DISABLE) {=0A=
++		mutex_lock(&wcd->mbhc_mclk_lock);=0A=
++		if (wcd->mbhc_mclk_users > 0 && --wcd->mbhc_mclk_users =3D=3D 0)=0A=
++			__wcd934x_cdc_mclk_enable(wcd, false);=0A=
++		mutex_unlock(&wcd->mbhc_mclk_lock);=0A=
++	}=0A=
+ =0A=
+ 	return ret;=0A=
+ }=0A=
+@@ -5884,6 +5900,7 @@=0A=
+ 	wcd->sdev =3D to_slim_device(data->dev);=0A=
+ 	mutex_init(&wcd->sysclk_mutex);=0A=
+ 	mutex_init(&wcd->micb_lock);=0A=
++	mutex_init(&wcd->mbhc_mclk_lock);=0A=
+ 	wcd->common.dev =3D dev->parent;=0A=
+ 	wcd->common.max_bias =3D 4;=0A=
+ =0A=
+-- =0A=
+2.47.0=0A=
