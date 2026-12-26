@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798322091;
-	b=LDEDfQo50ke6jPD6Vh+mM3VUl8kKj/q3Rq2dKtI/CmsqHBIVcnN36XnOssneFB4fdH3E
-	 aKsdyKm6Rt56b0TNNnYc5+lKUDS2xewjX0ixuyjn2EXYDgaSr6xtE9uQBOkebL8wtUzgA
-	 CGW7Rq1TNQh/zg86SSfVIlFs1rcnJRZSNBJHzth+sqygqXIYg+AgaHDdQFsDAAFm/50Jx
-	 YacCxzX9VKNWBlNmlQ1+6EKjcomHX8vOfthfcG4genqC3lpRqHdUt0KziemortnadjBww
-	 Hg8P+0bAlD5b3DIkwdw9CgK45ADOUObFSZ92F1AgvrvGCH58rU7kK4feMQdf+2Gx5Pw==
+	t=1798322622;
+	b=jvGCoVL6KNNdvpkbG9B1Xn+serh9Ruhve1Udy3qArGeTrdT1tU2IDz3iaSogA2xDM8dd
+	 ivUkvzz326UM/WanT+Mgp0dQLmTK/Q/DbsKVomwKyHuXtriXyBJPwXR4VMW3rMdOiubkm
+	 FXFTlAV5RUi4+q+vhV5rwFVKyo1anHimCV02dE3SEo8fB+lYXdUFU06DAJ1zseVuCgSp2
+	 KcP5jZioEUf1G2XfLbnAAl85LI4ZVLpKsP5Uy9CJq+YojVqhEnn17IeCcZXEDZc30Rh6B
+	 6qfLuj8fGaKsHBPwgZZCIwv/MdYo72fIFMbsEeDL/pQTaxxgmu+JmwfRwOafz2g60eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322091;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aVelGG6rIdmBgu8gb6vOQ1dOv1Q99V/A+UPHUlnhn40=;
-	b=T2H4CrHmHcce/VQ/sIsMSMCjcHuMz9m0pWWmVbqIkSCbEQFVKPOSoKaMeOosllnsD4Tw
-	 kZHkd5YVoNfkSdj2hgnAwKpE2eFnTiys+KpcqDW5AtwnuEr1XEsGeL9J5ffUlU70afZIE
-	 vTEndOkzNUE9pg6IY8gYBPBBPyWWZRw0oh8bqB0KJxAC2+yA68Lz22g5I3OJeeno7iL/p
-	 AhHC+J0hKu0UHHU+e3BJRzsfk9fLIgPlpg2L2nOc7AEszxwbxHGxLLCCajcTk8SBlHn++
-	 u36pMTdOBikI5kHFsnMw9lqaaYVnrJHfmxPys8nRN1riUu2k1l9eDJpxB3wcwZx+C8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322622;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nsdYL33O7tNTnsFkzbbbfHGZw7wvFAJMXTd/hbR7Awg=;
+	b=KUpeDLs8Svfceit6pugyqWUvkVtTnZW5oWgZ7Aohk0KEcSSGMv5+ji9bkSj6JMlN1iVz
+	 5IMQuEomSvhV8RFkL3RVswvZHgK59sa7It6GvliF9pYliKcMTzOdjmxho4WVEAk+pPHSN
+	 VmKcnbaImIZMyuFFL7jFD0iMF0G/4lcm9cbWO7t2Nfj5VW7sK5nN0ANe5YkuH2+b1/4sI
+	 0+PfSHqjEC32/iR/KGrjxmfTvXEDjmsGry8NDfl3x7LOJwkrThQzyMKSUXnOA/l1a4CSm
+	 q5ps0L4xsboZErp0N4gl6M+rwtr7dGSTjFDkI5VqggyftfSw7xHQqSSxb2csV2X+n9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeCDnS15;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="PEOMv/tj";
+	arc=none smtp.remote-ip=79.135.106.96
+Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B3DD606A320
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 21:54:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B3DD606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F54606A329
+	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 22:03:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3F54606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeCDnS15
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso3838826f8f.1
-        for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 13:54:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798322090; x=1798926890; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aVelGG6rIdmBgu8gb6vOQ1dOv1Q99V/A+UPHUlnhn40=;
-        b=ZeCDnS15aUETcO+BGlOty3ejL6nAfiwGzU6TJ79F/f6VvgyVSd9aBiHe9XLdeSePu9
-         YdiqwkKmDyjNzRPnr5moYa593Jnfk977rl5sWca5phaR5xWOpnAGnLnNM3norclEJagF
-         4bd5IpOas5QXmdYLk14CEcMCS/C8TGmhdNjHVPuIyotFGKed6aUwSptXX9u1SFTKkeeB
-         oTXom6ary0+qBrqQEWR3WAxk00yyrRhnMKbX5fUWxn2nTOtWsTOgAwqSPmJRZl5d3185
-         fSt7IhXLrjUWj1N0W5gkuw6E9acY6Zp984B3wOfUY9mBl1ep1JnxZnwSjTbJ1nPtImEK
-         kfsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798322090; x=1798926890;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aVelGG6rIdmBgu8gb6vOQ1dOv1Q99V/A+UPHUlnhn40=;
-        b=fO7uyrxnCqXQbsVIUleB6HHd4ajJMIcrJWY2Io+8qCKewF1bAdM8enPUU3B/zB3CAF
-         xdADcTrrM2UjbN05Vt4a3RBr/E9/mjX3PeK6KhfuAI1uweMn9XRNIexEE2BjzYS6/XkO
-         qey0ELecidSSZ6FLL+XPeQmDPlqrn2y2JOQ45ZpspwCLQs/PGzogalgOE3a1iPIvIgNG
-         ETYXbNMPc/GeQ6YcEh5Coq2SWIl8wnAJXzvvlJI+N/Ak3NBD0GogEFCT0r0xMxEGPBsC
-         Og4X8lx5G7SBf82sjEJ3irLAP5uvBba4MVROW9w/lVaV27yezwuuTqqPLiC7MmUmZk6S
-         L53g==
-X-Forwarded-Encrypted: i=1; AL+hErGGhJH7T8+cY22un/SC1I5+10JhuTlkEfUEHnNNge+TvB1fGgsUAHCypGsqBLtIwX4pQB5gHOZvlRB01g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcMyu0JnHXECB55HmgHQYB53oY31vqE1AO3g3sKnyh+WrNqOZs
-	TmVjX6HMhif7rk2u+JZKBLGiRNMnbC7kF1OUZlL3jHKCSRMI0SeS+bu3
-X-Gm-Gg: AZFdTZe6Q/wNLGG74EcxLvws5BSjzlbI9GTaAq1Fh1kZEiM0CCjW7lY9zTfOo555UGs
-	mGCgrxa1+oeoB667ZV7rMGT7Rtzw/qgJUvzQZxMGXVx+UH7HuhjExzJz7aH84rGteLxVZo8EzH5
-	hIr3SbtlW0x2zUI+JxO5yYb3Ydz73cZ2fYk1V+C4Gb/VuduSqVOnT6Bprow9rxB22b6EWuKKI+C
-	vnzJ3qu98XBWogRxdqzqBOb+ro0hSDWjOpzldHMHVPJ28yx75lb/fxoXxwDOyuAgr4Xt8ti3scP
-	5I7Ra4NvlWYu/mD+njGGy6diVsHmOKt4+NfYn/3flrsYMUSmh+XQV/NDuXBYVDIOiVrUFmqBnuT
-	DdfR/n96hN3ot8Gtvg6OWutb46ywI+TnBeUG5yb+V/iDXHHMZDPwL+MWAyxiZ80tBIJSTLeXBum
-	3DThPPbvny0sftb4uzf4pqiR/apYA13MYhv9zWBhffOwlTkrbkB39cBdZULjNxc8Hbip7bFJ6AD
-	1uJMOI/7Bwwfzm70Ri2Kg9/uFxnzNUa6C8ql5b173YMuRPUcIghN+PwZ/VoQlenTZX1YS87D9Nm
-	u6AJBYuz5isCmwa7N59KblNa9m565xwaD9cgSG8MJ5rlYTeXAfOsd+kvrgMdTgQxPs3p5oDEM38
-	cD5gpPKZTbTrzc+GWocQY8oDEqoavM6lutAz1LLbEdZ+/ean1ucOnHcbs
-X-Received: by 2002:a05:6000:41d1:b0:4eb:b895:f01c with SMTP id ffacd0b85a97d-4f00e1d7096mr24523735f8f.53.1798322089543;
-        Sat, 26 Dec 2026 13:54:49 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8013:be8d:c8bc:b9ea:5d20:cf2f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm46787370f8f.21.2026.12.26.13.54.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 13:54:48 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: broonie@kernel.org,
-	linux-sound@vger.kernel.org
-Cc: Markus.Elfring@web.de,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	cezary.rojewski@intel.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	jekhor@gmail.com,
-	oder_chiou@realtek.com,
-	dmitry.torokhov@gmail.com,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH v20 12/12] ASoC: Intel: cht_rt5677: Undo failed amplifier enables
-Date: Sat, 26 Dec 2026 22:54:04 +0100
-Message-ID: <20261226215405.1641970-13-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
-References: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PEOMv/tj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798322619; x=1798581819;
+	bh=nsdYL33O7tNTnsFkzbbbfHGZw7wvFAJMXTd/hbR7Awg=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=PEOMv/tjOmmip5R7SH/mgys0cev9nyvebS9ZWS70DOB5IHMb/r521xZXwd49XgB5T
+	 wBQUvQGgYV5S9RTa0SUkg8MVyMpMwCIKbDgd7UBcICBtOqidAWmC9XP2HeoZ8jv8Gl
+	 yZhWMZZUikOVyKuMvldgZA0viJPvfKe69Ux74FqKqVOExBnvmoPWNKqjBhX6RlV1H0
+	 fsZ4f7+5SNZxD+JyStCTbWa3ukptRJnDKVSjd/IYvHMXM/axkbgO9k6habH/ZKZEwT
+	 ZH36Tii96XvsX5VCFyIZnYU/HXbmK3dnnGYZsv4uzXNQTIf00fsfrVsS/V33cA0ZAZ
+	 wlUINamMBntZQ==
+Date: Sat, 26 Dec 2026 22:03:34 +0000
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+From: Harry Austen <hpausten@protonmail.com>
+Cc: Mark Brown <broonie@kernel.org>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, Harry Austen <hpausten@protonmail.com>
+Subject: [PATCH] ALSA: usb-audio: skip C922 capture mute control
+Message-ID: <20261226220309.6858-1-hpausten@protonmail.com>
+Feedback-ID: 53116287:user:proton
+X-Pm-Message-ID: 791dab3cb33f468dae32d324d477a95643c0c757
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -112,64 +61,87 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The codec may apply a GPIO write even when the bus reports an
-error. The headphone path then leaves the amplifier enabled.
-The speaker path turns off the boost but can leave the second
-enable asserted.
+The Logitech C922 (046d:085c, bcdDevice 0.16) wedges its USB audio
+capture stream when the mute control of Feature Unit 5 is toggled while
+capture is active: muting before opening the stream and unmuting
+mid-stream leaves all captured samples zero until the camera is
+physically power-cycled. Desktop audio servers that manage the hardware
+capture switch (e.g. WirePlumber without soft-mixer) hit this at boot or
+when the microphone is muted during a stream.
 
-Drive the affected enable low after an ambiguous error. Preserve
-the original error and warn if cleanup fails. Always attempt to
-disable the boost even if the second GPIO cannot be cleared.
+Skip creating the mute kcontrol for this device using the existing
+usbmix_name_map ignore mechanism, so mute is handled in software while
+hardware capture volume remains available and adjustable.
 
-Fault injection in the DAPM callbacks reproduced both cases and
-checked recovery on the next power cycle. OpenAI Codex assisted
-with the change, testing and description.
-
-Fixes: 5a0c90cb911c ("ASoC: Intel: Add Cherry Trail RT5677 machine driver")
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Signed-off-by: Harry Austen <hpausten@protonmail.com>
 ---
- sound/soc/intel/boards/cht_rt5677.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+Testing (Logitech C922 046d:085c bcdDevice 0.16, card 4 / hw:4,0,
+PipeWire stopped, arecord -D hw:4,0 -f S16_LE -r 16000 -c 2, fresh
+physical replug and unmuted 3s baseline before each case):
 
-diff --git a/sound/soc/intel/boards/cht_rt5677.c b/sound/soc/intel/boards/cht_rt5677.c
-index 47ba0217fcddfb9ff38f87940c89a445a91e1db3..6d9735989e1bab0ce4129530a887578ec7631c82 100644
---- a/sound/soc/intel/boards/cht_rt5677.c
-+++ b/sound/soc/intel/boards/cht_rt5677.c
-@@ -128,9 +128,17 @@ static int cht_rt5677_hp_event(struct snd_soc_dapm_widget *w,
- {
- 	struct snd_soc_card *card = snd_soc_dapm_to_card(w->dapm);
- 	struct cht_rt5677_private *ctx = snd_soc_card_get_drvdata(card);
--
--	return gpiod_set_value_cansleep(ctx->gpio_hp_en,
--					 SND_SOC_DAPM_EVENT_ON(event));
-+	bool enable = SND_SOC_DAPM_EVENT_ON(event);
-+	int ret, err;
+Case A - amixer set Mic nocap; arecord -d 10 & sleep 3;
+         amixer set Mic cap; wait; then arecord -d 3:
+  baseline:          peak 2348, rms 180.63, 95015/96000 nonzero
+  first 3s (muted):  peak 0,    rms 0.00,  0/96000 nonzero
+  last 3s (unmuted): peak 0,    rms 0.00,  0/96000 nonzero
+  fresh recording:   peak 0,    rms 0.00,  0/96000 nonzero
+
+Case B - amixer set Mic nocap; sleep 1; amixer set Mic cap;
+         then arecord -d 3:
+  baseline:          peak 2386, rms 244.98, 95101/96000 nonzero
+  fresh recording:   peak 1429, rms 119.80, 94966/96000 nonzero
+
+Without the quirk, muting before opening the capture stream and unmuting
+mid-stream wedges the microphone into exact zeros until power-cycled;
+toggling mute while idle is harmless. With the quirk applied, capture
+mute is software-only and hardware volume (Capture 8 [53%] [36.00dB])
+remains adjustable.
+
+ sound/usb/mixer_maps.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/sound/usb/mixer_maps.c b/sound/usb/mixer_maps.c
+index a34ed97d0f15d..67c3d6af56005 100644
+--- a/sound/usb/mixer_maps.c
++++ b/sound/usb/mixer_maps.c
+@@ -573,6 +573,18 @@ static const struct usbmix_name_map sony_ps_eye_map[] =
+=3D {
+ =09{}
+ };
+=20
++/*
++ * The C922 returns all-zero samples after the mute control of Feature
++ * Unit 5 is toggled while capture is active (e.g. muted before opening
++ * the stream and unmuted mid-stream), even after unmuting, until the
++ * camera is power-cycled. Skip the mute control so mute is handled in
++ * software; hardware capture volume remains usable.
++ */
++static const struct usbmix_name_map logitech_c922_map[] =3D {
++=09{ 5, NULL, UAC_FU_MUTE },
++=09{}
++};
 +
-+	ret = gpiod_set_value_cansleep(ctx->gpio_hp_en, enable);
-+	if (ret && enable) {
-+		/* The failed write may have reached the codec. */
-+		err = gpiod_set_value_cansleep(ctx->gpio_hp_en, 0);
-+		if (err)
-+			dev_warn(card->dev, "disabling headphone GPIO failed: %d\n", err);
-+	}
-+	return ret;
- }
- 
- static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
-@@ -163,8 +171,13 @@ static int cht_rt5677_spk_event(struct snd_soc_dapm_widget *w,
- 		goto disable_boost;
- 
- 	ret = gpiod_set_value_cansleep(ctx->gpio_spk_en2, 1);
--	if (ret)
-+	if (ret) {
-+		rollback_ret = gpiod_set_value_cansleep(ctx->gpio_spk_en2, 0);
-+		if (rollback_ret)
-+			dev_warn(card->dev, "disabling speaker GPIO failed: %d\n",
-+				 rollback_ret);
- 		goto disable_boost;
-+	}
- 
- 	msleep(50);
- 
+ /*
+  * Control map entries
+  */
+@@ -606,6 +618,10 @@ static const struct usbmix_ctl_map usbmix_ctl_maps[] =
+=3D {
+ =09=09.map =3D audigy2nx_map,
+ =09=09.selector_map =3D audigy2nx_selectors,
+ =09},
++=09{
++=09=09.id =3D USB_ID(0x046d, 0x085c),
++=09=09.map =3D logitech_c922_map,
++=09},
+ =09{=09/* Plantronics GameCom 780 */
+ =09=09.id =3D USB_ID(0x047f, 0xc010),
+ =09=09.map =3D gamecom780_map,
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+--=20
+2.98.0
+
+
