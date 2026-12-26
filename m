@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798307498;
-	b=Q3oAwBKXfznpan2fWlQbZZJ7xMhoFuJVW8ubLNKbj2no1lhwTbAMWKC316oWv4yk4VWb
-	 Z+B+pQLlkwO3YrNdoziDSYKrhdqTQNTnkPqucj7vqcig+o6AZtfDnVWhz5WJuNRmgVmLw
-	 UZKEHu5uAMjxJ4mahHz0LYuW/DpaQ56wBa3fZkmp4vJDQwmDW04Ymw+TUt9fS+EN3GFgk
-	 TIwgF6tzDE4zGAgEteJ3ULNJvZvRLrJN68gwgE+19HbrUnNrBE9KSP61UTsNcwjyFWhUH
-	 ptDgLNrWOyh9/bj8AKpblbXoKp9Xt1ctb6wi2fWEukDfIBXN8qa3xWLdhf1GGHblweA==
+	t=1798308679;
+	b=zQZIDTXs+2x0CY4dE5AjHb2vpFYiZaiwS8f5qDVCPDkONph3Qot/K/gn9jbqG15Qx9y9
+	 2xnN+igUucEjcK2tTyZJNh9q3AxBlI0GhGJ77VUjGy89ygObsnObSoC0xlE4VknFV21m/
+	 oIsm+USBZz88cB41vbCYZF7Z0q2FIykaGZoUzXTayl3p6/MiywNPVoW2kzu2EFf9Miz5W
+	 FVhaiLOXL6Urup20ldrAYK0NGhql0V82lCxS8T4P+BKYxl5AJ32lD02/2+Wp37PIAolBh
+	 4VVEVCX+Qr6LoHuczy2bIyxnOXB7WfxiGD3MtHJgldUS4ApG9RrElfTWxs3efZYvV6g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:
-	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pAAw1PdUtox01b5BDqQ430wJhdiPWosFnDmgsIF+CrA=;
-	b=N3QRJvAie/D1kOJCRbHjm7m9vV9rNlgsbN6k8U71lPwpQ6xHRR/oZPt0ooOuWQpi7HRd
-	 1sEpU1D+iyghCqGD7MX+t/Q0xIasM3jOyzrd5a/4YIw+gIMClKtk4Xan0xayaSu1iVfK7
-	 mN9hvFN1SlilvOye2itVTbitf0E0wsgyyiVEza8tIYp8onkyNZjurzagUlRP/4UkckQrp
-	 MsTywRRH1MZZdG+EBiB9nKqbetRGhAlTM1vlVa3I38k6BJUBMuVsy2310RoiLAGuvvPeF
-	 l6iJ3+a0ebfvOcBIvLOJnShGnPK5P/uGB6TjR1UNY7SGGQPo1jJABt90Ddcizgq2D0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308679;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Wzl37rpPKfDzs2IMypK8Mxx3tI7SsMs4LLpsHhuMXXg=;
+	b=eaMRlkyntCA4KMD7HIIJIXOwzO6kDikYYyYI/TpP0ll5uwi0xK9XfF+KuuBMSqEv29Db
+	 Yi0wFrIMETWYA2p6Q5Le5EIj2bv7WXEIunkWfp+AQovkQ7/xz5AloTFo30knO/L0Nz7k5
+	 2OIszk1PBcffzJ4YRaBD9OoGYD9furSw6G75P6ZFoKw5UKmZpUVvzQe5io9cL4ukrrdsg
+	 TiwOJMu6rLd0OQxqEAup0yM06vm+O83q232zweu9bn9GgxZ3vFOPm3MEha8XzKrpEEXUp
+	 Jv8sj+nqjWeyfl+xi6cUCyvcXCbBLPNtgZSQ0EQFysHqKn1Hr0aWjJG8jYl6zoTzg9w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEBNlSUm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
-Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZK8vNWi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D54606A31A;
+	Sat, 26 Dec 2026 18:11:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZK8vNWi
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798308678;
+	b=aLdgOFiNEAZ/K8tx/W0E0lTXAl4FKxPGKIgvECrwkQKRxXGPHgLipiQWsEAkyMYz/8UZ
+	 SywzfPKwttRK76Wb3ssb4X5pvFdrWxJbOACoUdKUQv2p0rXZCpw8R6yHAqq1/Fi2y8yC8
+	 EozU3kSoQMv08IvEpN35bOD2SpgDDlteEByMnqbrE+CMYQlqTVtwAZ0zOoHaWB/QUtfBA
+	 buAO/BzAfZ+qlt7x3Vy3fZIxVKkHt2ZNmoQVsEZe1Ib/PCZ7J27FDd83q8VCoYINg3OEu
+	 /7WIz4153ys+vvNZ81l8U3xFto4BdT4EODs4yg1EKbkKHmySMW5BWNUCiqRTOg2rnrQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798308678;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Wzl37rpPKfDzs2IMypK8Mxx3tI7SsMs4LLpsHhuMXXg=;
+	b=2XAgXYATIWTomCJQVvI06TVqpgkHK/R5kGRWJwou0pXOEXSwPtEg+9/ufzUjBKXQcjXS
+	 ZT/tJx7SWtnB7bYiV9pzJ9Gp/AEl5R6Ag+L60u3+dhsopAX1IDAdzCWPGUimDLOwjUsEl
+	 fBmJtSmLqWrpAiFOkwPs0iSYqqSYw8QeCJStwHSsgSfChTH3Cl3NlFXl1qJOe2ybr+0mR
+	 t/LYHNm+BniI8edfEzwfPoGhWdLN10WLY2jphpPyi/Ls0xMuENFuAspXddN1HRW/gaNO0
+	 dt/zvXY8Bd5Cr+uU4ZiertHzDBPcpjU7e6g0lwPg8MDrkdLomdG6ouVSRe4c4w80D0A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA211606A31F
-	for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 17:51:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA211606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEBNlSUm
-Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f037541aefso1213435e0c.1
-        for <linux-sound@vger.kernel.org>; Sat, 26 Dec 2026 09:51:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798307497; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NDSln3aDIeedtVMu17MPSOT1LpO8w0fV+3lP1JV5Yg+XEVy++aeL2ElPo5sallUu9a
-         fs4s9x8SFWHWqGV8+QCtFubVZ/T1yAQYXHvO4ukjw7RWpFATIp+dHIqBcyQanqtorS4Q
-         eRgUyyeu8Uz03jXRMgNEEZ4i2kAUcsBogbueeSbCOSKXkMoZOG2j2WPzngEqw346nw5I
-         cJG+SR/8aGtfqTdXLSjvohfqyDdqn60QWU4FcpkZN0l1XrDd49D48Kn6vtRdFbH6TCXk
-         bHBd9HyvF2k4MXMkiqP6facUYNIaf9HyLwuuYXHvyBe3gs0LQ4MrHxtTm92fZpubWR9S
-         l+OA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:references
-         :in-reply-to:from:mime-version:dkim-signature;
-        bh=pAAw1PdUtox01b5BDqQ430wJhdiPWosFnDmgsIF+CrA=;
-        fh=0IEaCgWeX2UxKWJ6wE8x835VZsFv8jGAm0k3Jod5WcU=;
-        b=l8TZ/e9R61JoDcI5wPlvChXcvIXhATCcr/gMctVdshu46rowKCsyfEonzIh/pZR4Nn
-         qxnGRTYldyz+cAM4JFS6sr2NqZKD7CQaibSsMFiUGadDqSKgnANg5Qclf3+62zIDvanK
-         dl6EXzc92j1octEfHtRimEoRT9SQatyYivFtFp4SqrI2woP4W75WD3qoEsLgB+bOjdFU
-         f+zNc9sQHGswFNaaLI8Jijuwy4e3FpiPU2mQrbjJUMuOGpC//HGpjKXrz0fg5E55nkZe
-         jeC5+nzCKGor2Hhe94CKUKZDW63TJ5pl6E8fMcXUvGI7V6s+p6QjZ3bbm4bZ+9VxRZvZ
-         5S0w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798307497; x=1798912297; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:from:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pAAw1PdUtox01b5BDqQ430wJhdiPWosFnDmgsIF+CrA=;
-        b=lEBNlSUmEBTWHKe4mgPpTpb2H6Q0X+7tYpy4pqYPrigfE2gYvQ7iv7b8vF8afUGIgQ
-         D/xnJkU287crkTE8SmkPa/1F/aNDpiRa9YmY2v5RrXkVFu3baVqeUBlNeixGzVngk+2M
-         Tfqpg/SMtfRuDpiVswG2idKDEmRXg+q4zlNumCwF0cQSvEqCTm23AaSftW4CeFNhGZ4J
-         drWFWwuMHDdPTX+FyOnxlH45nHuQsBrfuQD3ahNd4DkZVpfQtKR7IrCjGIJVLRVwHGwe
-         NCekimW99P0yyOzeh5L8labWmBJVcIA7Soq3k8Zr7F1KFOT1EvOWopPnPu94hbuTzlxH
-         +lGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798307497; x=1798912297;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pAAw1PdUtox01b5BDqQ430wJhdiPWosFnDmgsIF+CrA=;
-        b=Z6p6y987Kr/HCUTEM5P95hR/uPTI2B7PY5Tk96Cr72fpwnl6i13OJBD165risgTXqx
-         WSlhRoyIfRiOCpXsi4MdPpyghpv8kSYDGCaZF6ysNBTr+WiUc9PIv7NqkNrcz9CE9umV
-         ZrJYWC8o0T5gckSscyu7qVtKn/GD0MF168CMTXNuSE1S2ZEEmYCDjhW6yW6M/8yp+JJe
-         96kcGkKh+mGxhnxT5vNlV0fGIPfXeTNcKPlFBDo5t9+BsjRcjBsrqOOJzypet9XaVhxv
-         kPtynYeL7MgRuz/foqPsrHbx+IC5tjFY/C4MckZuByYszqgTRmuQjq1GNjD11Z/IdXWM
-         gUWQ==
-X-Gm-Message-State: AB4q+uHniUsM0nBdKZf3RVKf85yZ+gvltph1tZEvstezltT7lGVWBvoF
-	nRCD+obFkNCh84rA+bSkQp39U1rgezvaPeCpKtC0oGOpVpa6gar0Rd9uoZZWjeLk7NRf82S7G5q
-	QBT7R2QZ0+jV4cKtsh2qxVy83s1ZRsPY=
-X-Gm-Gg: AZFdTZepklD6szU2RSuK7aOYpNJfjtAybX7ajfBU2+kfluGhoZYKrAND3W+7ztbmCLk
-	E7RM/aARPywJRN4kkssypy/ZQBhlXj/IgDBpSSdGWXSscusjHivgluVHoqPvYQHsKIv7bqmbr4Q
-	G3eleldQ/OUAaO6Bo2Ovtq+ndl3qcutQOS5CXQ8gHwgjXI//M6f3D+3bV6ss+a0Qc1H3kSIp4GB
-	slHVMVXJLqYzgJ8MffzZLvwlsb/L43pZwUP6kpTqpC+Q/ypGL4Ukm81SwP2hWoM7laDfCwRDYzH
-	nFWUeAYsJziBZ9gwbrfXzrqbZJfv7e3+bPHpWx3ldcAQH4WQ3PWQ5rxI1f4QKvAwvZFWT2hM5zh
-	G3XqNyIOXhMRZx8zi89OW6fjWkFNhQJqv43H+/P0lRweFc8qy5lnaXZ5ZTXqPmCYX7e6XlOEUMf
-	3DHGZWHqd8BDw0OG/Kl1AmxDiQZC4LwnPjClCn
-X-Received: by 2002:a05:6122:e225:b0:5f0:42e1:d0b3 with SMTP id
- 71dfb90a1353d-5f1f4b88ad3mr4057414e0c.11.1798307496571; Sat, 26 Dec 2026
- 09:51:36 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 26 Dec 2026 17:51:36 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 11F161F000D9;
+	Sat, 26 Dec 2026 18:11:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798308678;
+	bh=Wzl37rpPKfDzs2IMypK8Mxx3tI7SsMs4LLpsHhuMXXg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gZK8vNWis+isOGE0I9B2T9J0ZJSaT37YGB14k+zsN2dKDISu1oMpOqdZ+Oj2JTCsd
+	 swzMO8UXiH83z6xbxDQSK3Zr0ruyPm6DCeOxrPq54k+HRojGQSySE4/OfV/tOpLIbo
+	 GwZ18LrYKxpQLvzJcS3/tzUijkwN/IrGurTNDgIMVC0AYVZYjpKYNWQI7QnVI7b4MJ
+	 MfhaTQNhdBatB3Yq4vPVJYl1OKxLc1RVATp+nChiysyqCAPsF7qf1q1SoOl69w5TaT
+	 Hwa9ZVcvQ8sV7AalAOudr1jlAdWM7mBIm8ir7iezRID2tb6XKdfcUZSpq+QkInDEsE
+	 sGpzupASyboJA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 95D3E57DAB;
+	Sat, 26 Dec 2026 18:11:17 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 02:11:16 +0800
+Subject: [PATCH] ASoC: qdsp6: q6routing: Serialize q6routing_stream_close()
+ with routing lock
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -106,58 +83,97 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-In-Reply-To: <1664d06f-f20b-4c36-a05c-cb4162163be7@web.de>
-References: <20261226120410.773986-1-mauriziocasciano7@gmail.com>
- <20261226120410.773986-8-mauriziocasciano7@gmail.com> <1664d06f-f20b-4c36-a05c-cb4162163be7@web.de>
-Date: Sat, 26 Dec 2026 17:51:36 +0000
-X-Gm-Features: Aa3M54ol-cRQuH3sNnTNwJk0e_htsUYhao4sBr4mPKfF8v8jckpCuoFZ_h3TSaU
-Message-ID: <CAO7O_xi+73T=1uVwhvQrt7TARAqL10sfFWXdBx11cmE0aU0dbw@mail.gmail.com>
-Subject: Re: [PATCH v14 07/11] ASoC: rt5677: Provide a bias path for headset buttons
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: linux-sound@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	broonie@kernel.org, linux-kernel@vger.kernel.org, 
-	kernel-janitors@vger.kernel.org, yung-chuan.liao@linux.intel.com, 
-	brgl@kernel.org, cezary.rojewski@intel.com, dmitry.torokhov@gmail.com, 
-	perex@perex.cz, kai.vehmanen@linux.intel.com, lgirdwood@gmail.com, 
-	linusw@kernel.org, oder_chiou@realtek.com, peter.ujfalusi@linux.intel.com, 
-	pierre-louis.bossart@linux.dev, tiwai@suse.com, jekhor@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-lumia-11-q6routing-close-lock-v1-1-7f025e6dd1b6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAEMDMGsC/yXMwQ7CIAwA0F9ZeraJEEXirxgPWOusIjg6liXL/
+ l3U47u8BZSLsMKxW6DwJCo5NZhNB3QPqWeUazPYrXXG2gPG+pKAxuDgSq6jpB4pZmWMmZ7onQ+
+ eye1p56Ad78I3mX//6fy31suDafymsK4fakYiVIEAAAA=
+X-Change-ID: 20261227-lumia-11-q6routing-close-lock-868a8ec65c46
+To: Srinivas Kandagatla <srini@kernel.org>, Takashi Iwai <tiwai@suse.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Mark Brown <broonie@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>
+Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
+ Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308676; l=2208;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=LO/jl8iNOS5oR+hjsnA8dLS+/LijbLDST/mJCWI6C7E=;
+ b=K0FfuPCQTrafVR6HvmSGNMev1C+1A7N0elM5qrQ9ETrapZra7brquVcXe/27vRrW9cJ4gDKoe
+ cRGpotqkH7bDpemu+Q21FMn8yFT3KSs22iXZ1DIKYdm841+s1LJR0vK
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Markus,
+From: Bin Kong <0x200kb@gmail.com>
 
-Yes, I think a shared DAPM guard would be useful beyond RT5677.
-For example, adau17x1_setup_firmware() takes the DAPM mutex and
-uses a common unlock label for several error paths. A scoped guard
-would let those paths return directly.
+q6routing_stream_open() verifies that routing_data is non-NULL and holds
+routing_data->lock while mutating session->fedai_id, session->copps[],
+and session->copp_map. q6routing_stream_close() checks neither
+routing_data nor routing_data->lock before traversing sessions, calling
+q6adm_close(), and clearing session->copps[], session->copp_map, and
+session->fedai_id, allowing concurrent open/close paths to race on the
+same session entry.
 
-Both RT5677 users pass a struct snd_soc_dapm_context * and use the
-runtime locking subclass. A shared guard for that case could wrap
-snd_soc_dapm_mutex_lock() and snd_soc_dapm_mutex_unlock() to
-preserve the existing lockdep annotation. It would not cover callers
-that need the root subclass.
+Check routing_data and hold routing_data->lock across
+q6routing_stream_close().
 
-I'd keep the guard local in this series and propose the shared
-helper separately with a second codec user, so the common API and
-its callers can be reviewed together. Would that approach make
-sense to you?
+Tested on Nokia Lumia 1020 (MSM8960 QDSP6 audio).
 
-With Best Regards,
-Maurizio Casciano
+Fixes: e3a33673e845 ("ASoC: qdsp6: q6routing: Add q6routing driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
+---
+Base: linux-next (next-20261221)
 
-On Sat, 26 Dec 2026 18:20:12 +0100, Markus Elfring
-<Markus.Elfring@web.de> wrote:
-> =E2=80=A6
-> > +++ b/sound/soc/codecs/rt5677.c
-> =E2=80=A6
-> > +DEFINE_GUARD(rt5677_dapm_mutex, struct snd_soc_dapm_context *,
-> > +	     snd_soc_dapm_mutex_lock(_T), snd_soc_dapm_mutex_unlock(_T))
->
-> =E2=80=A6
->
-> Can a similar macro call become helpful for further software components?
-> https://elixir.bootlin.com/linux/v7.4/A/ident/snd_soc_dapm_mutex_lock
->
-> Regards,
-> Markus
+Tool disclosure: an AI coding assistant assisted with auditing QDSP6
+routing concurrency during audio playback/teardown and drafting this
+patch; verified on real MSM8960 QDSP6 hardware (Nokia Lumia 1020 RM-875)
+running Linux 6.12 and rebased onto linux-next (next-20261221).
+---
+ sound/soc/qcom/qdsp6/q6routing.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6routing.c
+index 5e532b833..a0632ef91 100644
+--- a/sound/soc/qcom/qdsp6/q6routing.c
++++ b/sound/soc/qcom/qdsp6/q6routing.c
+@@ -481,9 +481,15 @@ void q6routing_stream_close(int fedai_id, int stream_type)
+ 	struct session_data *session;
+ 	int idx;
+ 
++	if (!routing_data)
++		return;
++
++	mutex_lock(&routing_data->lock);
+ 	session = get_session_from_id(routing_data, fedai_id);
+-	if (!session)
++	if (!session) {
++		mutex_unlock(&routing_data->lock);
+ 		return;
++	}
+ 
+ 	for_each_set_bit(idx, &session->copp_map, MAX_COPPS_PER_PORT) {
+ 		if (session->copps[idx]) {
+@@ -494,6 +500,7 @@ void q6routing_stream_close(int fedai_id, int stream_type)
+ 
+ 	session->fedai_id = -1;
+ 	session->copp_map = 0;
++	mutex_unlock(&routing_data->lock);
+ }
+ EXPORT_SYMBOL_GPL(q6routing_stream_close);
+ 
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261227-lumia-11-q6routing-close-lock-868a8ec65c46
+
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
+
+
