@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798322983;
-	b=zvyRZRs1inHaeci3bbfuzQKKLhoi9qrh3B8MLkFlEp5RYNXqMcL0h+BCVodgNKRPel5f
-	 X085VPDAJ0xWHhI5rm4d1I6u4Rx8MPsYUHpRIn3D39nFEigMilmVBbzqoZn3w8tLF449V
-	 xaYiKCctMmXifo3vDSxXBPBchEX1TJbbBXDo6pZZP7KRcR36hqHzB0yp/Hk2k76ubEkJo
-	 NMhNGOVNFD8QR+ki4yZirOk3NSbDadYrGks9FVvmrjO/sQ247YMjYgQ4sLz8c6o5oakOB
-	 IvMUJFWz1kV/wjl59IM0dP43BUds3uCTCe3NDCxB2JJwYwyGPp657W1HnZJRbkpHqSg==
+	t=1798323004;
+	b=x+CRFiiatkcrWvYzlRe5M2dSHh6sz711AvsHAhWinQtrtnpud4bU6/+R8pRrnAp33ttZ
+	 CCwxeIyz/iV7yo83RpZoUdoC+Cqp6cZOhwe5XaHuVzCF82mR/CI0Z8Balhsb7L2IZiUT9
+	 ZcKB6JOPXGuXo84kTKIepEe4Gz97YemAIL8mZJ07MZWzdb1rmsASRlyzKRiLZj9saPrLE
+	 tJB2r1n8XwBQfoZO8FhPhFyICVOOVI6kSF9UBA8SzzO+WF36yguJEtYr1ZiWYxrm+mWGK
+	 ndARFkv9+bUl2Bl922p8FcSvJkdK8R+sxJKCYDP3qPvjYeYWfTv2T5DUqg37o02Wq+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322983;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=tzL2k1rxN5wrZEKnBqnSnqoagabGs2/Pjy1dSoPF7wk=;
-	b=tYaAG7dAKzsk/ZvPlxoo11fTFoRZIL1aAJJA47BRFA0TUY1IOJAJkzCGN+g3KOuTQU36
-	 IaV1oHx17+95fUS5DtBmWo6QxT8e0G6OUiw6Ejrn2BkUcIRi/Jsxlhk9Aspn2r9LqNpY/
-	 2LbKMVLZnOJAMqra6NQm7e4y42RU/nPTaBtOyNORwaUdVAZP5nUglw9v/SGuxFilbmiWB
-	 3IeNARr4dp3Rmf6YNiyiHynhMFbfybHxZPgk60ue1Dnhiz2hWVOusawe5fMgBCgYHBgn3
-	 oscyCPGURH3WlXc/MJ1iZ3oA98ns2xaDqgserxz5pOH2uK2hgimA4JJqYm+o2zS2QYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798323004;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Y2T3Bp19joY5N7kOdjDzKOFuCXLBsYhT2EMbiVcWueE=;
+	b=X65yXEbA/baRzE3X+dj2+NfGYIb2Quu9ovwNP8wC897Y9sBTHIXMr37J6GG+GLfhLyqb
+	 fXbtbSWKNO1/KFWTx5xCcsYyuuQWp6VWgwnpHgkRWrEY5t+wTh4zKvegW7En9ZsjnAevc
+	 VoeTZl4lr6qQn4UI2PRG6t/Zsvk6qNn6L/QPRU0PUfK0jCjr/bsNn8PX4JFjlvFRVHSDP
+	 Ex+p99D65hL/JYcFOasMcJ6wr9RGrqxo67tgIgjl9FnEVUW67sNtpalAvwiV8Q8pF3vCz
+	 PcEA5VUtim5MkJgngvp9OoU7RU32z2lXrS4wc75+pPfBVonOOCVsAJmeMupry6Kboag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kdnuIaq/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOM6FpJj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7024606A334;
-	Sat, 26 Dec 2026 22:09:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036A0606A31A;
+	Sat, 26 Dec 2026 22:10:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdnuIaq/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92CD31F000DA;
-	Sat, 26 Dec 2026 22:09:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOM6FpJj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B863D1F000D9;
+	Sat, 26 Dec 2026 22:10:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798322983;
-	bh=tzL2k1rxN5wrZEKnBqnSnqoagabGs2/Pjy1dSoPF7wk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=kdnuIaq/gpdUcPBTZSWNEnDjehS12Ss9EJAYn68N0l/8zNMCC0VSUS3ocUxVKvF8d
-	 o88gxyztrthYXvvA3qPyfJH7c5WAiYSOxRvPram3ZF+UC8sclkZ4o6tCOGaHnDx+P3
-	 ilmL9a9zu+Ltd/FzBESXldkzAPBnXIPcMEWenkTclVQhNcKv3SPc/H3bUPjwD0TRur
-	 9nzuuSetbSy9hkXD+KElrb+XWEdCxFRl/emOiWl0np91SzCCeR0yf1gbogWzWAw2NP
-	 ribkA9MpKmrxtfJ2F88TFpBu1Dt5wcCjt5yoXzQ2j7s6kiZbMN3gseXJLLB1TF47C2
-	 bMURPt4ZH3gFw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id DD7493EE080D;
-	Sat, 26 Dec 2026 22:09:41 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: srini@kernel.org, Yong Zhang <zy349931@163.com>
-Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261213140729.11981-1-zy349931@163.com>
-References: <20261213140729.11981-1-zy349931@163.com>
-Subject: Re: [PATCH] ASoC: codecs: wcd938x: quiet impedance ramp errors
-Message-Id: <179812847501.962067.11948638127197482929.b4-ty@b4>
-Date: Thu, 24 Dec 2026 16:07:55 +0000
+	s=k20260515; t=1798323003;
+	bh=Y2T3Bp19joY5N7kOdjDzKOFuCXLBsYhT2EMbiVcWueE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cOM6FpJj4LXMYj/d9E3HePCV4x5F57jWxENCYfVNC48+ma+T7vM0SAojsR6rkbOa2
+	 OhT42WtnomACAOqF4zqnE2myIRJek0U1Ejgcp2DoD9s/GIAlelwu+xBduuy9D2tpSn
+	 C3j5k2xzhKLrS/06flsxXHFrjYknz2UMRoSJmbSSCBCwks+8W5GDNvdn6hCB9xWvnG
+	 rcwe1g5//dz4Zn4FD+1jTz6lXDruCgiQXNvk+O+iv4JOCMSC19scZMTTAwcg3jHJtP
+	 gfTWTfHlmqa85wVmXs+hcxjPDAXejQNSuSwnpo7dAWj7EQWL3yMVIn+GtAuY7tWlXd
+	 CdeTXymJGkkbA==
+Message-ID: <sashiko-outbox-289270@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v20 04/12] ASoC: ts3a227e: Recover jack state after
+ failed register reads
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>, linux-sound@vger.kernel.org
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261226215405.1641970-5-mauriziocasciano7@gmail.com>
+References: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
+ <20261226215405.1641970-5-mauriziocasciano7@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,46 +61,130 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1116; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Js9R0iX1T6HauBLQRz6UxyNeRmdPOyj32sK+BfMskiY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrFXnH2bVPfqJeWqJCLNlVfea6WKBsTnzpxSoFvd8v
- iekclOvo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABNZv4zhr+CGw5XlDtpPBTTt
- OvqzvFWd842bo67IGR8yaL9lOy9NjeF/5dr+dCfFdae43DuyTskUu05Pet81u5jJzV2O3dz51TN
- +AA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Date: Sat, 26 Dec 2026 22:10:03 +0000
 
-On Sun, 13 Dec 2026 22:07:29 +0800, Yong Zhang wrote:
-> ASoC: codecs: wcd938x: quiet impedance ramp errors
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: ts3a227e: ts3a227e_reconcile() skips update when
+  pending_report is set
+- [Low] ASoC: ts3a227e: over-complex multi-flag recovery state machine
+--
 
-Applied to
+commit 20ce613895b5c3fc5d7a0a2381bb8b399bf58e8c
+Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+ASoC: ts3a227e: Recover jack state after failed register reads
 
-Thanks!
+This commit adds mutex serialization, ASoC jack detector callbacks, and a
+retry state machine to recover headset jack state and button detection after
+failed I2C register reads or suspend/resume transitions.
 
-[1/1] ASoC: codecs: wcd938x: quiet impedance ramp errors
-      https://git.kernel.org/broonie/sound/c/f0c110f765ce
+> diff --git a/sound/soc/codecs/ts3a227e.c b/sound/soc/codecs/ts3a227e.c
+> index dfd16ac19469f..943270ebb871c 100644
+> --- a/sound/soc/codecs/ts3a227e.c
+> +++ b/sound/soc/codecs/ts3a227e.c
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+[ ... ]
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+> @@ -24,6 +28,28 @@ struct ts3a227e {
+>  	struct snd_soc_jack *jack;
+>  	bool plugged;
+>  	bool mic_present;
+> +	struct mutex lock; /* Serializes IRQ, work, PM and jack registration. */
+> +	enum {
+> +		TS3A227E_IDLE,
+> +		TS3A227E_WAIT_CARD,
+> +		TS3A227E_ARMED,
+> +		TS3A227E_RETRY,
+> +	} phase;
+> +	unsigned int retries;
+> +	bool suspended;
+> +	struct snd_soc_jack_detector detector;
+> +	/* A dequeued worker may still be waiting for the lock. */
+> +	enum {
+> +		TS3A227E_RETRY_NONE,
+> +		TS3A227E_RETRY_RESERVED,
+> +		TS3A227E_RETRY_QUEUED,
+> +	} retry;
+> +	/* plugged and mic_present hold the sample awaiting key disable. */
+> +	bool pending_report;
+> +	bool resampled;
+> +	int reported;
+> +	bool online;
+> +	struct delayed_work key_work;
+>  	unsigned int buttons_held;
+>  	int irq;
+>  };
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+[Severity: Low]
+This isn't a bug by itself, but this recovery state machine looks overly
+complex for a 16-register I2C switch driver.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Retry accounting is spread across phase, retries, the three-state retry enu=
+m,
+and resampled, and ts3a227e_queue() couples them with a comment about
+settling that is not in this commit.  ts3a227e_update_state() also mutates
+plugged and mic_present ahead of reported, tracking it with pending_report.
 
-Thanks,
-Mark
+These cross-flag interactions make state transitions fragile to reason about
+and contribute to edge-case bugs like the reconciliation skip below.  Could
+recovery be simplified without splitting plugged/mic_present from reported
+and without coupling retry reservation across multiple enums and flags?
 
+[ ... ]
+
+> +/* Reconcile a final failed latch read with a non-destructive sample. */
+> +static bool ts3a227e_reconcile(struct ts3a227e *ts, unsigned int acc)
+> +{
+> +	bool plugged =3D acc & JACK_INSERTED;
+> +	bool mic =3D plugged && (acc & EITHER_MIC_MASK);
+> +	int report =3D plugged ? SND_JACK_HEADPHONE : 0;
+> +
+> +	if (plugged !=3D ts->plugged || mic !=3D ts->mic_present) {
+> +		ts3a227e_reset_retries(ts);
+> +		return true;
+> +	}
+> +
+> +	if (mic)
+> +		report |=3D SND_JACK_MICROPHONE;
+> +	if (ts->reported !=3D report && !ts->pending_report) {
+> +		if (mic)
+> +			ts3a227e_reserve_retry(ts, false);
+> +		return true;
+> +	}
+> +
+> +	if (mic)
+> +		ts3a227e_check_replacement(ts);
+> +	return false;
+> +}
+
+[Severity: Medium]
+Can the !ts->pending_report guard here skip ts3a227e_update_state() on the
+final reconciliation pass and leave key detection in the wrong state?
+
+If ts3a227e_disable_keys() fails in ts3a227e_update_state(), ts->plugged and
+ts->mic_present are updated ahead of ts->reported and ts->pending_report is
+set.  If the three retries then fail in ts3a227e_read_latches() without
+setting changed, ts3a227e_process_events() jumps to sample: on the final
+attempt, reads TS3A227E_REG_ACCESSORY_STATUS, and calls ts3a227e_reconcile(=
+).
+
+Because ts->plugged and ts->mic_present already match acc, the first check =
+is
+false, and !ts->pending_report rejects the ts->reported !=3D report mismatc=
+h.
+ts3a227e_process_events() then returns latch_err without calling
+ts3a227e_update_state().
+
+ts3a227e_recover() then flushes ts->pending_report via ts3a227e_jack_report=
+()
+without retrying ts3a227e_disable_keys() (leaving KP_ENABLE set on unplug),
+without arming keys when a mic is present, and without calling
+ts3a227e_done(), leaving ts->phase stuck in TS3A227E_RETRY.
+
+Dropping && !ts->pending_report lets ts3a227e_update_state() run while still
+falling back to ts3a227e_recover() if ts3a227e_disable_keys() fails again.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226215405.1641=
+970-1-mauriziocasciano7@gmail.com?part=3D4
