@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499148;
-	b=CO2L6SA2/1e7p1IFzwYmFI899zq8sAsln8DSDapUK6GmoJqvYGtaPGb9NzwqpwU8F82L
-	 sIIdljjSK2BZX1c8rfY3NB8BXRtZK34LA0G3YZPO1bKKvob2GEP/xmoRo2qz80Ie3AmtF
-	 YSiQ8AAM+fD4tezmtHGR6EAfVVu0ZlDsyP0KJi1ga+9TzYzKs+rk95XdIODj0FQ6UltHn
-	 Z+5c4Khebiwp+uDJiAkDZe7WZiOJMCc+YGsEWMjXzo+VejvBbRqX4oFVbUFlut3piQ1dd
-	 WDqqhyVprL5LJTypCBaXLASqnLu/4gtaebzkVJl8yRKKn86AfJxdBja4qb1puFXmveg==
+	t=1798499149;
+	b=ha2ZpydVnOFsxjbGjAlW7cPiO9uNVbmDit9HrlXzZ3iwFOsj4ye/VuIiJaX05FZELEN7
+	 rd5E1QnlINSPKosHKjgHNN5y56CMTKZKsLl+362No2Hmff7Y3s87KB85KfGMyUY6o6foP
+	 jmNHiqlxJvaF+PbhJkhE5JlBrGcjkLttjsp1HQrlBVCF6UFO4VNytytQM84bQJkyIqY7G
+	 3Tsl2ntKFkLggrCPPevNRoRtUieU0V6+uQqvrD0Z5OQEZqSVzohZooWDA8EkKEtscEHYw
+	 B7G7vxVWebjn5wDXbMgzN3Pn8FXxs1tzmyKyfF1scPa/v9NQy3g90rPpzg4vByrGzNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499148;
-	h=Received:DKIM-Signature:Received:From:To:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499149;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=zF84TwrZ7a3YOn2lRYvyGOBFN4lv2vNP4y7qD5DdxVk=;
-	b=c0ELFBi83C9rQwhxGcOFzRiohgh7UCCGuelR+5CnZHdeqf1Lkp18k7vhcrC1SCWfBEHW
-	 MgWlbbVjIcp4gvan2vjOCqIPHqm4QfOB6WV1jICCt+a+fMFYOlqN/oskTxAPUpz59ek42
-	 y+eD7+7H0mi4XaongAqWazctlOh2V9jFkgcCbUXSIttbn1j+3g7zBE/wij2XlNyCGwTY+
-	 x3/stQ60dL+G7RNO++1RwUOqxByEXk9J8XtkxvAFvkQqHEi6SPbKbypqoXkPzQKM9K/a8
-	 C/PP9pwjp6xJnXVTZBRxqf51vG9KWFaiXiel3i4Qyt8VagTmtRDK9gtu6NooxGxqmYQ==
+	bh=aXXPAFfzvm3LNrkiZkRXtdKTTeekx64V1f+OaSPqXps=;
+	b=EaK8/hlAMG5q5wJIpp73SjeLjL8ak8Xbyn0cQ1nnV/ZK4fURVuuenhXhBp8E4mFbbTpS
+	 H85Ta+JscvAGLKEYUh3vB24fdKzLAAPzkoLaSSfaL3MpdywrhN5oeUP4qV32Wf/oXi3Xs
+	 Hb/S3P11R+OHg7dwC3eJTrpoKH1CGhJa53ZF1FFg2fNSP3BtPLaSWAqkhIPCfp7G+iYIQ
+	 pukCTuovS+SYAbvamCngVuyus9YftWeHyvtMPGEOnu2hobiyjz5GJBYfvYjZ0GjAE58Pc
+	 0IaqOVC1ovLIarcYPzvDK7MORigFy0A+hZFiNTTsNUPYlkpuTbc4qKEK5jdrfz7JwKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rlu0SHtH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjy7k11z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74C6606A31F
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 23:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134E4606A684;
+	Mon, 28 Dec 2026 23:05:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rlu0SHtH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1FF1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjy7k11z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A778C1F000DE;
 	Mon, 28 Dec 2026 23:05:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798499148;
-	bh=zF84TwrZ7a3YOn2lRYvyGOBFN4lv2vNP4y7qD5DdxVk=;
-	h=From:To:In-Reply-To:References:Subject:Date;
-	b=Rlu0SHtH6nbTpKD1nIz4jraFJbqavpoeZdP6OhheBygfqD4ug9NtHXXjHGDB6iCAL
-	 bkCVw2w505/piJp0nzyoTCjEURTi0x4JEB80GZ6u9ybM14/Uas+CT+Wnwpdko3YZVI
-	 1CIA4nFJ50tJWDjT2uIpfow/28ZJw7rQL1741rxA04ytgHQgmlVGA88X84GL1Iz6m8
-	 t5jy9AZK1756wFT23ykNzXXW8k/bdOJ8iOOtnjZEs6+PYVR3mKqkVeLdZIGKMCHbTc
-	 PWd1HFVfFz8N6SzgUayhNHmy7AI3QlY5LiixtD+e0WOlSzpbq/Ca1SmBtaKfGBOkub
-	 AY2fvHwkKh80A==
+	bh=aXXPAFfzvm3LNrkiZkRXtdKTTeekx64V1f+OaSPqXps=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Mjy7k11zByO9NIocshPP+0BSBdqZyYlI/puDjbFVci4zx13Fg2hPxhqvb7QxqJKMT
+	 4xsBBKq4mrv1A2Eh12zaFHF911ODY5qhAIQ4HiF9Rqd7VKUuGCryEeBOJxIH2R19uy
+	 dUcHFfioNT3EUkKOJlyFiQd95yD4CDsyj+XitQRI4G5SEpiuua/P4Vl2k5SSW1OnAZ
+	 R1+c7tx9IwXvqB+T+Av1rlD+sQu6uzBy0NTXin90NErIy/qg1pdF79GbcNfEcRA+Eo
+	 laopz6CSGXlYXwDLXlrAl+vXYJRRKL5rIcADeJPNi7VymG6kZ4tJiUDvwmdbJ+gDGn
+	 gHXMQ2s+H3fGw==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 6A3BF4363697;
+	by traversing.sirena.org.uk (Postfix) with ESMTP id DD7CB43636A3;
 	Mon, 28 Dec 2026 23:05:46 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, 
- Junichi Wakasugi <wakasugi.jb@om.asahi-kasei.co.jp>, 
- Shengjiu Wang <shengjiu.wang@nxp.com>, 
- Andy Shevchenko <andy.shevchenko@gmail.com>, 
- Mihai Serban <mihai.serban@nxp.com>, linux-sound@vger.kernel.org, 
- shengjiu.wang@oss.nxp.com
-In-Reply-To: <20261224093932.4189704-1-shengjiu.wang@oss.nxp.com>
-References: <20261224093932.4189704-1-shengjiu.wang@oss.nxp.com>
-Subject: Re: [PATCH] ASoC: ak4458: Wait for register access after PDN
- release
-Message-Id: <179833325172.962067.5491822665002265615.b4-ty@b4>
-Date: Sun, 27 Dec 2026 01:00:51 +0000
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Yun Wang <arsenova@a7snv.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, Parsa Jafari <hi@parsaj.dev>
+In-Reply-To: <20261224185637.4131275-1-arsenova@a7snv.com>
+References: <20261224185637.4131275-1-arsenova@a7snv.com>
+Subject: Re: [PATCH] ASoC: codecs: wcd939x: Use gpiod_set_value_cansleep()
+ for the reset GPIO
+Message-Id: <179833241511.962067.11295007666995037111.b4-ty@b4>
+Date: Sun, 27 Dec 2026 00:46:55 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -70,17 +68,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1143; i=broonie@kernel.org;
- h=from:subject:message-id; bh=mBznoNJ7OLvsXhafDueCuKbxljm/MhONRQ4W3GiP3ZU=;
- b=kA0DAAoWL+9zsLPQOIkByyZiAGsy60rI7fJZRYofWpgQXaJorUoe5uKD9K9R2JegYleph/k96
- 4h1BAAWCgAdFiEEXmoL6X9066wOwaGGL+9zsLPQOIkFAmsy60oACgkQL+9zsLPQOIlrJAEAw06T
- IdbaVNoRFt3/xJzAdQFYd3pShSOlo8febgZ+wBAA/0JhPCt/dkDsBt5sgUxGp0VEouTnw7/UyuJ
- pBcTbv3gH
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1158; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=EnMGCqOPbpW0aNFFAJq4Ae7Bgz1tjO4Yw8Ekex1UjRI=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXns1KD8pn8h2+H2D+p+6a/M2WWhkPTizcvKzpOPqu
+ 37tMw317ChlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBELLcz/M/4cPGEVtZ78YNF
+ mxwqDMTr3T+tOLFVJu6m9M1lD/69bbrMyLCDscFqZ0xQcLqZxAO2c/2Bcxb+8vjXfqzvR+f6m2/
+ DT7IDAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 24 Dec 2026 17:39:32 +0800, shengjiu.wang@oss.nxp.com wrote:
-> ASoC: ak4458: Wait for register access after PDN release
+On Thu, 24 Dec 2026 18:56:43 +0000, Yun Wang wrote:
+> ASoC: codecs: wcd939x: Use gpiod_set_value_cansleep() for the reset GPIO
 
 Applied to
 
@@ -88,8 +86,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: ak4458: Wait for register access after PDN release
-      https://git.kernel.org/broonie/sound/c/ec92a4f1439d
+[1/1] ASoC: codecs: wcd939x: Use gpiod_set_value_cansleep() for the reset GPIO
+      https://git.kernel.org/broonie/sound/c/fe9b5bad5c7f
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
