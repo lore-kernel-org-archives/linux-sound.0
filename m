@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798499144;
-	b=C9+8WsR6iT9PFpqTTIpPeZSkyc/vjs/SKd6fFgIGgJi+pgyZzpgdmMcqWZlIyRZP9ZUR
-	 EUJDs6Uk/TlInX8dnyMRBDh5Y3HoSPJhnz9wvmoMFY3PgzhKIGAwj7+dngBQ64twbuQFe
-	 /OSiCxHBXnNFE01G+P78CpZ7ZAdwCmq+RxqlAjctUTd0IpfTOTS1UD22+6B8P8IVGpWGt
-	 tib75sYtzrkHbyIM2Vggvo5ZKbE3UQqq1bCQ+q3mko8YUK0t0MoydkpzLi5bW/FMJahk/
-	 HDNicCoogQ+oLc9ZbpzwH7A2qNCBbO3rb/FiKdf60esh8d6b1dqlgvhjrymyzaETOww==
+	b=O8jvXEViqO8gKNwfApZZYdNAvwfR3vhwoiFhlmtCSPnQmeCo51y7ngIpqAfJJanSVp6d
+	 KW+Zhj8WmJKPZmn3mBHOVhv23NhzWAjC1uCTsfg0lZieLGGY6zPSZGDQZWwSE5U/zOtOs
+	 zk3zyXH4WPvFAhI/tp+W+4MQUR5YDr/qKuw5hcbMVkj/HLgxn/F2ABzfq2jxIHBG/o4ne
+	 lA5rVYFfn9+F+h32lolep8FUXkqlZgryEwLNdXv/yUo48LKJ5uc0zUv+C7yjOW3rjQJst
+	 1gLiOaJCw0FKOATTwh5FmxMbMB648051/QlYkwlyGgzOXsnnvBEdiSL6DZF30LTDYJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798499144;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=Ebh4FsToUDE+EH/omk0ugJlnsXVGt1CmrWCd730l3oE=;
-	b=kQzomt5EzUYKCH9bxN9db7l86o6fkOwqmGn55/nC4CkbiFh09KZjCEtZNFuATaaWamuu
-	 Hg4dp8y3YaPpjBxRpic6ZIeCv19jiLAY3C4RNtOo9lHP+hK1nLHNQpMqkTsfZ0sSxx4cF
-	 MP1EjFwuUwa9AdtT6iWULO3EMILSlUTvnQGZvrQOFmhNaATJpDnN8haWWPIlbi9YcBI5x
-	 4v7iVJtNbHxPZ45Rm9i70huBiMfjpmvvDjfIObzg91S7jHCHzU7N97V2uOVCLY3y4jovA
-	 mWkvDUMIxTTU4x9q+pv1Wo471NA5cdSywMN3f2EhxKblxMNmJi0heGkXa2Ctp/Sqwtw==
+	bh=isnGMsiJPGalq2+yuiw+W81rcaebGQZIpR/6dKqwaas=;
+	b=njRNSP9YYm2W0E+JsLhbhi9rGOj4lHM8zoQX4SiNQhfWcxwC6R7WsFcx+RSqAY42TPKw
+	 NDuQt/jymxs1uzaONQ41uhGU/t1cDCUdhXxz7GqEWWuNDvKyxEwjrHD1490jN93taPh4+
+	 Wv6Nhwrdg7yoCtCa3OpzEPGNKiMCMZtspF/BArxyyORDeIlX+Ah5e2mDqU2qdGiCmed1i
+	 3JyJDdvzagT1iYHAZ4+PKIFzvrS8h+7m5u7+xH+IYfHT6cHc91QLk/veP7fEoQMH42+XP
+	 xP4E++R/XA3xVbjv6VJ8aU3ChzjVwI4f/cZn5pTeWmcsBVS0x96a/VTqAvUiM6vzdzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsomPodC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lamoQKYz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5E2606A68F;
-	Mon, 28 Dec 2026 23:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78E1606A691
+	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 23:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsomPodC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 504A81F000E4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lamoQKYz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A621F000E7;
 	Mon, 28 Dec 2026 23:05:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798499144;
-	bh=Ebh4FsToUDE+EH/omk0ugJlnsXVGt1CmrWCd730l3oE=;
+	bh=isnGMsiJPGalq2+yuiw+W81rcaebGQZIpR/6dKqwaas=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dsomPodCgwAzdktgtZADM4y1BO4CxTXmmZ/5T1MEr6dmsBxetUdgmypt0N0dV4Ej2
-	 yXApa+aOr24UXMsCrqFI3tUeAFn3ejm9prwH8w8RdFzmf0YCZdR2MXtq/jObJUp15L
-	 n+YD1LowtO017tUPvnMHS44zJqG2OTewLpfctaiKwhbdfvjrHFn4hUnqQ5t3TzjGSg
-	 cHrFiBoiQalquejMwHGqUSWbrrx7kGUMEny3a90YTVjw1O+0fnQFgrrhQPIAAhQwbL
-	 LKy34fsSSdnVrfZEogtms0556zqzxZDHzsReJZzEPyrC0aqLwgmGSivJ+41tfrpb/9
-	 I67tlk1uq8NaA==
+	b=lamoQKYz/sV4mXShj92trWlyZfCBHoUC7flwReUZ0SQUf4HXicF/lWcNBdAoxv730
+	 u5lcK14PB/Hx+VEJWb0y/WyLXaUx50goI4kteIcthiEWbEevdR2dPMCI7+fZn8uUwx
+	 1TXSvMxbhutUuWvoNdL6blZjUsDF/W/hCaSW15/aOOB2THm3ukBKxmQ52L/1JtMax3
+	 1NbuPtsYluReELCN+xbaYWEhRdry3Zhhs3pgG+Bj88ie3NGbjGOGoY/iOrm70fGNM4
+	 ICQkOECjdxwgGNXcn11ZUQm+tNHMiUx0FcyMRBRo6ZTK/kyP3Wz6hKbBA2cfEwy3aP
+	 4oNlNwJlJLYRA==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 60672436365B;
+	by traversing.sirena.org.uk (Postfix) with ESMTP id BDD054363667;
 	Mon, 28 Dec 2026 23:05:42 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Luis Di Vittorio <divittorioluis@gmail.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
- Bruce zhao <zhaolei@awinic.com>, Weidong Wang <wangweidong.a@awinic.com>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261218043338.53554-1-divittorioluis@gmail.com>
-References: <20261218043338.53554-1-divittorioluis@gmail.com>
-Subject: Re: [PATCH] ASoC: aw88395: Fix firmware bin header array overflow
-Message-Id: <179833396937.962067.956193248404991089.b4-ty@b4>
-Date: Sun, 27 Dec 2026 01:12:49 +0000
+To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
+ Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, shengjiu.wang@oss.nxp.com
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
+In-Reply-To: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
+References: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
+Subject: Re: [PATCH] ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
+Message-Id: <179833437158.962067.2773671426398456039.b4-ty@b4>
+Date: Sun, 27 Dec 2026 01:19:31 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,17 +68,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1128; i=broonie@kernel.org;
- h=from:subject:message-id; bh=5nq/cFcyOQ4xie9BRYIyRBqGxRfVCaN7q5NXKQ4B6kI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXrttc3fZe/PCQWHBoNV8XS6rE3LsmB6laItIvt6z+
- dCaCferOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRkwyMDH9d2t73SB7ifvfd
- eqK8psebCW6LjLWDFthdyzp5mbkkxICR4feuWx3vlzksXu83PWXbibcye9dYGC/rXX32qPFiPtN
- n9/gA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1125; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=q3i/Vr7jz18par34UU5UvNnRLeMJkaZ9P4vEYvQRcS0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXrs9apIr5ZfNqD4hLsJqvea0cWwS83puvdeL329iu
+ 5lSvCe9o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABPR4WRk6PD8IK5xemNP74Uy
+ 2Zj2ygtPLbO5NP0WanbempGQtjgpiOGvoB83X1XePsmrpZPC9Z+cMkh/+yrL8OznVSmca92vRl9
+ lBwA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 18 Dec 2026 05:33:38 +0100, Luis Di Vittorio wrote:
-> ASoC: aw88395: Fix firmware bin header array overflow
+On Fri, 18 Dec 2026 18:32:15 +0800, shengjiu.wang@oss.nxp.com wrote:
+> ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
 
 Applied to
 
@@ -84,8 +86,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: aw88395: Fix firmware bin header array overflow
-      https://git.kernel.org/broonie/sound/c/161e0e2061bc
+[1/1] ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
+      https://git.kernel.org/broonie/sound/c/bab809c3e077
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
