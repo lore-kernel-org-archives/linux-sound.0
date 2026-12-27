@@ -1,54 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798363245;
-	b=UfK1CxqqNO2Yi6UmDROe+IgAGXPC0p9stFQ0y6om7d/BE2W6cjXAib7+6Lfg9rD9Tlru
-	 HXTfl0G/nciEprxCVJy6Z8Peb0HcSMHwVQlYW5IprRsVDlkANCrMFT960i4PgObaK6d7X
-	 Yfopa3RJlWbMqV0rSehNLxeYJl48M/gFwYBUAgV2fi5e0Zv6cB4VY6mnDbIhNA+Vg16Jt
-	 ZEDlXDjRSXB4yL2BMR+kx/vnqiOzJFCxNKrymnR/dTGcTg1B3rAAp++Y5iRVJUE6Rw2Sb
-	 GdaUAm/tY6OaUU7EQjpkt11ryVDI/i6+okwQFFZoOGYglbHEdUCWvUq8dG4HD05psWw==
+	t=1798370004;
+	b=1j4rIxcy5yHyRfPFdJbLkG9Tcumc9HvovRYkemg+29C4l0/Nwyqt9XS0bNIOppPupzuY
+	 hoYs0l8PlLlBVGA/VgnfBAPeleTfeEz5XQ4CWOig74zVFSW4be5Zo3DqwUDmtXG34cufX
+	 HfdiFQ+KecYkxEw+TqWazVhII9EZBvzEWTlC58q9J4deJwbi54c8dMkkyM//GD5c36n9a
+	 cUpsOYBOjtPuuzRFy1GUwoBEaUDKZ3xZF8wGTXnZrP7jyTfwEAdaqESWUdAnPYj6/a4vA
+	 qgf185dTpJN7s1V6AQT6hXvylBWYWOqCDG7MJylu5eZ7q9OOCMwGXzOfucb4G7XXasw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798363245;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=f2dxarkZjLT0+ql72ii8046TQt/qIaQ/n1Ln/eBDCAs=;
-	b=qpekHE5aheXumZE4sOx/VCKsaLN6zcPuYhRCdsfcmvSQUtEKzezRRuBYtgN0Re21FMLr
-	 7q9xG5ievlCvICt1wPfxgBHr3B09e4Y8e0NdRF5hVnm1qkdQTcCDZJzZarPVdgjXNTMRP
-	 lsnHs3lo/Q0kruRZ0w5OgaCW9cqaDA1X7zm/RZkx949pTzDv08kLbS5TSTv6yvOLloA5C
-	 OMyxN1X53++f5EuZ4h+w92Dja6/BJz5ISC+4NBSwNXK34NS3fEr6PKbDsMONOC1ErO9i6
-	 Tj5sfnxkIPcns8YXObC8YkVwD1h8+uiai2xJzF1D9NESh0d2qdKwBIAeRGhZANz+ycA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798370004;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=yyQLrNbcETlTa81GyTJnQbwor+0eizlzvc3TGJ3SF2k=;
+	b=J0ZKcaYWPdRNtsPio7lTvE1DYRLNuLv8/rv29/g77NsRzEgChMXr3mxfxba/WN/HhSG8
+	 A+CBY5H74oXXEcx2kRtgvWBydamH9hirOGp/OGD+wwmA9tosj9Mav3nU9DGHvxhwLw6rj
+	 KePWrCRqmiQlZf5vmj6CtoN1ER+Wag4xbbIEv8gq7lMVN8ciNp194OuLFmDo1S0PZFKCv
+	 q3qoeQhshmK7+RlLNI5uS8o16PphIb7GxP7yFWEsWX3j6UmnJaF8LgdrBgLDwC+OlB0s2
+	 fQcERYEIyfmMJe7q48Idso9tWhNZuzOuEwMFR1DtRNpFoto4vMmFEt8brR/qtWBwDCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="SIe/R7jD";
-	arc=none smtp.remote-ip=91.218.175.118
-Received: from out-118.mta0.migadu.com (out-118.mta0.migadu.com [91.218.175.118])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qErpmz0V;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74B6606A31F
-	for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 09:20:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A74B6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9434A606A31A;
+	Sun, 27 Dec 2026 11:13:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9434A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SIe/R7jD
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=f2dxarkZjLT0+ql72ii8046TQt/qIaQ/n1Ln/eBDCAs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798363241; v=1; x=1798968041;
- b=SIe/R7jDN5aAsyj3UbH81I5mUlJ68OtChx4rsYnWy+SDYw0qhC/HVFOn3+ysAolMIXWJQhc3
- vnwi5Ylor6mo65TCJnT0rinfQUNt5cPEInT8kEstGODYSnCV0a444TyIDRPODhpks6tTRlFMing
- ravUMsRUHjIny9TVnV0kOVWo=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 49a7282cd56b4e47;
-	Sun, 27 Dec 2026 09:20:41 +0000
-X-Mizu-Trace-ID: 49a7282cd56b4e47
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2329eb65-cf9c-4f95-9479-1c585d275853@linux.dev>
-Date: Sun, 27 Dec 2026 10:14:32 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qErpmz0V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=yyQLrNbcETlTa81GyTJnQbwor+0eizlzvc3TGJ3SF2k=;
+	b=qErpmz0VoNCV5GzRPRqKKrZTfYGcGhJeuhra1OhtlnMJvPE7RyhnLPYJceO4MK
+	gFvj9HuSobwIteWop/1C0am23dkMm0x7mLgawMEf0iF2gYwATCGz4dGr0OQgUQxv
+	I6LvRKyB6tGZbjfFLHE14Cxz43RmwSmi7r0poclGyKvLs=
+Received: from arm-ubuntu2604-20260523.apptest.webapptest.oraclevcn.com (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD396ed8jBrZuN6RQ--.7903S2;
+	Sun, 27 Dec 2026 19:12:34 +0800 (CST)
+From: Yan Junzhe <yan_kernel@163.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Xin Liu <xin.liu@oss.qualcomm.com>, Liam Girdwood <lgirdwood@gmail.com>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ Jizhou Tong <fqwqf@fqwqf.xyz>, linux-sound@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read
+ without a regmap
+Date: Sun, 27 Dec 2026 19:12:28 +0800
+Message-ID: <179836994899.783807.13682305128230187343@163.com>
+In-Reply-To: <179812626539.962067.7455501718550164356.b4-ty@b4>
+References: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
+ <sashiko-outbox-265045@kernel.org>
+ <179705471883.218501.173821693514611031@163.com>
+ <20261224023902.952642-1-xin.liu@oss.qualcomm.com>
+ <179808695436.154218.10228006734580096223@163.com>
+ <179812626539.962067.7455501718550164356.b4-ty@b4>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,40 +72,17 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 02/11] soundwire: amd: add ACP7B/7E/7F hardware backend
-To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>, vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com, Sunil-kumar.Dommati@amd.com,
- venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
- Mario.Limonciello@amd.com, Poojitha.N@amd.com, deep.harsora@dell.com,
- Richard.Gong@amd.com, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
- <20261217111601.3595292-3-Vijendar.Mukunda@amd.com>
- <88d88cfe-b4e4-495b-b5f4-70c1f10ae0cb@linux.dev>
- <6f24dd28-f335-47ba-a399-77cb459ff998@amd.com>
- <22f9454e-959c-4495-a038-83de5606ef2d@linux.dev>
- <100b4157-fa4d-457c-b977-033a0846b3b4@amd.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <100b4157-fa4d-457c-b977-033a0846b3b4@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wD396ed8jBrZuN6RQ--.7903S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUa89KUUUUU
+X-CM-SenderInfo: 51dqsyphuqvzi6rwjhhfrp/xtbC-ALL7Wsw8qLzRgAA3m
 
+Hi Mark,
 
-> The concern is a specific corner case: clock scaling with a fixed
-> frame shape, where only the clock frequency changes (for example,
-> frame fixed at 64x8, clock 3.072 MHz to 6.144 MHz). If the new
-> stream's DMA starts before the bank switch commits, bus clash
-> errors are reported, and the bitslot overlap between the new
-> stream and the existing stream causes the existing stream's audio
-> data to get corrupted. When the new stream is closed, the
-> existing stream audio is restored cleanly.
+Thanks for applying this.  Please treat it as a temporary fix; Xin Liu
+(cc) has a CI reproducer for the RX crash and will take over the follow-up
+fix.
 
-Humm, does anyone actually care about this corner case? It's allowed by
-the SoundWire spec, but it makes more sense to keep the frame *rate*
-constant rather than to keep the frame *shape* constant. It's also a lot
-more intuitive, i.e. when you increase the bus clock by 2x you make the
-frame 2x larger by doubling the number of columns (except for the 12MHz
-case).
+Thanks,
+Yan
 
