@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798389682;
-	b=UeWjK/jxdisRB5K7GbUs5j710y1m0QPxDFznujv8nHaKyQpZfch+Nd6WFQqwbhw7Y+l8
-	 cn/3/xaBfQYBtGXWH7f4/zf4gch9pzaljwQ/8YWUKH27cxZGWs6+6gilbeLiNMLWTEAQU
-	 d+U9DBqC0eqE8ykQjxdxCspGms4OfdOY4ZLZwqpgNbYUMiSHD2yiszt1T4aSCxuwkiIX/
-	 EOgzuQ0Q9uvpeGYb7PMwlax9D0mLlqYiC3MaIZFAmdAkg6ySCaAEW88YQcC2yhDIHOYlO
-	 5v58qF1WpzPqZ63rKyOT0WG8pbndxyfsaY0t2SU0f/q5ofLv/LBRubNATqpJ2vnkhLw==
+	t=1798390792;
+	b=UAiFMnDKvtizOJl6hqy4KsFgxia7HFD3wmEwBCN8sORj36SMtbvT7uQ70car2YWVw6KB
+	 VfFU2mVlGBwz6Uzqv9F+CLc5TABnkslvdLWung2XW95x4xWWAcHY03brd6Xfte6Sb02m+
+	 1pvxZpI3zuY/qsJr4lKxioYFaaizfnLbFm6o02GwMrx8FnJDR8zZrrRr7rKkYh47b7oEf
+	 MNORhDivFWWMV//6Mg1/fScvsQ8q+Ac/DohKoWCaHAFWInn07oDzFB6A8p3E2hUapwpGr
+	 zmEJXEtdCZAcMvw2p0bXWcz5XPw/xuDUnEh02Irq1r5RGHx7wTTLFV/JlJ0uYV1iGAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798389682;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tDDKL3CzDWCdfEOtXt4gbJ16QTusfl5E1ihPdCZ9l+4=;
-	b=dEE2KW6Pyw3bsYyhcyEcXE0fzaBBrC/TOTNMkbWMzbQIPXP81oWQm8MbaX1SaLqI6pwI
-	 90kC0+Bxkbk5UgME++HJm1cEqat3S1v62rXseegN1DIQheeGBlMGzfhK8ui5fjaBrY2pU
-	 Ph9H4H+jSWbM0tnc+cwImSXcDkaYSxAPKr7FyhUVZnnupi5vJrxVEQKeDXFduPhC0RcZV
-	 rHGzGDczuFY3CtSle2eUGb4hNYpH2dy9l8kQSwg2yhCBpu8ADwJeH0uVCMDuBmLuxXZSx
-	 aCP/XIIb3X8aEMGMbm+saLcxDa9JkcsC4TPHOTtK01B47IbXDMmijRf68DpEfbHrbdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798390792;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iWqG/q94ydaoXttWXN9DgoM1Tg510nyhUoi2sgblPqQ=;
+	b=E1tpUQ43GtEbUXLTgd/mOSb1eSsqxoD3yQgGNRVccsC8gM2kwioRkOiys9NjTb6Ma7qU
+	 /TISyFVzK1YT36oRcJbga54/kT77EcOFj8Wxwb8lb8ztSIvw5HsZkxsDU5HXYy6zYXLi/
+	 G8ZRZte9jKNAVeU2Gx7me4xUw2XPbpyLSCKSCqdSfgKv9M5Mj/7qNYEv2r09HOu4DLtZB
+	 fKiveCKSvLzSEqFOiod6MxzWdxgzdKxTqMtTNllVhDsMs1mwQcZr9BYWlM+C84hRySNTM
+	 c32OlLmoPQvk9zEbGvjC3/8NXkgtjnkCJCnPleG+ndRH/jzwE5/j88x0xSYYyf7/5PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2xL68dc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QTcOTz3W;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2055606A31A
-	for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 16:41:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 393E7606A31A
+	for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 16:59:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 393E7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2xL68dc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 591211F000D9;
-	Sun, 27 Dec 2026 16:41:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798389682;
-	bh=tDDKL3CzDWCdfEOtXt4gbJ16QTusfl5E1ihPdCZ9l+4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E2xL68dcJo5IBa5bEJKqK5iopqUKuXtPOYY/vnmfezyI3xEPHDYqfeUq1Xr8uhKp6
-	 /MjwK9NHBb16eetGfalwK7Z5eNl3MBnsIqGDftd2lZAzE9ytT9dYHrsl42Pl1vjEBr
-	 XcwWCO2ZfEG650ebBVvKnLWUroEzJArUda9k73YtsnpwlHhQo30rI+T6p1v9sGrwoq
-	 ttdcPq7NQZcqvwEzOE2gW4/rhCPvm/Ne4zong4nTGR1np64eo/swnk8nhIpJuC0aJJ
-	 OL6G0qP0ySRnuDCpRLZ2v2ERMYHE3A3wScLxZnt2+nAdgE/x9f6YPJ53VjQOOiJZkI
-	 3mlC+MdV3mX2g==
-Message-ID: <sashiko-outbox-289673@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ASoC: SOF: pcm: set up the DSP widgets in hw_params
- again
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefan Ghetu" <stefan.ghetu@nxp.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
-References: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QTcOTz3W
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so2100651b3a.2
+        for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 08:59:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798390791; x=1798995591; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iWqG/q94ydaoXttWXN9DgoM1Tg510nyhUoi2sgblPqQ=;
+        b=QTcOTz3WDfrwmvUqvoGde038l6Axhq6tw+V1d6OWzETr/wbZcknFdTeUeXSzsvXo4u
+         pD62KcA12MCjq/LDmP9wHcrBM2zNQ0YL5LJxIH1sYkTphvfmnGVwozAiTfFWVBFEBdPw
+         TyOkWLVPzc5VXQ6xLGpoQPK/pR/CTE3fFCGnxOonT5cH6t8S/2yCkDFMV1HMrVcTORMd
+         ZlOBhkgilgKQernWAkXinmXk/v/dUFduyHj+5clFFmTdk18LwpBmHrA8NP7XcVgyjoc8
+         9tXTpNMxPG5VuKqsNa0Hc6xsRcf7Rbod9GbDHAX9jNlu7fm6VZp/JgcTors62RkHCnqJ
+         4NKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798390791; x=1798995591;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iWqG/q94ydaoXttWXN9DgoM1Tg510nyhUoi2sgblPqQ=;
+        b=DFCxK06qO6otl2jsM1AZcQ8Enj7/HZcaaIT+NhImY2ZatDvWFelMceZoejUjQaJmJj
+         T0tcsFtCPkG7SGht7X2k/lctIUe+SgQ9HJEVYEQbSJuRsp41AVy5N3aKRk9voczq5OHv
+         ejq4Igy6QC5sDGNVp7/vaJJ5EockH3UvjXMqjnXi5HjtxjWhB/Yk7LDEAJArclnd5l76
+         m56qYbFTM/hSVAH3zlFOHi5V/GgKMPd0W//NY0eT82OehYrNicYF+E+3tSdSD4AZqbhS
+         vMZrYlCy/jZdcn8FC2tSBT8Bbjkmjnn8E1vsXuvHR0fwI2WdCUVI6/kLdi8BYq+ACVXK
+         x5pg==
+X-Forwarded-Encrypted: i=1; AL+hErGx1yljgjzCZNC8aHRFDkNVY8/7fg8V1u9AYI/aG7zQugsVoZXlyF7uwpPSHryUN8LyTxAuihu6gtqYGA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkzkNB0pC6Uw/p8GuP9OGbLF4Ihve1dYd8enyNkG/Udg7N/jOI
+	nLeEOfi+Az+assgwu90uSfcGpYxB54RarOcsDL0bi2x3e+Vsm/FHfryw
+X-Gm-Gg: AZFdTZcSS+38/KlHtOCUNbToVaTCJwXsq6CoTTqC/rkbS0OrUyufQPA36bssJibrbIN
+	HpJOIUQmXnUnLbwEUzlECQJEElUE8x1TFHT8YP6+Pyu0+6+VDk0jUggNuub1B/mkHlsDVQIxkSC
+	/zXDBRPn1l8/APVMyxdjomdgpwPHlKJAy19ebpscMqxMe7fv1GT6vdG48rr2thhpysMRW/Cmwl6
+	o1g/zAkrRfaaInQiUbyQLrLzEPM15VmJSHg8G2EbnjcTab1jfFFuR40fv/EVGh/630+W/CI9I+w
+	sg+80/4jYSnv8/mj622dmey4GBknYnpmKPq/4gZsPLqyuggEFHW6EuHM9I3RX7VD7qALjJjWzzQ
+	3y+rQXfPiz29gmsgJPOAt3FGaV/Di/iOnV4v1Ku/rl1VhrmqXWHtHedS8o7tGUArGaDymPG6d0V
+	VKMfyuvRJzsS9mPT2Gjdn2yHvi9CDqkVhVnHnGmw5OqkJ78CP6Z+c0d1W/0diADmX2+dz6pMey6
+	H1zWXehDdmi6jENvDmjrzHsp/cMdWtv6qBUe+NEE6H3a3GS3YRTqIt37JDgCshD/hzo5o1ytoNb
+	n0aFtKAk3PLbAsN6snvn/glvoL20/mM7YutWq6KphiAWrazUQGBzotTI9uY=
+X-Received: by 2002:a17:90b:3852:b0:3b9:c166:5ca4 with SMTP id 98e67ed59e1d1-3bbbb7b7042mr15526081a91.44.1798390791505;
+        Sun, 27 Dec 2026 08:59:51 -0800 (PST)
+Received: from arch ([2401:4900:1f3d:dd39:ece9:338e:8217:b18b])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm21026093a91.6.2026.12.27.08.59.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 08:59:51 -0800 (PST)
+From: Raunak Singh <raunak1234singh827@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+Cc: Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	Raunak Singh <raunak1234singh827@gmail.com>
+Subject: [PATCH v2] ASoC: amd: yc: Add DMI quirk for HP Laptop 15-fc1xxx
+Date: Sun, 27 Dec 2026 22:29:41 +0530
+Message-ID: <20261227165941.197050-1-raunak1234singh827@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,116 +99,33 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 16:41:21 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ASoC: SOF: pcm: stale pre-suspend link DMA tags set up in
-  sof_pcm_hw_params()
-- [High] ASoC: SOF: pcm: prepare() resets host DMA after DSP widget
-  setup
---
+Enable internal mic on HP Laptop 15-fc1xxx.
 
-commit 67692a197ae793b64c1ea29fd085ecb2f0c81d01
-Author: Stefan Ghetu <stefan.ghetu@nxp.com>
+Signed-off-by: Raunak Singh <raunak1234singh827@gmail.com>
+---
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-ASoC: SOF: pcm: set up the DSP widgets in hw_params again
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 13703f6fc..d8ca6bea0 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -80,6 +80,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 15-fc0xxx"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 15-fc1xxx"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
+-- 
+2.56.1
 
-This patch moves the sof_widget_list_setup() call from sof_pcm_prepare()
-back to the end of sof_pcm_hw_params() so DSP DAI widgets are configured
-before BE prepare powers up the codec.
-
-> diff --git a/sound/soc/sof/pcm.c b/sound/soc/sof/pcm.c
-> index b4305dc43d61e..1eac423db9e37 100644
-> --- a/sound/soc/sof/pcm.c
-> +++ b/sound/soc/sof/pcm.c
-
-[ ... ]
-
-> @@ -203,6 +205,20 @@ static int sof_pcm_hw_params(struct snd_soc_componen=
-t *component,
->  	/* save pcm hw_params */
->  	memcpy(&spcm->params[substream->stream], params, sizeof(*params));
-> =20
-> +	/*
-> +	 * Set up the widgets now and not in prepare: the BE is prepared before
-> +	 * the FE and that powers up the codec, which may need the clocks that
-> +	 * the DSP provides once its DAI is configured.
-> +	 */
-> +	list =3D spcm->stream[dir].list;
-> +	ret =3D sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
-> +	if (ret < 0) {
-> +		spcm_err(spcm, dir, "widget list setup failed\n");
-> +		spcm->stream[dir].list =3D NULL;
-> +		snd_soc_dapm_dai_free_widgets(&list);
-> +		return ret;
-> +	}
-> +
->  	return 0;
->  }
-
-[Severity: High]
-Can calling sof_widget_list_setup() in sof_pcm_hw_params() program stale
-pre-suspend link DMA tags into DSP DAI copiers on Intel platforms?
-
-On suspend, hda_dai_trigger() releases the link DMA hext_stream and SOF
-clears spcm->setup_done[dir] while the BE enters SND_SOC_DPCM_STATE_SUSPEND.
-If userspace recovers with snd_pcm_drop(), hw_params, and prepare, the BE
-stays suspended and dpcm_be_dai_hw_params() skips allocating a new link DMA.
-
-sof_pcm_hw_params() then sends MOD_INIT_INSTANCE with the stale pre-suspend
-copier_data and dma_config_tlv tag (or DMA_CHAN_INVALID on IPC3 HDA) and
-sets spcm->setup_done[dir].  When dpcm_be_dai_prepare() later allocates a
-new link DMA tag, sof_widget_list_setup() returns early on setup_done.
-
-This leaves the DSP DAI copier programmed with the stale link DMA tag while
-hardware uses the new one, causing stream tag mismatches, broken audio, and
-DSP firmware errors, regressing 0c0e418dbcf0 ("ASoC: SOF: ipc4-topology:
-Refresh copier IPC payload before widget setup").
-
-[ ... ]
-
-> @@ -356,20 +368,10 @@ static int sof_pcm_prepare(struct snd_soc_component=
- *component,
->  		return ret;
->  	}
-> =20
-> -	list =3D spcm->stream[dir].list;
-> -	params =3D &spcm->params[substream->stream];
-> -	platform_params =3D &spcm->platform_params[substream->stream];
-> -	ret =3D sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
-> -	if (ret < 0) {
-> -		dev_err(sdev->dev, "failed widget list set up for pcm %d dir %u\n",
-> -			le32_to_cpu(spcm->pcm.pcm_id), dir);
-> -		spcm->stream[dir].list =3D NULL;
-> -		snd_soc_dapm_dai_free_widgets(&list);
-> -		return ret;
-> -	}
-> -
->  	if (pcm_ops && pcm_ops->hw_params) {
-> -		ret =3D pcm_ops->hw_params(component, substream, params, platform_para=
-ms);
-> +		ret =3D pcm_ops->hw_params(component, substream,
-> +					 &spcm->params[substream->stream],
-> +					 &spcm->platform_params[substream->stream]);
->  		if (ret < 0)
->  			return ret;
->  	}
-
-[Severity: High]
-Does leaving spcm->prepared[dir] unset until sof_pcm_prepare() cause host
-DMA to be reset and reprogrammed after the DSP widgets are already set up?
-
-On every normal stream start, sof_pcm_hw_params() now instantiates the DSP
-host copier and pipeline widgets while spcm->prepared[dir] remains false.
-When sof_pcm_prepare() runs next, it re-enters sof_pcm_hw_params() and
-calls snd_sof_pcm_platform_hw_params() again after widget and BE setup.
-
-On Intel HDA/ACE, hda_dsp_stream_hw_params() resets the host DMA stream,
-zeroes the BDL registers, and on Apollo Lake temporarily clears
-PPCTL.PROCEN underneath the active DSP host copier.  On AMD ACP,
-acp_dsp_stream_config() rewrites ATU PTEs and flushes the ATU cache.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227162234.3708=
-703-1-stefan.ghetu@nxp.com?part=3D1
