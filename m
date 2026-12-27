@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.63.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798331793;
-	b=pcJdYsV4m6/58MENsuT9seu2VEi+nK3nj8qT7+iQ8rCz7CPJTO6iShbxd3WLPs8y+j9B
-	 uq/V3B2t8VG1mVXsgDXmDzth+Qy1o0qpbObcmgyldGUs0INMxL5oVSyAQ6PfeJCk+IiY+
-	 qxhI4vlG/YYZRdz17CO/tzTBUF/daw9ges6FBuvO8I3Jk4r6SSHM8IVq7V+3ZP5QL9kmW
-	 3Pd1P4E1XKnqclrpT6ylN1lRUJ3fQ+oEJ+udAs+Zr1rP6VyBmdbgMCbqlBV+cJQ9oQ/YJ
-	 LcVyTroh28ijvIiLEe/LcXLG82gRfLRRU3c4+JhRUOjSJ5HQTDIs4QZ3Tn2Ll1501VQ==
+	t=1798332165;
+	b=wc3nMNWBnhvcsEntgET26CofK0z0ZLm6qBLOPVEvpKF/gXI1D7cdonXq6XhnW2fk8ksy
+	 tALO+g+6+xSXK3+pGUcNz2Zf3MlF4hLiFz5VTTwbUeEAVxf0VTvwJdgDuO0VTPOkQCbHW
+	 5WthgouCwpOI2kMf4l10Nffrg74gILEt8m8lnuKbchjXN9Zo+CxUX4jfbKkRRh60D5NI9
+	 7LWLtaZv42Kj4d5OASNvGv7VSl7V74Q9DWL5qZFtddGLI8JCLmohyZvCBaBy0QCjSZ1Pc
+	 bvytTYy1a/uAkC1oM9BAsH55WZC6g8UM/v5zN2v5gQPd0MvHY7/6jyzySZuAvAh8kVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798331793;
-	h=DMARC-Filter:Received:X-QQ-mid:Message-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798332165;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:MIME-Version:Content-Type:Content-Transfer-Encoding;
 	bh=9l7r3YSMLbHv1XaxAuAkaMTPZwtj7aWseA/c4yBGk14=;
-	b=YJ/tvOohDQHMQ7Oi/bdURYzLrqkxeJudiCp8bjSP96V3CdLq+BqWUfVC/F6yX061ywU6
-	 mZI33RkMyszIynQBZH5iPlPEV+AfJO5ReH+ULHtUY2KkZSKGDQY6CuqD7UOfknPFxm3p6
-	 xwG+r5iBhapfeR7Im9DPlA1ozCPAvdJLEDBgjYYc6RcyR6UxVoDB5l1eEZHguuZ+DNHSm
-	 53+9Bjt5PhF+I1XGeoZj/X5FgXAMiT4bjwkM1tgdKdiJlwfhfeCm3XHtOblIeuZcy1nuG
-	 bTWwbIQhAm2KbnXn62kQJoY0zAeyYaVshHUy+55B+6QO1QQ935M9O0dhMIm1ojwpHUg==
+	b=sOqvNS4V5wVrtXeo9px3mOCKwql2VC42XzuJhyY7Kw2hEwcCCycDSHF1Cc9Hlo/EabUX
+	 clW00sUAAPMh43aMX4uMuHdMbzS5LNIdueNizixmwXOyjXNOMRFAEk3oPTL11Iswv4eqy
+	 RusZaq60FuV/sT9hwNfFtK819QZ9XZazDK91FOQ4Vwmm0c1et6kQ33EQS/P+q8QLuGMNx
+	 noFg5Lx2vvbAnalvP79X+FUfhVRgRlaPUxlXQZ3yHMsjKV3nV4qpG5iswWGy/EqsrLDjk
+	 0bPAH61837M8lvCR1uurg7gHapD0athEfJZN3MtpWceWSwPYUU6OeTxiRjEIQVnR69g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	arc=none smtp.remote-ip=162.62.58.216
-Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Sim2TV+V;
+	arc=none smtp.remote-ip=162.62.63.194
+Received: from out162-62-63-194.mail.qq.com (out162-62-63-194.mail.qq.com [162.62.63.194])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF38606A31A;
-	Sun, 27 Dec 2026 00:36:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF38606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92297606A31A;
+	Sun, 27 Dec 2026 00:42:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92297606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
-Received: from [127.0.1.1] ([240e:341:4d3b:2900:3ac7:3a7d:1fba:7fad])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 91919A0C; Sun, 27 Dec 2026 08:36:25 +0800
-X-QQ-mid: xmsmtpt1798331785tcrspqxre
-Message-ID: <tencent_F19FDFB95AF76282312A257932571DCCEF05@qq.com>
-X-QQ-XMAILINFO: NwebEXNZyX/5Jm9J1vz1zhTrV8Bo8Ru0Jkzdhmg+Nsle+WsscJWRbYpVdmoOGo
-	 cHZGXulnKcNRkzyMi6NhTc568yNHEW2LzStHpPjQINrTdv315TMGEQP46V1gMTmTbalVZbRnlUIR
-	 DbDH3V4c/sJpch90yW6ILGRYbTWUPfdwS9QoKnyQTn+xAkPFVIGdUJH2Gt/lGAZGAAZxGC+fVtdJ
-	 C/ZLa+0z8QTd5NSF1KSagpHAsI3QIlMNQvbaWRNYaVyPWIq4fQEfbnYHWyES/dZXkU4McnA/4aL1
-	 qZrMqdiU3FiliWyH1WQxcLj0efP7ddURU+Tp1ZEwQT1Pl+Q48GXrAbC7bfootDj2b9Xjq3+86DBM
-	 oHF2g++yGstt/tIZQ4cPybWQ898KKYnI3ZvngGr9Y0ztdSQQQRu/6mnI4v+9VN7pACcOAw5dQGQu
-	 of1iiGTtMTUb+LuBka0DgDA10yD9fh9Y+xd330aUaskXVft4RojoAiRnwfc+uYC1FIRT7WYwQLJZ
-	 IwWJeV13U7mRr/YRBgJY2lzJ8mjCLnUg+MN0T/3JxS9UwdsT+gZSm3zM85zYPkidzDGIh4Ba/Zbi
-	 zmKfqVoMEaSB5zo95xWy0VSST8vHSY9tlunGhLR8hYBB6fwnE83FYyNXCUpGj4S1KYcCjt6cx0hx
-	 psQjlH70XIYf4KGfjSCbtZ0LzabzjPnxpUheJrJFeCQWJKjhCopckvT2wMSq7YGyc83YuIAXa2Ix
-	 jWq5gfcIoAZU9BBqest/o3B5chTB4JVLdr2Qcuvy4whU14DYWAjNMPzmCqjUalc6nKcTXlvIXjnY
-	 gw1s2CUHyNtRcgb3HlkpVx6Tm8V8hlUlDFmcKgFbr/o7HGGXUCIb5Q4Vnswgm7Sjo1a0RztYPHyX
-	 CKB2WRyre8iDYM51tUt9Txwmdv7CighpE+C6nHjmNoCq9Iva5HKkm0bDH/frM9+WgpCWzTKWTCs7
-	 fqyRbnuwJsxg66sl198J13PCzx0K8L8NNaq2z0bgPZd/cyHlKVs/cqPlrmb5q/UmssY5ZtUUYZgK
-	 BcbmrbMUIsUhp/MprI51FW0HdHefdmXEMvHWM+Roo0LqX0cSsNzluIUiDNO+rdIc5vboJePg==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Sim2TV+V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798332158; bh=9l7r3YSMLbHv1XaxAuAkaMTPZwtj7aWseA/c4yBGk14=;
+	h=From:To:Cc:Subject:Date;
+	b=Sim2TV+VL9nuBBPBuIMLh6dlSNyWssKopafduDY2w2CKGld6pw8F8s97M06UDMKjg
+	 SpkUdNB0sjtbQ/ATyzpWq6KfHHVQk4M2kphnnAP88e3iSP3OWuUtrbju3wnn3LWZyu
+	 cRDnUakwL/afIlE0Ao2iAA2vT7cTc/1HUkMTiGQ4=
+Received: from [127.0.1.1] ([123.180.45.60])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id AA432073; Sun, 27 Dec 2026 08:42:36 +0800
+X-QQ-mid: xmsmtpt1798332156t7ehq3x2c
+Message-ID: <tencent_E1AF96DFBA1AE222929122256C9248DDC705@qq.com>
+X-QQ-XMAILINFO: M2fYR77PcAoOofLCuSIwbX76E2ryFSc77em/1+/bj9NUCvMdMpzYzwDgwdtOUR
+	 mouX+CB+5HotnNg5L9zUwE7PLrVWCQvv8u1yivsgCUUUDfwPZYv5RbdqNltwkWkpgVLXpnka4QL0
+	 hVo+z9vEoj9B5PV5BeljxxV7+Fe58sQeu93SQ9hZYpYr3zSuPiuN8J22rPHMuvYRSFazT9MA8Aes
+	 +NGfKHIW5EJsi5GTJfu37h+GVwBKSer9oiqOrS9xrbL+eu0nhmgMtv0cTe/6f0x+Dzb72utJI20e
+	 CJZ/96IOgJ82cXTxzMyo9lcaf1jc0AYqnKBL5fS+yp4mmxq2bbp812e4Ef0mRqXJW2OUOR3TCmYB
+	 QXowxLnN6vBw4VyhkAUjWXxedJL1oACVbiMDEzgOd4r68iWwwbWwkvOqjPOFhEnI3qwj7w8tflQJ
+	 9E76jOY2KHgy94j0onBPI+mMDdVX2k1nn9f3Gc6oz6ZXKSaqrbcQxZgKhmSVTyj1JH1SWCkIdshu
+	 1jdfmOyn6LU2HZzB4gbjzkHRWd1a1OJa4YAgn2YX9ZVRXdT7oXNiJy8cKhd3IZyCP8EUi3cNcH8u
+	 iF5RfKWUAubWs5L/7n3jArUkkhUP7Mk7kMgSkfuka/zK0aYM05K32MIal76YEVvHNqH/WxOYFujN
+	 quD7AtQ4RN+7g3h8ul5T38T3AIJcjrpfOyAFIlKUDq87CwjgWijD3DxOYOUPa+sdxsJKmXYmjbtl
+	 3nwZMKIfNbaOSHE1f9UoxhNchLK8Y3yb66BNL26L11DCczsEijf+GKKzx+Z9Lc9D6DO+AO0VFqD7
+	 ztoHMWXGSs5q6dO5DJvXYIYxmL7KyhK1EsKdLZ/H3M7hfnn1oQClSdsuR6KGZs1cMLhe4yo0NVAh
+	 hmSo7dqPrVRGbbIuG8aIM1RdopibJKdEjIzWi0Y6irJLNCSmZbWfLAbn0kkleM6N4xTOLpARUD9o
+	 Q+IHUSHz5QFjfZkh9gy7VP8Hu8fdpLUOHS4zLhxowBPF7fJfKf+mo/o9736k6eAKhHPwFwgWTosj
+	 pV3vIh9J3583C7LSzMx/ZoZ1u0dcgqyOdY1mdTXnQtf6YQFn90so6A4TYNyUCXgnKOz59NF2/2EJ
+	 L6PsFI/Q8Wf2gtpCnNjKJqIv2WBhSI9TLdo3FbDy2Jn1SFssfmJPJL40Z7LA==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-USESPAMBG: true
 From: Superboy188 <2704706375@qq.com>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, Superboy188 <2704706375@qq.com>
 Subject: [PATCH] ALSA: hda/realtek: Fix speakers and mute LED on HP ENVY 13-ad1xx
-Date: Sun, 27 Dec 2026 08:36:25 +0800
-X-OQ-MSGID: <179833178510.4301.8890180003918013556@qq.com>
+Date: Sun, 27 Dec 2026 08:42:28 +0800
+X-OQ-MSGID: <179833214803.5239.18006576370615369192@qq.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -67,7 +78,6 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Mailer: git-send-email-compatible-python
 
 HP ENVY 13-ad1xx (PCI SSID 103c:83a8) uses a Realtek ALC295 codec paired
 with an external ALC1309 smart amplifier (I2C address 0x12) for its four
