@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798413169;
-	b=zdaPvnzwkv/zWmjx+8V3kMGcftHALjMWTpno8/hPJkvVkeYZOed9dMss3N0q++Spx2KK
-	 B/xO2kUkDLI7WWEjjBcQQnMzact0qlfV2u4N7MeJH9J+zbe090s5FgOaivPPPOvpRn+ox
-	 XUiTfyaOYHCpeCPgvXBbzNiFJw0NjLU4m+J53DbJyVe/fkEvXWORihC2AcuVlObw6Kp32
-	 QnTw9DsKavxw5mcQCopf437ciBZpHoRR+rZnpFzpMPK7/YWHpXrHAj17iSldhezk3XInj
-	 P13kstJqgUwbJI367bj12XGKEnNTtxUl8txrc1UgPhl0AbosGD2iSuBTq26mB8IRpLg==
+	t=1798415155;
+	b=WcrgGhTPLL7TwWeqhaeel3xxR9DKAj5WHNA93tsfVYVqYhdqt+czPhHHh9sUNdgShB95
+	 iZV8HCSWknAe+9Sy8XPZpl02CbKDpqAVtwWiUuuBTvF/AQ1NicYWU99HW4pcdWxOT8Mws
+	 H6yFbonwIsdNNcizeXrFL6cB3U616D4udO3fwTvkIeBkGpEX0UkTnt+dPBcehh/0y+lcu
+	 VHB4wu+qcEhLuvUmFOjWF7pi/0DPbYKValsQflb37+H4TMriQFm1a30VPRab9MqPTfvmo
+	 VWue+A7/MQl5o6hgA5m2qGeqMD3wTrZbbbjIr5FUm85XwSHLlX9PctsU6WTn33Yrpjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798413169;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RLFpcNuYUXqzHY9XrDbft6yMvBd/KqcMEYvc1jljvFM=;
-	b=KXorkhnJG/EImpyTzTjGCDLJvHG6eWKRP0XCZp30UcElNS+6rFmYqGc615CDx8rhdcIn
-	 ydyyzB9QnpIXTCgNhP7AhwEuCZ9XVoV43LtDyEuy4vH/4OwLd6+tOm7d/uvQKu1wtjH4G
-	 RIbwjRnEtlNMRNfXeY2NUAeS9IpEG8ylKx42Le77NdGcuKQmYz0dCTd9jYbwSykWbMuqC
-	 QUvT5OEJSsUW1CCHM9q80CjuKy4pVYoEFuB371E67fMJ3xoPxgu6YYA3w4P0wCVi/JV5z
-	 73fwQ+cDDiQ8tlaspQADginqiHZC9Ga0v5mcNFG4rwLyAdoo+zkLjb7PcdosLg4NJ9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798415155;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
+	b=DBR/mnN48pp7cKG0rkyPqd6TMclKS18Ap1f6XxoYAS52jObYOoROlvxy8t5cSw1RbzZ/
+	 OJ6N577/hOCNLMeXegsAKNzEPW19lvgYvcnVDvvoztuLdMkw6ThNavA5Ezz32JUjrc7Oo
+	 Ift121QnFYSQLETUkIGJo1dXwqfqE+03l94qYpoe72jWOSsBZmjMWtyCRuiIlejzv/uRo
+	 yOcDdJwPvHO8axE5szepixHthnQQBMEtUiR7YxlUcKUaawr0PyI2KksVnMsJmBA4ZARIv
+	 kZ5Njv+rr8fisUxf6H8eXGgr1yKE8UFgGAVCisa7QOmywETroGkUOQgw9wEJ/RqrPQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Op1TS5/O";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hWq3vKPG;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9322E606A32D
-	for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 23:12:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B14606A336
+	for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 23:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12B14606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Op1TS5/O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D7051F000DC;
-	Sun, 27 Dec 2026 23:12:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798413169;
-	bh=RLFpcNuYUXqzHY9XrDbft6yMvBd/KqcMEYvc1jljvFM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Op1TS5/OOasWm0HzrRRsdcKlKXWJHN2KmfDe2IFU4Se1D+ep+2QfItvQx50wVB7T9
-	 fkDNWTxIdsZ4u0k/lQHlnZwx4OA2sD8xtBU0I4y+Te3CjOrHKI40kbZkyE4c+thEow
-	 iAQJq1msbPwgUBSikp2wKBLBAXkZ4t+P1x//rBo5Bbkh3u2Z0OjB2wLFon79KtX/zf
-	 tZJbrlUd/OYyUbe+J+n1/lLB74Rj5lFnn0D6zfukL0o0CqB+y+vbRYmGNY7X2axQ8F
-	 G6AW5vYgk7iWHqTwwnUqVqC9QOA8PoYvwzilOLvZRCSG+Pxa5ZpkohsiB/OaeTA1AG
-	 v+fWROdA5N3Bg==
-Message-ID: <sashiko-outbox-289862@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10] ALSA: usb-audio: Add native DSD support for SMSL T1
- (CM6632A)
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrey Lysyy" <zeleny@mail.ru>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261227225408.105042-1-zeleny@mail.ru>
-References: <20261227165912.30701-1-zeleny@mail.ru>
- <20261227225408.105042-1-zeleny@mail.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hWq3vKPG
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4eff4679153so4083107f8f.2
+        for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 15:45:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798415153; x=1799019953; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
+        b=hWq3vKPGaY4FCSR1Ls+7zTe7m1SHMCb4qKomSk9YypgVhU4K8L5WoCrDaFeZ8ZE646
+         ybuEu9Cc3icxKqwojvOp7XkKSx2+jourEqt4e7dPydRHTOqvLUbxKy06UwAhv3mjUUdh
+         JdvZhBYnssda6JfwNFDYENiVAkhGs95TtNML3bwLaoQ2R1vQRxHe+bBaNFdSXjM3/7Og
+         GEzdK6cYu3TIhq2o8aXO5FY0yWmwILl+YFxoNHfCpsFyRu9DZ3oeJSLEaTU1KclcfC5K
+         lwW7EsFnQQr4uASQ5GYqoQFwMqv1v/rK3J+vm2Ltfk1Dv0sy5JQ7+zzM3X0DtMGlKo+N
+         F1jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798415153; x=1799019953;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
+        b=JdHVHGC6barCV5PbEq1xKpakZJrkuEmO1MF7DdrZSp/yDNFj2O8GciBhZmItxpoK1m
+         my4al2mbOMnJvfEIwVcfcpHm8D3HOYBSTZ+lXMhhNkUgF2zabndEgvH+ktsuRkp7iYI+
+         ZWP5dzrH3forxjDg/6g9Bt9UBrt2DSXXNBUI1a+ugttY1RpmWNAXVoEIE5B1cuLB5UI1
+         Pl1mJRM3OlUEHUKgPPxrRnVxwKH/UKgIHDn5NN7OSZgyaOI3RGgQP/Xgm+/6HjcwtxHV
+         qdmHEmHuto4LOzj+htlneMNnYlQLXxwqH/UPXk/hxbMGW1jb8RWKCxlEvj7al4FTZGyh
+         3nqw==
+X-Forwarded-Encrypted: i=1; AL+hErG9Tnh5Eyn75l3RvG3/DjOczeuNKRTQ4u9H3TJxRGaDMZlt8MWRy9fykO07v1xRUglXPoc2UEalgfp0hg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1sDwP4SricmrlLOr2gYm+Hrmoi+bHy87UbKwInwzca4sNGb2p
+	Q6avuxGzcZJxbqYSf7/QSGFHtl75sCbfmCYO3D0m++9GoW4Apn+Bm7R5t0t+RQelAyo=
+X-Gm-Gg: AZFdTZdCAq13y5uKoPRYd3TggyXyUUFPPBQbKfo9aWrDQl8GS/AnUgTrIX8+odZGKwX
+	vP4bZ0JalT11/RxDBJwG3wBa8RY/1TIhO309fnj/nByNwruQlokp27Tx8TYxASqbwQroBhsRNA8
+	dcPaam8+rC8fBJvaGvlYKT3nKjMqMkHFQLVocU086bLPYPtE9Gk9XzVHRCcCe/U/JCF6iZ9Lml+
+	77MoXyDz9JCChpYBiEr8oGa/pbBJpHxr/q1DfY4q/OSi3I3k0eULjvDP088+dTmFePBNYWNfO14
+	vEb4l7QsPwwmNj4U/xTqYpDehJlB9Kc1XEMScCuCEvYSDUwU20miSUNab/hKod8vrjUwO3/n5oM
+	CEf7K6TkpIrEFqGjo7U7XH6I/G+7vcop4+T8Eq/1qoU+52qoLRMdN9fHxUWWZ0BxYNBbafN0kpV
+	VhJgBL/9C/h19J598UsEONbK9Jca/sNTnigNhSOnWFirZKn8QuUqqJcZv6UsWJIvi3l8Js4lXhb
+	EXgsOPFHxprwKwofg718e0vacO5+zzgTtgHT+zm4lHIOzxCxDW+uXB6iWeklzw7OoDXSc6k3YJo
+	oNu2nNmSd7C4syNdHQcHEEgHBf7U3QmlLD7n/V2Vvli+CyNylz6jI+sPd1dKEg==
+X-Received: by 2002:a05:6000:26cb:b0:4f1:5768:1419 with SMTP id ffacd0b85a97d-4f157681581mr14981152f8f.57.1798415152736;
+        Sun, 27 Dec 2026 15:45:52 -0800 (PST)
+Received: from [192.168.0.163] ([51.37.238.74])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm29834605f8f.29.2026.12.27.15.45.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 15:45:51 -0800 (PST)
+Message-ID: <857ee496-0d9e-47c6-ac94-640e9f30b36f@linaro.org>
+Date: Sun, 27 Dec 2026 23:45:48 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,162 +90,61 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 23:12:49 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 28/48] usb: typec: qcom-pmic-typec: Support devices
+ created by the PMIC driver
+To: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>,
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
+ <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+ <20261227-b4-spmi-pmic-flat-v1-28-b3488aad9392@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-28-b3488aad9392@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ALSA: usb-audio: set_sample_rate_v2v3() compares GET_CUR to
-  unhalved rate
-- [Medium] ALSA: usb-audio: clock_ref->rate mismatch with halved CM6632A
-  DSD rate
-- [Medium] ALSA: usb-audio: dsd_frame_carry overflow and 0-frame return
-  on CM6632A
-- [Low] ALSA: usb-audio: missing maxframesize < 2 check for CM6632A DSD
-  setup
---
-
-commit efa5909fb7c3b4fa40fa9bf2689a800a8fb24a84
-Author: Andrey Lysyy <zeleny@mail.ru>
-
-ALSA: usb-audio: Add native DSD support for SMSL T1 (CM6632A)
-
-This commit adds native DSD playback support (DSD64 through DSD512) for
-C-Media CM6632A devices such as the SMSL T1 via a new QUIRK_FLAG_DSD_CM6632A
-quirk flag.  It halves the UAC2 bus clock rate, quantizes outbound
-isochronous packet sizes to multiples of 16 bytes, and repacks 32-bit
-interleaved DSD words into 64-bit per-channel blocks.
-
-[ ... ]
-
-> diff --git a/sound/usb/clock.c b/sound/usb/clock.c
-> index 74f9923e50158..84ed0f40a2733 100644
-> --- a/sound/usb/clock.c
-> +++ b/sound/usb/clock.c
-> @@ -619,8 +619,11 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audi=
-o *chip,
->  	if (!writeable)
->  		return 0;
-> =20
-> +	int req_rate =3D rate;
-> +
->  	if (chip->quirk_flags & QUIRK_FLAG_SWAP_RATES)
->  		rate =3D swap_base_rate(rate);
-> +	rate =3D snd_usb_cm6632a_dsd_bus_rate(chip, fmt, rate);
-
-[Severity: Medium]
-Does set_sample_rate_v2v3() skip SET_CUR when QUIRK_FLAG_DSD_CM6632A is used
-without QUIRK_FLAG_ALWAYS_SET_RATE?
-
-When QUIRK_FLAG_ALWAYS_SET_RATE is unset, set_sample_rate_v2v3() compares
-prev_rate from get_sample_rate_v2v3() against the unhalved nominal rate.
-Switching from 88200 Hz PCM or DSD128 to DSD64 (nominal 88200 Hz, bus clock
-44100 Hz) hits prev_rate =3D=3D rate and leaves the clock at 2x speed.
-
-Comparing prev_rate against snd_usb_cm6632a_dsd_bus_rate(chip, fmt, rate)
-would prevent the skipped SET_CUR when dsd_cm6632a is enabled standalone.
-
-> @@ -631,7 +634,10 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audi=
-o *chip,
->  	if (err < 0)
->  		return err;
-> =20
-> -	return get_sample_rate_v2v3(chip, fmt->iface, fmt->altsetting, clock);
-> +	err =3D get_sample_rate_v2v3(chip, fmt->iface, fmt->altsetting, clock);
-> +	if (err > 0 && err =3D=3D rate && rate !=3D req_rate)
-> +		return req_rate;
-> +	return err;
->  }
-
-[Severity: Medium]
-Can keeping clock_ref->rate at the unhalved nominal rate break shared UAC2
-clock coordination?
-
-update_clock_ref_rate() stores and compares ep->cur_rate without halving,
-and init_sample_rate() returns early whenever clock && !clock->need_setup,
-bypassing QUIRK_FLAG_ALWAYS_SET_RATE as well.
-
-On an implicit-feedback stream, snd_usb_pcm_prepare() prepares
-subs->sync_endpoint before subs->data_endpoint.  The IN capture endpoint
-programs the unhalved rate and clears clock->need_setup, so the DSD playback
-endpoint skips the halved SET_CUR and leaves the clock at 2x speed.
-
-Concurrent streams sharing fp->clock hit a similar mismatch in
-hw_rule_rate(), which constrains sibling streams to the unhalved
-clock_ref->rate instead of the actual hardware bus clock.
-
-[ ... ]
-
-> diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-> index 4e92c4db9c48d..d6bb07a6adc58 100644
-> --- a/sound/usb/endpoint.c
-> +++ b/sound/usb/endpoint.c
-> @@ -166,10 +166,28 @@ static int synced_next_packet_size(struct snd_usb_e=
-ndpoint *ep,
->  	unsigned int phase;
->  	int ret;
-> =20
-> -	if (ep->fill_max)
-> +	if (ep->fill_max) {
-> +		if (snd_usb_is_cm6632a_dsd(ep->chip, ep->cur_audiofmt)) {
-> +			ret =3D ep->maxframesize & ~1U;
-> +			if (avail && ret >=3D avail)
-> +				return -EAGAIN;
-> +			return ret;
-> +		}
->  		return ep->maxframesize;
-> +	}
-
-[Severity: Low]
-Should snd_usb_endpoint_set_params() reject ep->maxframesize < 2 when
-snd_usb_is_cm6632a_dsd() is true?
-
-If a device advertises wMaxPacketSize < 16 bytes (ep->maxframesize =3D=3D 1=
-),
-synced_next_packet_size() and next_packet_size() mask ep->maxframesize & ~1U
-to 0 frames, so prepare_playback_urb() returns -EAGAIN and
-snd_usb_endpoint_start() fails with -EPIPE.
-
-Meanwhile, snd_usb_endpoint_next_packet_size() skips quantization when
-ep->maxframesize < 2 and emits 1-frame packets that bypass [L0][L1][R0][R1]
-repacking in fill_playback_urb_cm6632a_dsd().  Returning -EINVAL in
-snd_usb_endpoint_set_params() would reject this cleanly during hw_params.
-
-[ ... ]
-
-> @@ -221,6 +269,19 @@ int snd_usb_endpoint_next_packet_size(struct snd_usb=
-_endpoint *ep,
-> =20
->  	packet =3D ctx->packet_size[idx];
->  	if (packet) {
-> +		if (snd_usb_is_cm6632a_dsd(ep->chip, ep->cur_audiofmt) &&
-> +		    ep->maxframesize >=3D 2) {
-> +			unsigned int maxf =3D ep->maxframesize & ~1U;
-> +			unsigned int total, aligned;
-> +
-> +			guard(spinlock_irqsave)(&ep->lock);
-> +			total =3D packet + ep->dsd_frame_carry;
-> +			aligned =3D min(total & ~1U, maxf);
-> +			if (avail && aligned >=3D avail)
-> +				return -EAGAIN;
-> +			ep->dsd_frame_carry =3D total - aligned;
-> +			return aligned;
-> +		}
->  		packet =3D min(packet, ep->maxframesize);
-
-[Severity: Medium]
-Can ep->dsd_frame_carry grow without bound or return a 0-frame packet here?
-
-snd_usb_handle_sync_urb() caps queued feedback sizes to ep->maxframesize
-rather than maxf.  When ep->maxframesize is odd, each full-size packet
-(maxf + 1) clamps aligned to maxf and adds 1 to ep->dsd_frame_carry, pinning
-later packets to maxf and eventually wrapping packet + ep->dsd_frame_carry.
-
-Also, when packet =3D=3D 1 and ep->dsd_frame_carry =3D=3D 0, aligned is 0, =
-so the
-avail check is skipped, ep->dsd_frame_carry becomes 1, and 0 is returned.
-On a 1-packet URB, prepare_silent_urb() then returns -EPIPE (triggering an
-XRUN), and prepare_playback_urb() returns -EAGAIN after dequeuing the entry.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227225408.1050=
-42-1-zeleny@mail.ru?part=3D1
+On 27/12/2026 03:55, Dmitry Baryshkov via B4 Relay wrote:
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> The driver depends on the device node of the function for the register
+> base and the match data. This prevents it from being used if the
+> function is instantiated by the PMIC driver, as such a function has no
+> reg or compatible properties.
+> 
+> Use the helpers which support both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
