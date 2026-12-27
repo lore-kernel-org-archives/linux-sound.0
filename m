@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798410419;
-	b=amKhgKzRtpRqAMaA6f9zsZG5qLNcst7Qz9AuYHsC0QX0DDCuKmKIj5fDOhaOUyHjkEiY
-	 pecDKerSC9JnqPXZ19mVLZSEgZucW5XHmEvakdwCzMxF2m9vbavwi0QggCWa+LxB+sKny
-	 Q/VHTt0FotayuZz9IZ8qvnqVfSPl93HVEPEBUcgkvHA7IuBD+weVX4TDqkAV6hnYRGZgu
-	 HxG4axCUeNJ1s2hpP0x3dYtiKzqxjY68Rfdn2+wi8bh4kbmNK66XNeymtsD3WDPLpxZwC
-	 jFQdjo53Uhc4cYZIx/7LmWIOFXDISKyiDF9oJJ0jlP0gHHbdSNDnf+0XFMiX9ktSgfQ==
+	t=1798410921;
+	b=iyRWEvwOwsHTCtLmp26uhYe/yNoO5da6NkdGgtGzoUG7U3DU57+K2fQHGy0/74hVY1OP
+	 Xyy6YTd+RZYb8L8oSSmbOTanzNL7o3wVwzGCT3eKlJtX6WoH8hE6YH742AZKMSfr8jvCI
+	 S+4JuZlISogUB3Lb8NJBYMRMqzfMAqr+8m8HveC6+rtjz4SNLM+z35jzR6hAXU0GrupVO
+	 HPpLDNVcytnZMm4SmnSA90TDEsZ5zmlwqqUQxKPdst1hSVks81caGTsFIvEPrvtVEG7hU
+	 r1cjjhwLT+aA2V5RNwA+PKAOxc+K8o/o96gBdAXbtMaVDQFqz240isGNtq9YdXg0aCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798410419;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Jct64YDd04cpP4NKNHWBCqdtUfWB6zhoWfnS+dzIeUo=;
-	b=PAsXlbsd705SfgVq+O3e3LntuZGIbCt3tCYAf2rpoJiGgrPLcnHzJCoSHhig4RiqfXYg
-	 FN7O0qT5huhXhoroMa9i6AjTsLOWu2e31PoHoLEM++pqyPcnCTWWYMtASA8XKmDBocu1m
-	 ktxQlIImrxJYgz1SWG7G5c0NGc4sfvbgW6QMUMOeny179HHPEHlfitkT7zzqx0nJUkNeF
-	 u1dge4O4Tdd6p4kgtHvv/ZJRJMjq/ON98fyCc/yuHIwmkP551hHeq7hZ6wDK6cefX8axF
-	 SJpCWw4vNDFux1eyEuuYx95/TgAPew76uRar69xOM5/JJYOlaS0noex9ZeStrMdheVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798410921;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PobFabNV+bObBPJFKA8WDG7rxe98MEz+R16/2ceafg4=;
+	b=MO377rddH58Rrzhrxi6ARXCmeUk1f+b3Rw0YU0ISi+hMkDCcOT3NQKH/FnYxCQ7rmGZ+
+	 sNdaULzzj9HCXZNq9NfYQThS8If/wspkV9KxtzXgla/8hTkU4DkIQOG2b8HP71EJGU0Fx
+	 4UDUiXzdb1XBTQrWc9xVAkaGlurPnZb1l8Ew8sArkDBut9bvsNNhWjOQFVZFTFCqSJ3+E
+	 OPPb05nymZsMb+0GcNAYOvGql/kr/JuyxbpkW5KONHQZHbeFG96xxnXbonvrtkym6bWdn
+	 5blMhfyeG5eeLnC5w/CnCnMsCQgQb9gDaCrqgUhLwH5B3uIrSeezXWUMQW7pSzyVrAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGWxtBhp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kAt9MoWW;
+	arc=none smtp.remote-ip=74.125.225.133
+Received: from mail-wm2-f5.google.com (mail-wm2-f5.google.com [74.125.225.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5887606A31F
-	for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 22:26:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8BC606A31F
+	for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 22:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F8BC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGWxtBhp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BE231F000D9;
-	Sun, 27 Dec 2026 22:26:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798410419;
-	bh=Jct64YDd04cpP4NKNHWBCqdtUfWB6zhoWfnS+dzIeUo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iGWxtBhp0u6CvXpvmuwsIcx9pyqHlxuCUvelgEnFvhhhbihp+0JDiJpPcWHvAo1UV
-	 PpTrNPr8TOomjEO8XSJ1qCzyC8euMej8oCviWCYZfakpl1wI/iLAl4fOPmQWTUKQBp
-	 +/aBULEXtcPq3g/XBwQQvofSrpFe1bA1sHavSadBfkeTHpfEW1zcff7+Ax1Fzse74P
-	 W9nBjRR++SRPaopaLVevuUK60sV78t/ztay4rI4Pwr7EvWEQeHsoHVtolGZfS+xujk
-	 ntTy1HcTnGcd6KD7EE8xDUf9xaoaIFCq0/Lc//uXUHTGbH9DEOxZqm44ItjAUb5OAl
-	 T68dc7GtgFtcQ==
-Message-ID: <sashiko-outbox-289832@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9] ALSA: usb-audio: Add native DSD support for SMSL T1
- (CM6632A)
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrey Lysyy" <zeleny@mail.ru>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261227220730.95900-1-zeleny@mail.ru>
-References: <20261227165912.30701-1-zeleny@mail.ru>
- <20261227220730.95900-1-zeleny@mail.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kAt9MoWW
+Received: by mail-wm2-f5.google.com with SMTP id 5b1f17b1804b1-4bbb1caea72so18787935e9.0
+        for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 14:35:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798410919; x=1799015719; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PobFabNV+bObBPJFKA8WDG7rxe98MEz+R16/2ceafg4=;
+        b=kAt9MoWWTXLp9t987RNjq60CxKnwWl1F5FhxS8R5jjHerC7eYEIj/lVMAZk2JhmBxF
+         xj6+Jq/RB0eblpskkM+/t/1FleNmImWdFQ/7nX7TNAisjRiiruxTiB/WTnLW/Hbrj/ic
+         sv6FR/6Ou7I64rfUmk2jVMTvIPtqckCcCrtXcPUD3QRaMAAFwegeV1aRjjc+lxGCXBXk
+         8dTPFFchuPVN9tPralH3FDQjxypdMQHx7DXNJaDDqiKjKxGMmoUQhWjsxhZ9pCxwowDg
+         YiaMYDUBSZEfySI5hSWL9xyOzezS/GHinVVbdUzEwoPkituBjHWFVXKu2SSJ9sMoXFeN
+         8itw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798410919; x=1799015719;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PobFabNV+bObBPJFKA8WDG7rxe98MEz+R16/2ceafg4=;
+        b=nr3lnwFFcWfpl0YmWBqlMgut78o54v0dy/XVJN7P8fySy2L92PopfN4K0OogVv45g8
+         X3jhN/i8dIKak96099WAf1eeB1PAmh5w45MhGqrHlKmTiIFKOeSXbz1j5UrZIbYUvKqM
+         iE20Kb2Hl2M9nIQHl6GMpwXokhWW1Dfpa+XAIhq/ueWG0q12eMYqp6Di+vta91elKmaP
+         /YIpXkHEe2O/veJOD3xYjc/C28fchG0s5ErBrro+dKahQuMPIKtJVGjG1fT12UV02NpP
+         Je6rZLs7Ywa1SSpG79RSzjJTWFeSPRN8Ts2/AlTxDyZ9x7tAcJfqGhje5GLtsNQuvxAV
+         rUWQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcFt5W39T/F/jPfyPESTZ4/PErMA2YCfG35oYn76/hOlOh4dyG3TK17kl/+ivAeXw8OjLrCQdbHofiaw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGr7yuMsAfridQgl7TavZIn0G5oxzWkMjMsEdiAmNulCui2ivfp
+	AXpsVNttZMAVLAJhvZz6V2vXanOCpwOJBbHgsSvMZzYuEfrLKmeX9NJD
+X-Gm-Gg: AZFdTZddcgvxC+WQ4IerfBWkFnb3cw+3AnfIVjGSKKYU4tSsYZBS7oxT50rbbkevbEq
+	JvzmDZMISRvX18w6PqVw4JinsbOERAWqM0JWuXLoXPPZ6b7KSvzPc75PDtNE8VB+y3QJQBbUwGG
+	TlK/vDdyCTvI3PF1y3Fbp8TLIx6crqXAEFHUfw5os1b9ZGMnrhKEN1OtdrX+P/C+qOFWFq1TEwF
+	uRedfNcyhw1WR7L3wSdUBqo95WTcfeV83LYvmQqTHp59qDQR4ewNA+UHjmM5qz4HrNe6zHs3Ntm
+	TSwDUGHKN7YuIfMKy6QYaJOozZWPtv88NJKNhH0XWWsm1aRyn6r4FcF2I2Hn/FBLOq8mVb5u1LU
+	3qWfP0IW9npzPualFpHRQncSaSRn+GLsEMqi8FFdwxipOAhxVtG7Ee54F2p1y19JF3SxwrUWpZ2
+	RDAf3O9KtC6dU5jjS/7Xc0+1Ev6FN3L3FX0z3t581x74KoK24xQZ3k4SW6Jx/01HBuq9LoqerSe
+	Zm7DFxgmHMYfCzBR4OPow58ZxY/K4emGWXK6ABzWA0TqsaFaugagocqtm6MI98c/uFGhBTLFQOR
+	c2peYxK3SgKldXeBcYhfh8jMoHWeHJhdkSiPCvy5289ImTB+h/ZQiLrbJPhGy/A9475DRMZg21v
+	PhivVoqu6zEu6nIg7piUy18eOYOGBOA0Z
+X-Received: by 2002:a05:600c:c83:b0:4bd:b4af:d1ff with SMTP id 5b1f17b1804b1-4bdcf80d0d7mr294650235e9.0.1798410918820;
+        Sun, 27 Dec 2026 14:35:18 -0800 (PST)
+Received: from lenovo-5-pro ([188.25.171.11])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm561511795e9.11.2026.12.27.14.35.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 14:35:18 -0800 (PST)
+From: Alexander Grec <alex092lap@gmail.com>
+To: broonie@kernel.org,
+	zhangyi@everest-semi.com
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alexander Grec <alex092lap@gmail.com>
+Subject: [PATCH v2 0/3] ASoC: codecs: ES8389: fix unload, rebind and resume
+Date: Mon, 28 Dec 2026 00:34:47 +0200
+Message-ID: <20261227223450.3282818-1-alex092lap@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,212 +100,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 22:26:58 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] ALSA: usb-audio: set_sample_rate_v2v3() checks GET_CUR
-  against un-halved rate
-- [Medium] ALSA: usb-audio: clock_ref rate mismatch with halved CM6632A
-  DSD bus rate
-- [Medium] ALSA: usb-audio: unbounded negative dsd_frame_carry on
-  1-frame DSD packets
-- [Medium] ALSA: usb-audio: pre-carry clamp drops odd frame in
-  implicit-fb DSD sizing
-- [Low] ALSA: usb-audio: maxframesize < 2 stalls playback or emits
-  zero-frame packets
-- [Low] ALSA: usb-audio: byte-wise ring-wrap copy in
-  fill_playback_urb_cm6632a_dsd()
---
+Three fixes for bugs seen on an Orange Pi 4 Pro (Allwinner A733):
 
-commit 0786553e873729c35401cecb1dbaea1abfd0eaa9
-Author: Andrey Lysyy <zeleny@mail.ru>
+  1. The codec stops answering at its I2C address after the sound card is
+     removed, until power is cut.
+  2. The core supplies are left enabled after each removal.
+  3. Resume from suspend fails with -ENXIO.
 
-ALSA: usb-audio: Add native DSD support for SMSL T1 (CM6632A)
+The board needs A733 support that is not upstream yet, so they were tested
+on a 7.4 kernel with that support added. That kernel also had a separate
+fix for unbalanced MCLK disables in this driver, which is not part of this
+series. On the sound tree's for-next they are build tested only, each patch
+with W=1.
 
-This commit adds a QUIRK_FLAG_DSD_CM6632A quirk and enables it for the
-SMSL T1 DAC (0x0d8c:0x0062) to support native DSD_U32_LE playback on
-interface 1 altsetting 4.  It halves the programmed bus sample rate,
-quantizes outbound packet sizes to even frame counts, and repacks 32-bit
-interleaved DSD words into 64-bit per-channel blocks.
+Changes in v2, from the reviews by Mark Brown and sashiko-bot:
+  - 2/3: drop the register cache when the supplies go off, so that the
+    next probe writes every value to the chip again. Without that,
+    removing and adding only the sound card left the cache claiming values
+    that the chip had lost, and writing them again was skipped. This was
+    reproduced on the board and is gone with the change.
+  - 2/3: add a mutex so that shutdown and removal cannot both power down.
+  - All: remove the Co-Authored-By trailers.
 
-> diff --git a/sound/usb/clock.c b/sound/usb/clock.c
-> index 74f9923e50158..6bd3049c23eef 100644
-> --- a/sound/usb/clock.c
-> +++ b/sound/usb/clock.c
-> @@ -621,6 +621,7 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audio=
- *chip,
-> =20
->  	if (chip->quirk_flags & QUIRK_FLAG_SWAP_RATES)
->  		rate =3D swap_base_rate(rate);
-> +	rate =3D snd_usb_cm6632a_dsd_bus_rate(chip, fmt, rate);
-> =20
->  	data =3D cpu_to_le32(rate);
->  	err =3D snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0), UAC2_=
-CS_CUR,
+v1: https://lore.kernel.org/r/20261227152631.2812750-1-alex092lap@gmail.com
 
-[Severity: Medium]
-Can set_sample_rate_v2v3() skip SET_CUR when QUIRK_FLAG_DSD_CM6632A is
-enabled without QUIRK_FLAG_ALWAYS_SET_RATE?
+An AI coding assistant (Claude) was asked to bring up and test sound on
+the board. It found these bugs while doing that, wrote the fixes and the
+changelogs, and ran the tests on the board.
 
-Because snd_usb_cm6632a_dsd_bus_rate() is only called inside
-snd_usb_set_sample_rate_v2v3(), set_sample_rate_v2v3() compares prev_rate
-from get_sample_rate_v2v3() against the un-halved ALSA rate.  Switching
-from 88200 Hz PCM to DSD64 (88200 Hz nominal, 44100 Hz bus clock) matches
-prev_rate =3D=3D rate and jumps past snd_usb_set_sample_rate_v2v3(), leaving
-the hardware clock at 2x speed.
+Alexander Grec (3):
+  ASoC: codecs: ES8389: keep the pin pulls on power-down
+  ASoC: codecs: ES8389: release the supplies on removal
+  ASoC: codecs: ES8389: write one register at a time
 
-Even with QUIRK_FLAG_ALWAYS_SET_RATE set, the cur_rate !=3D rate check in
-set_sample_rate_v2v3() compares the halved bus rate against the un-halved
-nominal rate and logs a spurious mismatch on every DSD setup.  Comparing
-against snd_usb_cm6632a_dsd_bus_rate() in set_sample_rate_v2v3() would
-avoid both issues.
+ sound/soc/codecs/es8389.c | 48 +++++++++++++++++++++++----------------
+ 1 file changed, 29 insertions(+), 19 deletions(-)
 
-[Severity: Medium]
-Does halving the bus rate only in snd_usb_set_sample_rate_v2v3() break
-shared clock_ref tracking?
 
-update_clock_ref_rate() stores the un-halved ep->cur_rate in clock->rate,
-and init_sample_rate() returns early when !clock->need_setup, bypassing
-both bus-rate halving and QUIRK_FLAG_ALWAYS_SET_RATE.  When implicit
-feedback is active, snd_usb_pcm_prepare() prepares subs->sync_endpoint
-before subs->data_endpoint; the capture sync endpoint does not match
-snd_usb_is_cm6632a_dsd(), so it programs the un-halved rate and clears
-clock->need_setup, causing the DSD data endpoint to skip its halved
-SET_CUR and leaving the clock at 2x speed.
+base-commit: eaaf7f79bea5c7341e435014631eea2bdba91ee1
+-- 
+2.56.1
 
-For concurrent streams sharing the same clock source, hw_rule_rate() also
-constrains sibling PCM streams to the un-halved clock->rate rather than
-the actual bus clock.
-
-[ ... ]
-
-> diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-> index 4e92c4db9c48d..a3dd9845d89c9 100644
-> --- a/sound/usb/endpoint.c
-> +++ b/sound/usb/endpoint.c
-
-[ ... ]
-
-> @@ -221,6 +269,20 @@ int snd_usb_endpoint_next_packet_size(struct snd_usb=
-_endpoint *ep,
-> =20
->  	packet =3D ctx->packet_size[idx];
->  	if (packet) {
-> +		if (snd_usb_is_cm6632a_dsd(ep->chip, ep->cur_audiofmt)) {
-> +			int maxf =3D ep->maxframesize & ~1U;
-> +			int total, aligned;
-> +
-> +			if (maxf < 2)
-> +				return -EINVAL;
-
-[Severity: Low]
-What happens if snd_usb_endpoint_next_packet_size() returns -EINVAL here?
-
-prepare_playback_urb() breaks out of its packet loop on any negative count
-and returns -EAGAIN when no frames were queued.  On the implicit-feedback
-path, snd_usb_queue_pending_output_urbs() has already dequeued the
-packet_info, treats -EAGAIN as temporary, and pushes the URB back onto
-ready_playback_urbs, stalling playback instead of reporting XRUN.
-
-synced_next_packet_size() and next_packet_size() also lack a maxframesize
-< 2 check and return 0-frame packets.  Rejecting ep->maxframesize < 2 for
-CM6632A DSD in snd_usb_endpoint_set_params() would fail hw_params cleanly
-for all packet-sizing paths.
-
-> +			guard(spinlock_irqsave)(&ep->lock);
-> +			total =3D min_t(int, packet, maxf) + ep->dsd_frame_carry;
-
-[Severity: Medium]
-Does clamping packet to even maxf before adding ep->dsd_frame_carry drop
-an odd frame?
-
-snd_usb_handle_sync_urb() bounds packet_size[] by ep->maxframesize.  When
-ep->maxframesize is odd (for example 13 frames) and an inbound capture
-packet carries ep->maxframesize frames, min_t(int, packet, maxf) truncates
-it to 12 before carry accounting, permanently discarding the 13th frame
-instead of carrying it into a following smaller packet and causing sample
-drift between capture and playback.
-
-> +			aligned =3D clamp(round_down(total, 2), 2, maxf);
-> +			if (avail && aligned >=3D avail)
-> +				return -EAGAIN;
-> +			ep->dsd_frame_carry =3D total - aligned;
-> +			return aligned;
-> +		}
-
-[Severity: Medium]
-Can ep->dsd_frame_carry grow arbitrarily negative on repeated 1-frame
-implicit-feedback packets?
-
-With aligned clamped to at least 2, each 1-frame packet from
-snd_usb_handle_sync_urb() emits 2 frames and decrements
-ep->dsd_frame_carry by 1 without bound.  2-frame packets cannot repay the
-negative carry, pinning subsequent packets to 2 frames and causing stream
-rate drift or underruns; sustained 1-frame packets eventually underflow
-signed int ep->dsd_frame_carry past INT_MIN.
-
-[ ... ]
-
-> diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-> index d4db7ac8bcf0e..85c5bc01c31f6 100644
-> --- a/sound/usb/pcm.c
-> +++ b/sound/usb/pcm.c
-> @@ -1473,6 +1473,52 @@ static inline void fill_playback_urb_dsd_dop(struc=
-t snd_usb_substream *subs,
->  	urb_ctx_queue_advance(subs, urb, queued);
->  }
-> =20
-> +static void fill_playback_urb_cm6632a_dsd(struct snd_usb_substream *subs,
-> +					  struct urb *urb, unsigned int bytes)
-> +{
-> +	struct snd_pcm_runtime *runtime =3D subs->pcm_substream->runtime;
-> +	const u8 *src =3D runtime->dma_area;
-> +	u8 *buf =3D urb->transfer_buffer;
-> +	unsigned int i, ofs =3D subs->hwptr_done;
-> +
-> +	if (WARN_ON_ONCE(runtime->channels !=3D 2))
-> +		return;
-> +
-> +	for (i =3D 0; i + 16 <=3D bytes; i +=3D 16) {
-> +		u8 tmp[16];
-> +		int b;
-> +
-> +		for (b =3D 0; b < 16; b++) {
-> +			tmp[b] =3D src[ofs];
-> +			if (++ofs >=3D subs->buffer_bytes)
-> +				ofs =3D 0;
-> +		}
-> +		buf[i + 0] =3D tmp[0];
-> +		buf[i + 1] =3D tmp[1];
-> +		buf[i + 2] =3D tmp[2];
-> +		buf[i + 3] =3D tmp[3];
-> +		buf[i + 4] =3D tmp[8];
-> +		buf[i + 5] =3D tmp[9];
-> +		buf[i + 6] =3D tmp[10];
-> +		buf[i + 7] =3D tmp[11];
-> +		buf[i + 8] =3D tmp[4];
-> +		buf[i + 9] =3D tmp[5];
-> +		buf[i + 10] =3D tmp[6];
-> +		buf[i + 11] =3D tmp[7];
-> +		buf[i + 12] =3D tmp[12];
-> +		buf[i + 13] =3D tmp[13];
-> +		buf[i + 14] =3D tmp[14];
-> +		buf[i + 15] =3D tmp[15];
-> +	}
-
-[Severity: Low]
-Could fill_playback_urb_cm6632a_dsd() avoid per-byte ring-wrap checks and
-byte-wise DMA writes?
-
-prepare_playback_urb() calls this under spin_lock_irqsave(&subs->lock) in
-URB completion context and already guarantees bytes <=3D subs->buffer_bytes,
-so the ring buffer wraps at most once per URB on an 8-byte frame boundary.
-Checking ofs >=3D subs->buffer_bytes on every byte and writing 16 individual
-bytes to usb_alloc_coherent() memory adds avoidable IRQ-off CPU overhead
-at DSD512 (5.64 MB/s) and can cause byte-wide DMA write amplification
-compared to splitting at the wrap boundary and copying 32-bit words.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227220730.9590=
-0-1-zeleny@mail.ru?part=3D1
