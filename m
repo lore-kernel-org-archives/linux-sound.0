@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798330840;
-	b=O/owEkrmQPDWuRddZdIQ0FsIUvxe0qcxid3nRPDXzHlBngRX2ZNqKL9OZ3ZfviNUFepV
-	 DTGtZ/MPpd4a3/AZAStj01fkH0P702W+hrnUfEq2rP3wMo9NblbeMgsRxlmeGRZrEM+qc
-	 VYWaczuisWWnS5a2RZFQOSFGsPWGvO/0G+5HyFXxWy6OqX6KwHCVjoQXnm6lb/HyAYoLM
-	 CQS77cnbdeTnRyp+8DKaynM1rUza+QGd0ukR8VxmDrQ0TVbiY3mzEtwy2lDXC7xxhpcIZ
-	 ggj+wxNfL34yIzs/1BUJfgjF5J9u1/wsm8wpwyvdyPfH8lNAkcrCwkPo+QOF+llN49g==
+	t=1798331793;
+	b=pcJdYsV4m6/58MENsuT9seu2VEi+nK3nj8qT7+iQ8rCz7CPJTO6iShbxd3WLPs8y+j9B
+	 uq/V3B2t8VG1mVXsgDXmDzth+Qy1o0qpbObcmgyldGUs0INMxL5oVSyAQ6PfeJCk+IiY+
+	 qxhI4vlG/YYZRdz17CO/tzTBUF/daw9ges6FBuvO8I3Jk4r6SSHM8IVq7V+3ZP5QL9kmW
+	 3Pd1P4E1XKnqclrpT6ylN1lRUJ3fQ+oEJ+udAs+Zr1rP6VyBmdbgMCbqlBV+cJQ9oQ/YJ
+	 LcVyTroh28ijvIiLEe/LcXLG82gRfLRRU3c4+JhRUOjSJ5HQTDIs4QZ3Tn2Ll1501VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798330840;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=GvhCYDhbGRdn7S4almoavWf/Oy3oGSiVBkh4kMvfpB4=;
-	b=Jl6pIZ5xGrJh4PV+8XOJhCK0ffW5KLLP517kqV9lbv1CH6xbtIUHC65L/WDEaeqGnDwK
-	 bH1T75LJD0jrRoxRCWxV0Sbs3YRMvAh0jjr5/mfweRUBMnV7VLeBAzHiwtFhken/foMCC
-	 lqyK1BfJSVgUTmHldn9o/gOwdlV5ln/OS9UDy6NSI+f0HW8LiMq3rqG8MHh9ZLPxsa5L8
-	 k9uNWx0SIS6UFzVyJovVpldks+j6p5hVOzq/uTcXWjR06K0TZqL6DIYUKJkMSBZBfXdUm
-	 aJGLgYW2Bnf3ELAIxsvelenil8bRbJ9ANFO+nVhHy+7pj069dQcn+hasb8VZ3CnZ2Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798331793;
+	h=DMARC-Filter:Received:X-QQ-mid:Message-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=9l7r3YSMLbHv1XaxAuAkaMTPZwtj7aWseA/c4yBGk14=;
+	b=YJ/tvOohDQHMQ7Oi/bdURYzLrqkxeJudiCp8bjSP96V3CdLq+BqWUfVC/F6yX061ywU6
+	 mZI33RkMyszIynQBZH5iPlPEV+AfJO5ReH+ULHtUY2KkZSKGDQY6CuqD7UOfknPFxm3p6
+	 xwG+r5iBhapfeR7Im9DPlA1ozCPAvdJLEDBgjYYc6RcyR6UxVoDB5l1eEZHguuZ+DNHSm
+	 53+9Bjt5PhF+I1XGeoZj/X5FgXAMiT4bjwkM1tgdKdiJlwfhfeCm3XHtOblIeuZcy1nuG
+	 bTWwbIQhAm2KbnXn62kQJoY0zAeyYaVshHUy+55B+6QO1QQ935M9O0dhMIm1ojwpHUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BR1WrXPr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BCC606A31A;
-	Sun, 27 Dec 2026 00:20:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BR1WrXPr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF6541F000D9;
-	Sun, 27 Dec 2026 00:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798330839;
-	bh=GvhCYDhbGRdn7S4almoavWf/Oy3oGSiVBkh4kMvfpB4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BR1WrXPrfHy0kEcNcFbj3aebO8oVM33TuWwEZTUyNL9aWHkwdCjv66hSSnC2c4xUJ
-	 EuT9Cx8bgz23hN+VD84askdFfYh1VinkcVOv8bxJuUaTTH2NRbeochRdlu87H+zfFG
-	 jD73+flnpsdPW8F+cyxxTv6rwNwgy3PRkLhNrGWUiwX9UmICiPORF+9yWNr3//XZZU
-	 Ql5UnPXekB+j2Jw7ZYol8NcIEevY++Kl1eiDU3WxewMwHBesSS0J5rRyJeQMuiWQkS
-	 6LLHzDTlFDoSDrPWic9lpNJMqRrHsNQYQI5vado7Gk8hg2a8H/IqvIINoL6SnRcx2+
-	 kj/CjSNZgLDAA==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 7EC593F04CF3; Sun, 27 Dec 2026 00:20:37 +0000 (GMT)
-Date: Sun, 27 Dec 2026 00:20:37 +0000
-From: Mark Brown <broonie@kernel.org>
-To: jasonfastner@protonmail.com
-Cc: lgirdwood@gmail.com, linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] ASoC: dwc-i2s: restore stream config on prepare and
- trigger
-Message-ID: <85a27ef3-f00f-4b78-b6f4-084e70f7d216@sirena.org.uk>
-References: <179831754431.7097.2036083530882618694@homeserver>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF38606A31A;
+	Sun, 27 Dec 2026 00:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF38606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+Received: from [127.0.1.1] ([240e:341:4d3b:2900:3ac7:3a7d:1fba:7fad])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 91919A0C; Sun, 27 Dec 2026 08:36:25 +0800
+X-QQ-mid: xmsmtpt1798331785tcrspqxre
+Message-ID: <tencent_F19FDFB95AF76282312A257932571DCCEF05@qq.com>
+X-QQ-XMAILINFO: NwebEXNZyX/5Jm9J1vz1zhTrV8Bo8Ru0Jkzdhmg+Nsle+WsscJWRbYpVdmoOGo
+	 cHZGXulnKcNRkzyMi6NhTc568yNHEW2LzStHpPjQINrTdv315TMGEQP46V1gMTmTbalVZbRnlUIR
+	 DbDH3V4c/sJpch90yW6ILGRYbTWUPfdwS9QoKnyQTn+xAkPFVIGdUJH2Gt/lGAZGAAZxGC+fVtdJ
+	 C/ZLa+0z8QTd5NSF1KSagpHAsI3QIlMNQvbaWRNYaVyPWIq4fQEfbnYHWyES/dZXkU4McnA/4aL1
+	 qZrMqdiU3FiliWyH1WQxcLj0efP7ddURU+Tp1ZEwQT1Pl+Q48GXrAbC7bfootDj2b9Xjq3+86DBM
+	 oHF2g++yGstt/tIZQ4cPybWQ898KKYnI3ZvngGr9Y0ztdSQQQRu/6mnI4v+9VN7pACcOAw5dQGQu
+	 of1iiGTtMTUb+LuBka0DgDA10yD9fh9Y+xd330aUaskXVft4RojoAiRnwfc+uYC1FIRT7WYwQLJZ
+	 IwWJeV13U7mRr/YRBgJY2lzJ8mjCLnUg+MN0T/3JxS9UwdsT+gZSm3zM85zYPkidzDGIh4Ba/Zbi
+	 zmKfqVoMEaSB5zo95xWy0VSST8vHSY9tlunGhLR8hYBB6fwnE83FYyNXCUpGj4S1KYcCjt6cx0hx
+	 psQjlH70XIYf4KGfjSCbtZ0LzabzjPnxpUheJrJFeCQWJKjhCopckvT2wMSq7YGyc83YuIAXa2Ix
+	 jWq5gfcIoAZU9BBqest/o3B5chTB4JVLdr2Qcuvy4whU14DYWAjNMPzmCqjUalc6nKcTXlvIXjnY
+	 gw1s2CUHyNtRcgb3HlkpVx6Tm8V8hlUlDFmcKgFbr/o7HGGXUCIb5Q4Vnswgm7Sjo1a0RztYPHyX
+	 CKB2WRyre8iDYM51tUt9Txwmdv7CighpE+C6nHjmNoCq9Iva5HKkm0bDH/frM9+WgpCWzTKWTCs7
+	 fqyRbnuwJsxg66sl198J13PCzx0K8L8NNaq2z0bgPZd/cyHlKVs/cqPlrmb5q/UmssY5ZtUUYZgK
+	 BcbmrbMUIsUhp/MprI51FW0HdHefdmXEMvHWM+Roo0LqX0cSsNzluIUiDNO+rdIc5vboJePg==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Superboy188 <2704706375@qq.com>
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, Superboy188 <2704706375@qq.com>
+Subject: [PATCH] ALSA: hda/realtek: Fix speakers and mute LED on HP ENVY 13-ad1xx
+Date: Sun, 27 Dec 2026 08:36:25 +0800
+X-OQ-MSGID: <179833178510.4301.8890180003918013556@qq.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,35 +65,73 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="AWELORB8rZ6NPYxy"
-Content-Disposition: inline
-In-Reply-To: <179831754431.7097.2036083530882618694@homeserver>
-X-Cookie: Phasers locked on target, Captain.
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email-compatible-python
 
+HP ENVY 13-ad1xx (PCI SSID 103c:83a8) uses a Realtek ALC295 codec paired
+with an external ALC1309 smart amplifier (I2C address 0x12) for its four
+internal speakers:
 
---AWELORB8rZ6NPYxy
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+- Pin 0x14 drives the top speakers via ALC295's internal Class-D amp,
+  but BIOS leaves its default pin config disabled (0x411111f0).
+- Pin 0x17 drives the bottom speakers via the external ALC1309 amp.
+- Simply enabling Pin 0x14 causes the auto-parser to assign Pin 0x17 to
+  DAC 0x06, which lacks hardware volume control, and leaves the ALC1309
+  uninitialized so the bottom speakers are quieter than the top speakers.
 
-On Sat, Dec 26, 2026 at 08:39:07PM +0000, jasonfastner@protonmail.com wrote:
-> On platforms such as AMD Stoney Ridge (acp_audio_dma + designware_i2s +
-> cz-da7219-max98357a), S3 suspend/resume triggers acp_pcm_resume() ->
-> acp_init(), which soft-resets the ACP block and reverts DesignWare I2S
-> registers (such as TCR0 from 16-bit WLEN=2 back to its 32-bit reset
-> default WLEN=5, and CCR) to their reset defaults.
+Enable Pin 0x14 (0x90170110) and chain ALC295_FIXUP_HP_X360, which
+removes DAC 0x06 from Pin 0x17 (sharing DAC 0x02 hardware volume across
+all four speakers), initializes the ALC1309 amp via Node 0x20 COEF I2C
+writes on init/resume, and chains ALC269_FIXUP_HP_MUTE_LED_MIC3 for the
+mute LED and auto-mute handling.
 
-This doesn't apply against current code, please check and resend.
+Tested on HP ENVY 13-ad1xx (103c:83a8): all four speakers, hardware
+volume control, mute LED, internal microphone, headphone jack detection,
+and suspend/resume (including unplugging headphones during suspend) all
+work properly.
 
---AWELORB8rZ6NPYxy
-Content-Type: application/pgp-signature; name="signature.asc"
+Signed-off-by: Superboy188 <2704706375@qq.com>
+---
+ sound/hda/codecs/realtek/alc269.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
------BEGIN PGP SIGNATURE-----
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4914343..67cd88f 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4561,6 +4561,7 @@ enum {
+ 	ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS,
+ 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
+ 	ALC295_FIXUP_HP_X360,
++	ALC295_FIXUP_HP_ENVY_13_AD1XX,
+ 	ALC295_FIXUP_HP_PAVILION_X360,
+ 	ALC295_FIXUP_HP_CW1XXX,
+ 	ALC221_FIXUP_HP_HEADSET_MIC,
+@@ -6063,6 +6064,15 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC269_FIXUP_HP_MUTE_LED_MIC3
+ 	},
++	[ALC295_FIXUP_HP_ENVY_13_AD1XX] = {
++		.type = HDA_FIXUP_PINS,
++		.v.pins = (const struct hda_pintbl[]) {
++			{ 0x14, 0x90170110 },
++			{ }
++		},
++		.chained = true,
++		.chain_id = ALC295_FIXUP_HP_X360
++	},
+ 	[ALC295_FIXUP_HP_PAVILION_X360] = {
+ 		.type = HDA_FIXUP_VERBS,
+ 		.v.verbs = (const struct hda_verb[]) {
+@@ -8021,6 +8031,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x82bf, "HP G3 mini", ALC221_FIXUP_HP_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x103c, 0x82c0, "HP G3 mini premium", ALC221_FIXUP_HP_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x103c, 0x832e, "HP 250 G6", ALC282_FIXUP_HP_250G6_EQ),
++	SND_PCI_QUIRK(0x103c, 0x83a8, "HP ENVY 13-ad1xx", ALC295_FIXUP_HP_ENVY_13_AD1XX),
+ 	SND_PCI_QUIRK(0x103c, 0x83b9, "HP Spectre x360", ALC269_FIXUP_HP_MUTE_LED_MIC3),
+ 	SND_PCI_QUIRK(0x103c, 0x841c, "HP Pavilion 15-CK0xx", ALC269_FIXUP_HP_MUTE_LED_MIC3),
+ 	HDA_CODEC_QUIRK(0x103c, 0x8486, "HP Pavilion x360", ALC295_FIXUP_HP_PAVILION_X360),
+-- 
+2.98.0
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazBZ1QAKCRAv73Ows9A4
-iQZAAQCjeKK6vx5aA6FX2vlwZqbQPJUBOmeEyjWqOAeHDsQ1awEAkB7DOZOoWxpk
-mojcayUhNc0v7u6fiELVNKdrqHA2kQk=
-=C82S
------END PGP SIGNATURE-----
-
---AWELORB8rZ6NPYxy--
