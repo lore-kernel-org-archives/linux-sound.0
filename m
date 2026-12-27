@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499141;
-	b=BrK+9TgtpvgzyopTGggurj5fiWh9nFbFpJ7RAXEQkW0MNaeTsGDmpyJBiTDiXSK394xR
-	 rGwmLCkcWiqrmbqoyOGCDNa8qz6rReXdBelpo69FvE0nmHlS8mcEl8pX+0WXlVmC0lyvQ
-	 cph2pYaP/048usjRqQQto6oVmJs5OiF7xC/OjcUeLMEkkvBJhbEVVYjRmYAn6NnjNDnul
-	 YxjxdXENk1HHNbSHIv2sNz87/UHe01Ox1zWBPkSqdl6zm1WccrmNPWdIX+XQoCc+J0rl8
-	 UXeSzRASQpcjpwnOH0JDbxA9DrwMwgBuUuK/XaZyaoBeUGd/rR7eQ3vjzOsLwRsAoFQ==
+	t=1798499147;
+	b=hu36z7EYL2beuVqtn1LtL1WYsowp/Yey3/94lsrlhZHXXvakfnoBWFczbjDW3Yb+ObcQ
+	 OOZSaa475YGclGusan5URK3aVkeAPEgPEwa+8LE31pn2XbVYwA3w/CgTW3EYD35v4uEeY
+	 TpERDm/mP848iqn0lFfu9P2E2ss3NukOGguSRoVRf+uwqefaFSZZjUFJWdC+ByxmmVefi
+	 2NZQXOulLHi1vxtuOe1XqBEfr9dXKoUzfcf72vYTYDOHvrJZbb/7YsP11NWAoofYGriNN
+	 z4AclhPBbuytILkX1nobk7NYLC8G3z8TZoL0lNeSZxdFyjLUJiq2qBDZA09OPKjIhJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499147;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=NGg3X6xaFh7fyy5aeU3tUrVXPfLazuz/DcZql/D8O1w=;
-	b=GnGdKNyLpGtYo5C57eXf1ZUJC+HJ9MemahcdHmSKU8LLG31WE4uz8WluOnUG9hyC09Yc
-	 hTgUr57RIBaFg8zx2FyiZ4bWz5XLNAjYuR9lpVE1XsRpPCRD6l3xdgP1y3i43vnCuxDta
-	 zJBMpEunllbWZUFREUSQ0RvF22UYOmIataj/7izv4rxfEAl8788Ee1QG8xhOfHz0BOtif
-	 xYoq7AzWd1RleKoVuCRuYnJ4CxYMpgAz8TDrR328FM2Qp5oSJ0AUspv9KGfZZo3onUMtT
-	 Kayzee5sGeRB4/fG9dMgz9JIPWJujbfMfWCAZyEX/fsRw7+TUtZfkWO9KMbWQ2Wu5Gw==
+	bh=+mEmr5JchYH3bxFltObG/VWBsfOg3fnVBdiV0yM5R5w=;
+	b=Hx/HLxLpmDD3bjcKg3f1xlZ0NTd55tk3GkzWlFVm/e/ztJ1Wl2Wx5lLdb6hhIKAOOwBB
+	 WpQ3yC/dNXt+qJRG+OlML7+HrhSM20wj8OUIz/dK+Z2DyqY6yV8547d4kZtSqNI2DfbZl
+	 y0cGzBcftCZ8W373cVJ2K4eQprZE1ttfrr2lff32h3RiH/82J+vEWOPKjDXPuHOI3DIBs
+	 jInXaBaq7MCp7I2Wv5Bvdt0AFFGRug0KgUf/XjgY1MqCImhZf+ohHUCeRUQmNNDaj+FMT
+	 uXharbypRLdfg0C+CXyuzBy9w45V586JQhr+CsvAgQFsAM3rRu5eJZL4jrMkxJG5FUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6MUZqRW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSxD4S41;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58795606A31F;
-	Mon, 28 Dec 2026 23:05:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF4C606A684;
+	Mon, 28 Dec 2026 23:05:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6MUZqRW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11511F000D9;
-	Mon, 28 Dec 2026 23:05:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSxD4S41
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0E011F00936;
+	Mon, 28 Dec 2026 23:05:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499140;
-	bh=NGg3X6xaFh7fyy5aeU3tUrVXPfLazuz/DcZql/D8O1w=;
+	s=k20260515; t=1798499147;
+	bh=+mEmr5JchYH3bxFltObG/VWBsfOg3fnVBdiV0yM5R5w=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=d6MUZqRWQJnD3JNrZcIF8WDnosClE5d8i4HuKY/jjI6em9w6skJGsvtDnfvGIWH6G
-	 GncojDBcqeXKfsVkxCfSHVBio1CmU+r/ikrfB/Co0sDD2XSCtLzc684Pld6FKvabOp
-	 ycK/fmAGKZi+RY4HLUDpiy02hmwl2i2ecRECjaMfrjXlqI52eVrpfkKhB9bIqlJVW+
-	 reSQFecfM3Z2CI3YFN/4RgJ6t9VbVSdhwme1fz3L4jABRzRpj9PTEsj6c9IaFkAEYe
-	 hJflVHJkG5l4ekHpY0Zlk6d3rrjDostj525LWACvXICz9rRAMExhBu6hQ1zebV/0db
-	 nEbuZtsSrX5EQ==
+	b=hSxD4S4178eF5dmDnimD4uXVDylwdLXzRBRw5ja+AEu6Nx5+fdKci6L4c//9bbBNC
+	 TEJ63vItIw8viI4U5wn1ccZiUVB7bVZLJnBP12nc8BuBIN2tzmhE94XVecZRT1lfGm
+	 z8kaKVoezTqFEZyehkrg7PhnDJCzlzwjp2OwcNwGD9NKoXqElXqJLoCzv9RGG7T6s9
+	 weDWbmctFzrRjtTGzrVdLeSjT9GeyMkFzc5XAwf8NuQqwfCiWHqgJlsJITYJVc5J5n
+	 Vk4/ZJKY8z1/EaPQrLwYZZ64HlhzlFbFAIBirrsRjvezC6xEIxyvyNh66Ub88+rnZ5
+	 7Fkk27us2bQqg==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id C66EA4363638;
-	Mon, 28 Dec 2026 23:05:38 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id C6222436368B;
+	Mon, 28 Dec 2026 23:05:44 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
+To: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, David Heidelberg <david@ixit.cz>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- phone-devel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
-References: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
-Subject: Re: [PATCH 0/4] ASoC: qcom: Fix WCD MBHC false jack detection on
- jackless boards
-Message-Id: <179847157341.962067.17481398587595936338.b4-ty@b4>
-Date: Mon, 28 Dec 2026 15:26:13 +0000
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+ Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Shengjiu Wang <shengjiu.wang@nxp.com>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, imx@lists.linux.dev, 
+ LnxRevLi@nxp.com
+In-Reply-To: <20261220114857.420512-1-stefan.ghetu@nxp.com>
+References: <20261220114857.420512-1-stefan.ghetu@nxp.com>
+Subject: Re: [PATCH v2] ASoC: simple-card-utils: honour the port number of
+ a single endpoint
+Message-Id: <179841289907.962067.18343238044190631609.b4-ty@b4>
+Date: Sun, 27 Dec 2026 23:08:19 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -68,26 +70,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1971; i=broonie@kernel.org;
- h=from:subject:message-id; bh=42HAeGgcGfDAJJCzX7aLfxTfnTGU1C2DofxfvDDaMEg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXjvFVv7y6fHZ+Wnv85Z7FzfPbHiuumOSxYHFcv+/T
- JL/NdmQs6OUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATmbWL4b/z1ze739cIXv0+
- a+Ph+2es2dp+lkv9SAv8ZKe1gpP5/htvhv+1/J9OHq/g6Fu4ZSFfdOCFrJ2p3QfTRS6s9hKUZ8k
- QOMANAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=PVmZ8lPgd+Asn7I2F2HjEY4t2VEYVkpAq3hcjkYHOPI=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXntoFlh/UE5svJx36zi3YXfH6hOJT5589a+rloooZ
+ 7y/QpS9o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABOZ5czIMLlAOCu/4sr68Bnb
+ HPQnapyaZfFiuu4eJ9dTjzi/aBpGrWf4n+G8SzbR1sXK5FRJOsPrySltOaYr+P+84bZROLDv4qI
+ ANgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, 13 Dec 2026 19:38:11 +0100, David Heidelberg wrote:
-> ASoC: qcom: Fix WCD MBHC false jack detection on jackless boards
-> 
-> On Qualcomm SDM845 boards without a 3.5mm headset jack that still use
-> WCD934x for DMIC capture (such as Google Pixel 3 using only
-> SLIMBUS_0_TX), sdm845_dai_init() unconditionally creates a "Headset Jack"
-> and attaches it on capture-only SLIMBUS TX links. This starts WCD934x
-> MBHC on unconnected headset detection pins, triggering impedance ramp
-> errors, false MONO plug detection, and spurious button press interrupts.
-> 
-> [...]
+On Sun, 20 Dec 2026 13:48:56 +0200, Stefan Ghetu wrote:
+> ASoC: simple-card-utils: honour the port number of a single endpoint
 
 Applied to
 
@@ -95,14 +88,8 @@ Applied to
 
 Thanks!
 
-[1/4] ASoC: codecs: wcd-mbhc-v2: Fix default button threshold unit
-      https://git.kernel.org/broonie/sound/c/0349b9a26b7d
-[2/4] ASoC: qcom: sdm845: Extract sdm845_jack_init() helper
-      https://git.kernel.org/broonie/sound/c/d7e940e9b248
-[3/4] ASoC: qcom: sdm845: Extract sdm845_slim_port_setup() helper
-      https://git.kernel.org/broonie/sound/c/aa54e372bf38
-[4/4] ASoC: qcom: sdm845: Only attach headset jack on RX DAI links
-      https://git.kernel.org/broonie/sound/c/16875e99550c
+[1/1] ASoC: simple-card-utils: honour the port number of a single endpoint
+      https://git.kernel.org/broonie/sound/c/75883ea83344
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
