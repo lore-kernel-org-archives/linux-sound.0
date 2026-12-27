@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798375218;
-	b=pROA9H3t//3PbAph/o/Rl0Yq4wCPHAP6mCgdYBda44+uiJXguixb4yh7amJuUpsLLx+M
-	 c98ViucJd9InKeziLtc4IT/EjVIof6zJ7s0toi9wDhtwoGXqv4HfRgsziZVocXq9aTJei
-	 dIYBup3+AcIcA6YypNGK77df6vKqGURAAy0kCYJma6GOSxb89CPlW7+9ITp/ITTs0BOv8
-	 qo6EHsrwK/6Azn9lS6y/9eaKqXLlEGdarVhlRrF5kCKtYUTEM10lz12ccayWk9kfIrAqe
-	 nJhdbZU/M4KnjLb85xdWi7CeHPKqgP3mFgnpkcVj4DCAblfESsfQIfK1ZGpGHSpJSJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798375218;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1lM2hP/NH+zoyhf+BBRxi0mgMCAdDzlgPkMXcWJp8SE=;
-	b=ADRQXePZI5rAv/lMJgJgOyrk+wvg9o6MeNqblyURAIPT+L1bNYBVJgkeQSk7VJ/6BlqF
-	 CGJyRIwkx7qeFVktxzXJMWzjK66N2z+mdISmJBAH647CeD6BQ3uk7D3jbEofvBT3dwitJ
-	 ncgyKQLtWeJ81U1BnHNfhbUtm27Zbap9qnm+Z7zst5reKFALHkpNj5zTpjzJRdgS+qU8M
-	 d9BaJ4eh16+Lg3M7CDIqiAuZOgb1we/ssqwBZEkGF2cAysma1kZZiCVSgznUwyU2cerlz
-	 pkmSGJBaP0G2ghcLwvT2TJN5BeojwaEyrkBnmr+imZ9S2g5TDo6xrYKqhfYvvM1IBrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H26HbNOk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798375457;
+	b=RuWTmWlpAC6WYGxeklItuNY9l7O9fYmD3hNyW8PoRzc/igKJP1UCytwCiLxZp025O4Jf
+	 rrRROxwNwCGGZfiWB4pybcTum7ekgJIbvZIE9/zBryMJN6L9pC+yfcDZoTf0DM8iIS3eM
+	 d3cMb/SZGNef3+lfu1niYiXZy9gJt2xl+I9SsO2i3+8yD3j6VpFGI8oSgyqEGg2Rwi2TC
+	 rfaZeM1ZiJ9cNdiNSNixTblKqwLu5Vtnr+CwWXW7hGkOK7Pov9Td1953iw3AWMTPXRXuy
+	 YVg5UG0d3pfr+MttKahHD+VevlT/mdeb8sqfFyGPFHJU203UnH2jQgRrodHZTlZng8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798375457;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=1Q/mP79kXOoPys8PnxznW/hTe0t7oQIBMvCBzi7L1pw=;
+	b=T5w860SuxeFQnvgAkhi/VWGELm6szepOGDTECiaCvEfoCPxB1ki7zJ9ThQycMtntd0A1
+	 fWiQsGbwCoLp8sE16Tqgr8X7YEmkmjrgou04Itb6POaLSZnCB9Qv6oTDdy0ylL9Mvvv8r
+	 v3MpsEshHSMoa5by3Nkvxym7B/MTe8sOV8nijFya+x5R0pOMj/KiyGqPa0tRjui+sK2CZ
+	 Q5qmeqBDU4vkT7HeFW+eDIeNaMY9WouFpKN7B3kZBzwURO848LHCh9+gB81a2FR/E3n8v
+	 hVOruPG5Qi4jOX9CdTnMRWEFBA9lphM2cga9tMfXj6h46LBHA8bQb5ffaVfYcGhieKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=adinetech.com;
+	spf=pass smtp.mailfrom=adinetech.com;
+	dkim=pass header.d=adinetech.com header.i=@adinetech.com header.a=rsa-sha256 header.s=zmail header.b=mdDL9kqW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9C5606A31A
-	for <linux-sound@vger.kernel.org>; Sun, 27 Dec 2026 12:40:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978DD606A31A;
+	Sun, 27 Dec 2026 12:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 978DD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=adinetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=adinetech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H26HbNOk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA36B1F000D9;
-	Sun, 27 Dec 2026 12:40:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798375217;
-	bh=1lM2hP/NH+zoyhf+BBRxi0mgMCAdDzlgPkMXcWJp8SE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H26HbNOkb3v9RxIPDSuTxtKgziAGOQ5QGT0h9pb8iZQKXDeqfBM3DdrTwb68ho44Q
-	 NAGiOVPMJWQyQ+/oPSYFjqqOqh5mH5c2cGjqNWuvoiQ8INJznUuiHKGa870N1+NInU
-	 A6mcSieN96LICzgsIPOBmXyDjxXoy/JQw5WbRBZO1SviAVXREgUH1paoOawotaPKjE
-	 rBXoWO/YtYnU45iWRQ++guwnlC4e5JycMDrqiywsxWiMnX0FkjENRhkHd20ErBCM7N
-	 2LUV5njFfQaEcRcHIH5CI15Pzd9T79n9W5IyrSHMvKIb5F7qcldEN2VT9tPUKdSDTg
-	 8tDNVH34a/AJw==
-Message-ID: <sashiko-outbox-289578@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: usb-audio: Add native DSD support for SMSL T1
- (CM6632A)
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrey Lysyy" <zeleny@mail.ru>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261227122227.15973-1-zeleny@mail.ru>
-References: <20261227122227.15973-1-zeleny@mail.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=adinetech.com header.i=@adinetech.com header.a=rsa-sha256 header.s=zmail header.b=mdDL9kqW
+ARC-Seal: i=1; a=rsa-sha256; t=1798375436; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=PAXK/FYTETLA+q8AnhFVUSKO0gyjBJZrvQgxT7+3yToRzVlyCAKg7w8Q4nlWV+5c2jSAcPRMd5GpX0ENCgcV2L5fVJfO3sVc2mYmNQe9y1zHqsCjLm8TBxPPM5cdOcz3UspqtBuZZeAD+68gRGbql3087BJAzvYuMfTkfHTskXM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1798375436; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=1Q/mP79kXOoPys8PnxznW/hTe0t7oQIBMvCBzi7L1pw=; 
+	b=NK/nowJh6cBq/9pihTcNkmFlVxaXrCTJDPZYmXRI0WqLmrNpoe+PxR+kjeZ2syj7vrmqgMMTDlbzJWxU1naBRWfvcnlzFHv0q524rnokYzEGyobrwk5dXiJNYPC2Nqqn60RhyHU8oJDDm1CHc8pI8boo3je1DWSe2O2sHVunnQ8=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=adinetech.com;
+	spf=pass  smtp.mailfrom=hello@adinetech.com;
+	dmarc=pass header.from=<hello@adinetech.com>
+DKIM-Signature: a=rsa-sha256; b=mdDL9kqWsBvsU6cMMLv0EsJy3k1zu1mvQH4lWPG+2YlMUmIr4Qn/tge6wDKqbTihq3m/akqokVmm6fbkGKsDL1m7QJ9FT7ZP5wT/Usp5dw4ujYT+DOdbzxdVnHEl2Kddcc35PVhbYeau/L73Kp7jQqX7GntGPnXDe0bnOWDpToM=; c=relaxed/relaxed; s=zmail; d=adinetech.com; v=1; bh=1Q/mP79kXOoPys8PnxznW/hTe0t7oQIBMvCBzi7L1pw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1798375435130332.4377680228223;
+	Sun, 27 Dec 2026 18:13:55 +0530 (IST)
+From: Adine Vikash <hello@adinetech.com>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Adine Vikash <hello@adinetech.com>
+Subject: [PATCH v2] ASoC: soc-dai: check dai->driver->ops in snd_soc_dai_{set,get}_stream()
+Date: Sun, 27 Dec 2026 18:13:53 +0530
+Message-ID: <20261227124353.69535-1-hello@adinetech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,237 +69,58 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 12:40:17 +0000
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] ALSA: usb-audio: snd_usb_init_sample_rate() halves non-DSD PCM
-  rates
-- [Medium] ALSA: usb-audio: CM6632A 16-byte quantization bypassed on
-  other packet paths
-- [Medium] ALSA: usb-audio: clock_ref->rate caches unhalved rate on
-  CM6632A DSD
-- [Medium] ALSA: usb-audio: overly broad altsetting 4 DSD match for
-  CM6632A
-- [Medium] ALSA: usb-audio: missing CM6632A DSD quantization outside
-  synced path
-- [Low] ALSA: usb-audio: URB buffer undersized for 2-frame DSD
-  quantization
-- [Low] ALSA: usb-audio: misplaced DEVICE_FLG(0x0d8c, 0x0062) in
-  quirk_flags_table
---
+Commit 479914ed779d ("ASoC: soc-dai: don't overwide dai->driver->ops")
+removed null_dai_ops so dai->driver->ops may be NULL, relying on the
+framework to check dai->driver->ops before dereferencing any DAI
+callback.
 
-commit 08b7b645d0c252d0491b697df533c25bba19d0d0
-Author: Andrey Lysyy <zeleny@mail.ru>
+snd_soc_dai_set_stream() and snd_soc_dai_get_stream() (later moved to
+sound/soc/soc-dai.c in commit d9ed2b5a7b2a ("ASoC: soc-dai: move
+snd_soc_dai_{set/get}_stream() to soc-dai.c")) were missed and still
+dereference dai->driver->ops unconditionally.
 
-ALSA: usb-audio: Add native DSD support for SMSL T1 (CM6632A)
+This triggers a NULL pointer dereference when a machine driver (such as
+qcom_snd_sdw_startup()) calls snd_soc_dai_set_stream() on a codec DAI
+that does not define ops (for example aw88395).
 
-This commit adds QUIRK_FLAG_DSD_CM6632A and enables native DSD playback for
-the SMSL T1 (0x0d8c:0x0062) on altsetting 4 by halving the programmed sample
-rate, quantizing packet sizes to 16-byte multiples, and repacking 32-bit
-stereo DSD words into 64-bit per-channel blocks.
+Check dai->driver->ops in both helpers, matching the rest of soc-dai.c.
 
-> diff --git a/sound/usb/clock.c b/sound/usb/clock.c
-> index 74f9923e50158..36ad02083e9c4 100644
-> --- a/sound/usb/clock.c
-> +++ b/sound/usb/clock.c
-> @@ -708,6 +708,10 @@ static int set_sample_rate_v2v3(struct snd_usb_audio=
- *chip,
->  int snd_usb_init_sample_rate(struct snd_usb_audio *chip,
->  			     const struct audioformat *fmt, int rate)
->  {
-> +	if ((chip->quirk_flags & QUIRK_FLAG_DSD_CM6632A) &&
-> +	    (rate =3D=3D 88200 || rate =3D=3D 176400 || rate =3D=3D 352800))
-> +		rate /=3D 2;
-> +
->  	usb_audio_dbg(chip, "%d:%d Set sample rate %d, clock %d\n",
->  		      fmt->iface, fmt->altsetting, rate, fmt->clock);
+Fixes: 479914ed779d ("ASoC: soc-dai: don't overwide dai->driver->ops")
+Signed-off-by: Adine Vikash <hello@adinetech.com>
+---
+Changes in v2:
+- Update the commit message example from aw88261 to aw88395, since
+  aw88261 now defines aw88261_dai_ops on mainline.
+- Link to v1: https://lore.kernel.org/linux-sound/20261227123032.68276-1-hello@adinetech.com/
 
-[Severity: High]
-Does this halve normal PCM rates on the SMSL T1?
+ sound/soc/soc-dai.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-snd_usb_init_sample_rate() only checks QUIRK_FLAG_DSD_CM6632A and the rate,
-without checking whether fmt is the native DSD altsetting.  When playing
-standard PCM at 88200, 176400, or 352800 Hz, CS_SAM_FREQ_CONTROL is
-programmed to half the requested rate while the host streams at the full
-rate.  On async endpoints, snd_usb_handle_sync_urb() shifts the half-rate
-feedback up by 2x to match ep->freqn, causing FIFO overruns and half-speed
-or corrupted audio.
+diff --git a/sound/soc/soc-dai.c b/sound/soc/soc-dai.c
+index 412e9f1..761cec2 100644
+--- a/sound/soc/soc-dai.c
++++ b/sound/soc/soc-dai.c
+@@ -1179,7 +1179,7 @@ EXPORT_SYMBOL_GPL(snd_soc_dai_stream_active);
+  */
+ int snd_soc_dai_set_stream(struct snd_soc_dai *dai, void *stream, int direction)
+ {
+-	if (dai->driver->ops->set_stream)
++	if (dai->driver->ops && dai->driver->ops->set_stream)
+ 		return dai->driver->ops->set_stream(dai, stream, direction);
+ 	else
+ 		return -ENOTSUPP;
+@@ -1199,7 +1199,7 @@ EXPORT_SYMBOL_GPL(snd_soc_dai_set_stream);
+  */
+ void *snd_soc_dai_get_stream(struct snd_soc_dai *dai, int direction)
+ {
+-	if (dai->driver->ops->get_stream)
++	if (dai->driver->ops && dai->driver->ops->get_stream)
+ 		return dai->driver->ops->get_stream(dai, direction);
+ 	else
+ 		return ERR_PTR(-ENOTSUPP);
+-- 
+2.50.1 (Apple Git-155)
 
-Gating the halving on a per-audioformat flag or fmt->formats would keep PCM
-streams unaffected.
-
-[Severity: Medium]
-Does halving the rate inside snd_usb_init_sample_rate() leave
-clock_ref->rate out of sync with the hardware clock?
-
-update_clock_ref_rate() caches the unhalved ep->cur_rate (for example 88200
-Hz for DSD64) in clock->rate, and init_sample_rate() then clears
-clock->need_setup after hardware is programmed to 44100 Hz.  If another
-endpoint shares the same UAC2 clock source, hw_rule_rate() queries
-snd_usb_endpoint_get_clock_rate() and constrains that stream to double the
-actual hardware rate.  Likewise, if the shared clock is already open at
-88200 Hz with clock->need_setup cleared, init_sample_rate() returns early
-and skips snd_usb_init_sample_rate() completely, bypassing
-QUIRK_FLAG_ALWAYS_SET_RATE.
-
-> diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-> index 4e92c4db9c48d..29e6d8059fbfe 100644
-> --- a/sound/usb/endpoint.c
-> +++ b/sound/usb/endpoint.c
-> @@ -170,6 +170,18 @@ static int synced_next_packet_size(struct snd_usb_en=
-dpoint *ep,
->  		return ep->maxframesize;
-> =20
->  	guard(spinlock_irqsave)(&ep->lock);
-> +	if ((ep->chip->quirk_flags & QUIRK_FLAG_DSD_CM6632A) &&
-> +	    ep->cur_audiofmt && ep->cur_audiofmt->altsetting =3D=3D 4) {
-> +		phase =3D (ep->phase & 0x1ffff) + (ep->freqm << ep->datainterval);
-> +		ret =3D (phase >> 17) << 1;
-> +		if (ret > ep->maxframesize)
-> +			ret =3D ep->maxframesize & ~1U;
-> +		if (avail && ret >=3D avail)
-> +			ret =3D -EAGAIN;
-> +		else
-> +			ep->phase =3D phase & 0x1ffff;
-> +		return ret;
-> +	}
-
-[Severity: Medium]
-Can 2-frame (16-byte) quantization be bypassed on other packet sizing paths?
-
-synced_next_packet_size() returns ep->maxframesize early when ep->fill_max
-is set, and snd_usb_endpoint_next_packet_size() only calls
-synced_next_packet_size() when ep->sync_source is set and
-ctx->packet_size[idx] is zero.  Adaptive or synchronous endpoints (via
-next_packet_size()) and implicit-feedback endpoints (via
-ctx->packet_size[idx]) do not quantize packet sizes to even frame counts,
-splitting 16-byte DSD blocks across microframe boundaries.
-
-This check also gates on ep->cur_audiofmt->altsetting =3D=3D 4 rather than
-ep->cur_format =3D=3D SNDRV_PCM_FORMAT_DSD_U32_LE as prepare_playback_urb()
-does, so a non-DSD stream on altsetting 4 would still be quantized.
-
-[Severity: Low]
-Can synced_next_packet_size() return a frame count larger than the
-per-packet URB buffer sized by data_ep_set_params()?
-
-data_ep_set_params() computes maxsize for a 16-bit fractional accumulator:
-
-sound/usb/endpoint.c:data_ep_set_params() {
-    ...
-	maxsize =3D (((ep->freqmax << ep->datainterval) + 0xffff) >> 16) *
-			 (frame_bits >> 3);
-    ...
-}
-
-For stereo DSD_U32_LE, that yields odd frame counts (17 frames for DSD64,
-67 for DSD256), whereas the 17-bit accumulator here can return 18 or 68
-frames when feedback approaches ep->freqmax.  If u->packets is 1 (for
-instance with syncinterval =3D=3D 0), packet 0 exceeds ctx->buffer_size, so
-prepare_playback_urb() returns -EAGAIN with urb->number_of_packets left at
-0 after advancing ep->phase.  In non-lowlatency mode, snd_complete_urb()
-ignores that error and submits the 0-packet URB, failing with -EINVAL and
-triggering an XRUN.
-
-Rounding maxsize up to an even frame count in data_ep_set_params() for
-QUIRK_FLAG_DSD_CM6632A would keep the buffer large enough.
-
-> diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-> index d4db7ac8bcf0e..01bef5284e8bf 100644
-> --- a/sound/usb/pcm.c
-> +++ b/sound/usb/pcm.c
-> @@ -1473,6 +1473,51 @@ static inline void fill_playback_urb_dsd_dop(struc=
-t snd_usb_substream *subs,
->  	urb_ctx_queue_advance(subs, urb, queued);
->  }
-> =20
-> +static void fill_playback_urb_cm6632a_dsd(struct snd_usb_substream *subs,
-> +					  struct urb *urb, unsigned int bytes)
-> +{
-> +	struct snd_pcm_runtime *runtime =3D subs->pcm_substream->runtime;
-> +	const u8 *src =3D runtime->dma_area;
-> +	u8 *buf =3D urb->transfer_buffer;
-> +	unsigned int i, ofs =3D subs->hwptr_done;
-> +
-> +	for (i =3D 0; i + 16 <=3D bytes; i +=3D 16) {
-
-[ ... ]
-
-> +	}
-> +	for (; i < bytes; i++) {
-> +		buf[i] =3D src[ofs];
-> +		if (++ofs >=3D subs->buffer_bytes)
-> +			ofs =3D 0;
-> +	}
-> +
-> +	urb_ctx_queue_advance(subs, urb, bytes);
-> +}
-
-[Severity: Medium]
-What happens in the trailing loop of fill_playback_urb_cm6632a_dsd() when
-bytes is not a multiple of 16?
-
-If an endpoint without ep->sync_source (using next_packet_size()) or with
-ep->fill_max enabled produces an odd frame count, this loop copies the
-trailing 8 bytes unmodified without [L0][L1][R0][R1] repacking and advances
-subs->hwptr_done by an odd number of frames.  That leaves all subsequent
-16-byte blocks permanently misaligned on playback.
-
-> diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-> index c6dbe5457e7fd..138d3936bc2c2 100644
-> --- a/sound/usb/quirks.c
-> +++ b/sound/usb/quirks.c
-> @@ -2260,9 +2260,12 @@ void snd_usb_ctl_msg_quirk(struct usb_device *dev,=
- unsigned int pipe,
->   * listed here.
->   */
->  u64 snd_usb_interface_dsd_format_quirks(struct snd_usb_audio *chip,
-> -					struct audioformat *fp,
-> -					unsigned int sample_bytes)
-> +				       struct audioformat *fp,
-> +				       unsigned int sample_bytes)
->  {
-> +	if ((chip->quirk_flags & QUIRK_FLAG_DSD_CM6632A) && fp->altsetting =3D=
-=3D 4)
-> +		return SNDRV_PCM_FMTBIT_DSD_U32_LE;
-> +
->  	struct usb_interface *iface;
-
-[Severity: Medium]
-Is matching only fp->altsetting =3D=3D 4 too broad for
-snd_usb_interface_dsd_format_quirks()?
-
-parse_audio_format_i_type() calls this for every Type I streaming interface,
-including capture and secondary interfaces, and replaces pcm_formats
-whenever a non-DoP DSD format is returned.  Without checking that the
-endpoint is playback, stereo (fp->channels =3D=3D 2), and 32-bit
-(sample_bytes =3D=3D 4), any unrelated altsetting 4 interface loses its PCM
-format, and fill_playback_urb_cm6632a_dsd() hardcodes stereo 16-byte
-repacking.  Recording a per-audioformat flag here (like dsd_dop or
-dsd_bitrev) would also let clock.c, endpoint.c, and pcm.c share one
-consistent predicate.
-
-[ ... ]
-
-> @@ -2499,6 +2502,8 @@ struct usb_audio_quirk_flags_table {
->  	DEVICE_STRING_FLG(vid, 0, _manufacturer, NULL, _flags)
-> =20
->  static const struct usb_audio_quirk_flags_table quirk_flags_table[] =3D {
-> +	DEVICE_FLG(0x0d8c, 0x0062, /* SMSL T1 (CM6632A) */
-> +		   QUIRK_FLAG_DSD_CM6632A | QUIRK_FLAG_ALWAYS_SET_RATE),
->  	/* Device and string descriptor matches */
->  	DEVICE_STRING_FLG(0x05ac, 0x110b, /* VID conflicts with Apple */
-
-[Severity: Low]
-Should this DEVICE_FLG(0x0d8c, 0x0062, ...) entry be placed in the
-/* Device matches */ section in VID:PID order (between 0x0d8c:0x0014 and
-0x0d8c:0x0102) instead of above /* Device and string descriptor matches */?
-
-snd_usb_init_quirk_flags_table() uses first-match-wins lookup, so plain
-DEVICE_FLG entries placed above the string-descriptor section would shadow
-any future DEVICE_STRING_FLG disambiguation for the same VID:PID.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227122227.1597=
-3-1-zeleny@mail.ru?part=3D1
