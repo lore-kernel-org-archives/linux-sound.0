@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798343787;
-	b=m2xveExhHjCD1lPWG2yS2k5SZWF067e4SYa7FIdLCpGVu2SOSGh7CLnTt3DrSXTh31Xm
-	 Cy/FkX7ubICyCCG/4KMmhgD7IITzy2w+3ulDDWnk42lUPQ96zEiGXtIuknrP4LEdYoA/F
-	 rgf3nFjnBJFg7KnXgbvncOrLg7mS8EbFbs2eAiZUj1B3gUfSa0f/k+i72vJw7e+FZ55GD
-	 DsD0+6CMVCFvk/xj3CqJ9UElyaxYvfaulD39EccsHyvdDq1sr4oKd/UWiK0xtgX+hiT64
-	 L3w8eQht79nmdc3MW6SR05zjGv56kibGqbRVWUI76bFAw5/3BUSNSqFDZcVpg+r/HWA==
+	t=1798343798;
+	b=mVERk2g943qDSH1ci1dk5SAGvU8j9Tdgca8rIKlEZL+tDAKpd+/h+djW8r5bMOZQsN1L
+	 1iWLFz1WV7Q8qUESqiUVoEKKXHIgL7HVyWXZiFsi+jRGPBZAdctm7QMmxjbf4cI/4kgIl
+	 5Cvb5zjYXHp7FKcblC8+Mtxm5XiWMNHh3zhnaNjzbTob4H9w596icUlO43jXrZ8WYFCmS
+	 pS4X15ipI7tcMoAPeT6O2eN52RdRvRqRboRK4N/WLp1SEImRrzkKJ2xu+xLPja5ATSYgz
+	 HR8zbzfk4HGEm6/uFuWAyCjmgWEjKSjl0gKJPu2sVClg3SA9su8H2sJJ7k72eBExP1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343798;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X0GdC1sQbYcRUXtYWvqE8Kh2pYsmBnNFqgrRMkc15E4=;
-	b=3Q6xjYukf+sygjWkQrYzp/ghgSUZ5hdRzdHJvmY9QwLL6JGK9VHlPcd+aZSh60twxnnq
-	 +3SI3entYJJJH2rdD9cf0ztDWWkIhDkuMDr8DssS7PDHPJuKz9uDdn+Ia5XveAQBx+os7
-	 jAgWMCFv3BpPfA5dj5no7DI12Jp/AUGNO+4usFfO6kHJxI52ies6erarIs3xlHnzJ0GWj
-	 iz2EJN6v5rdkJVzH/U06zuEoe1PUCkrnx3i1/6BjQMS3FZ/fpx3zD2jruDl0xDAE+CR6U
-	 Q2MFWhbPznv6nlxgrWYL/oAZbpfhB+mNwZk2aGZKqow/kPf6AzQt3ELiYSGE9lJabpg==
+	bh=YTEkcm5ohM5avzSROE9YQ43w11ie4fbQwJbqpzH9/xc=;
+	b=tnezV9L+B7HbqklHXM2oMVepSqx9SQpDK6fpJ53LBkqLfMSN7sXAE5MlI/kJjv0+oVVr
+	 rOs0OtPHoKZxiI8mnpMuMzMx85J8RtqwF3K9nLvsOP7KU3lwPUK27poSdP1YpSQvwmTUn
+	 CNAp072MU7IpuZTipQmgeIUSVTPoBZB8m/x5ohyidzkc3flledt2EkYDXOFVmaqc2Dh1j
+	 hILOHjq4cWVFDZwwy0AjmCoLzAKsmWmDIEoEpKF7fN5ijbi9GaRInBn0xS/YnB52MouPI
+	 3pyCJFFYQLE39xue0GwWX1ovTLRXzWpiv2CtIVQj+7Lpj9GnfQ5Q/AjVIumtVnbAu5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JewA3I3m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5WD6uES;
 	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6AF6071153;
-	Sun, 27 Dec 2026 03:56:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 898766078391;
+	Sun, 27 Dec 2026 03:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JewA3I3m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5WD6uES
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343787;
-	b=2sU7scHxcyfa/nEkGaGbOy9/qAfPXEuxA73OpLNjrNGWNK0HgqOBJzoVwMPqztDRs8I9
-	 X7vRTZ/RbHfP1/9Z4WRLVGkOxP4lDJLtD9MAcEDNjSR1eqwc0cQXjdZ9MuS0BN610UG8z
-	 gSrbFd569IRXwzbem7DRxh0tOmo+f9UCkdPI35Pwo7VKL1nfqcyEFHTLqGZUYEyfbTGbl
-	 bzm1fn+9OlccDEAcZjP7hkzDS/i+BNpeJqExCAPSbqLyay0qVqDEtIp6RmqKmDk6+tsUh
-	 052oBxMUPTFl26bEZ7Q9JDR3QlbX11ewJJzArgUn8xUkDMRyA/5BXC6An3llRvpVRBQ==
+	t=1798343798;
+	b=Li/c/YKWa/zDzO41nsFL4hpRsb7/HzgdYBwn9jbKDCgPTFKrKFzcoz5RCxDpmUfUoRkx
+	 oWz/cEd9VMYbzkKQO1qX3A+7PYyuw6rpyRhBjnxXyR8HkjSQs2EOTXcFwzSY26zIRHQwo
+	 ZTxwK/7q59sAYMhqlRShzRTPm+PE3w//Td3Z8WkBkRXOLgNncXdJzK0e2VUSy4SParBUX
+	 EdVY4onrOuuZySLWw0dcrsj6Sbd8UnkhvDEB6eP8x8oDnjB2FU7707gWmvmdnZ04c73nS
+	 dNhQaLGsblBzhJZEWZhcTQrmUalUz9oz/aPLe0qX/pO5I7eCDG/A718V6SZdi1cDglw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343787;
+	c=relaxed/relaxed; t=1798343798;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X0GdC1sQbYcRUXtYWvqE8Kh2pYsmBnNFqgrRMkc15E4=;
-	b=ePjxfFRQzCkymcyplWQAEx/JR2pIFH7apIshUmBPWvuDCZoxZXL2vFYbon32mTOubXBQ
-	 UFDvvsNv3ICUSgjl8A1tkczft55zROuSWFhMVlzB0MppdNSeuEukx71iYm6D5AxK3W1NC
-	 AS9av7D17nSwO1fITy8uIDf7uwBnPQq7Q9XB7xlOvin63BBxBVza/YBn031OjGTYjI1Xj
-	 Ubj9dhJNzlAv+IlK6YYfWwBeT66nNzmTi+1VNXhOUfrP5gJtI2vVzT//7ssn++euJkonB
-	 R8TynSD8447uRMNB1sH4XzBF8xXcEmb0qCrwpHzv0ntYND32vSO0sbOl21Q/DxX68vg==
+	bh=YTEkcm5ohM5avzSROE9YQ43w11ie4fbQwJbqpzH9/xc=;
+	b=LboxOlbTHPScALnxQEfA2o7oMsn17Tl1tJJCJIIeBbQxMb4TYImewaYeXbtGCCz1eJDh
+	 QSVr6KnxtA4g+jYRZWWljTVq0fKliCjjqoctdNsU6JO/bDAgvh79/bfsG/6Bu0q5Gp/3g
+	 ES+F/AmAahtfQR1liNhpDWhxYNhPNB9+hsrKmGVaxzaTalBYvmM/y/qpJElR4V6Po7pqm
+	 yh8C+thFlJHAQ8PSF0OCOH0Ezox7zLH52Jn5LmPiVVa3sjT+5bdXxsZ2raZ+pdqu9aNiW
+	 C45kyYpQ41+vqhFoREduydJPNrNGlPzwjRIVetOmwrXE6uaU0cu79IdEOMMciKro9kQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9C3361F00AC4;
-	Sun, 27 Dec 2026 03:56:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F3E001F00AC4;
+	Sun, 27 Dec 2026 03:56:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343787;
-	bh=X0GdC1sQbYcRUXtYWvqE8Kh2pYsmBnNFqgrRMkc15E4=;
+	s=k20260515; t=1798343798;
+	bh=YTEkcm5ohM5avzSROE9YQ43w11ie4fbQwJbqpzH9/xc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JewA3I3muOxWqg1CzYqD0rNC+5tiwqcZrOuuppBULpzC2HQJHwlcob59Z3RQvjzWP
-	 9f8Yf3GrR/+PXqXKJLJTXZ7tUjUlP1mAZVRjUowKsBjC5Kii9aJ/VYqp3smFvPqOXA
-	 1KN6SI3eUTEY7PXmoSqpFES+T8r9ZYa9Mv/ZbdrswprIoWuYvBUdFY1qBt2ZZSLP1H
-	 UiNiZDxsmod9zhQlI4S6FLYIjqusFEYLs7odbPb8z/uTQJ3s4srzknysm1NxoDLKlW
-	 m9VWMCa/sbxIWdcykXVDMUeeeuBayCpStAG6V8iASaQd9Q0l5+GYsvYzSbwBdrJjUT
-	 pb6Qx45fGDv8g==
+	b=L5WD6uESiLVNVgRZnyV2zZRIwAvPq0JsjYmv6gz4iTL9OHt7pioHs6vq1fe+bzDT6
+	 A/ILiy8UjHFbW8ErkWgDzuaUBoolxMh8OAoO/+rjn9nn1R5GBwPbHgrqoQAqBvQBZQ
+	 WUdKnAnD09hDeoObPvNuCn5oCbgEZkoLBofibEK/ECRhviQROneYgt/d/mju6r2fHS
+	 I/YzFJrYjF01KL5Px8ah+3bu5/dtKtzMvuEshZ6t7xiMj/zP9ZPR47rkC7jzUiANc4
+	 XyR5EdoNlUfnA+ih/u8k8jrELRG34syDTqbVEzciqhuUawdRVCO/3PRC35d7rnJcoU
+	 CJQ8gQ8HvasiQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D582657F80;
-	Sun, 27 Dec 2026 03:56:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5CFA357FB3;
+	Sun, 27 Dec 2026 03:56:11 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sun, 27 Dec 2026 05:55:38 +0200
-Subject: [PATCH RFC 34/48] mfd: qcom-spmi-pmic: Describe PM8150L functions
+Date: Sun, 27 Dec 2026 05:55:51 +0200
+Subject: [PATCH RFC 47/48] arm64: dts: qcom: msm8916: Describe PM8916 with
+ a single node
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-34-b3488aad9392@oss.qualcomm.com>
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-47-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -121,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1570;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3335;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=var5vXFx1yv2W0o+1V05gAF79jUkhUDBP7R+e0EEHMc=;
- b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7ZBj01EkJBl7C27n7FZaqtcz/xLeLVX8n2D1PVL8s/+6
- egJJ+h0MhqzMDByMciKKbL4FLRMjdmUHPZhx9R6mEGsTCBTGLg4BWAiX/XY/7uEM/EUxKv+tdoi
- HS9wvrhXQGVr4Za9ke4fz96+U/HG8PmrCTOdHQub5seYrpU28mFd7nUnzMEpMSijJaqg4Ue/t9p
- hsfcX3yu/OtS/SkrQUyvipnZ6XV9mjcpJHUsVpa06Cf+Epy4xr5npYdH188figlqvxM2PzBk+zW
- CreehjrrZugUqZPvvyBRNCWKcl3rzmW7jyfNLHfuM/fmc/fzDbcqhY5317fOW0418jLllNlW+cu
- P77pKd1c23krkQ7lvZmbeyWtCop3vLtyZ1nFb/9y30TUrUrXM1kFy+5NXuhiNKJS5misUZydVfD
- 5zL/cBBx1pNbILfa8P25xqrgu62rGsqXTnFQOLXjko4PAA==
+ bh=1SbpVqb6IFRMkgd5/U2QPcDB8V6fEgOMZCF0m14E4gY=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIxKLsDCNoNFiTGnlPDSKhEce8iW38ud/3dKt
+ YtTq+Opw4CJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMSgAKCRCLPIo+Aiko
+ 1dqKB/97/iTWmYuAFuc06Lf/22kPazs3hmKXLzAMDhy6YaPgT57ZcLwbUDYV3SFyNkFVNdGYbDc
+ rVuF2w9e2BUJJ/V8l3ZG6hiobDnrEmfO7KCyFrUCmwoF1Czrnc6z+jLDEtK5KAusmW7fknbNLLq
+ ttQS27yNRGv68I/8n5duCOj7dD74xd/MScYaysmx7/W9fG9k2GrIvjSnCGyyERh0mUolGDyIHIb
+ PfCv3gepDFKkaRIp/NiLy1rqLj+nOXIR0FJCjQp5Y/qeB4IRDooVT13UHNLVuZ31TV2e2/Vyife
+ iAPsPtdqCqkdFC5gUKtMtdzqwyvh9piTpwpXPFfrIzpsHf/k
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -141,43 +142,155 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The driver can only handle PM8150L if all its functions are described in
-the device tree. List them in the driver to support the bindings which
-use a single device node for the PMIC.
+The devices using PM8916 have to use pm8916.dtsi, which describes the
+PMIC with two device nodes and a subnode for each function, repeating the
+register offsets and interrupts, which are fixed by the PMIC type.
+
+Add the PMIC described using the new bindings together with the regulators
+common to most of the MSM8916 devices. The audio codec and the reset key
+are disabled by default, as they depend on the board.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/mfd/qcom-spmi-pmic.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi | 130 +++++++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
 
-diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
-index 05bf0dcc22d3..0093eb9434c6 100644
---- a/drivers/mfd/qcom-spmi-pmic.c
-+++ b/drivers/mfd/qcom-spmi-pmic.c
-@@ -243,6 +243,14 @@ static const struct pmic_spmi_cell pm8150c_cells[] = {
- 	PMIC_CELL_LPG("pm8150c-lpg"),
- };
- 
-+static const struct pmic_spmi_cell pm8150l_cells[] = {
-+	PMIC_CELL_GPIO("pm8150l-gpio"),
-+	PMIC_CELL_ADC5,
-+	PMIC_CELL_TEMP_ALARM,
-+	PMIC_CELL_ADC_TM5,
-+	PMIC_CELL_LPG("pm8150l-lpg"),
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi b/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi
+new file mode 100644
+index 000000000000..d81d9758a633
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi
+@@ -0,0 +1,130 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++#include <dt-bindings/iio/qcom,spmi-vadc.h>
++#include <dt-bindings/input/linux-event-codes.h>
++#include <dt-bindings/spmi/spmi.h>
++
++#include "msm8916.dtsi"
++#include "msm8916-pm8916-regulators.dtsi"
++
++/ {
++	thermal-zones {
++		pm8916-thermal {
++			polling-delay-passive = <100>;
++
++			thermal-sensors = <&pm8916>;
++
++			trips {
++				trip0 {
++					temperature = <105000>;
++					hysteresis = <0>;
++					type = "passive";
++				};
++
++				trip1 {
++					temperature = <125000>;
++					hysteresis = <0>;
++					type = "hot";
++				};
++
++				trip2 {
++					temperature = <145000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
++		};
++	};
 +};
 +
- #define N_USIDS(n)							\
- 	(&(const struct pmic_spmi_data) { .num_usids = (n) })
- 
-@@ -264,7 +272,7 @@ static const struct of_device_id pmic_spmi_id_table[] = {
- 	{ .compatible = "qcom,pm8150", .data = PMIC_CELLS(2, pm8150_cells) },
- 	{ .compatible = "qcom,pm8150b", .data = PMIC_CELLS(2, pm8150b_cells) },
- 	{ .compatible = "qcom,pm8150c", .data = PMIC_CELLS(2, pm8150c_cells) },
--	{ .compatible = "qcom,pm8150l", .data = N_USIDS(2) },
-+	{ .compatible = "qcom,pm8150l", .data = PMIC_CELLS(2, pm8150l_cells) },
- 	{ .compatible = "qcom,pm8226", .data = N_USIDS(2) },
- 	{ .compatible = "qcom,pm8841", .data = N_USIDS(2) },
- 	{ .compatible = "qcom,pm8901", .data = N_USIDS(2) },
++&spmi_bus {
++	pm8916: pmic@0 {
++		compatible = "qcom,pm8916", "qcom,spmi-pmic";
++		reg = <0x0 SPMI_USID>, <0x1 SPMI_USID>;
++
++		gpio-controller;
++		#gpio-cells = <2>;
++		gpio-ranges = <&pm8916 0 0 4>;
++
++		interrupt-controller;
++		#interrupt-cells = <2>;
++
++		#thermal-sensor-cells = <0>;
++		io-channels = <&pm8916_vadc VADC_DIE_TEMP>;
++		io-channel-names = "thermal";
++
++		mode-bootloader = <0x2>;
++		mode-recovery = <0x1>;
++
++		pm8916_vadc: adc {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			#io-channel-cells = <1>;
++
++			channel@0 {
++				reg = <VADC_USBIN>;
++				qcom,pre-scaling = <1 10>;
++			};
++
++			channel@7 {
++				reg = <VADC_VSYS>;
++				qcom,pre-scaling = <1 3>;
++			};
++
++			channel@8 {
++				reg = <VADC_DIE_TEMP>;
++			};
++
++			channel@9 {
++				reg = <VADC_REF_625MV>;
++			};
++
++			channel@a {
++				reg = <VADC_REF_1250MV>;
++			};
++
++			channel@e {
++				reg = <VADC_GND_REF>;
++			};
++
++			channel@f {
++				reg = <VADC_VDD_VADC>;
++			};
++		};
++
++		pm8916_codec: audio-codec {
++			vdd-cdc-io-supply = <&pm8916_l5>;
++			vdd-cdc-tx-rx-cx-supply = <&pm8916_l5>;
++			vdd-micbias-supply = <&pm8916_l13>;
++			#sound-dai-cells = <1>;
++			status = "disabled";
++		};
++
++		pm8916_mpps: mpps {
++			gpio-controller;
++			#gpio-cells = <2>;
++			gpio-ranges = <&pm8916_mpps 0 0 4>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++		};
++
++		pm8916_pinctrl: pinctrl {
++		};
++
++		pwrkey {
++			debounce = <15625>;
++			bias-pull-up;
++			linux,code = <KEY_POWER>;
++		};
++
++		pm8916_resin: resin {
++			debounce = <15625>;
++			bias-pull-up;
++			status = "disabled";
++		};
++
++		watchdog {
++			timeout-sec = <60>;
++		};
++	};
++};
 
 -- 
 2.47.3
