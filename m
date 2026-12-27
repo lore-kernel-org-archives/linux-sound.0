@@ -1,65 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798375457;
-	b=RuWTmWlpAC6WYGxeklItuNY9l7O9fYmD3hNyW8PoRzc/igKJP1UCytwCiLxZp025O4Jf
-	 rrRROxwNwCGGZfiWB4pybcTum7ekgJIbvZIE9/zBryMJN6L9pC+yfcDZoTf0DM8iIS3eM
-	 d3cMb/SZGNef3+lfu1niYiXZy9gJt2xl+I9SsO2i3+8yD3j6VpFGI8oSgyqEGg2Rwi2TC
-	 rfaZeM1ZiJ9cNdiNSNixTblKqwLu5Vtnr+CwWXW7hGkOK7Pov9Td1953iw3AWMTPXRXuy
-	 YVg5UG0d3pfr+MttKahHD+VevlT/mdeb8sqfFyGPFHJU203UnH2jQgRrodHZTlZng8Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798375457;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=1Q/mP79kXOoPys8PnxznW/hTe0t7oQIBMvCBzi7L1pw=;
-	b=T5w860SuxeFQnvgAkhi/VWGELm6szepOGDTECiaCvEfoCPxB1ki7zJ9ThQycMtntd0A1
-	 fWiQsGbwCoLp8sE16Tqgr8X7YEmkmjrgou04Itb6POaLSZnCB9Qv6oTDdy0ylL9Mvvv8r
-	 v3MpsEshHSMoa5by3Nkvxym7B/MTe8sOV8nijFya+x5R0pOMj/KiyGqPa0tRjui+sK2CZ
-	 Q5qmeqBDU4vkT7HeFW+eDIeNaMY9WouFpKN7B3kZBzwURO848LHCh9+gB81a2FR/E3n8v
-	 hVOruPG5Qi4jOX9CdTnMRWEFBA9lphM2cga9tMfXj6h46LBHA8bQb5ffaVfYcGhieKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=adinetech.com;
-	spf=pass smtp.mailfrom=adinetech.com;
-	dkim=pass header.d=adinetech.com header.i=@adinetech.com header.a=rsa-sha256 header.s=zmail header.b=mdDL9kqW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798380472;
+	b=R2V5njRgR3Gkq1o9GWTRI0l6fDUj8a6t/JR/LdcwLuznQPQ/GrYSIzR85LjJezcQ9WTC
+	 BVdRksDmOttr62UfURzUF00a7fR5C7mTqzdA9oCvB35gSBhu9pvzLdRMgkd+S6P0NiCKp
+	 VJQwkv6sJy/bWhTC+xFxMBqfI8FglGro+8q3LgbTCx7xXy1Lvb9KjXi+BVzE2L3LgerMw
+	 U7A1YzkKJ/Bk46zwnGLPPl900dU40flI6aPPw2IcolDjJ6hchN4ved67EPpb7jwv5w2Pp
+	 6RGJRYuVoRflp7tQ1XZlPzBUwybc/Drac9xbRw+X8v1YBAvylPQL9nOne4SjAFPKy2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798380472;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=N9DkVL4NJgDKyO2aMDWCZiaRl+KMYrl9au2CzWb7dDg=;
+	b=2ZN8N2qNqY4HMj4N4IuOcJ9pI9MAq6zaYnMyBL7UDA7k9irydMHMqJKAelMourbvQ2hI
+	 jZGJYg+pgWwNa67RAAxGIB7ybSfWIUaxYtQY0zOIrqtBbC16MFdgo1kOHcZSe5q7t7Asu
+	 u8NzX2v1Ze//Tkp7o7kqwpBPp8tjMKxEXdE8LT4ruQA724lRoF7DzLfyGBJ5wjhDO4HCM
+	 j23RwHT8B0cP1JH0NkbtJhI/pDN/fHnpUmPGKbD37K8f272FnXxgEk1CfQwNbUAxAzbAd
+	 HQzJu1kbyspq/zul7zi8WMMjRG4INj7GoAcGp0dqkv5XKtya5vIOXLZvPSPbx2N8rjQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c294gTGt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978DD606A31A;
-	Sun, 27 Dec 2026 12:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 978DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=adinetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=adinetech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA0E606A31A;
+	Sun, 27 Dec 2026 14:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=adinetech.com header.i=@adinetech.com header.a=rsa-sha256 header.s=zmail header.b=mdDL9kqW
-ARC-Seal: i=1; a=rsa-sha256; t=1798375436; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=PAXK/FYTETLA+q8AnhFVUSKO0gyjBJZrvQgxT7+3yToRzVlyCAKg7w8Q4nlWV+5c2jSAcPRMd5GpX0ENCgcV2L5fVJfO3sVc2mYmNQe9y1zHqsCjLm8TBxPPM5cdOcz3UspqtBuZZeAD+68gRGbql3087BJAzvYuMfTkfHTskXM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1798375436; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=1Q/mP79kXOoPys8PnxznW/hTe0t7oQIBMvCBzi7L1pw=; 
-	b=NK/nowJh6cBq/9pihTcNkmFlVxaXrCTJDPZYmXRI0WqLmrNpoe+PxR+kjeZ2syj7vrmqgMMTDlbzJWxU1naBRWfvcnlzFHv0q524rnokYzEGyobrwk5dXiJNYPC2Nqqn60RhyHU8oJDDm1CHc8pI8boo3je1DWSe2O2sHVunnQ8=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=adinetech.com;
-	spf=pass  smtp.mailfrom=hello@adinetech.com;
-	dmarc=pass header.from=<hello@adinetech.com>
-DKIM-Signature: a=rsa-sha256; b=mdDL9kqWsBvsU6cMMLv0EsJy3k1zu1mvQH4lWPG+2YlMUmIr4Qn/tge6wDKqbTihq3m/akqokVmm6fbkGKsDL1m7QJ9FT7ZP5wT/Usp5dw4ujYT+DOdbzxdVnHEl2Kddcc35PVhbYeau/L73Kp7jQqX7GntGPnXDe0bnOWDpToM=; c=relaxed/relaxed; s=zmail; d=adinetech.com; v=1; bh=1Q/mP79kXOoPys8PnxznW/hTe0t7oQIBMvCBzi7L1pw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1798375435130332.4377680228223;
-	Sun, 27 Dec 2026 18:13:55 +0530 (IST)
-From: Adine Vikash <hello@adinetech.com>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Adine Vikash <hello@adinetech.com>
-Subject: [PATCH v2] ASoC: soc-dai: check dai->driver->ops in snd_soc_dai_{set,get}_stream()
-Date: Sun, 27 Dec 2026 18:13:53 +0530
-Message-ID: <20261227124353.69535-1-hello@adinetech.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c294gTGt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81D741F000D9;
+	Sun, 27 Dec 2026 14:07:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798380471;
+	bh=N9DkVL4NJgDKyO2aMDWCZiaRl+KMYrl9au2CzWb7dDg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=c294gTGtk8EdNrfn2VKp++lIwtWfyO1/S2iJ/1AdnSvHbWcjtY5pMw2XVCviYJ5Bn
+	 d4fmD3I1M0QcfuyKJ2FSd+05zZXeEhWvw1hpvrq4K5hZXeII+N0SVi0czbxYY8ZFtJ
+	 LZAEpnZgMY4Eqvfz1TyXGjxSA62FGIbYAOs/GGV5SEuOF6s98IN5RGncLD2oTKhOhg
+	 dO9GYcjqtVTruQTNz24mpHCKuXFnroHsev40neTUVGCezN++d/nHIG2H983m+e83g2
+	 46OmqBKKwOu8xUhE7CcnONzxXZ3SVoAExWZl/dnPpZybnSro1+MYoWJNTMIV5atr2s
+	 Cw5iHvzjbLIbQ==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 0C1DB40C5070; Sun, 27 Dec 2026 14:07:49 +0000 (GMT)
+Date: Sun, 27 Dec 2026 14:07:48 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-sound@vger.kernel.org, Markus.Elfring@web.de,
+	lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com,
+	cezary.rojewski@intel.com, peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com, kai.vehmanen@linux.intel.com,
+	pierre-louis.bossart@linux.dev, jekhor@gmail.com,
+	oder_chiou@realtek.com, linusw@kernel.org, brgl@kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v20 00/12] ASoC: Yoga Book headset buttons and GPIO
+ handling
+Message-ID: <ea515d5e-5ebd-495f-ba6d-e9917f34038d@sirena.org.uk>
+References: <20261226215405.1641970-1-mauriziocasciano7@gmail.com>
+ <bddd0da20b95758856e52aef12801b76@gmail.com>
+ <CAO7O_xjriFkkaBQGG4abLSZwGAN97nparJU1Ws+qxv2To6KMOA@mail.gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -69,58 +68,59 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="MzKf51J4wTPQRIWM"
+Content-Disposition: inline
+In-Reply-To: <CAO7O_xjriFkkaBQGG4abLSZwGAN97nparJU1Ws+qxv2To6KMOA@mail.gmail.com>
+X-Cookie: Phasers locked on target, Captain.
 
-Commit 479914ed779d ("ASoC: soc-dai: don't overwide dai->driver->ops")
-removed null_dai_ops so dai->driver->ops may be NULL, relying on the
-framework to check dai->driver->ops before dereferencing any DAI
-callback.
 
-snd_soc_dai_set_stream() and snd_soc_dai_get_stream() (later moved to
-sound/soc/soc-dai.c in commit d9ed2b5a7b2a ("ASoC: soc-dai: move
-snd_soc_dai_{set/get}_stream() to soc-dai.c")) were missed and still
-dereference dai->driver->ops unconditionally.
+--MzKf51J4wTPQRIWM
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-This triggers a NULL pointer dereference when a machine driver (such as
-qcom_snd_sdw_startup()) calls snd_soc_dai_set_stream() on a codec DAI
-that does not define ops (for example aw88395).
+On Sun, Dec 27, 2026 at 12:05:57AM +0100, Maurizio Casciano wrote:
+> Hi Dmitry, all,
+>=20
+> I apologize for the excessive number of revisions.
+>=20
+> I was trying to get the automated reviews as clean as possible
+> before receiving maintainer feedback. In hindsight, this approach
+> was counterproductive and introduced unnecessary complexity.
+>=20
+> I'll stop posting further revisions and wait for Mark and the
+> ASoC maintainers to weigh in on the overall design and how to proceed.
 
-Check dai->driver->ops in both helpers, matching the rest of soc-dai.c.
+I've not actually looked at this yet however you should take Dmitry's
+advice here:
 
-Fixes: 479914ed779d ("ASoC: soc-dai: don't overwide dai->driver->ops")
-Signed-off-by: Adine Vikash <hello@adinetech.com>
----
-Changes in v2:
-- Update the commit message example from aw88261 to aw88395, since
-  aw88261 now defines aw88261_dai_ops on mainline.
-- Link to v1: https://lore.kernel.org/linux-sound/20261227123032.68276-1-hello@adinetech.com/
+> Il giorno sab 26 dic 2026 alle ore 23:08 Dmitry Torokhov <
 
- sound/soc/soc-dai.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Do not send a v21 right now. Step back, drop the speculative
+> > fault-recovery machinery and untested DSP/SST rewrites, split the
+> > independent fixes like rt5677 error propagation and GPIO resume restore
+> > into small separate patches, and wait for Mark and the ASoC maintainers
+> > to weigh in on the basic design first.
 
-diff --git a/sound/soc/soc-dai.c b/sound/soc/soc-dai.c
-index 412e9f1..761cec2 100644
---- a/sound/soc/soc-dai.c
-+++ b/sound/soc/soc-dai.c
-@@ -1179,7 +1179,7 @@ EXPORT_SYMBOL_GPL(snd_soc_dai_stream_active);
-  */
- int snd_soc_dai_set_stream(struct snd_soc_dai *dai, void *stream, int direction)
- {
--	if (dai->driver->ops->set_stream)
-+	if (dai->driver->ops && dai->driver->ops->set_stream)
- 		return dai->driver->ops->set_stream(dai, stream, direction);
- 	else
- 		return -ENOTSUPP;
-@@ -1199,7 +1199,7 @@ EXPORT_SYMBOL_GPL(snd_soc_dai_set_stream);
-  */
- void *snd_soc_dai_get_stream(struct snd_soc_dai *dai, int direction)
- {
--	if (dai->driver->ops->get_stream)
-+	if (dai->driver->ops && dai->driver->ops->get_stream)
- 		return dai->driver->ops->get_stream(dai, direction);
- 	else
- 		return ERR_PTR(-ENOTSUPP);
--- 
-2.50.1 (Apple Git-155)
+and split out independent bits of the series and submit those
+separately, this will keep the series focused and make everything more
+managable.
 
+Please don't top post, reply in line with needed context.  This allows
+readers to readily follow the flow of conversation and understand what
+you are talking about and also helps ensure that everything in the
+discussion is being addressed.
+
+--MzKf51J4wTPQRIWM
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazEbrgAKCRAv73Ows9A4
+iRC4AQDXmntTi++JWxZ4G7V/KCjB7uw2i/l5LzO4cLhjI45StQEA3dbCB4w0jRLE
+if1Xo5I9I+u/MdP369IAx1KnDqCxeww=
+=C5UY
+-----END PGP SIGNATURE-----
+
+--MzKf51J4wTPQRIWM--
