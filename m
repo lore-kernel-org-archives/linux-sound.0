@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499144;
-	b=O8jvXEViqO8gKNwfApZZYdNAvwfR3vhwoiFhlmtCSPnQmeCo51y7ngIpqAfJJanSVp6d
-	 KW+Zhj8WmJKPZmn3mBHOVhv23NhzWAjC1uCTsfg0lZieLGGY6zPSZGDQZWwSE5U/zOtOs
-	 zk3zyXH4WPvFAhI/tp+W+4MQUR5YDr/qKuw5hcbMVkj/HLgxn/F2ABzfq2jxIHBG/o4ne
-	 lA5rVYFfn9+F+h32lolep8FUXkqlZgryEwLNdXv/yUo48LKJ5uc0zUv+C7yjOW3rjQJst
-	 1gLiOaJCw0FKOATTwh5FmxMbMB648051/QlYkwlyGgzOXsnnvBEdiSL6DZF30LTDYJg==
+	t=1798499145;
+	b=GZvE6SJqA5JoxNkII3cj2T4Wc2cB/tVWVqfVPzshY5MlpZBWxjPX4kKldwaLsXxnfksQ
+	 /Y0NeXEPm0hQvahNO62VcrCN0uBC5rWdMKv7N+JlMFK1adZnZqnNKYlk+t5L6UyFgiFaj
+	 tjAejnvgYlCoKCE8T2knhzOizejEbhmWYQ77H1ZrJCjIUfeFLyl3o7INq6U2QxbfvgJw5
+	 iDrxwLuelydD++tLVMVxssHRnfG0lyXXaZa64YylvfFTSmBgSOBIViFEt8DYKe7dyzDNP
+	 UeH0wG3cdlVXUzAjo0cMl7LUug3k/kzQ6IJiTADK/HujIaf9qzwvCqzfJJIujBWJQzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499145;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=isnGMsiJPGalq2+yuiw+W81rcaebGQZIpR/6dKqwaas=;
-	b=njRNSP9YYm2W0E+JsLhbhi9rGOj4lHM8zoQX4SiNQhfWcxwC6R7WsFcx+RSqAY42TPKw
-	 NDuQt/jymxs1uzaONQ41uhGU/t1cDCUdhXxz7GqEWWuNDvKyxEwjrHD1490jN93taPh4+
-	 Wv6Nhwrdg7yoCtCa3OpzEPGNKiMCMZtspF/BArxyyORDeIlX+Ah5e2mDqU2qdGiCmed1i
-	 3JyJDdvzagT1iYHAZ4+PKIFzvrS8h+7m5u7+xH+IYfHT6cHc91QLk/veP7fEoQMH42+XP
-	 xP4E++R/XA3xVbjv6VJ8aU3ChzjVwI4f/cZn5pTeWmcsBVS0x96a/VTqAvUiM6vzdzQ==
+	bh=RANHzv96ND+2o8bLrK/vXVa1qrlwWmb8QDCnO7uIPEE=;
+	b=EumUK6ciwBpPoGBDZZsp74sLxx7Pk6+gaVpEHZOD9MW8dSYGaMEONMd8mdBSqgmDHAI+
+	 fDXb55tvzM6u2rNsyz4Tp2sEACJO9sqGk1FhPe37af5XscNedKKtLZ65dzeWqj7eI3Rtu
+	 1corO+QTMG6mpSBCDmI+LmJDnfyVxOBKAZZ/2MW8exzQA5AROM9G+zRCUIE3V0mMWy/xL
+	 Ak9h1LkTmkA7UQ+l0ZpCGEjz60CnmV8DIs2TrTQ1vAgfUT/J6GrVh6aG0qrNp0q6naFoh
+	 qXc35tCsMZuvt01pl8QGScS3jnebkq8zXTJ0rsWjNdbFANHylEityDv4lPJZYq2RAbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lamoQKYz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+OYWN97;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78E1606A691
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 23:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EDA606A682;
+	Mon, 28 Dec 2026 23:05:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lamoQKYz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A621F000E7;
-	Mon, 28 Dec 2026 23:05:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+OYWN97
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6208E1F000DB;
+	Mon, 28 Dec 2026 23:05:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499144;
-	bh=isnGMsiJPGalq2+yuiw+W81rcaebGQZIpR/6dKqwaas=;
+	s=k20260515; t=1798499145;
+	bh=RANHzv96ND+2o8bLrK/vXVa1qrlwWmb8QDCnO7uIPEE=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=lamoQKYz/sV4mXShj92trWlyZfCBHoUC7flwReUZ0SQUf4HXicF/lWcNBdAoxv730
-	 u5lcK14PB/Hx+VEJWb0y/WyLXaUx50goI4kteIcthiEWbEevdR2dPMCI7+fZn8uUwx
-	 1TXSvMxbhutUuWvoNdL6blZjUsDF/W/hCaSW15/aOOB2THm3ukBKxmQ52L/1JtMax3
-	 1NbuPtsYluReELCN+xbaYWEhRdry3Zhhs3pgG+Bj88ie3NGbjGOGoY/iOrm70fGNM4
-	 ICQkOECjdxwgGNXcn11ZUQm+tNHMiUx0FcyMRBRo6ZTK/kyP3Wz6hKbBA2cfEwy3aP
-	 4oNlNwJlJLYRA==
+	b=f+OYWN97ywfHT3G0TNK6EWPt3caL+0/W80E63tjpj+zetMC34kMON3nay5y/O0Ry8
+	 pHTXgHv8wCtyUyS9STYJUZGzYesB+PY8O+U9xQ459M7sAg5ZAqSsZVq/uH3xVaOyky
+	 83nJNfCVQo0on7Z5QTrhUx1bScdspg6Xy/Pm5zq0CNPy1ee/Osm4T+pkXjKvVNKJ6A
+	 sTdduF3tmoFKsqpWhnu5sfhDp4n8In4Xl/eu3EhZaQeIGGslC25wS8mhEuraNF7Ncv
+	 B6GUE00icALk0gaGjVgEhG9iIDeTnMeYUtv8yl9eA7J/ihloWI4omC7IE6DimwnonZ
+	 Vn3yqNOCh42xA==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id BDD054363667;
-	Mon, 28 Dec 2026 23:05:42 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 6DF884363673;
+	Mon, 28 Dec 2026 23:05:43 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
- Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, shengjiu.wang@oss.nxp.com
-Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
-In-Reply-To: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
-References: <20261218103217.3394647-1-shengjiu.wang@oss.nxp.com>
-Subject: Re: [PATCH] ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
-Message-Id: <179833437158.962067.2773671426398456039.b4-ty@b4>
-Date: Sun, 27 Dec 2026 01:19:31 +0000
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, 
+ Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Jyri Sarha <jyri.sarha@linux.intel.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, sound-open-firmware@alsa-project.org, 
+ linux-sound@vger.kernel.org, imx@lists.linux.dev, LnxRevLi@nxp.com, 
+ stable@vger.kernel.org
+In-Reply-To: <20261218074006.2955435-1-stefan.ghetu@nxp.com>
+References: <20261218074006.2955435-1-stefan.ghetu@nxp.com>
+Subject: Re: [PATCH] ASoC: SOF: sof-client-probes: Fix probe_points debugfs
+ leak on unbind
+Message-Id: <179833393084.962067.3817160891829805283.b4-ty@b4>
+Date: Sun, 27 Dec 2026 01:12:10 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -68,17 +74,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1125; i=broonie@kernel.org;
- h=from:subject:message-id; bh=q3i/Vr7jz18par34UU5UvNnRLeMJkaZ9P4vEYvQRcS0=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXrs9apIr5ZfNqD4hLsJqvea0cWwS83puvdeL329iu
- 5lSvCe9o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABPR4WRk6PD8IK5xemNP74Uy
- 2Zj2ygtPLbO5NP0WanbempGQtjgpiOGvoB83X1XePsmrpZPC9Z+cMkh/+yrL8OznVSmca92vRl9
- lBwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1156; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=diy4MRbVF5A/CySCtNKa7O31OaVQLlBnBKe7LivbfpE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXrvvX+WbH2+xOSHtmrXm2UX/VrwWzrwr7/JSRtbKJ
+ aP3/tmVHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiIQggjw8JA9VUS/6bsPdnv
+ tFfh6Ez51NV1h2xkJnFOs7yZUDbbLIKR4XL1Sz2r0okvTv9fpbKc4Vzqj3T9wpkf6j9r6tczMoU
+ k8wMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 18 Dec 2026 18:32:15 +0800, shengjiu.wang@oss.nxp.com wrote:
-> ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
+On Fri, 18 Dec 2026 09:40:06 +0200, Stefan Ghetu wrote:
+> ASoC: SOF: sof-client-probes: Fix probe_points debugfs leak on unbind
 
 Applied to
 
@@ -86,8 +92,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: fsl-asoc-card: Exclude S20_3LE for S/PDIF
-      https://git.kernel.org/broonie/sound/c/bab809c3e077
+[1/1] ASoC: SOF: sof-client-probes: Fix probe_points debugfs leak on unbind
+      https://git.kernel.org/broonie/sound/c/b691bae6b136
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
