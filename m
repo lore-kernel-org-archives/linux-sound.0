@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798480672;
-	b=XPmNgbZQMqvb51Q2jSx/hOQr4fDmf5nqdIsL+/mOzqyxjjgpxntbxf5FbcoQj2bmPYG9
-	 S0J4426INAnbsSPeLfmeqZMdvI1xsmPftyttF3U81Jz8lMKV295eX86Gj/H81Pt7rUonn
-	 lz86zcz5ujyo7gjG7ZB92pSQRo27nO0/OtjMZGrodPOCxtM1tcxUkMaM5qm37fipNMntC
-	 IGBRIX60JSq0RufXaZZyo/V8nxLvJtNWGPsrbj3s4mofHvik5/6/ZC4+1IJMdwqjpzpHr
-	 kF8KGBxn18OAQYELn4bN+GWWzeu6Exv3REXSchKa0tTkBUxm/Al8ZwvnkCABBcXl9+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798480672;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HCcLTzK/ybYx4n+kJLU5eheLe66+EpsjI5o9zuCYmq0=;
-	b=pRupKsm2BYMZ8oQrYKmKBn5jFsLjl+UEfbe/h+fvdMGnfIloliHKqWcj9MzDSidCEh4Y
-	 ZZ1Vj8YYouqmFEWuctwhUE/PTzsvR6PNrBsknWMflVJbmfFiKmL3IeJEKLxutcgbOTa+h
-	 Gm44j8dlMAwspW6vG4ox22Pzg3FdJjrKR3/5dUUJqLnaBSIPnn30nEFksbxQVbJMRUQM/
-	 Lwy16v7wcUBL6ZGdo5eh9Y9o7vYIfo9TNb/4C0EGCisGChcf0Xn1OAj66rr3W5Z2WJg1L
-	 gpcpPOVbAeAM075+uSbkNrbu1trnIitnU5eJeXuVBQovzVTiDQgkbNidB6WZpuRw3SA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTwkG6Aw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C096C606A31F
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 17:57:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798491104;
+	b=Nxj/yLqsUGsAkn6i3RrGv1UncJs8ucUzkCKnk7QG4OgFmERPaTT1RDxQlWsQOVolUaId
+	 Yw299c0vLx0fEFnudqxD3wvHST/I/BoytXsqgZkQqSpYaMpDkVSdqOevOm+6btZOzTF1g
+	 F9wXrNOSLsLivdqQR3+6D/HaLKRqjNTRB2COExnRWjO1CiHTJhaFsuzLJDvE9P9On+46A
+	 8SW5O0aV+PaGBE9ArfcbLprBcnFHgc2lixBoKBPiXL0NmmXsjyTmRITNykBKFHD0I14Yq
+	 C/PRbOIudLKTRmLV5X+UO2V699ZxXK2TIqcrucPB2uUYCDw16y80WI7XZVuOCEzaaew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491104;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=J9XM8TLJx0C370MtpOWSxW9vLqpbrE2IUCl4Pn83Z88=;
+	b=bpIG+M72pc0Fwjyj6HhijPSIha6zpULIsbGxUZA09m1WMqPnNdsFq27bxxZzVklJdFK+
+	 0/6HzjUgAaw7gb2CJxy6GeEi/685NKEsSXCjVf2ODoOvd7iZxbYO6WrF092LbphQGa+Ku
+	 vRsnkIOYVpP2L5imfcrq8pcrglUfEAmsolhGvGaKtnGc/rFMHRk/1yi6P1/rdANRovfxu
+	 sFeig9HdvsM9QqmE8fX9rsRMirnkSm8HwROyb4sXWhncjYevuh/APg62ui43754tyJgri
+	 1AW92vjiqBhbfPj7EZL/zVLj7Ki+ajMYCw8HYdv9tekM14MTC1efEyyNJe8Ecwspdtw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=m3PKDKfj;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54DEB606A31F;
+	Mon, 28 Dec 2026 20:51:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54DEB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTwkG6Aw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798480672;
-	b=LfBmN7nwxoTlOk4zt0ngjCRSBXZBFanD7w9oJKxJe82qNC+yjncRm+sfBycpPoQyfZ+C
-	 dpPQhGwT5c2TRLp8olBT/y6Ku3rsQtrX1VzWH/GI3F3KOlF5LVmPV1MdUerJS6quJi2eL
-	 sEu1U+Px7p13rwn/UXE+S5LD3V60UPZbzo0MiMNC6YJrTw7PmkoAmfWPC7KBYtcwrK92U
-	 GxKrDsNm7KwEtwirFUI2M2QSQzOhDfSQO+cJF11+SSEmA67vtFwLR8EvBu0ht85GU/dFS
-	 GE1V21/IyAl8VGvFhEjxgLvAEn0o16raQiBY3cFkZ0+M9jWLhDWc9CSlKBNW2VmsnfA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798480672;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HCcLTzK/ybYx4n+kJLU5eheLe66+EpsjI5o9zuCYmq0=;
-	b=kJZXvUxDpRou8ynWfjlfww10WR7hsmBXlDtYCSJ/4fq6s0/DykLLInzhF8CA0+egCl12
-	 AqBxbWgfxJ9p6se5zhZsuT2ahefZAmZAWi/uggiFOVIu6MSOFZjm8LJWQLl7VD0z+s0r4
-	 vqQIXPiygmEYsdkqpKingDnjUlQbW4OB6/+Py4t2+1tH3fe81xJEasIvI3BGUt0K3ETj3
-	 KC0ExrW/x2TGUj+2x7DlBewrUek0MW0lJGMOSgKByM8UcMqIzLRE8GKMMCah0dG1c7FgT
-	 yVozCyRGoGDTDq4dyhqd9dXCsHfZicF5nr8PBBzRbVMngoc5ZVS6wRAgGxtVCTHU4RQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8CDBD1F000DA;
-	Mon, 28 Dec 2026 17:57:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798480672;
-	bh=HCcLTzK/ybYx4n+kJLU5eheLe66+EpsjI5o9zuCYmq0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gTwkG6AwYuYMnDoIPtP+43FvKlSKtwcBtjRH7NMFRrIN7sYubqN2Yrv18zV3LS+O4
-	 5ms/EndrEtuo1xLODATEyOsaHVubak66E7RvXvTo49G4Rfn+VWDxk4i0aVpOeFtp7Q
-	 rD7FrZKw2nHpVQv8bmCoSu+TVhGih7S7VAlo3kq2j0zqjuroVhx5AkXzrbtO8oODSa
-	 Fmoq9Hjk1YN4Ycmm+KRmK/txMkt0CNcyxhHtbugCpde/LM1dny6Uv3IPTBk3Kk1XR7
-	 rvhGUnIMvhVGMiXIBIF8f0QIfVgVbQ0HHaKJyabBsEQnRMIDN0BjBk0Hqw32OZfbHz
-	 47dSJWoNN4MDw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DFA3758433;
-	Mon, 28 Dec 2026 17:57:50 +0000 (UTC)
-From: =?utf-8?q?Martin_Lindel=C3=B6w_via_B4_Relay?= <devnull+lindelowmartin.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 18:57:41 +0100
-Subject: [PATCH v2] ALSA: usb-audio: Add output mode control for ASUS Xonar
- U7 MKII
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=m3PKDKfj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=J9XM8
+	TLJx0C370MtpOWSxW9vLqpbrE2IUCl4Pn83Z88=; b=m3PKDKfjRUsGZZ5RhjiY7
+	d0UNtadoqjJ35zr795OthvwM9eIDGLp/w8w5DBFIr0Au7oBm+H8EqwE0nkjSPV7x
+	NPlQ3LvBPiioLZXjsBLEKlyXWOmivnV++AIaAFxNjSmkFyoyIVgzfpmwujIK8mMH
+	B9N2PmEZPykcWRLPd+T7vE=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQC3iDzWyzJr_D1EAA--.33222S2;
+	Tue, 29 Dec 2026 04:51:35 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: codecs: wcd-mbhc-v2: Cancel plug detect work outside mbhc->lock
+Date: Tue, 29 Dec 2026 04:51:19 +0800
+Message-ID: <20261228205119.69504-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,216 +63,57 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-xonar-u7mk2-output-v2-1-6117587174fa@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf4XM2jFMDUhd+R+GRSkFRoWSPgiG8
- O8C7l2e5NxzF/DGsfFwSxZwZmLPdthAnBLQnRpag1xvDCIVOQnKcLaDchiv/UugjWGMASkrpCa
- lKS00bMPRmYbnI/oof+xj9TQ67KXd6NgH6z7H60S79/dgIiSUzUXKSqmmyut72yt+n7XtoVzX9
- Qt4QQTXxgAAAA==
-X-Change-ID: 20261215-xonar-u7mk2-output-1589c1ac108c
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, 
- =?utf-8?q?Martin_Lindel=C3=B6w?= <lindelowmartin@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798480670; l=6761;
- i=lindelowmartin@gmail.com; s=20261212; h=from:subject:message-id;
- bh=RbmclaaHFpgo+hR/q9s+aD7OdyTPMzjdXfDc/SgjV5U=;
- b=Ehv63LCRD9Ms72i8hWUps3+smDABXHtTUv2YnozkmUZpJnQ9FS5y7SYlWPVCnGRkQZjK97Yyf
- FCQ/AJOC1aADuZfBiRUCpsCrbsXnPVF2BDTKMIruofPfrgNJvCloLXO
-X-Developer-Key: i=lindelowmartin@gmail.com; a=ed25519;
- pk=MDC9LCTkteih1PEmY80lZyYjH9E7WccgSpNJABr0D5w=
-X-Endpoint-Received: by B4 Relay for lindelowmartin@gmail.com/20261212 with
- auth_id=1890
-X-Original-From: =?utf-8?q?Martin_Lindel=C3=B6w?= <lindelowmartin@gmail.com>
-Reply-To: lindelowmartin@gmail.com
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQC3iDzWyzJr_D1EAA--.33222S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJr13Gw48tFWDuF1fZFyrWFg_yoW8GFWxpw
+	sxX34qyay8Ary0vrn0vFyDGay8Crs5u3s8CFW8Ga9xtwn3GF1UX3y8GF1q9F1UArZ7WF9I
+	9r4qvry5CF1rA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6r
+	W5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6F1l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUsqXdUUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-From: Martin Lindelöw <lindelowmartin@gmail.com>
+wcd_mbhc_deinit() calls cancel_work_sync(&mbhc->mbhc_plug_detect_work)
+while holding mbhc->lock, whereas mbhc_plug_detect_fn() acquires
+mbhc->lock on entry. If the worker has already started and is waiting
+for mbhc->lock, neither teardown nor the worker can progress.
 
-The ASUS Xonar U7 MKII (0b05:183c) has a button that switches its
-analog output between the speaker jacks and the headphone jack. The
-choice is held in a vendor-specific control of output terminal 7:
-control selector 8, announced in the reserved bits D15..14 of the
-terminal's bmControls. Its value is a USB terminal type, 0x0301
-(speaker) or 0x0302 (headphones); GET RANGE reports exactly these two.
-The Windows driver sets it when the speaker or headphone endpoint is
-selected. On Linux only the button could change it, and the device
-powers up in headphone mode.
+After freeing the MBHC IRQs, drain mbhc_plug_detect_work before taking
+mbhc->lock. Cancelling it before wcd_mbhc_cancel_pending_work() also
+prevents an in-flight plug worker from re-queueing correct_plug_swch.
 
-Add an "Analog Output Mode" enum control (Speakers/Headphones) for it.
-It is a standard mixer element, so it is restored on resume and updated
-by status interrupts: the device sends one when the button is pressed,
-which drops the cached value and notifies user space. alsactl
-store/restore keeps the last choice across reboots like the Windows
-driver does.
-
-The control was found by reading the Windows driver (ASUSU7MKII.sys
-10.0.0016.9128) and checked on the device. Tested on 7.3.8 with the
-device: the control reads back correctly, switching it moves the sound
-between the speaker and headphone jacks, and a change made with the
-button is announced (alsactl monitor) and shows up in the control.
-
-The analysis of the Windows driver, the code and this changelog were
-written with an AI coding assistant, and reviewed and tested by me.
-
-Signed-off-by: Martin Lindelöw <lindelowmartin@gmail.com>
+Fixes: 0c105997eefd ("ASoC: codec: wcd-mbhc-v2: add support when connected behind an USB-C audio mux")
+Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
 ---
-This is my first kernel patch. I have a Xonar U7 MKII and can test
-changes or provide more information if needed.
+ sound/soc/codecs/wcd-mbhc-v2.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-My background is industrial automation, not kernel development. The
-code was written with an AI assistant (Claude); I have reviewed it and
-tested it on the hardware.
-
-Tested on Linux 7.3.8 and 7.4 (CachyOS) with a Xonar U7 MKII. The
-patched file also builds on top of sound.git for-next.
----
-Changes in v2:
-- Take mixer->lock in the get and put callbacks, like the generic
-  mixer controls do.
-- Use the cached value instead of always reading the device. The device
-  sends a status interrupt when the button is pressed, which already
-  drops the cache; this lets resume restore the value the device last
-  reported.
-- Link to v1: https://patch.msgid.link/20261215-xonar-u7mk2-output-v1-1-9f399baafb6d@gmail.com
----
- sound/usb/mixer_quirks.c | 109 +++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 109 insertions(+)
-
-diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
-index 6ab868182ff..0418cf42675 100644
---- a/sound/usb/mixer_quirks.c
-+++ b/sound/usb/mixer_quirks.c
-@@ -848,6 +848,111 @@ static int snd_xonar_u1_controls_create(struct usb_mixer_interface *mixer)
- 					  &snd_xonar_u1_output_switch, NULL);
- }
+diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
+index 6bd7cf1f2..2235c139e 100644
+--- a/sound/soc/codecs/wcd-mbhc-v2.c
++++ b/sound/soc/codecs/wcd-mbhc-v2.c
+@@ -1622,9 +1622,10 @@ void wcd_mbhc_deinit(struct wcd_mbhc *mbhc)
+ 	free_irq(mbhc->intr_ids->mbhc_btn_press_intr, mbhc);
+ 	free_irq(mbhc->intr_ids->mbhc_sw_intr, mbhc);
  
-+/*
-+ * ASUS Xonar U7 MKII
-+ *
-+ * The output terminal (ID 7) has a vendor-specific control, CS 8, announced
-+ * in the otherwise reserved bits D15..14 of its bmControls. Its value is a
-+ * USB terminal type and selects where the analog output goes: 0x0301 for the
-+ * speaker jacks, 0x0302 for the headphone jack. The button on the device
-+ * changes it as well; the device reports that with a status interrupt, which
-+ * drops the cached value so that it is read from the device again.
-+ */
-+#define XONAR_U7MK2_OUTPUT_TERM		7
-+#define XONAR_U7MK2_CS_OUTPUT_TYPE	8
++	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
 +
-+static const u16 snd_xonar_u7mk2_output_types[] = {
-+	UAC_OUTPUT_TERMINAL_SPEAKER,
-+	UAC_OUTPUT_TERMINAL_HEADPHONES,
-+};
-+
-+static int snd_xonar_u7mk2_output_info(struct snd_kcontrol *kcontrol,
-+				       struct snd_ctl_elem_info *uinfo)
-+{
-+	static const char * const texts[] = { "Speakers", "Headphones" };
-+
-+	return snd_ctl_enum_info(uinfo, 1, ARRAY_SIZE(texts), texts);
-+}
-+
-+static int snd_xonar_u7mk2_output_get(struct snd_kcontrol *kcontrol,
-+				      struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct usb_mixer_elem_info *cval = snd_kcontrol_chip(kcontrol);
-+	unsigned int i;
-+	int val, err;
-+
-+	guard(mutex)(&cval->head.mixer->lock);
-+	err = snd_usb_get_cur_mix_value(cval, 0, 0, &val);
-+	if (err < 0)
-+		return err;
-+
-+	ucontrol->value.enumerated.item[0] = 0;
-+	for (i = 0; i < ARRAY_SIZE(snd_xonar_u7mk2_output_types); i++) {
-+		if (val == snd_xonar_u7mk2_output_types[i])
-+			ucontrol->value.enumerated.item[0] = i;
-+	}
-+	return 0;
-+}
-+
-+static int snd_xonar_u7mk2_output_put(struct snd_kcontrol *kcontrol,
-+				      struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct usb_mixer_elem_info *cval = snd_kcontrol_chip(kcontrol);
-+	unsigned int idx = ucontrol->value.enumerated.item[0];
-+	int val, err;
-+
-+	if (idx >= ARRAY_SIZE(snd_xonar_u7mk2_output_types))
-+		return -EINVAL;
-+
-+	guard(mutex)(&cval->head.mixer->lock);
-+	err = snd_usb_get_cur_mix_value(cval, 0, 0, &val);
-+	if (err < 0)
-+		return err;
-+	if (val == snd_xonar_u7mk2_output_types[idx])
-+		return 0;
-+
-+	err = snd_usb_set_cur_mix_value(cval, 0, 0,
-+					snd_xonar_u7mk2_output_types[idx]);
-+	return err < 0 ? err : 1;
-+}
-+
-+static const struct snd_kcontrol_new snd_xonar_u7mk2_output_ctl = {
-+	.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+	.name = "Analog Output Mode",
-+	.info = snd_xonar_u7mk2_output_info,
-+	.get = snd_xonar_u7mk2_output_get,
-+	.put = snd_xonar_u7mk2_output_put,
-+};
-+
-+/*
-+ * A standard element gets the usual restore on resume and status interrupt
-+ * handling from the generic mixer code.
-+ */
-+static int snd_xonar_u7mk2_controls_create(struct usb_mixer_interface *mixer)
-+{
-+	struct usb_mixer_elem_info *cval;
-+	struct snd_kcontrol *kctl;
-+
-+	cval = kzalloc_obj(*cval);
-+	if (!cval)
-+		return -ENOMEM;
-+
-+	snd_usb_mixer_elem_init_std(&cval->head, mixer,
-+				    XONAR_U7MK2_OUTPUT_TERM);
-+	cval->val_type = USB_MIXER_U16;
-+	cval->channels = 1;
-+	cval->control = XONAR_U7MK2_CS_OUTPUT_TYPE;
-+
-+	kctl = snd_ctl_new1(&snd_xonar_u7mk2_output_ctl, cval);
-+	if (!kctl) {
-+		kfree(cval);
-+		return -ENOMEM;
-+	}
-+	kctl->private_free = snd_usb_mixer_elem_free;
-+
-+	return snd_usb_mixer_add_control(&cval->head, kctl);
-+}
-+
- /* Digidesign Mbox 1 helper functions */
+ 	mutex_lock(&mbhc->lock);
+ 	wcd_mbhc_cancel_pending_work(mbhc);
+-	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
+ 	mutex_unlock(&mbhc->lock);
  
- static int snd_mbox1_is_spdif_synced(struct snd_usb_audio *chip)
-@@ -5261,6 +5366,10 @@ int snd_usb_mixer_apply_create_quirk(struct usb_mixer_interface *mixer)
- 		err = snd_xonar_u1_controls_create(mixer);
- 		break;
- 
-+	case USB_ID(0x0b05, 0x183c): /* ASUS Xonar U7 MKII */
-+		err = snd_xonar_u7mk2_controls_create(mixer);
-+		break;
-+
- 	case USB_ID(0x0d8c, 0x0103): /* Audio Advantage Micro II */
- 		err = snd_microii_controls_create(mixer);
- 		break;
-
----
-base-commit: e98de5351ed1f153c653cd434b09554201607764
-change-id: 20261215-xonar-u7mk2-output-1589c1ac108c
-
-Best regards,
---  
-Martin Lindelöw <lindelowmartin@gmail.com>
-
+ 	kfree(mbhc);
+-- 
+2.25.1
 
