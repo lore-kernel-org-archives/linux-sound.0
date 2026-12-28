@@ -1,75 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470497;
-	b=VJiRGc+Jcqsjem3TTN1Bky3ch1CjzRez9OZW5oiDkR6REwQec9Jnw16/iLgKikpyhQrD
-	 oELAeHJ6JqfT3PTQeyKJqOtzzUUyeVk9g/bpTIY9JMA/jXl43x1Ft16WnEmbPhNWHVX1l
-	 eBDeoBrSyvJwHUM1Zj7ILf9tFiYOSlyjOp3LC7Qios/Gn+1Gni1vVbDjRKu744E+Vtqp3
-	 iZHKww6D6RrLjVGyvA2CfwkKpy2jsm8Ey406Q495i59hYpi5i6J+EnJrenHuJaqInHFu2
-	 ieH/aGmE3cCzSfGYbBh68DBLR55pBtNQA7asdQnHv9d6nG0TNP2h1spNGQLeTh8Dlpg==
+	t=1798471422;
+	b=WaYS3F7XO6mEglUdGbyXiPUHGg60i6zJkaumna6eqrs+Eznfv/ZNrFTK1Ib4jnSmU9je
+	 y0SPKzjsD0PoJouSui2zjFAWPsww4S9fqM8KD3u2GLOJmV2OIID5ZrrpUNGDoz6S8Cj4U
+	 rLVd5S0hCc19y9S9hqDY8Uuubu5cE/Otddt/C2I1IROuAZP1Fg9TkRFwIxKmrYgSSauMV
+	 ui/o+lXXmnO88t7ZLKIdiXrxtJd9g052rO2bsFbw+71g9wVgEBZ8jIj/nvE4x4U7OA3tB
+	 tMaq+/SVXCSX+wO2NTxddpwMZuDSpWt86AKB60mrm7Q6ZkZb5QRl6jK+mQdAAkkhYkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470497;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 From:Subject:Disposition-Notification-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=zIUK4qHIkduCVsU+pUzlpI2TEZeS4+uw/I/1rXzNVyI=;
-	b=aWA1G45W18jHgpDSrUeHJaceyTAu+FOG90xXvx4qTNzWqSxWSvtz7d18jXlWWCf6i11L
-	 NSwisTumyA3jY9PWxks17vCOF6wsDyOT9b3QEBotpKd3Y3pwlXeLcrHGov4TMJqwLzdAe
-	 ktgsCRh73vrEnS/F6GDI5kffI+wbQPvoEoI0H6/S2s42M+9XGwq9qvODu4ulGEtjmVdeR
-	 2u/of2Tix3h5JscyM3EoB7CihQkHX9fj+DkJ4pQC4tImMryZ6RPpkPl/TLnL9dWsFK2iV
-	 kL6AbbsN54xlLKnn2TBznlGKVx1VNO06PJ06vmWhbDpXIZhm5KCRr7Slf3JLgmVQM2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471422;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=vnSgq3Z5h8C6SKMkMHIZKlpzYn3H9wf7l/+t5he+Q8Q=;
+	b=gfiWGwHmuA0mVrkaNdeoGXxoPiw0/puxXpsIEn40gkpzUL8u8JrnJCLZrBGseg9t8S7q
+	 BZYCGaY6pZLb9AqcOqdUOYeuhAusdOECnogUc2+/Ju4wtzMqw9xhmz8USX+Od1H3tHwmh
+	 1s84DOkZzU4t5fMfrR3nWGVZFzo1fPP+2Qa3bAwrzpg8wfPUsfuNLEykw45cMXdDH4sWN
+	 /KP1XuIrPfSThV4cvgBqXSwWlzzqp1AphWbMrY2iAWF1Z4Y70MJVQ3lHabkZT4hfl/Sg+
+	 d7oJHFvJt5xREyISsC6S8TVo+f5vOgVg0zKEbI8sz5qUoNzpldBAdv4yy4uCEFUshOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=masche.org;
-	spf=pass smtp.mailfrom=masche.org;
-	dkim=pass header.d=masche.org header.i=ralf@masche.org header.a=rsa-sha256 header.s=s1-ionos header.b="s2LT/U2n";
-	arc=none smtp.remote-ip=212.227.17.24
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="waV1/DSF";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD28606A31F
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 15:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDD28606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=masche.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=masche.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A68A606A685
+	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 15:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A68A606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=masche.org header.i=ralf@masche.org header.a=rsa-sha256 header.s=s1-ionos header.b=s2LT/U2n
-DKIM2-Signature:  i=1; m=1; t=1798470487;
- mf=PHJhbGZAbWFzY2hlLm9yZz4=;
- rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
- d=masche.org;
- s=s1-ionos:rsa-sha256:fbE2WWgTPTgY5V9vfG0bqolGNgqO
-   hdbIBq1jZDkGW4FARDWKhBrEoAlVFsSsEbsQm1NcCUrpQ36N5IwHU6kD478eCfOV+g9xIfTXUaK
-   JRltzpM9ZovNvxLzQNIgVybji5HWWFLQ4E1HX+ZsNrHSUxY48jxXJH51cxiBJCufrdypKDgq1ol
-   2xvQdB9mYw7PW6v2jtYCQISGtd+W6PTvkf1EoYEJkTbTClj+cQ6/DDpiteeLFIdR1U975ZGgfPK
-   PBy5gkc5jJOyqb1tZznVx3ghk2rMxHR0rHb1G7v+gMaeGrxnBDpk3lRBac5LDhVhL+f3bMH7HDA
-   d78ezWrAgYNyvg==;
-Message-Instance:  m=1;
- h=sha256:
-   o/yUL3pN5RlKekIXBL7+0i24SrCbfPyR7bpO12MvpFw=:
-   zIUK4qHIkduCVsU+pUzlpI2TEZeS4+uw/I/1rXzNVyI=,
-  sha512:
-   p7A37LsSkWw5xeoshufSejNywM8afecMK6YdECf8bLAdb0lGGiFxDKs0DsCWsD8cBKHmb6XrWSnJaA5NorDXFg==:
-   1jtLagMI15FqdqD/G0sh47hvfa7KhWt7jt1daIhXODgJ8TEZcUJqs0ZSATtlwfjDzoWadZ2whk8UMQhR5RcXaQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=masche.org;
-	s=s1-ionos; t=1798470487; x=1799075287; i=ralf@masche.org;
-	bh=zIUK4qHIkduCVsU+pUzlpI2TEZeS4+uw/I/1rXzNVyI=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:From:Subject:
-	 Content-Type:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=s2LT/U2njXN2bCA74Iims+NFYh8BGLTF1/7ZQw8iQ4jTHND+e6c9l5+Ws8aszHbV
-	 h7tSO1veYxNv82EDBwAN7dXfjIBWmqviYf7MiHYnTn5pmG2IGJwj0VcG9VGsV7/hh
-	 dS6sr07tCJgZSRssQcLqZmdWIBsi6dQVgsyAq6aWczuvH7a5tLiXfAuz0aNfDkwZ6
-	 khAS+gmJGtC0vfuQ6029x3Y0rYEsBUgX97kI58Hv7VBySrRak/8OofOgWDGIO+0MA
-	 0b0fD/v2h/c8A73q/QGpBKw5dslAAgL2xPLFCqiIAnxyLg9FD2QSlPur/p6A6bMts
-	 qjWGGTiTBLMENamL5g==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue107
- [213.165.67.113]) with ESMTPSA (Nemesis) id 1MzQTm-1yUe993Npo-00xiBA for
- <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 16:08:07 +0100
-Message-ID: <157b89eb-b99e-40e2-9061-a22fea9ad9ea@masche.org>
-Date: Mon, 28 Dec 2026 16:08:07 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=waV1/DSF
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso4986229f8f.1
+        for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 07:23:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798471420; x=1799076220; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vnSgq3Z5h8C6SKMkMHIZKlpzYn3H9wf7l/+t5he+Q8Q=;
+        b=waV1/DSF7AnF2oSQ/xs3Ur2vQkHcCCLhDk1WRYwTFyhwgz0eUq+JtrEg5fk3760M18
+         Cggoo20qC6DjJiYHKIZt44t77AyJv05NtWFkcHIV6WI7OnSYqgN0fa5P2jfwIIbJAuA+
+         xC3dFXH6XlV00qZukKecV17kT4XsRg5n/sZo5SEaD5EvxAA3NBvLvV85Qa7ziQ1BM2qf
+         JxrykXAcCnm+3MUUofYMX8XJYRj2wNBkvqSHwKjvqreQyggbPRps3fW3C5mV4AB2nPSi
+         BpEaVISbT78AvJAboflb1tivmt9Xz1s52y3Z0uTOp0cJNDE2icBS76crsw5xK4CSqBUf
+         nf+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798471420; x=1799076220;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vnSgq3Z5h8C6SKMkMHIZKlpzYn3H9wf7l/+t5he+Q8Q=;
+        b=AX2Ss+u3UbKSgoBAqA4/xiRfVeVzk8a9Jre7ZucokmkjIh3bQ4sMzHlSZ4fKIaXTeU
+         8ZCW35nhmDR/FGUsE5NNVvtmOL0V2dHa3vXVKZZabfO5cYyhja2CHyvG9LqP8HeJf5aq
+         DTwMYCkcLeGdI/iHzVsgoYGthsJytLxcrSJZTEVEw28fuR1QeFEH4bSNiXMMt9kZjmCB
+         xwPyEcWtJIXqCDbU+eZEiAtGT4KbhkcVlwaLXEARyZWx1Fdor1uzw8LeeZ5g8xcMQ/dh
+         jt19/WLlJR+tG05Eic2zZUk4NqwbDAAPoxjoPHYnghfxc2jmjgV+v83BLoSfF3sduc88
+         cStw==
+X-Forwarded-Encrypted: i=1; AL+hErG2Oq683jFlfJeOfvVRRFeQ4tF9jZoWG2cxx5jTPwZ9pYrIWyMvaNP/bwcMhoKuyGK5Pr/epEzJoPHFZw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcTOU4pIgT9iretFQxBBLNC48bJyDS7e+wZoR59HWEh1+CbdU5
+	imNozPBDBwqDfr8aaIkSBXbb1ZltaNebyZ64oHhwmKFHh2qiUc+Vxyu3wdxznSCFOnKsz14Akp3
+	yvuJpTBQ=
+X-Gm-Gg: AZFdTZdaNVu02SlaRC8jzVXu5JUP5LJEBLSlnVRV3PE1Bae4gB3RcuJc07ZLzhFCzhY
+	S3Bov7aE4+d/d10Bk2eswtcA+i5WTSL6Rw8815B8m4CTUBbCCxT+Pg/XsJkSoSlGae+0qJW0O9M
+	3fifePBbtX1r5Irb226JLgzBxhqnrt/k+6pSfRa9N4pwrTLSz8+4p/qvS/VVuB2w8ByeiGqF9X9
+	NZpcIin6gxeacqS7Shx5T1661Xqk3nN0hYuBDoqn1fcRwaFv/kZvCVYTFZYQ32XOs6ljHMWrYGW
+	R5xZbwMTuPjAXgffK3Ln0FfmGOcQwarPcsLPKaz7Mf/R6vgfnc0p67rZdwpQanVejQ/McLPMnb4
+	/62VGA71R8lRkXcACQvgrTygxFXEwz7+2XlhDWMk28tu5rKuc9l1+pKhXxfGlfY1J6gRjCJlWuH
+	OFAq0IkMXTjJ5cBb8Ynvbkw0so9Dj6h1EU6Gkogyd/WAqYNM/TTImaFxHc/QP9iZZ6dgbMzfcLc
+	Y08X7Mx3jh6TNalFtAy+4VLleUHMPt5aQHeohtmGys3CjCPNaPoIoWtifMMF3/2q4v+ot/Xyzy8
+	NIxJ/YhGzeuA2FBNqsyYzfvM9YV2yK4pJJMdSd90plvmeG7loHt9qabm+ss=
+X-Received: by 2002:a05:6000:2284:b0:4ef:ec52:5206 with SMTP id ffacd0b85a97d-4f00dbffbbbmr34290493f8f.26.1798471420481;
+        Mon, 28 Dec 2026 07:23:40 -0800 (PST)
+Received: from linaro.org ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm38961567f8f.51.2026.12.28.07.23.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 07:23:40 -0800 (PST)
+Date: Mon, 28 Dec 2026 16:23:35 +0100
+From: Stephan Gerhold <stephan.gerhold@linaro.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH 2/7] ASoC: qcom: qdsp6: q6afe: Add support for PCM ports
+Message-ID: <azJ-9xxRmaFxjQW7@linaro.org>
+References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
+ <20261228-qdsp6-pcm-v1-2-27884c52e380@linaro.org>
+ <sashiko-outbox-290562@kernel.org>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -79,95 +100,81 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: linux-sound@vger.kernel.org
-From: Ralf Masche <ralf@masche.org>
-Subject: ALSA: hda/realtek: no sound from internal speakers on Blackview
- AceBook 16 (ALC269VC, SSID 2782:1813)
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:EpMD0IxcnFhpWaguI4If5RDqoCNFnmkzRs8nuteuhgvz290UgfO
- eg0pXe1BwMny7nKPqHfu8gQ4rgppwXKaDwVzZCTiuClxb8/FMAwO2wsvoy6PDoa8SmHW8ci
- gwdscrbtzdfZ7na+1xo1x0FKbJGNuV4u/RmR5r3dM8g6zv0mpZM8qmnA7KR4FEiCnQQrvCQ
- euHltLM/QyWm++79OXw9g==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:doO1lE2ZaPw=;O5FaOgtQvFT+RywFChzPfReL/co
- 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
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-290562@kernel.org>
 
-Hello,
+On Mon, Dec 28, 2026 at 03:00:36PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ASoC: qcom: q6afe: order-4 allocation for struct
+>   q6afe_dai_data
+> --
+> 
+> commit 2b9cd95f841b67bd7e9cb6795ce2316044b34a6b
+> Author: Stephan Gerhold <stephan.gerhold@linaro.org>
+> 
+> ASoC: qcom: qdsp6: q6afe: Add support for PCM ports
+> 
+> This commit adds Q6AFE port definitions, configuration handling, and clock
+> IDs for the primary through senary PCM ports.
+> 
+> > diff --git a/sound/soc/qcom/common.h b/sound/soc/qcom/common.h
+> > index 4d489db393565..76b101ecec6d3 100644
+> > --- a/sound/soc/qcom/common.h
+> > +++ b/sound/soc/qcom/common.h
+> > @@ -7,7 +7,7 @@
+> >  #include <dt-bindings/sound/qcom,q6afe.h>
+> >  #include <sound/soc.h>
+> >  
+> > -#define LPASS_MAX_PORT			(AIF_TDM_TX_12 + 1)
+> > +#define LPASS_MAX_PORT			(SENARY_PCM_TX + 1)
+> >  
+> >  struct qcom_snd_tdm_slot_cfg {
+> >  	unsigned int tx_mask;
+> 
+> [ ... ]
+> 
+> > diff --git a/sound/soc/qcom/qdsp6/q6afe.h b/sound/soc/qcom/qdsp6/q6afe.h
+> > index 1ac70eb628574..846bbbd1635b1 100644
+> > --- a/sound/soc/qcom/qdsp6/q6afe.h
+> > +++ b/sound/soc/qcom/qdsp6/q6afe.h
+> 
+> [ ... ]
+> 
+> > @@ -239,6 +252,7 @@ struct q6afe_port_config {
+> >  	struct q6afe_hdmi_cfg hdmi;
+> >  	struct q6afe_slim_cfg slim;
+> >  	struct q6afe_i2s_cfg i2s_cfg;
+> > +	struct q6afe_pcm_cfg pcm_cfg;
+> >  	struct q6afe_tdm_cfg tdm;
+> >  	struct q6afe_cdc_dma_cfg dma_cfg;
+> >  	struct q6afe_usb_cfg usb_audio;
+> 
+> [Severity: Medium]
+> Does expanding LPASS_MAX_PORT and struct q6afe_port_config push struct
+> q6afe_dai_data over 32 KB into an order-4 allocation?
+> 
+> In sound/soc/qcom/qdsp6/q6afe-dai.c, q6afe_dai_dev_probe() allocates struct
+> q6afe_dai_data (which embeds port_config[AFE_PORT_MAX]) via
+> devm_kzalloc_obj().  Bumping LPASS_MAX_PORT from 205 to 217 and growing
+> q6afe_port_config from 120 to 140 bytes pushes it from ~32 KB to ~38 KB.
+> 
+> On 4 KB-page kernels, kmalloc rounds that up to 64 KB (order 4), exceeding
+> PAGE_ALLOC_COSTLY_ORDER.  This wastes ~26 KB and makes probe susceptible to
+> compaction stalls or -ENOMEM under fragmentation, including during ADSP
+> subsystem restart on memory-constrained platforms like MDM9607.
+> 
+> Converting struct q6afe_port_config to a union, matching union
+> afe_port_config in q6afe.c, would shrink it to 44 bytes and reduce struct
+> q6afe_dai_data to ~18 KB since each DAI ID uses only one protocol config.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org?part=2
 
-the internal speakers on my laptop stay silent under Linux. They work=20
-under Windows on the same machine.
+This is the same comment as in my other patch, the fix is submitted in
+https://lore.kernel.org/r/20261228-b4-q6afe-port-config-union-v1-1-08e126e4103b@linaro.org/
 
-Hardware:
-- Laptop: Blackview AceBook 16 (Shenzhen DOKE)
-- CPU: Intel Core 5 210H (Raptor Lake)
-- Codec: Realtek ALC269VC
-- Vendor Id: 0x10ec0269
-- Codec Subsystem Id: 0x27821813
-- Revision Id: 0x100203
-- Driver: snd_hda_intel
-
-Systems tested:
-- Linux Mint Cinnamon (live USB): no sound from the speakers
-- Bliss OS 20.2 (Android x86): no sound from speakers or headphones
-
-Observations (codec dump mostly taken under Bliss OS):
-- PCM 0 (ALC269VC Analog) is in RUNNING state during playback
-- DAC 0x02/0x03 have an active stream, mixers 0x0c/0x0d are unmuted
-- Pin 0x1b: default 0x90170110 (fixed internal speaker), output enabled=20
-during playback
-- Pin 0x14: default 0x40000000 (not connected)
-- Pin 0x15: default 0x02214020 (headphone jack)
-- GPIO: 2 lines, both disabled by default
-
-Tried without success:
-- Enabling output, EAPD and unmute on pin 0x14 with hda-verb
-- Trying all data values 0x00-0x03 on the two GPIO lines with hda-verb
-
-The output of alsa-info is attached. I am happy to test patches or run=20
-further commands. I am not a developer, so step-by-step instructions=20
-would help.
-
-Thank you,
-Ralf
-
+Thanks,
+Stephan
