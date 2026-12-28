@@ -1,78 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798497487;
-	b=v2h+zt1+DlNKB3PJnCv8Uc1JHnaFqJdEzR9lCDKbz8zQJPwLkc6Op0rkxxBFcTGMWf1G
-	 dLcj15ou2Boo+2J8AMuCN2tHs+o98JhO1g2YMMuDyG/6cPL7SiCQmGnilUt+dmE4V3F6f
-	 ZalDhtPiHbiinnPProlRODNB6EpbQ6bEfuqHGRZkKmUW8wnmFcJkz6u9U9ytol7oXKUl+
-	 WDeXzkHwmYY4q/jXiaWo6FoB98GP4WyRzagjQCkAXxJ8gpNKY+0wB2mAdDKTAR7tw/785
-	 1RVjuSdEXg9iq3JaWYHwa9mV1QZZ0wfxa7s2Nqeb7Bz7Qc8uWY19FpzM6aeS8ZOkSYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497487;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0ztHzegBZZgKEVYjYUYASqbNJdGQ8ZeeK+mG2Q7lfvE=;
-	b=IURPkFUI1YAGbNg9HVPDsacfmXtizr9nHTnryxWBY3qMxSuTSIn406dME2s0IHvczC0z
-	 VR3abYMuGRUjv9C4xMjcYcfXWC6VYWYLoJaFHO+nqBBAN6Rr6kBUAGdihenffFLv+d9UX
-	 ajzeLiuF2kRZCN2DIHnrZjQsjX11FNcfb/kyIJNna8SG/lQzsP1iHi20npD8tAG7OEvyl
-	 n2lpBb0r2wBLa9jOoLwNJdsxoKSBT+ivWBf1Yzkxd68rM+x9Bxk5NJMLvyASa+X5zpH67
-	 lp24WqYkkM29yZaYoH02MwxeyVt3iADY1vrvaHKzxu40K09Xq1NxQ3j982zHq8rij3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fbedtXuB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798498828;
+	b=yzZgpZ2HpYIIpe+W/A6XiK9ta2iAItvKijIvMvd+ojKyx4uNOrALMdPc0E17y9msvZ9i
+	 iyhbnorq2gSjFz1sD7JNDbQLrQlCksGxhfc3504LTqLubXPLXaC/s2fLmZpvcnd8Bzn8y
+	 PbWig4PpFW99PRCNl7T5zbSdam4iXtLasm0hSB6jYAsJso3ochMcsTuVV7P8Owz7CDdXb
+	 zyMRgFhRngPEKLl0i6/Vef1M8hMhDm8ez2yGPkarShmhvfRshYDvnd+vbxq88MuPFfalU
+	 vAAf0JrIriz2byZVOxtmnLC8NwhcW115znuYGLa46Me88SWiruT7F6wVvNm1QaafR0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498828;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DweyZ1SBUfJXzEWHRptDQC/B6V9NTGJGjq9xrv1l7jE=;
+	b=C4zB2hKQi206mGL+VPrIdO6dmoi+9hMgFg4/aY9eLbZgqVl/KXQzUk2Epylm5GLB29y7
+	 XEQ66D9+OQr//3nvq0GTEvyXc35xGZ08cK+oJrDJzEkpvAkpV+cCLtrbHqzbRT7Z3A2qu
+	 x+O4IYB/AT5xs8VhPbOKun+MnXLi74CdWWFZFsT93WDc7+SP056QhUisecrvpkod/pl3W
+	 gHBca4ta/46L/W3e0cmgvyd78J60NawDkfQKfGdtSB9fUAe+kEZUGNYkIsHOm0z4+uuuz
+	 e1EqOzhdkTQEQyECv074d+Om6C4Ib/WCtYD9pD5x98W5mJPZvG2PEDOl3yh0s3smC3A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgFblelr;
+	arc=none smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548AD606A31F;
-	Mon, 28 Dec 2026 22:38:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A06C606A684
+	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 23:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A06C606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fbedtXuB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798497487;
-	b=zj1u7Ls4h9nRCEwSqpcYERzqfaD2PRJZkyxMxehuobkgOIHAl6unhPagPswjqHMpEDl7
-	 QBxiZiOVkV5wheoo719875A26sipGV+IC4kWaLcvOn+/DEhobSgTKjheaktswyN1aJq6n
-	 1wrJzosQlVgvPsIgZ7lub9vj8QpHpKfzM0Gcu7KNNH3AlAwWAGYuFnkvTKqwcpWr+mtK+
-	 dMVYVuv1SzuctgajJwy+JAWHxaZUFBT6nNcA1J4JxRQKhaNwzUQR9q6n7FcBq88jQElaj
-	 CN7RfLFL7P81kP6WOp8yGrrxxI+oyrpX+/b3g4h7BRXorkEjMg9eWyDJI3VBrhtETNQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798497487;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0ztHzegBZZgKEVYjYUYASqbNJdGQ8ZeeK+mG2Q7lfvE=;
-	b=XaEoIBvoBxUuhzHwJ/WWq5TIwSMrnktFGybif93u20GH+UzbXcQ3wYl8SHJBAc2a92bi
-	 5EB82eH1oowIkuBilASFe7njCFndwsPP7TDdud86kS5s5ZJOBcZFNxTpcsl7MR3JH6M7d
-	 JBcxrGF3Rw1gPLrFT5KDhGSaRvuFQmpfs2Eq1JuZexnNxotNBgWZLfv1FSX+CWrKFsBZp
-	 mhsSGEIazs6G7qsm6U+n0IC/kulwgeQnQJvogaea1HJgC6hMBMApcjQVNxbsxEpa4L+ET
-	 1qCrrUDObWvgmM4Svxez9Wkz3KGRRKiC8Q2zXoa3MNgkki2tdtTK73UmlwQFnYMYWfw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C19811F000D9;
-	Mon, 28 Dec 2026 22:38:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798497487;
-	bh=0ztHzegBZZgKEVYjYUYASqbNJdGQ8ZeeK+mG2Q7lfvE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fbedtXuBiSUTHIvrxsI2bc5qYTiDNtQ+M2gQY6Dtw7Rsa0PSQMwUdYd44JbJsa/Hx
-	 WdBCzzwqMOEYSduIF0bNFb2HxsN2ufiBAmn1ePHskV24hOZdcXQ80AQ7JLbF9TNd6n
-	 ST8H6FL1D0PNGXWRa9WN0Z8K3VALt15uX6qsdAn4SG9ARykuJfWFPWTsIij424IKnx
-	 nu6ZrueZ7Yh+N0OJBgbCziaul5h0WbKnMYMDfBntdLwnxb9FkJkZ2cOk943JPmh6KT
-	 tQ5a4g0Qru2pXISvsvI+zV09GCU4Fq+IKTKLlaSsVeGC5d2GrOscmPL8q+jZ83vw/R
-	 oNO5aWWYrtsUg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 51576584B1;
-	Mon, 28 Dec 2026 22:38:06 +0000 (UTC)
-From: Yongzhen Ren via B4 Relay <devnull+yongzhen.ren.0423.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 17:38:05 -0500
-Subject: [PATCH] ALSA: usb-audio: Add min_mute quirk for Bose QC 2 HP (USB)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgFblelr
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c5c38122fbso3117791e87.0
+        for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 15:00:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798498826; x=1799103626; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DweyZ1SBUfJXzEWHRptDQC/B6V9NTGJGjq9xrv1l7jE=;
+        b=QgFblelrQyEHCJcrmbZM+gDgzgkHD5z9HlpaqvzC4gMazPYQ6CZZmx5A8cD7brrKpn
+         Azd6OwXT86PFhF1TSlEOHhmY0U9fKEujYZ7bLmsIh3BFINu4krX8UFf3WDhnNlVgX/iK
+         5YEC0+R8I0QGjPAq9j0ZiWBKI5i0rUJbfWyKAp0SZeB7Issk4inxskEk07tXyd1KvxkE
+         X8WqYqKmB84NH93A5MGf9rPyXoTzzXxUyrq5bR/JJrM5f7TQswVIkSubyF+Zm563hXiw
+         LhY0Cst42gkcIWXJKDvpkPhXEPzClk4Umk6bQaIcx/DiO1sLk6+ZO96eY3QTRHkXuDCB
+         EbYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798498826; x=1799103626;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DweyZ1SBUfJXzEWHRptDQC/B6V9NTGJGjq9xrv1l7jE=;
+        b=seYjWZBXkYnDEKTQzJLw5sBF+1HOuODiesQc1aGX+o6NV9IVbf6TkcsOH5HKxlM5gC
+         /DUSc3C+JhYXoYrJeDjxmncSmOZrg/jnbAWyoDdEC4KEZ5a9WzMKPu+biDmxdRO2R+/T
+         z4zIH6R8+5lL9OqplV/m2Yz2eyehphsrkVK57TIvTbfFMhDi5w4bYHhS0t3SSv2anH4z
+         27dofeKQqeSv/VI5b/++ERHGd4Bjo1v8SN1LAl7ukhgoNihvRGm/vMk33TYR+7AUTvaX
+         CrMAo7uSg5ki3kojKUrQg46on+UhytVq9w0yLD9tE+TlsuvIaMYYRUy1jHiXA9kwTb6A
+         snPg==
+X-Forwarded-Encrypted: i=1; AL+hErFEqyqO1GrZK5M7QSNhFLyRLLJQW7bepsbxw54xkBVjr5TXpEsUhbc+ZXv8x5xSJUL5C3WVklRF3uOVKw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNPcamOcskz0qff115SoBHjNMXYm6CIEaD7/Cuku4J9ea1Bs3t
+	oLrmSSKTiURq+okQ869H6V5+FbTBnBGKukh0gR2HVMjRfCnEAYXv0SDm
+X-Gm-Gg: AZFdTZeMs2rqJ5CBiwlrvobWE8r3ALlwrNNuOryWh704U9lLy1AVNIczsIctZzJMauh
+	o6lbSpDUOKPDYJ85RHJiJ8h/n1c8PqVA5Kex3TdMNnw3ekKT0pucVUA3Y+hY5zccie2qP2vkn5x
+	OLWLwMUfxWBk8BBEcJ5l1j0tI7zUUFNe/2yNvHAI1ybWA0nrsnJmdX14HJ+d8ZLgQfY9t022Z9l
+	RYlPvx/SpTmwS83w1fbwUsgiVatHESm6y/q7Uh+VUZ2nE4NlYFm/yJJnqULpC4Vu5A5NSujDzwq
+	/BksDrz5WMFluoqHOPHLQr5ezlL2y1zXqfEXIMzD9I431AO7I7kAO6Cj3rmE2Rt8MmXpCEjjSS+
+	fZ3pbks7XMTRPAKqGaJVcVlA/lLpND3D0THW6L68XEl+bZerOHQ3l6pjCgjkSsCt/XqFKIcNpBv
+	ZCWtDdM8FpNdSFWQVsTSl0GsRd513dFGjKXVAd3Q/UIP/3q1Un5GUBtRTZxadE+UYFWCWeCblJr
+	JSeXVZiwUj8wPRvja2VQ0aFPVojz2cXfMNqp9T4jq8O5w3cQsgq8ObcszvBJcFNQwknEmaWKd1A
+	EfChDouj/dYwtpw0aNYPCQDNHtVwyWsWKLlOGXuOzsmnK3pcLDo4xZLiBII87rB9Y7XYbKlf6ou
+	Xp7kXcFK/+jFdkZjHVq2t0aT1eFMqV8TTF2wgyr8D42NlNg46SiEheeJiYUtbLY1Lg/CFOpkbJp
+	kfvYZM3WpUyy+kWPMi
+X-Received: by 2002:a05:6512:3b08:b0:5c5:76b7:da0c with SMTP id 2adb3069b0e04-5c5a3d2c499mr4316127e87.47.1798498826228;
+        Mon, 28 Dec 2026 15:00:26 -0800 (PST)
+Received: from nitro-v15.taild78ab1.ts.net (28-74-201-46.pool.ukrtel.net. [46.201.74.28])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a040sm5551209e87.68.2026.12.28.15.00.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 15:00:25 -0800 (PST)
+From: Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>
+To: tiwai@suse.com
+Cc: perex@perex.cz,
+	kailang@realtek.com,
+	nguyenthanhnhat397@gmail.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>
+Subject: [PATCH 0/2] ALSA: hda/realtek: Fix headset mic detection on ALC245
+Date: Tue, 29 Dec 2026 00:59:26 +0200
+Message-ID: <20261228225928.17700-1-oleg.kucheryavenko2018@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -82,72 +100,31 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-bose-qc2-min-mute-v1-1-130b3e4a1f7d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQ5AMBBA4avIrE1SEz+Nq4gFYzALRYtIxN01l
- t/ivQeCeJUAdfKAl0uDri4iSxPguXOToA7RQIbKjMhivwbBnQkXdbich6DhwuZiuLJsIHabl1H
- v/9m07/sB9NnLRWMAAAA=
-X-Change-ID: 20261228-bose-qc2-min-mute-0c584e0c78c0
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org, 
- Yongzhen Ren <yongzhen.ren.0423@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798497486; l=1669;
- i=yongzhen.ren.0423@gmail.com; s=20261228; h=from:subject:message-id;
- bh=oSwYEupLJwKOtvATJ27dM+v/ZhJxmfcl0/0zYHbsHA4=;
- b=SaRf4nxqiW6uxT6k1meEKGjgBYJUzhcwQV2wv68wxYMbYDcIaz7nUximZ5mAdt6GHXR6inBVo
- OFBB2lNA72VAXj4ujm8QBpQcXeDUz5kbROwD239Rpc+rlkzbj604hLf
-X-Developer-Key: i=yongzhen.ren.0423@gmail.com; a=ed25519;
- pk=CRKAQZmSd7CkvlmfBRdisfFN44IjL3u1USea610e/V8=
-X-Endpoint-Received: by B4 Relay for yongzhen.ren.0423@gmail.com/20261228
- with auth_id=2031
-X-Original-From: Yongzhen Ren <yongzhen.ren.0423@gmail.com>
-Reply-To: yongzhen.ren.0423@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Yongzhen Ren <yongzhen.ren.0423@gmail.com>
+Since commit 097bfe692361 ("ALSA: hda/realtek: Restore headset mic COEF
+and restart HP JD on init"), also backported to 7.3.9, the headset mic on
+Acer Nitro ANV15-41 disconnects for about 700ms each time the codec wakes
+up from runtime suspend. This is a regression, fixed by patch 2.
 
-Bose QuietComfort Headphones (2nd Gen) in USB audio mode (05a7:4083,
-"Bose QC 2 HP (USB)") expose a 16-step PCM Playback Volume control
-(0..15, -45.00 dB to 0.00 dB) without a mute TLV flag. In the headset
-firmware, however, step 0 (-45.00 dB) actually mutes audio completely,
-causing PipeWire/PulseAudio to cut off all sound at 17% system volume
-and below.
+Patch 1 fixes the headset mic staying undetected when the headset is
+already plugged in at boot. This was broken before that commit too, and
+the commit fixed it only partially.
 
-Add QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE for 05a7:4083 so ALSA exposes
-dBminmaxmute and userspace keeps hardware playback volume at step 1 for
-low non-zero volume levels.
+Both patches were tested together on Acer Nitro ANV15-41 only, with a
+headset. Headphones without a mic at boot were not tested. The fixup is
+shared with other machines, so testing on those would be appreciated,
+especially on Predator PHN16-71.
 
-Tested with snd_usb_audio.quirk_flags=05a7:4083:MIXER_PLAYBACK_MIN_MUTE,
-confirming TLV changes to dBminmaxmute-min=-45.00dB,max=0.00dB and
-low-volume playback works smoothly down to 1%.
+Oleg Kucheryavenko (2):
+  ALSA: hda/realtek: Wait for headset mic detection at probe
+  ALSA: hda/realtek: Don't restart HP JD at each runtime resume
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Yongzhen Ren <yongzhen.ren.0423@gmail.com>
----
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 34 ++++++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c6dbe5457..76d2063fa 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2604,6 +2604,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_GET_SAMPLE_RATE),
- 	DEVICE_FLG(0x05a7, 0x1020, /* Bose Companion 5 */
- 		   QUIRK_FLAG_GET_SAMPLE_RATE),
-+	DEVICE_FLG(0x05a7, 0x4083, /* Bose QC 2 HP (USB) */
-+		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x05e1, 0x0408, /* Syntek STK1160 */
- 		   QUIRK_FLAG_ALIGN_TRANSFER),
- 	DEVICE_FLG(0x05e1, 0x0480, /* Hauppauge Woodbury */
 
----
-base-commit: e98de5351ed1f153c653cd434b09554201607764
-change-id: 20261228-bose-qc2-min-mute-0c584e0c78c0
-
-Best regards,
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-Yongzhen Ren <yongzhen.ren.0423@gmail.com>
-
+2.98.0
 
