@@ -1,68 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447495;
-	b=raqm6VW24u6l3wqlEE1sof9bNQqLegdhCnpPHaJOEOLS5nTZ/JRj7iv6CSQzy9/bum6O
-	 uTwdOyZT5BfRP8TH3g0Qf9SNBJi0X4JLwnio4X0BUhE5ohUaXWpARMlNVY3ZclVt+8E7z
-	 C9E3kBjTXGKlr/ffpd9QnygdvJNCbIozhEkdRERIhr66gTHhyNndB9drRADNskgmPCPV7
-	 YAmsnyDhYizRVqEhK6XmHHfLNq2WIVK+zkJVhDmixPJ5V51XHC+bTAXtjB1oTCX9xIK8o
-	 ZqIqC15hZd48ibLTJqIY/EYJgyMM/d6/ZV++gfwG3K5MzfZG7BqwVVG47IijgF2dJ2g==
+	t=1798448993;
+	b=w1xnebk+Z13fvRY2xV11MGYqd4X6EXCI/Lt4qqsAk/NL9BcBtFD5Pqu22wtpAJ8pPgSZ
+	 KrFQEo7OXM6GZcIHmEu0/41DMJuwB/rtOVqYi2ikbJ/YEQ3ROscxzh/LXxxJXjaMQk97s
+	 1axLwtxbM9cB81eW0Zb74h+gcLtJ1+ESnwgTxDPKYjuTymZEFREO/mfog1B6U4W3wz7U/
+	 2n9WAg5k0sA2VOJ3fnVkvVbkHT/G9UGOjFkEIWmqNuq8S+GETfAEGAZnqfMTw5eswGcDB
+	 4x/kYtxbHm7GXkSQ9oi9EuwIvgwgz7n7/K+Kw6BhL17mzjdogUqM0zfLWwdz7swIY7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447495;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sdU6yIAxHGHcMydEq7nUNFxACn/V193jgPHVnqzm2X0=;
-	b=4p8H86KZ2pIkoQVyJO90ifvRraMKPAcX8Vg38UhH0mTxyE130n0NMUdbIZPdMO2rkuHR
-	 QwRwNRpzkhvJVc95OFQVc5+Fr84rRRyVYQ8VTdODsSN2yH6Es5NteJZ7XIkJTIRsqA1jg
-	 gQOjnyxTuBr7iEj3em8QithtuqlfJOb9DbtKwyb3dF1Q+i+5AJgNIbAf0XcVQN/UblYWu
-	 cQJd0C6pocGTvX+OQqx0yzUqAuwtykSpUQ2UzUbL+GaNCtPiGa7JbKzk2UurvI+uMdQ6D
-	 jm2FRJFkqznxou73QOwz+4uaPUkj0j93OFZcq8+zNu4NO7gxXE+pK7H/Mt3GtEj7wPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798448993;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=5kXp5cRuQkGJWORCkGLWCwTWjfjR+rHk0OIP75lZsws=;
+	b=KFqmLhUYz2uJQwSqsPUqBpB4fiC3l4KQTFqbAwjUDrph6XnstnIszg4ehAD0CxougyD+
+	 1q2UOnVXw24wGWGPTf4PfoTgA5UhFbqFanPRI0ixOAeDcMlMrzSzy/FD+tRzKrn/VgM0F
+	 OgptgQ+S06t7YiqqUpEX6qXHOXUHzHCM5LCSmoKVM5D8j90XgbbyEDBW/d0aI7vii/Rsr
+	 XirLxNS1IB4pgnb1cEybOSsDVJUeRvso88/dDUcPQodw15VDY+EdUHILmOb71+VvlDsyj
+	 YFEd8wcqgqTX7Elxz+oJ8nCGyz2f4VOXEvlojN0wYkdR/3arNEwRQFJ7Q24yIMCb7qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QmObcgnK;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EBgQJPDJ;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D08606A31F;
-	Mon, 28 Dec 2026 08:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D08606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F968606A682
+	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 09:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F968606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QmObcgnK
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EBgQJPDJ
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so33312915e9.1
+        for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 01:09:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798447495; x=1829983495;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=sdU6yIAxHGHcMydEq7nUNFxACn/V193jgPHVnqzm2X0=;
-  b=QmObcgnKdpzLKlDxGJf4Ji4pUu+XWKLNGc4RZtW13uaEX2gy2xBgIWYq
-   7j8VQ036UHD6V7MWjnXRj+w6gWGMinHiz8KDCmRNSZxXIrk7StdcBIbMT
-   pUrvk8Jz/Z3qkWVgRFqEKmWemxoxerKfB2afZdGkaVRDEo/PWXYyg2e/2
-   WbWyM3AaSG8putN6GNmwT6sB+DQScTxL4binegLlrbuhx++e56A9u+yHX
-   ElvELYKELXNkFjbJUGWcRGniCXztYsYF0ChzLXP7Gg3NtFHka/X43ybob
-   WvNTYUwMA/uLB+VnuV0s2uiIQb4nI+zOGJVbpWUoCE2iUwOhKbNqTle9x
-   g==;
-X-CSE-ConnectionGUID: k7RMG1sQSie4z/tCs6z2OA==
-X-CSE-MsgGUID: YViXUcDDSIuvgJY5LoJOOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7520327"
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="7520327"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 00:44:55 -0800
-X-CSE-ConnectionGUID: 6cbGbd6wSvmL23h8ZYTq4g==
-X-CSE-MsgGUID: ZTxfKS+mSdyuJwC6PGqQiw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="22128140"
-Received: from smoticic-mobl1.ger.corp.intel.com (HELO [10.245.245.136]) ([10.245.245.136])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 00:44:51 -0800
-Message-ID: <4bc556ab-750a-49cb-8357-10a4a83cf361@linux.intel.com>
-Date: Mon, 28 Dec 2026 10:44:58 +0200
+        d=linaro.org; s=google; t=1798448992; x=1799053792; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5kXp5cRuQkGJWORCkGLWCwTWjfjR+rHk0OIP75lZsws=;
+        b=EBgQJPDJ0bhWxE9qF7MNoD7frZrFc/SkSSdm/Ozdw/p+5dBjRSSRUXC5uZgOEaWDFD
+         gp/cXHcvQcOKSB7Lw+OmuPxSY7sHbkqSCYMrTGRfVBgRk2+5w5YXXIsSCQpPfz4EOF8I
+         Khqt8VurOHZtIiN1/PvmG45L0ktka3gsTRrPT5pV9glNHQcyEX6nOUyTMsAJpgWOzuWW
+         Kbo7kp4d4oT5J0tY/karsfyrjZ5tHFCDFgqwkw1k2W+zkOaPuVfBaiVFITykceC74UbU
+         gLFY0Sfi8h5C9sTVtxNTyXRknUYWvLH35AaJDxo/0XBMqWO/yssu7lvzbJpp75HR1CcP
+         CCDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798448992; x=1799053792;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=5kXp5cRuQkGJWORCkGLWCwTWjfjR+rHk0OIP75lZsws=;
+        b=OFHm4XFFs518vP5bCQFrkHb9xHOMR0OWZ1Ej4ER6aNxESCVFjy9Y2J7oYDqS2wQ6ik
+         UW1TYLrUfIRwdFeoWsmUg2gnnSGU8W/P14G2yNDDrMV9Af+1U2fvbsJMmFWbbIe/ZniH
+         P6wuYpgKDr8HNRJwHG7A6Sh/rcrFKJEvlw6ob+WVLyFgJEbFQepLPgJTRv168ANnyVEj
+         EDmTl14Dh6tcB7nw+QxCvc9EqgZX1h8DSefXlRX1CbInguV+u/yZAtakUDrxYxAylBO6
+         cgs+2HNQxl2Si519xBwUpG8fuAyILpAyDYj8Bnl3yejKmEYxeZo5wahXtXE/4neFQ2fl
+         O8aA==
+X-Forwarded-Encrypted: i=1; AL+hErFFy0NojRcfwGK+j6Dxw7udBO92lAz1YNzbZk915cfjxB9J55J90x8UDdvLuc5Afpml0J/gbhzJ/sbVuA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEH3U5D8cs2ezzowsz7mRj0cNppDfGUmv+XtCnny/l7W18fGW2q
+	CoglNnV0dMXgYLpqEvIfxWXJHwbknyEEOLWiveP9cMQoxbJlrC+NCtsG4MNsQKxhxfZGmf5jFuD
+	6Ch4zO5Y=
+X-Gm-Gg: AZFdTZctoNQ0AZrWQVcA87htoKrV04h8YmS1mE8V5HVVER4JauQBmzf+U/OQB7bpz9L
+	0SfNsCRMdyCQZge8cfk3OE65GoMlzgo/YMCQT7p6PofD6cngf+k0lVBJnlp4mlqEMocABjNuyns
+	PSSqSPHIrAU1HFK/vn45rdHpoplJIUJp/bG4lWldzaonD8ZQA/9fJvw3eZYrnXe3sYQLJv6AKH6
+	XM5xkoRWkrc7tqBf07qrC3983QxbPI1juFoLt+vyKmUS5DYg6NSOE+9N1wiPHZ08OtPt+YY4dZs
+	HyOFAsT6TAqPg8obBDwYfTLybdnLzpI5NroNhbY7iobvkXoYYrOWuPPfLKR/ZQdb9eCUwW+vHBR
+	0z0SRjrlRY82UCca0dy1juRsm58CSruzWLnYWMR9LlZYXG76V4ALFTQLqwki/PE9h/mhivluCWH
+	OLOiwlMQVheHV1FBYrNlvp5IQUV9I80A8A+0l1GSwyrxcGy1QCN1YOLGv+pUaHJgQRWPq9bTQ2G
+	kPBC0D6YmB74D7oe6qx1vGd8OlXyjnIKcyKpPUMDmDGfwcyX8dWDUemdMD1fdNDLrL6Ml/yq3Yc
+	k/pIeR3tttL41OQxwIRy4tbHaIMpj7abIoCZ+UJPnewVB3sOzsPA56y0vyGh
+X-Received: by 2002:a05:600c:3b8b:b0:4bd:be32:98b2 with SMTP id 5b1f17b1804b1-4bdcf891323mr287361515e9.9.1798448991599;
+        Mon, 28 Dec 2026 01:09:51 -0800 (PST)
+Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm488916295e9.4.2026.12.28.01.09.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 01:09:50 -0800 (PST)
+From: Stephan Gerhold <stephan.gerhold@linaro.org>
+Date: Mon, 28 Dec 2026 10:09:26 +0100
+Subject: [PATCH] ASoC: qcom: q6afe: Use a union for the port configuration
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -72,150 +91,86 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ASoC: SOF: pcm: set up the DSP widgets in hw_params
- again
-To: Stefan Ghetu <stefan.ghetu@nxp.com>, Mark Brown <broonie@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
- Ranjani Sridharan <ranjani.sridharan@linux.intel.com>,
- Daniel Baluta <daniel.baluta@nxp.com>,
- Kai Vehmanen <kai.vehmanen@linux.intel.com>,
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org, LnxRevLi@nxp.com, stable@vger.kernel.org
-References: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
-From: =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>
-Content-Language: en-US
-In-Reply-To: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261228-b4-q6afe-port-config-union-v1-1-08e126e4103b@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6DIBBA0auYWTuJoKXWqxgXSAc7LsACGhPj3
+ cV2+Rb/HxApMEXoigMCbRzZuwxRFmA+2k2E/M4GWUklpHzi2OBXaUu4+JDQeGd5wtXlDBthHjW
+ 1SrevCvJgCWR5/8374e+4jjOZdB/hPC815ORtfgAAAA==
+X-Change-ID: 20261227-b4-q6afe-port-config-union-41c53e86a890
+To: Srinivas Kandagatla <srini@kernel.org>, Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org
+X-Mailer: b4 0.15.2
 
+q6afe_dai_dev_probe() allocates space for all six interface
+configurations for each of the 205 ports. This leaves little room for
+struct q6afe_dai_data to grow before the allocation exceeds 32 KiB on
+64-bit systems.
 
+Each DAI ID selects a single set of interface operations and
+q6afe_dai_prepare() uses the same ID to select the configuration to
+pass to the DSP. Use a union to share storage between the mutually
+exclusive configurations, like q6afe.c already does for the DSP payload.
 
-On 27/12/2026 18:22, Stefan Ghetu wrote:
-> Commit f462697680aa ("ASoC: SOF: pcm: Split up widget prepare and setup")
-> moved the setup of the DSP widgets from the hw_params to the prepare
-> callback of the FE. The BE is prepared before the FE, and this powers up
-> the codec. So with IPC4 the DSP now configures its DAI only after the
-> codec is powered up.
-> 
-> This is too late if the codec takes its MCLK from that DAI. On the
-> i.MX95 EVK the WM8962 is the clock provider and gets MCLK from the SAI.
-> It loses the register writes done without MCLK, its DAC stays off and it
-> does not output the bit clock. The first playback after power on fails:
-> 
->   aplay: pcm_write: write error: Input/output error
-> 
-> The next ones work because the SAI is still configured.
-> 
-> Set up the widgets at the end of hw_params, as before that commit. The
-> FE hw_params runs after the BE one, so the link DMA is already assigned.
-> The prepare callback still calls sof_pcm_hw_params(), which sets up the
-> widgets again if they were freed by a suspend or an xrun.
-> 
-> Fixes: f462697680aa ("ASoC: SOF: pcm: Split up widget prepare and setup")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> ---
-> Changes in v2:
-> - Set up the widgets in the hw_params of each FE, instead of setting up
->   all the FEs of a BE when the BE is prepared. v1 touched other FEs without
->   their locks and changed the order on Intel, as reported by Sashiko.
-> - New subject.
-> 
-> v1: https://lore.kernel.org/all/20261227152524.3678075-1-stefan.ghetu@nxp.com/
-> 
-> Tested on the i.MX95 19x19 EVK (IPC4, v7.4-rc1 based): the first playback
-> after power on failed 6 out of 6 times before and 0 out of 6 times with
-> this patch. Playback and capture at the same time, xrun recovery and
-> playback after s2idle with pm_test=devices work. Also tested on the
-> FRDM-IMX8MP with IPC3 on linux-next.
-> 
-> Not tested on Intel or AMD hardware. After a suspend the widgets are still
-> set up in prepare, as before f462697680aa.
+This reduces the size of each port configuration from 120 to 44 bytes.
+On 32-bit ARM, struct q6afe_dai_data shrinks from 31368 to 15788 bytes.
 
-Can you open a PR with this so it will be tested in CI?
+No functional change.
 
-> 
->  sound/soc/sof/pcm.c | 36 +++++++++++++++++++-----------------
->  1 file changed, 19 insertions(+), 17 deletions(-)
-> 
-> diff --git a/sound/soc/sof/pcm.c b/sound/soc/sof/pcm.c
-> index b4305dc43d61e..1eac423db9e37 100644
-> --- a/sound/soc/sof/pcm.c
-> +++ b/sound/soc/sof/pcm.c
-> @@ -123,8 +123,10 @@ static int sof_pcm_hw_params(struct snd_soc_component *component,
->  	const struct sof_ipc_pcm_ops *pcm_ops = sof_ipc_get_ops(sdev, pcm);
->  	struct snd_sof_platform_stream_params *platform_params;
->  	struct snd_pcm_runtime *runtime = substream->runtime;
-> +	struct snd_soc_dapm_widget_list *list;
->  	struct snd_sof_widget *host_widget;
->  	struct snd_sof_pcm *spcm;
-> +	int dir = substream->stream;
->  	int ret;
->  
->  	/* nothing to do for BE */
-> @@ -203,6 +205,20 @@ static int sof_pcm_hw_params(struct snd_soc_component *component,
->  	/* save pcm hw_params */
->  	memcpy(&spcm->params[substream->stream], params, sizeof(*params));
->  
-> +	/*
-> +	 * Set up the widgets now and not in prepare: the BE is prepared before
-> +	 * the FE and that powers up the codec, which may need the clocks that
-> +	 * the DSP provides once its DAI is configured.
-> +	 */
-> +	list = spcm->stream[dir].list;
-> +	ret = sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
-> +	if (ret < 0) {
-> +		spcm_err(spcm, dir, "widget list setup failed\n");
-> +		spcm->stream[dir].list = NULL;
-> +		snd_soc_dapm_dai_free_widgets(&list);
-> +		return ret;
-> +	}
-> +
->  	return 0;
->  }
->  
-> @@ -319,11 +335,7 @@ static int sof_pcm_prepare(struct snd_soc_component *component,
->  	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
->  	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(component);
->  	const struct sof_ipc_pcm_ops *pcm_ops = sof_ipc_get_ops(sdev, pcm);
-> -	struct snd_sof_platform_stream_params *platform_params;
-> -	struct snd_soc_dapm_widget_list *list;
-> -	struct snd_pcm_hw_params *params;
->  	struct snd_sof_pcm *spcm;
-> -	int dir = substream->stream;
->  	int ret;
->  
->  	/* nothing to do for BE */
-> @@ -356,20 +368,10 @@ static int sof_pcm_prepare(struct snd_soc_component *component,
->  		return ret;
->  	}
->  
-> -	list = spcm->stream[dir].list;
-> -	params = &spcm->params[substream->stream];
-> -	platform_params = &spcm->platform_params[substream->stream];
-> -	ret = sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
-> -	if (ret < 0) {
-> -		dev_err(sdev->dev, "failed widget list set up for pcm %d dir %u\n",
-> -			le32_to_cpu(spcm->pcm.pcm_id), dir);
-> -		spcm->stream[dir].list = NULL;
-> -		snd_soc_dapm_dai_free_widgets(&list);
-> -		return ret;
-> -	}
-> -
->  	if (pcm_ops && pcm_ops->hw_params) {
-> -		ret = pcm_ops->hw_params(component, substream, params, platform_params);
-> +		ret = pcm_ops->hw_params(component, substream,
-> +					 &spcm->params[substream->stream],
-> +					 &spcm->platform_params[substream->stream]);
->  		if (ret < 0)
->  			return ret;
->  	}
+Suggested-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/r/sashiko-outbox-284176@kernel.org
+Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
+---
+Sashiko spotted the allocation threshold while reviewing a TDM change
+and suggested changing the struct to a union.
+---
+ sound/soc/qcom/qdsp6/q6afe-dai.c | 4 ++--
+ sound/soc/qcom/qdsp6/q6afe.h     | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
--- 
-Péter
+diff --git a/sound/soc/qcom/qdsp6/q6afe-dai.c b/sound/soc/qcom/qdsp6/q6afe-dai.c
+index ddcae0c382fe..3786c5fa3403 100644
+--- a/sound/soc/qcom/qdsp6/q6afe-dai.c
++++ b/sound/soc/qcom/qdsp6/q6afe-dai.c
+@@ -29,7 +29,7 @@ struct q6afe_dai_priv_data {
+ 
+ struct q6afe_dai_data {
+ 	struct q6afe_port *port[AFE_PORT_MAX];
+-	struct q6afe_port_config port_config[AFE_PORT_MAX];
++	union q6afe_port_config port_config[AFE_PORT_MAX];
+ 	bool is_port_started[AFE_PORT_MAX];
+ 	struct q6afe_dai_priv_data priv[AFE_PORT_MAX];
+ };
+@@ -455,7 +455,7 @@ static int q6slim_set_channel_map(struct snd_soc_dai *dai,
+ 				  const unsigned int *rx_slot)
+ {
+ 	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
+-	struct q6afe_port_config *pcfg = &dai_data->port_config[dai->id];
++	union q6afe_port_config *pcfg = &dai_data->port_config[dai->id];
+ 	int i;
+ 
+ 	if (dai->id & 0x1) {
+diff --git a/sound/soc/qcom/qdsp6/q6afe.h b/sound/soc/qcom/qdsp6/q6afe.h
+index 1ac70eb62857..6efe6ed5761c 100644
+--- a/sound/soc/qcom/qdsp6/q6afe.h
++++ b/sound/soc/qcom/qdsp6/q6afe.h
+@@ -235,7 +235,7 @@ struct q6afe_usb_cfg {
+ 	u16	num_channels;
+ };
+ 
+-struct q6afe_port_config {
++union q6afe_port_config {
+ 	struct q6afe_hdmi_cfg hdmi;
+ 	struct q6afe_slim_cfg slim;
+ 	struct q6afe_i2s_cfg i2s_cfg;
+
+---
+base-commit: 15f4f7a83fc9080678d04991e00865fcc5fc3535
+change-id: 20261227-b4-q6afe-port-config-union-41c53e86a890
+
+Best regards,
+--  
+Stephan Gerhold <stephan.gerhold@linaro.org>
 
