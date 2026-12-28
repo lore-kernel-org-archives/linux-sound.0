@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469535;
-	b=LN738vRsxIlP5RFX4oQzjF8tgJBraxOIlOi78FHEzaFQgzUgh/TESbADX9KvFFPBX/n/
-	 dPWHW4tc0nyrHlpAZYzjDZag5/SZ98bBeXaIZKAJ4OmEL5m2yZ/FetxG7/l7TXoLbDjFO
-	 GfoJL5UeFy/k9NoZplbdm7xxCvJOS+QWVfrfhtpA6VFjjWMFWSuQabSW0RK0Ot8vQHvlb
-	 HAeISqTUP7Xt6bDPbNxkpkGaUQx0bJyGXPjEmhJFook5C7CuoowxVfTfT6ybwjnTtcM+p
-	 owoOaJ4BAz0WtFSp8J+agdyJiuRCFui29YQtKVDv2HS7OGwzeX7xCWssJKOw+/kxX8g==
+	t=1798469538;
+	b=NYaZpmr/Elvd5Y5Knt8iyC9gF6++vOJOWF6QgsRKrTi04hr4Iwart1DZSqzl7jWXrEOQ
+	 +R8ZwtDLe04jQCBBsLYTBZZ4nFIAAjsN71rjgWBuwPN/wd6YwO0ILQ09n6aOWi9ePo/Vk
+	 QMM5kwJv2aXzRNQkrt8qprWWG04hz6RhYAJQYA8ZxeQdGBNz4m1DvtGm6lFKMfMJled3e
+	 QA8c44cPlQcj5oAm6SFYx7mjDpNJqdhervMa9s4F3YkdFeACp8VegXjN88FInbSYsyNcC
+	 i70qM8PKlzfLG8uWlpBIVMRWsbGm/sbeexcFRvAovEa3HX9g1UvLE5BJM40t1KSxk4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469538;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=gK9M0N+M5T8eWiKC6s3WOH8d/y8v8tpBugHPEDGF1mk=;
-	b=qGsQaSyjT518PoXjGgoyfMCzMCYVAhtqnnfAK1HU12ebje6W0LuX39F0WdbZwDFEu/RR
-	 8CruFIEvt1aE5J4AsA8d3lum8iUUN0AJ5boPGykhpNWJVWcmwb3yjwLI4IVkbk4ErvOcq
-	 w0MTFp4a3miye0a9XxuHCpBLDbXo5tfDIdgkelkDdJHT/NnKxHGbnAZikLCeTW4F05/dq
-	 4A06XFMqQGwWpPvMnBiu7A0KKpOx/DH4jBtOe1oaocvldapAIKyt55PsJRZmLlsE+m0go
-	 JnBtO1b+olblsqAhDfPf6UoKBjNwYteWCgpABxIJpnH7I6tx4p5NyxFi4JAeWSxq29w==
+	bh=OTq3p2n1V8Gt+1Sf4ciY2Jrgh0I65YmUqBb+Ol+ptaU=;
+	b=2u2od3T+76r0aSt8hz+wcK7Lf3NjJBXwcaSImug4jsg5ORzhmnEpi8Mmd7T4mGMZX2YX
+	 3HqKbnUjHrgwHWkJwZ84gspkk7lu0dR1dTF7VF4wlj8iK7zBUTiBW+Obx1i8E7qOQ6npz
+	 bMQ2KAmtZB+zuxBw1Ne4g+RV0BqdihCSTEbtad1Xnwuffp3nbWkUdOG5MlujC8V+9opWY
+	 1CbGYhvLm3y15ntPiFjBi1qvjFbRKllKV82L8BjW2WkF93gZP9xnTL1Dk9YncLnrpvhKr
+	 ajvdLETkONHuaxRbLSdzPdx1cmlLzWtt9kKGPUBzpijXP9hBEUtGrk2/XAmNsjIbExA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cVzjdZ8H;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RRva5gi7;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56EFD606A697
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 14:52:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56EFD606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A1CB606A6A0
+	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 14:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A1CB606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cVzjdZ8H
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so42239325e9.1
-        for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 06:52:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RRva5gi7
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-49d05d51553so37585825e9.2
+        for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 06:52:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798469534; x=1799074334; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798469536; x=1799074336; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gK9M0N+M5T8eWiKC6s3WOH8d/y8v8tpBugHPEDGF1mk=;
-        b=cVzjdZ8HDM+aOJJOoWhNVYb1e6noSHKBJtjMSfOLbcykRrYrj6bMqv0/DeBmLFOrK1
-         grWOBoLLUtO2meNFMBQIplSJBp/xfsxUs8c7ZfGbtBl1w3wWhEq9Y6IH6REHjRrbIguV
-         dLR/AU60wStGOvyJ/uld+yTZINjSL4cQ5tbYncpU/3Pfs81J+BFOMdfC6iFD1PsVTqFG
-         t/suxbgDD8dTgIOs/bTji8QhDcKXY0rc7Omt49dBWbbo54A56yJvB7ulbR4YJDsPkear
-         bF7qzLBIVejxqnPde8Rn5pCy/eOTHERufggSNt5FGuc//RVFhZ407FhLYh9ATJ0P0dl8
-         soyA==
+        bh=OTq3p2n1V8Gt+1Sf4ciY2Jrgh0I65YmUqBb+Ol+ptaU=;
+        b=RRva5gi7rNDwIpOGRdK+M3L3MdS6N1OA8DEtqsfCSOsewuLgcI9LZcI8ihKk1CVY6/
+         i5vFr0gJ8zDzOxSqoGtJA1D7kKSj8gnuH59PkMkWNvbyrhrUDI8taVghDKdl5GbZwC+L
+         NRf0SAHT+kVMlH7r+VUe/5wrs7Y9QMHdTong5YgFUZrTk4oyvX/F3bBcgyPcbokUEoGB
+         kO9NU7eiySN5caSV49U0kezS+OxCvO868EI8/JOyvE922st1vqrco9Ox/AS5+va3e7sJ
+         TISQV6etv9z8BRkeBEGU9tCs93AbsfmDfTuZMA0irMP8S9r1wIXo4U3Dke9EtMvfKnDc
+         yIDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469534; x=1799074334;
+        d=1e100.net; s=20260707; t=1798469536; x=1799074336;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gK9M0N+M5T8eWiKC6s3WOH8d/y8v8tpBugHPEDGF1mk=;
-        b=s2sUXkBJPo784XUDEPYyWmji9eHEXzVmI+6SBMcTJ0FPZAIqVfT1ZVtvFtTBau0Wex
-         331MWjfVrocQHNMYqcz1eT/GgeoaEb27QasneciE0L344z1RoP9iu9PlADeO2k9qCJXH
-         4DTLWpL8YC9l/dsOlPBS5hrAoDURw5yp8TJv/kZRXaIsFS6jj0JNE3eSGvwouYaQ4W1i
-         daGsLZb20PxGfAI6ElZnPswEIz3tYpg0k10hpGjDnrpvy2+rn8KIYlLelx+SR7ViIhrX
-         H0hSYQeBTH23jMUvGdCwAmgv6UJkxm11ajSQS2gx3PCLrjrI99V0ump6h4fYsepVszMD
-         20eA==
-X-Forwarded-Encrypted: i=1; AL+hErE1sdiSCbGWYnmXYyi2n+0NzE41Orns51LOEpfEc5HetLHSc27/w7nUpnHQSwAfql36upSC4tpUhNPPBg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uETzoWzaV6TV1pB1lrpf6eGkz5+w5Its8mm6tWnySasZn4WUilC
-	DtP3THmnEDXPnxgQ+25P3ttM82N0hXHBfXl73Q+9SIbKHytq19KQynaWMBu7pNixjEo=
-X-Gm-Gg: AZFdTZfPTMGE0WyHY5LVFFfyWPKIpEdEjETpxqc+J0ZshDfv+2sVp78qlZzjtpxbURe
-	lz/KEcqb5At3dQoP9omVAELxD9esdSdgMxw14M+CY5Qs8lyXDg2o0sZnmnGD/mxpaqvY8gn5UaB
-	QfHTrRPsuKVLlJndv3tB83uGyb+ut03Nd1KHq0/Us9rFXlv43woqtDxz5CjtqltPhYNVJuN0bMn
-	Jy38bIttL7mlu9YfmuWNoy2Nf5VRDpfacxZir6lHvvYpev093ZXQfb+9BxxowHXMBG7qP7j4al7
-	T2nKuFHcigp7O9B0Adux460oxHHIMrVgXn3qs/rHvBtqDDDqF9pnuaQVTXPOcOkt4b84LfkyfXq
-	s4CQuSiZJFhdFbzUSyX6eEGPzeSfzNrD1VFLW8dryWgbekzPA2m8vNFPW2pqpRvmKjbBAC9ixSq
-	IxB3L/sfblmlRqXnwVjPqXrwW5eCW05T75swOH2d7oNIYKXsOov6K8NRvSyEdJQJm57P466sg77
-	P0QNTXdssWX1sD7AJK/0pL6Ir6LyCPILXUVjEvo0LfBJZNTX8UUQXyZ8m3xu0/l/hGUJF7WQdd0
-	NXJ4MVJ7P1r1eg+fFYvzmzJPy/Xj3dIr4gxNap8VZWlupek9mZz3g1wPefmf/Tsvjxj3nDPi8IR
-	OICJ1FQ==
-X-Received: by 2002:a05:600c:46d0:b0:4bd:ceba:e606 with SMTP id 5b1f17b1804b1-4bdcf8d0975mr337534605e9.23.1798469533830;
-        Mon, 28 Dec 2026 06:52:13 -0800 (PST)
+        bh=OTq3p2n1V8Gt+1Sf4ciY2Jrgh0I65YmUqBb+Ol+ptaU=;
+        b=YbpL7tPrDJ/oWgnzv0LuQYIHeU2Rqk/Ys1NxBl+Fq4U81ANOB4C4cG6HO0bLS+4+Jp
+         fdoC705hLIwBTX8YmqmmQXHVRCS4xxu8Y0uWRTnFk177IuXtAd8sTAVcU9JOHZ7en36A
+         W0o+ji67a2A5HxYF8zj7/dL3hQVEmVqekRlPG6wvq3LD4GNAFv5HPQ2K9Yk64oWCBjZb
+         iS5II2R0RvMZlegJkSFF/aPyTuE+BOsGTtG82n0fG493df2Miju4tBSDN4rCESyl3+My
+         ze08RInGHmRgUiR8hW68XNziiJlIhDiMZHdNo6cYXXULWgURbXwCGK3JgZGastKLRnYP
+         Eb3g==
+X-Forwarded-Encrypted: i=1; AL+hErGGSUOjgmbtyhwsCz6aiG5B9FGS3YVsk2Lt4SMYVrSpyK40itWpvvv7qlhD6j1+m0FbMT+KAcwSQD0GYQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJVD5pwq+P316i9nnNnc0lHM4aeEM8etnM2h89rxRgrHS4X1Nz
+	7y/ZGxn5UHqAL1WgqZrlXNdkS3JHzOi67SoWJpzmI5teJ/ANWURLw5zrH86KAq3fdGQ=
+X-Gm-Gg: AZFdTZdPbT7TRsP/2/Gvjqjqid9g8Z35kUt8KOOrDKOrP8veJHq2rgzlgiLCx6TWPtB
+	EqZ77NNYi09uBudCjYZPvRpxK3hdHD/8AOph8KnxPP5c5TQvjLR6Rd9UDeWHGfYdQVV5IZoEzSa
+	jjjIBWElIDCQ/giRMpRL9Qr193B6IdRWF2fg7LHic/5t56r3MQ7BX8nGGcjaeQtXv4sFEqK4m5E
+	FriXG915uw5jmQBZ8LnNbVEPMF8dN/di07WgFbNS+xFQHbeRZVHBoSrRpXht+Jn98vLJhkg6uns
+	LoHYKr/EwarAKEsGoD1wzCZBpm06/0dWeuA1R4DkeI2ybu5SMbGuEnFRHBCqVQSUXrg1sp/I69g
+	DNnzD0MyZzAAts2zt69+H2p2lR14GlZw7PrFEvFXUe32L1AujuPNX7cKKa+mO2B2BYIBQXJRDNt
+	neTEJ7hQ9RRKl2Yw/PM9N/0QyOo9nqCqOUOWmbrRJMBeJwxO5HDQWSB6dzBsc3uT04l1jOO4Dk0
+	WCQlxhphiPzphOrf43k/Ws4Ybc5ODx+QGBazwhZlGWP2Prmd8EFdOnavcp1gJKpF+nD6oPsCM+3
+	JQwx2N3GQSxEBnIZ6zC1wBHZs3FPTIUrkPwsOIAPlrSklQRbhZ06L9KUYjiK
+X-Received: by 2002:a05:600c:34c6:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bdcf8e36d6mr294832675e9.31.1798469536436;
+        Mon, 28 Dec 2026 06:52:16 -0800 (PST)
 Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm364823625e9.0.2026.12.28.06.52.11
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm364823625e9.0.2026.12.28.06.52.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:52:12 -0800 (PST)
+        Mon, 28 Dec 2026 06:52:15 -0800 (PST)
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Date: Mon, 28 Dec 2026 15:51:53 +0100
-Subject: [PATCH 5/7] ASoC: qcom: qdsp6: q6routing: Add PCM port mixers
+Date: Mon, 28 Dec 2026 15:51:54 +0100
+Subject: [PATCH 6/7] ASoC: dt-bindings: qcom,apq8016-sbc-sndcard: Add
+ MDM9607
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qdsp6-pcm-v1-5-27884c52e380@linaro.org>
+Message-Id: <20261228-qdsp6-pcm-v1-6-27884c52e380@linaro.org>
 References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
 In-Reply-To: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
 To: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>
@@ -106,119 +106,170 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Add mixer controls and DAPM routes to allow playback and capture
-through the PCM ports.
+The audio subsystem on MDM9607 is similar to MSM8916 with QDSP6, but
+requires additional registers to select the interface mode. Describe the
+I/O mux registers as a single register region.
+
+Add a compatible for MDM9607 boards, such as the Waveshare SIM7600G-H 4G
+HAT. The NAU8810 codec on this board uses the PCM bit clock as its master
+clock and needs at least 256 clocks per frame. Describe the frame and
+the active slots on each PCM link using the standard TDM slot properties.
+The CPU transmits on the AFE RX port and receives on the AFE TX port.
 
 Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
 ---
- sound/soc/qcom/qdsp6/q6routing.c | 66 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
+ .../bindings/sound/qcom,apq8016-sbc-sndcard.yaml   | 95 ++++++++++++++++++++--
+ 1 file changed, 89 insertions(+), 6 deletions(-)
 
-diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6routing.c
-index 5e532b8336df..b776c9ac5b56 100644
---- a/sound/soc/qcom/qdsp6/q6routing.c
-+++ b/sound/soc/qcom/qdsp6/q6routing.c
-@@ -70,6 +70,12 @@
- 	{ mix_name, "QUIN_MI2S_TX", "QUIN_MI2S_TX" },	\
- 	{ mix_name, "SEN_MI2S_TX", "SEN_MI2S_TX" },	\
- 	{ mix_name, "TERT_MI2S_TX", "TERT_MI2S_TX" },		\
-+	{ mix_name, "PRI_PCM_TX", "PRI_PCM_TX" },	\
-+	{ mix_name, "SEC_PCM_TX", "SEC_PCM_TX" },	\
-+	{ mix_name, "TERT_PCM_TX", "TERT_PCM_TX" },	\
-+	{ mix_name, "QUAT_PCM_TX", "QUAT_PCM_TX" },	\
-+	{ mix_name, "QUIN_PCM_TX", "QUIN_PCM_TX" },	\
-+	{ mix_name, "SEN_PCM_TX", "SEN_PCM_TX" },	\
- 	{ mix_name, "SLIMBUS_0_TX", "SLIMBUS_0_TX" },		\
- 	{ mix_name, "SLIMBUS_1_TX", "SLIMBUS_1_TX" },		\
- 	{ mix_name, "SLIMBUS_2_TX", "SLIMBUS_2_TX" },		\
-@@ -156,6 +162,24 @@
- 	SOC_SINGLE_EXT("SEN_MI2S_TX", SENARY_MI2S_TX,			\
- 		id, 1, 0, msm_routing_get_audio_mixer,			\
- 		msm_routing_put_audio_mixer),				\
-+	SOC_SINGLE_EXT("PRI_PCM_TX", PRIMARY_PCM_TX,			\
-+		id, 1, 0, msm_routing_get_audio_mixer,			\
-+		msm_routing_put_audio_mixer),				\
-+	SOC_SINGLE_EXT("SEC_PCM_TX", SECONDARY_PCM_TX,			\
-+		id, 1, 0, msm_routing_get_audio_mixer,			\
-+		msm_routing_put_audio_mixer),				\
-+	SOC_SINGLE_EXT("TERT_PCM_TX", TERTIARY_PCM_TX,			\
-+		id, 1, 0, msm_routing_get_audio_mixer,			\
-+		msm_routing_put_audio_mixer),				\
-+	SOC_SINGLE_EXT("QUAT_PCM_TX", QUATERNARY_PCM_TX,		\
-+		id, 1, 0, msm_routing_get_audio_mixer,			\
-+		msm_routing_put_audio_mixer),				\
-+	SOC_SINGLE_EXT("QUIN_PCM_TX", QUINARY_PCM_TX,			\
-+		id, 1, 0, msm_routing_get_audio_mixer,			\
-+		msm_routing_put_audio_mixer),				\
-+	SOC_SINGLE_EXT("SEN_PCM_TX", SENARY_PCM_TX,			\
-+		id, 1, 0, msm_routing_get_audio_mixer,			\
-+		msm_routing_put_audio_mixer),				\
- 	SOC_SINGLE_EXT("SLIMBUS_0_TX", SLIMBUS_0_TX,			\
- 		id, 1, 0, msm_routing_get_audio_mixer,			\
- 		msm_routing_put_audio_mixer),				\
-@@ -573,6 +597,24 @@ static const struct snd_kcontrol_new senary_mi2s_rx_mixer_controls[] = {
- static const struct snd_kcontrol_new tertiary_mi2s_rx_mixer_controls[] = {
- 	Q6ROUTING_RX_MIXERS(TERTIARY_MI2S_RX) };
+diff --git a/Documentation/devicetree/bindings/sound/qcom,apq8016-sbc-sndcard.yaml b/Documentation/devicetree/bindings/sound/qcom,apq8016-sbc-sndcard.yaml
+index 6ad451549036..4dcdd4cd38bf 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,apq8016-sbc-sndcard.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,apq8016-sbc-sndcard.yaml
+@@ -14,17 +14,16 @@ properties:
+   compatible:
+     enum:
+       - qcom,apq8016-sbc-sndcard
++      - qcom,mdm9607-sndcard
+       - qcom,msm8916-qdsp6-sndcard
  
-+static const struct snd_kcontrol_new primary_pcm_rx_mixer_controls[] = {
-+	Q6ROUTING_RX_MIXERS(PRIMARY_PCM_RX) };
-+
-+static const struct snd_kcontrol_new secondary_pcm_rx_mixer_controls[] = {
-+	Q6ROUTING_RX_MIXERS(SECONDARY_PCM_RX) };
-+
-+static const struct snd_kcontrol_new tertiary_pcm_rx_mixer_controls[] = {
-+	Q6ROUTING_RX_MIXERS(TERTIARY_PCM_RX) };
-+
-+static const struct snd_kcontrol_new quaternary_pcm_rx_mixer_controls[] = {
-+	Q6ROUTING_RX_MIXERS(QUATERNARY_PCM_RX) };
-+
-+static const struct snd_kcontrol_new quinary_pcm_rx_mixer_controls[] = {
-+	Q6ROUTING_RX_MIXERS(QUINARY_PCM_RX) };
-+
-+static const struct snd_kcontrol_new senary_pcm_rx_mixer_controls[] = {
-+	Q6ROUTING_RX_MIXERS(SENARY_PCM_RX) };
-+
- static const struct snd_kcontrol_new slimbus_rx_mixer_controls[] = {
- 	Q6ROUTING_RX_MIXERS(SLIMBUS_0_RX) };
+   reg:
+-    items:
+-      - description: Microphone I/O mux register address
+-      - description: Speaker I/O mux register address
++    minItems: 1
++    maxItems: 2
  
-@@ -838,6 +880,24 @@ static const struct snd_soc_dapm_widget msm_qdsp6_widgets[] = {
- 	SND_SOC_DAPM_MIXER("TERT_MI2S_RX Audio Mixer", SND_SOC_NOPM, 0, 0,
- 			   tertiary_mi2s_rx_mixer_controls,
- 			   ARRAY_SIZE(tertiary_mi2s_rx_mixer_controls)),
-+	SND_SOC_DAPM_MIXER("PRI_PCM_RX Audio Mixer", SND_SOC_NOPM, 0, 0,
-+			   primary_pcm_rx_mixer_controls,
-+			   ARRAY_SIZE(primary_pcm_rx_mixer_controls)),
-+	SND_SOC_DAPM_MIXER("SEC_PCM_RX Audio Mixer", SND_SOC_NOPM, 0, 0,
-+			   secondary_pcm_rx_mixer_controls,
-+			   ARRAY_SIZE(secondary_pcm_rx_mixer_controls)),
-+	SND_SOC_DAPM_MIXER("TERT_PCM_RX Audio Mixer", SND_SOC_NOPM, 0, 0,
-+			   tertiary_pcm_rx_mixer_controls,
-+			   ARRAY_SIZE(tertiary_pcm_rx_mixer_controls)),
-+	SND_SOC_DAPM_MIXER("QUAT_PCM_RX Audio Mixer", SND_SOC_NOPM, 0, 0,
-+			   quaternary_pcm_rx_mixer_controls,
-+			   ARRAY_SIZE(quaternary_pcm_rx_mixer_controls)),
-+	SND_SOC_DAPM_MIXER("QUIN_PCM_RX Audio Mixer", SND_SOC_NOPM, 0, 0,
-+			   quinary_pcm_rx_mixer_controls,
-+			   ARRAY_SIZE(quinary_pcm_rx_mixer_controls)),
-+	SND_SOC_DAPM_MIXER("SEN_PCM_RX Audio Mixer", SND_SOC_NOPM, 0, 0,
-+			   senary_pcm_rx_mixer_controls,
-+			   ARRAY_SIZE(senary_pcm_rx_mixer_controls)),
- 	SND_SOC_DAPM_MIXER("PRIMARY_TDM_RX_0 Audio Mixer", SND_SOC_NOPM, 0, 0,
- 				pri_tdm_rx_0_mixer_controls,
- 				ARRAY_SIZE(pri_tdm_rx_0_mixer_controls)),
-@@ -1052,6 +1112,12 @@ static const struct snd_soc_dapm_route intercon[] = {
- 	Q6ROUTING_RX_DAPM_ROUTE("TERT_MI2S_RX Audio Mixer", "TERT_MI2S_RX"),
- 	Q6ROUTING_RX_DAPM_ROUTE("SEC_MI2S_RX Audio Mixer", "SEC_MI2S_RX"),
- 	Q6ROUTING_RX_DAPM_ROUTE("PRI_MI2S_RX Audio Mixer", "PRI_MI2S_RX"),
-+	Q6ROUTING_RX_DAPM_ROUTE("PRI_PCM_RX Audio Mixer", "PRI_PCM_RX"),
-+	Q6ROUTING_RX_DAPM_ROUTE("SEC_PCM_RX Audio Mixer", "SEC_PCM_RX"),
-+	Q6ROUTING_RX_DAPM_ROUTE("TERT_PCM_RX Audio Mixer", "TERT_PCM_RX"),
-+	Q6ROUTING_RX_DAPM_ROUTE("QUAT_PCM_RX Audio Mixer", "QUAT_PCM_RX"),
-+	Q6ROUTING_RX_DAPM_ROUTE("QUIN_PCM_RX Audio Mixer", "QUIN_PCM_RX"),
-+	Q6ROUTING_RX_DAPM_ROUTE("SEN_PCM_RX Audio Mixer", "SEN_PCM_RX"),
- 	Q6ROUTING_RX_DAPM_ROUTE("PRIMARY_TDM_RX_0 Audio Mixer",
- 				"PRIMARY_TDM_RX_0"),
- 	Q6ROUTING_RX_DAPM_ROUTE("PRIMARY_TDM_RX_1 Audio Mixer",
+   reg-names:
+-    items:
+-      - const: mic-iomux
+-      - const: spkr-iomux
++    minItems: 1
++    maxItems: 2
+ 
+   audio-routing:
+     $ref: /schemas/types.yaml#/definitions/non-unique-string-array
+@@ -69,12 +68,24 @@ patternProperties:
+       cpu:
+         description: Holds subnode which indicates cpu dai.
+         type: object
++        $ref: tdm-slot.yaml#
+         additionalProperties: false
+ 
+         properties:
+           sound-dai:
+             maxItems: 1
+ 
++          dai-tdm-slot-num:
++            enum: [1, 2, 4, 8, 16]
++
++          dai-tdm-slot-width:
++            const: 16
++
++        patternProperties:
++          '^dai-tdm-slot-[rt]x-mask$':
++            minItems: 1
++            maxItems: 16
++
+       platform:
+         description: Holds subnode which indicates platform dai.
+         type: object
+@@ -87,6 +98,7 @@ patternProperties:
+       codec:
+         description: Holds subnode which indicates codec dai.
+         type: object
++        $ref: tdm-slot.yaml#
+         additionalProperties: false
+ 
+         properties:
+@@ -94,6 +106,11 @@ patternProperties:
+             minItems: 1
+             maxItems: 8
+ 
++        patternProperties:
++          '^dai-tdm-slot-[rt]x-mask$':
++            minItems: 1
++            maxItems: 16
++
+     required:
+       - link-name
+       - cpu
+@@ -106,6 +123,36 @@ required:
+   - reg-names
+   - model
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          const: qcom,mdm9607-sndcard
++    then:
++      properties:
++        reg:
++          items:
++            - description: I/O mux registers
++        reg-names:
++          items:
++            - const: iomux
++    else:
++      patternProperties:
++        ".*-dai-link$":
++          patternProperties:
++            '^(cpu|codec)$':
++              patternProperties:
++                '^dai-tdm-slot-': false
++      properties:
++        reg:
++          items:
++            - description: Microphone I/O mux register address
++            - description: Speaker I/O mux register address
++        reg-names:
++          items:
++            - const: mic-iomux
++            - const: spkr-iomux
++
+ additionalProperties: false
+ 
+ examples:
+@@ -203,3 +250,39 @@ examples:
+             };
+         };
+     };
++
++  - |
++    #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
++    #include <dt-bindings/sound/qcom,q6asm.h>
++    sound@7702000 {
++        compatible = "qcom,mdm9607-sndcard";
++        reg = <0x07702000 0x18>;
++        reg-names = "iomux";
++
++        model = "SIM7600-NAU8810";
++
++        multimedia1-dai-link {
++            link-name = "MultiMedia1";
++            cpu {
++                sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA1>;
++            };
++        };
++
++        primary-dai-link {
++            link-name = "Primary PCM RX";
++            cpu {
++                sound-dai = <&q6afedai PRIMARY_PCM_RX>;
++                dai-tdm-slot-num = <16>;
++                dai-tdm-slot-width = <16>;
++                dai-tdm-slot-tx-mask = <1>;
++            };
++            platform {
++                sound-dai = <&q6routing>;
++            };
++            codec {
++                sound-dai = <&nau8810>;
++                dai-tdm-slot-tx-mask = <1>;
++                dai-tdm-slot-rx-mask = <1>;
++            };
++        };
++    };
 
 -- 
 2.56.1
