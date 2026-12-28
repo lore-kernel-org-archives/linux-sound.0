@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798452775;
-	b=r2A1ZD1ceSjTEJxkU+tgqelzL9MIryg1VqEFHC7Ai5QAuLZNn9V7y/tLpKu4m6Rc/FNj
-	 p/pn/4eNMZa3qnlkKOPzlK9wsBq5gRYYTkKbzY8/UcVxrd8Ud7ry+4uuefAK1SfrT2esa
-	 g4l/a6Bx4pKkWOYq5O7qbJIBlIjU0/od6uaLiSDMY01DQ4cWqeXn5iTBPLoKraY2RrzDt
-	 hCKdPOmcA+5zE9DlPfHLB+7DiKF91KENmBMvqNZNPYEaLuBhZTErCRjSHs2wVIYIervD5
-	 IB+g2cyD4sfeEr8WiJbZSoEppzE4o8bkJeVlX+E5JpWDoeWE3y/ps+dTAWIkHOkT6tg==
+	t=1798453114;
+	b=w2NZpj9nGh6CKBKCVb2yNKnapJHvNPEtRz5POZ7EO7hGvVwv8UmSCx+2Bkw/dbsM5UcN
+	 zsfdYx9JrWKq6DUVxY6YPSm+CHjjp5KJVnfOWsY68TryzDggSSTjqqulg42WxX9thsxMt
+	 SdoTHOKL8E3DR5aK5YNl3ev9XJPSJlbElcSLFw+RnpKit6Wyt5ssQGXdiKEwOshN+OiPc
+	 SAqacFDnClvhw6AMI5jzgxaZdaJhfRRmFdhtNWYnKbOOUl0aXcnKPf4Fd1K5dcyG4pMsi
+	 6oWdP7S/NkKbN4iiQ1os2pGurHGO7wgvIkKCGBK9Rm0XWEJZteCP5/EvnaeOXpQaeFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452775;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mA2CzJb4Ptdbygzzn9jYBtDw8GP4UnvxJMvc7zj/pr4=;
-	b=xets00iyU+Uwz9uBWa6SGsV+hqSwJNZw9vCuKHtcLhGeA0Ka7X8UCHM0lJCbw0RD/7Gt
-	 eXOiP6OaOVS4J6icUc/N9WqS8GvXBP1Nx4epPx5WBQkUgGXKs4NHTiurtAgHUTJqj/hm4
-	 NYV3FHzTEx7d8+nOe5xrTMxlpWIOyvNaBiMYgeVQPQ41QsgE8v8RCeK73EH+W/FntyuTf
-	 dULWZwxsF34svuXlG0I3H9Y8kZltdVavzMk2FL/6zshDYglBNAklcIN6GIn1bVH7ObCIL
-	 Nvx3EHD2UbmcX6Jo4lVPbvuD+4MvqAlFhYeWYeOWv66j49o1QWBfYuS/EVtcF0EnTsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798453114;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ov9Xr8Xyk0wW80qXB/rRY8YO2Yqrf6W+RM5xo0hnohc=;
+	b=oJVKad4hn1c3QB0adZlRiqIfJMjD246yZTA8egayhsOBMsH4wYP6y+qGata/ZbxjZ2+a
+	 AILGKP8AiPf6BLV4E/dfyYHbD+3tfeRJrvnG97f90JW6PWRkvb3kMg34pU61hemeOUe5w
+	 GsB49Zy+cEfLr4fC0bStfqY6+IwnkkegQMvinnrZZ595PT3hH2XR2OIBk34aXOBFFFLnj
+	 /wr5qYCqd9iIWcSw2PUWniaNqbfsAYhXGB37we4XpQR5yGoCNTGZrSfuqMuLXDCS/g191
+	 0onbFjDdrzGBGRfvee5WJBmZte5kkgH5lzBEfh2LuG6oD3HvTEN+7LTe/bD7OgzTOkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hOQnzzw+;
-	arc=none smtp.remote-ip=95.215.58.228
-Received: from out-228.mta1.migadu.com (out-228.mta1.migadu.com [95.215.58.228])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="LNpJ/wKR";
+	arc=none smtp.remote-ip=74.125.225.137
+Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26478606A31F
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 10:12:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26478606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1C2606A682
+	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 10:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F1C2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hOQnzzw+
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=d+RrOF1ebF7tGYxeEwy8XGezAZNVHisnJWmMTFOUDhE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798452772; v=1; x=1799057572;
- b=hOQnzzw+6QlQ2r2A5mtiAKg98g3KGihkN6Pg98DE01RE9w4l+Ax8yZL3FBZCU1VVBWNjuY57
- +Rc2JCcOG52YRqDO7UrUpub/6rIULko/MHFtSqZQGVOvbgJMkv7/v8Kvru/8sHob0IzM5mRyoL2
- zNdz15TGJkQpgJGDwpaSElYg=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id aa1eb81222ad74ce;
-	Mon, 28 Dec 2026 10:12:52 +0000
-X-Mizu-Trace-ID: aa1eb81222ad74ce
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <febfa787-ab0c-437f-8217-5f294bca2516@linux.dev>
-Date: Mon, 28 Dec 2026 11:10:03 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNpJ/wKR
+Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4b4e4d13850so18856355e9.1
+        for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 02:18:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798453113; x=1799057913; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ov9Xr8Xyk0wW80qXB/rRY8YO2Yqrf6W+RM5xo0hnohc=;
+        b=LNpJ/wKRYG/HrzVxW4JG2bqVRVNSAp/oxwUBqiMxNcFRSg6hdt9Y8BDIppOS1tycZ5
+         dLvNW/oIrMQSb4M0MBcqGzE4mUZpfWU6lshoAtY49xcMHvzuA7XKAVH9dZe45UtDcK1o
+         sC9r9tYucYOcbER8tHKYPeMDy3eXaApsvJ4u2x4SnMZ+S/885XQI6Hg4jHLN3D2GsOZH
+         BstkcFGJLVMlDPQt8u5/p6+FIn2mvXcGZnI2ZXo+zmGTRY95xYCfVVdtWVSg6QfE18Dv
+         UBFBrHdMz48vXenb2y3E5yBy6+KtRqs0Y2UsccEE1q2YGGicZAFoLvXPdlTIr9wgTY4+
+         od+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798453113; x=1799057913;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ov9Xr8Xyk0wW80qXB/rRY8YO2Yqrf6W+RM5xo0hnohc=;
+        b=evaG5nB+lm5NcsxTMP4IxFnKJk8hkP2HZbl2LEgKkNiQ66bjzLWoFevrYi4IGi3yE9
+         wMpP14U/hbKV/Gt1Tp7R4F/fvGa+Cpq77rXiG2ugZ9wDo66Jz4ps3u1CTmtL2FFTWvTA
+         8hY0CfKcy8LXUW4miZLEudWkk2+pc09zbhXAMlgVcWosCp0RrQObNECZ3YsUUuuh3sC9
+         33H6W743IPGtkn7bC7naKdQQ6FaGACWTAp9NH/pp94im/rRD9Te9+oWs19y6NmwOMv0n
+         CT8awIwf/v54a7+eKtzuBmVJJSkXvbecLGiKGvdwJALMC3habXks3wnNnY0GcRC99xUs
+         7cOQ==
+X-Forwarded-Encrypted: i=1; AL+hErFnEbxQBbXlFXozoj57LaGSWfraIenyTyfDcZll39/e0U6EctEM4OuDycumbIw8FNGuEytCOIvd8hlGxA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsPb9/HrzUEmWVTpG4kqMCENfvqY0V40ION+zW+54Zl7LRCRlk
+	FBygTfj0Jgavu9SET+4RbGzgRv3fOgumn7BFrLxfiZa7WpYiNgH7C5mQ
+X-Gm-Gg: AZFdTZfI2orBUJYYZH7+reMLomVhS6EP3m2DWutiqbzBqwKyd2mGQPGsKo/KnGNXQBM
+	QdK5t5XVgYgA7Kpa3SZo+awauKfEmR/OyPr2dsGR2AadoEXCZLWBgRaI1w8TwYeDLNlHks1ScrR
+	eghgO+Ru7qyogmIxMYuH+lQnGyMNH5CX6AAHutQhR78iON/Ay1eROFpDUiT94SK5ikk3SZ2Kdzm
+	58NO+nLr2dSFzvhj3uT97qK6016nkEPzmS+TZ/Y/HcgQ0HHnefjfhwAdAhuAt0ukDdXdnYUD93e
+	WJN9LDld0i3Qf41Zk7XOPL0tc/5VpKPmJNHppDEJL91gA8cCKPIFmB7d00hCCjsrBRshtb8VIM/
+	EjBGKTkbCQlbFnXbea/eT8JRPH8QWjkdXxobTj3FGyUsutX2oM2D3ShTqfJTNmW5i9u9KEn7Y9K
+	lcNY0FYDNdwTRxcjdLh8TU7sz7+Cdmc7WqybKL3akdw0be1FnU6Z9vdzta4N79xQ1kt7GFJFpwK
+	le47izrIGI02Ob3YIyiNyrbCuzy+efS00kEI/1tPh0i+ccAU0BpQD11078us0oHjW9tW8DYFs3A
+	K6AGjV/I/Apaoe/mrB61r3tV8L5hZZFsmTTOS70oVQy7g6F3GtMenY/6oIb35d7j8fZL3djrpXT
+	mHsh/Td8J153VYXdS8bM//IqOvnoiHb3Hg3vQSHXMizns7pTSjT5G3A==
+X-Received: by 2002:a05:600c:8715:b0:4bd:84ee:f6c7 with SMTP id 5b1f17b1804b1-4bdcf8be67fmr290658555e9.29.1798453112785;
+        Mon, 28 Dec 2026 02:18:32 -0800 (PST)
+Received: from lenovo-5-pro ([188.25.171.11])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm720097205e9.0.2026.12.28.02.18.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 02:18:31 -0800 (PST)
+From: Alexander Grec <alex092lap@gmail.com>
+To: zhangyi@everest-semi.com,
+	broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] ASoC: codecs: ES8389: keep the pin pulls on power-down
+Date: Mon, 28 Dec 2026 12:18:29 +0200
+Message-ID: <20261228101829.3795559-1-alex092lap@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <03df01dd96b0$ff868780$fe939680$@everest-semi.com>
+References: <03df01dd96b0$ff868780$fe939680$@everest-semi.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -58,83 +102,18 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 02/11] soundwire: amd: add ACP7B/7E/7F hardware backend
-To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>, vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com, Sunil-kumar.Dommati@amd.com,
- venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
- Mario.Limonciello@amd.com, Poojitha.N@amd.com, deep.harsora@dell.com,
- Richard.Gong@amd.com, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
- <20261217111601.3595292-3-Vijendar.Mukunda@amd.com>
- <88d88cfe-b4e4-495b-b5f4-70c1f10ae0cb@linux.dev>
- <6f24dd28-f335-47ba-a399-77cb459ff998@amd.com>
- <22f9454e-959c-4495-a038-83de5606ef2d@linux.dev>
- <100b4157-fa4d-457c-b977-033a0846b3b4@amd.com>
- <2329eb65-cf9c-4f95-9479-1c585d275853@linux.dev>
- <f56cd7a7-f085-4695-a6df-94687a68f4db@amd.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <f56cd7a7-f085-4695-a6df-94687a68f4db@amd.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/28/26 04:15, Mukunda,Vijendar wrote:
-> 
-> 
-> On 12/27/26 14:44, Pierre-Louis Bossart wrote:
->>> The concern is a specific corner case: clock scaling with a fixed
->>> frame shape, where only the clock frequency changes (for example,
->>> frame fixed at 64x8, clock 3.072 MHz to 6.144 MHz). If the new
->>> stream's DMA starts before the bank switch commits, bus clash
->>> errors are reported, and the bitslot overlap between the new
->>> stream and the existing stream causes the existing stream's audio
->>> data to get corrupted. When the new stream is closed, the
->>> existing stream audio is restored cleanly.
->> Humm, does anyone actually care about this corner case? It's allowed by
->> the SoundWire spec, but it makes more sense to keep the frame *rate*
->> constant rather than to keep the frame *shape* constant. It's also a lot
->> more intuitive, i.e. when you increase the bus clock by 2x you make the
->> frame 2x larger by doubling the number of columns (except for the 12MHz
->> case).
-> Yes — AMD ACP7x platforms require fixed frame shape support.
-> Some platform configurations define the frame shape (rows and
-> columns) via ACPI, and only the clock frequency changes when
-> additional bandwidth is needed. This is a real hardware
-> requirement, not a theoretical corner case.
-> 
-> The AMD SoundWire bandwidth calculation is fundamentally
-> different from Intel's. Intel's sdw_compute_bus_params()
-> derives the number of columns from a fixed frame rate target.
-> AMD's amd_acp7x_sdw_compute_bus_params() selects a
-> pre-defined frame shape based on clock frequency — the frame
-> rate is a result of the selection, not a fixed target. As a
-> result, AMD does not mandate a fixed frame rate.
-> 
-> AMD ACP7x platforms support both dynamic frame shape and
-> fixed frame shape with clock scaling, selected via the
-> dynamic_frame ACPI property.
+On Mon, 28 Dec 2026, zhangyi wrote:
+> I checked with the designer, and you can change the ES8389_PULL_DOWN setting
+> to 0x10.
+> This won't cause any other issues.
 
-If ACP7x support both dynamic frame shape and fixed frame shape, is
-there any reason why the fixed frame shape would be selected?
+That works, thanks for checking!
 
-> Both the 48 MHz and 49.152 MHz clock families support
-> constant and varying frame rates. In dynamic frame mode,
-> when the frame shape is selected to maintain a constant
-> frame rate, both families achieve this. The 49.152 MHz
-> family, for example, maintains a constant 48,000 fps by
-> doubling columns as the bus clock doubles:
->   64x2 at 3.072 MHz bus clock
->   64x4 at 6.144 MHz bus clock
->   64x8 at 12.288 MHz bus clock
->
-> Dynamic frame mode works correctly without any delay in
-> post_bank_switch.
+With 0x10 instead of 0x00 on power-down the codec stays at its address
+here, also after a reboot. With 0x00 it still moves every time.
 
-That makes the fixed frame shape even less desirable, no?
+I'll send a v3 with that.
 
-Even if you want to support this mode, then why not add an if test to
-only add the delay for the static frame shape?
-
-
+Alexander
