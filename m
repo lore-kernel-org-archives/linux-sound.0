@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439482;
-	b=fjx+ZSgUG/LHDUFIwJXcLGLkRJzFTDunf57NYETWIGGZnWw0qU01SoP2vNbCSxQnsUMI
-	 hDipQQwYU143v87Niqfk7lt4kD27H4yhe5Gvw0FyOjT4oCB+/G/8dcvRwkszUpubwce6H
-	 YV/pYv2aNPCODufT+7jVaWpmCiSm6Ev4PE0yzqLfUZo8LG5F+oUdL57rLhsJl4XCSyoux
-	 iu+v5RcppyXE6gilSW3Fjsvh0+E+iBlwZkUvRAfjjVU30hHw02uMUAON3kAzBarPA3SlU
-	 5roxOm9yFoXDRlDQkwSXzxDYsithn9+b4RFX8K8GbYy1RQeR4rmLw8MP1tBgYdnHgUw==
+	t=1798439501;
+	b=Khy5CA8fWpwK8KLPP2jPP3FvRiE4VI+xNwLP2OKAr+91cHOCogl/H9dhmAv5Pd+ctfPz
+	 3GtTsEZHaDg4fOAxjelgJ224VcrvQmopN3bGUKwo1+5kOmVA517q/hU1jbVPE3lVUW2Xq
+	 jta1ogTupOJ3HPhmhMTjm6dIpvKeCSPktnF35EnQ+bYvD7jgpBXcEK6WbryBTyNtEmPfl
+	 Dl/MmGFvO61E0KAAxbVeiWb+MDGG7+l/XC6Z7fuOIYFOOYD07g+yULvAsVtLXxHhva3Qc
+	 UDE+GQk7e1sGcuMTxt2I9V2zQU/aOeouuZJ6AOwkhucY68cavprSQ+ErYfLRBxJ0OBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439501;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=uvpP4msrJ2JV+u/cvbEXanVATpP8VU8WOw9UMXqQ5fs=;
-	b=A/bkHMkQcxQjcmIuUyWojiMqbM7IHXZQKdgkL9RSaGfyWl9fjkvMK8Ss9XHp8J+DyPqG
-	 l0fQI7q/vWuSWHSGnif5HoSJCxNeILhUMKwxrUzvAmsNJeRsUGupl4b02p/6LbSo+KNXQ
-	 NDRIqQ0KDzG8hv7F5xfYMbLKjUuNVJaCJlkniFCFE9IWhcF6LVryy2EuWz9tH/k5s4Onq
-	 AT4Ht5J+lPnzWnQJqaCvFdbTvMXMbkvJJp9lCTXt2KBz80ZQCfWZV48kaRsZ8TM5R/hdo
-	 FrVR+o1cc2EDAq5565myKnlUWuqZ8w3mDgSJ0hqUoCLxb2W+qp/O6U07V3yx8U54dsA==
+	bh=MfJKq1bjBgD/WNXCn5ZlA1YNwAM5hf0Lj69Iy+XP0D4=;
+	b=dqfBlWI0RthmmialT3YrjLEi/unvVFyY9aO3qnG7CzZNWi+RsPDpe7wwVoui50KzqHFa
+	 mlY1vkndXLNimNZH1eXRp60hf4HH7uVC3uKNsWIgR3y7LIoBmN2GLJFI3t4Rryt1VFtsG
+	 IiWi0cr8LdEB48eouw+Lb0Dt//5+O++Z81aOOjHl7O0qPJKKyjU3XSEhc3cvCukFPXb1s
+	 G6dhr4+X3WeWkXr98Q/NasgtdybjNAWOCrcsBJ6gOEtkPgr4HlT6rB077eXb3Wry8BI41
+	 PQeBsHV9NaXIpUGqOlYXbYM72SVlAkBMA0wGUKBBduUo68SHcc4+lBspMg+10ncW/hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A6iQcvxy;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lle+PxST;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B26606A696;
-	Mon, 28 Dec 2026 06:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1B26606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F57E606A695;
+	Mon, 28 Dec 2026 06:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F57E606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A6iQcvxy
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lle+PxST
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uv
-	pP4msrJ2JV+u/cvbEXanVATpP8VU8WOw9UMXqQ5fs=; b=A6iQcvxy5VZq6TYxIQ
-	dEbmwvL0wowrH9X1eMJy9w9zAtPRdVlTJ5FmXKzkCGrY9F6BFnJFiUpnwWautJbQ
-	yFDgnkzc7IG6Zc828PB+bU9eAzvNz0dQq07opHlqnw+DypavwGwrXg0av/HaDib5
-	UIATAPHb1XP+whsBrpPNLC064=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Mf
+	JKq1bjBgD/WNXCn5ZlA1YNwAM5hf0Lj69Iy+XP0D4=; b=lle+PxSTzKeML7rLIn
+	myALqQRmoiYK58yM4YX62b41ZKOx74Yxv31RZu+K5JvYLS5XnqNPCNjNtXecWR9D
+	N8sO/l2EGf9pRStyz3GtJXJ9sFbcEY3AyAfnLhZKQh0Kdv37ae4z3KVnCk74+63t
+	x6KA+DOdp5vaiK7UrD072zrf8=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnp3_bATJrdiDzSA--.60748S2;
-	Mon, 28 Dec 2026 14:29:48 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3X9jhATJrKcVZRg--.2115S2;
+	Mon, 28 Dec 2026 14:29:54 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: vkoul@kernel.org
 Cc: yung-chuan.liao@linux.intel.com,
@@ -65,9 +65,9 @@ Cc: yung-chuan.liao@linux.intel.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 3/17] ASoC: qcom: q6adm: mark endpoint_id_2 unused in device open
-Date: Mon, 28 Dec 2026 14:29:44 +0800
-Message-ID: <20261228062944.1800-1-riverzhou2000@163.com>
+Subject: [PATCH 6/17] ASoC: codecs: wcd-clsh-v2: track active states as bitmask and guard v3 transitions
+Date: Mon, 28 Dec 2026 14:29:50 +0800
+Message-ID: <20261228062950.1842-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <03-audio-cover-20261228@163.com>
 References: <03-audio-cover-20261228@163.com>
@@ -81,58 +81,81 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnp3_bATJrdiDzSA--.60748S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Cr13WF4rZw1kGF18uFg_yoW8ZF1rp3
-	98GrWqgryUXFy5CF18Kwn8CFy0kw4qyFW3JFyqv3y2kF15JrySvFy2qr4SvrWUGFWkGayF
-	qrZFqayYqry5K37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jpxRhUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7Bze4msyAdwhTQAA3k
+X-CM-TRANSID:_____wD3X9jhATJrKcVZRg--.2115S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXFy8Jw45Wr17XF15Wr17Jrb_yoW5ArWDpr
+	s5Gr4Ska4UJ3s5KF13Xr18Xas0kws7Xw4UtFyY934fCa45JryFyF9xK347KFsxAry8Xrnr
+	Ka1Uur4DZa10qF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jd5rcUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wLf42syAeLs6wAA3o
 
 From: Jiekai He <i@seaslug.moe>
 
-ADM_CMD_DEVICE_OPEN_V5 describes up to two AFE endpoints. A legacy
-device session uses only endpoint_id_1; the second endpoint is unused
-and has to be marked as such. The ADM interface defines a dedicated
-value for this, ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE (0xFFFF),
-documented as "endpoint_id_2 is to be ignored" [1]. Zero is not a valid
-endpoint id.
+wcd_clsh_ctrl_set_state() overwrites ctrl->state with the single
+requested state on both enable and disable instead of updating it as a
+bitmask, breaking callers such as wcd9335 that query
+wcd_clsh_ctrl_get_state() with bitmask tests.
 
-q6adm_device_open() allocates the request with kzalloc() and never
-assigns endpoint_id_2, so the field is sent as 0. The DSP tolerates it
-for some configurations, but rejects the device open for high-rate
-codec-DMA COPPs with "DSP returned error[1]" / "DSP returned error[2]",
-leaving 96 kHz and 192 kHz playback failing after the AFE port itself
-has been configured successfully.
+On Class-H v3 codecs (WCD937x/WCD938x/WCD939x), unconditionally invoking
+_wcd_clsh_ctrl_set_state() on every channel also causes stereo playback
+to re-run wcd_clsh_v3_force_iq_ctl(enable=true) on the second channel
+(writing CLASSH_MODE_2=0x1C and CLASSH_MODE_3=0x02) while
+wcd_clsh_v3_buck_ctrl() skips releasing force_iq because ++buck_users is
+already 2, leaving Class-H dynamic tracking stuck in startup force_iq
+mode throughout stereo playback. Asymmetric single-channel teardown
+likewise resets shared HPH/flyback/buck mode registers to CLS_H_NORMAL
+while the remaining channel is still active.
 
-Set endpoint_id_2 to this value.
+Track active endpoints in ctrl->state using bitmask set/clear. Keep
+per-call dispatch for v2 codecs (< WCD937X), where multiple lineout
+widgets share WCD_CLSH_STATE_LO, and for v3 codecs (>= WCD937X) invoke
+_wcd_clsh_ctrl_set_state() only on IDLE -> active and last active ->
+IDLE transitions.
 
-[1] https://github.com/LineageOS/android_kernel_samsung_sm8250/blob/lineage-24.0/techpack/audio/include/dsp/apr_audio-v2.h
-
+Fixes: cc2e324d39b2 ("ASoC: wcd9335: add CLASS-H Controller support")
+Fixes: 19c5d1f6a0c3 ("ASoC: codecs: wcd-clsh: add new version support")
 Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- sound/soc/qcom/qdsp6/q6adm.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/codecs/wcd-clsh-v2.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/sound/soc/qcom/qdsp6/q6adm.c b/sound/soc/qcom/qdsp6/q6adm.c
-index db0ae71f2..7b1dd689d 100644
---- a/sound/soc/qcom/qdsp6/q6adm.c
-+++ b/sound/soc/qcom/qdsp6/q6adm.c
-@@ -29,6 +29,7 @@
- #define TIMEOUT_MS 1000
- #define RESET_COPP_ID 99
- #define INVALID_COPP_ID 0xFF
-+#define ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE	0xFFFF
- /* Definition for a legacy device session. */
- #define ADM_LEGACY_DEVICE_SESSION	0
- #define ADM_MATRIX_ID_AUDIO_RX		0
-@@ -349,6 +350,7 @@ static int q6adm_device_open(struct q6adm *adm, struct q6copp *copp,
- 	open->flags = ADM_LEGACY_DEVICE_SESSION;
- 	open->mode_of_operation = path;
- 	open->endpoint_id_1 = afe_port;
-+	open->endpoint_id_2 = ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE;
- 	open->topology_id = topology;
- 	open->dev_num_channel = channel_mode & 0x00FF;
- 	open->bit_width = bit_width;
+diff --git a/sound/soc/codecs/wcd-clsh-v2.c b/sound/soc/codecs/wcd-clsh-v2.c
+index 62ca22ea0..0c36f3213 100644
+--- a/sound/soc/codecs/wcd-clsh-v2.c
++++ b/sound/soc/codecs/wcd-clsh-v2.c
+@@ -847,6 +847,8 @@ int wcd_clsh_ctrl_set_state(struct wcd_clsh_ctrl *ctrl,
+ 			    enum wcd_clsh_mode mode)
+ {
+ 	struct snd_soc_component *comp = ctrl->comp;
++	int old_state = ctrl->state;
++	int new_state;
+ 
+ 	if (!wcd_clsh_is_state_valid(nstate)) {
+ 		dev_err(comp->dev, "Class-H not a valid new state:\n");
+@@ -855,14 +857,20 @@ int wcd_clsh_ctrl_set_state(struct wcd_clsh_ctrl *ctrl,
+ 
+ 	switch (clsh_event) {
+ 	case WCD_CLSH_EVENT_PRE_DAC:
+-		_wcd_clsh_ctrl_set_state(ctrl, nstate, CLSH_REQ_ENABLE, mode);
++		new_state = old_state | nstate;
++		ctrl->state = new_state;
++		if (ctrl->codec_version < WCD937X ||
++		    (old_state == WCD_CLSH_STATE_IDLE && new_state != old_state))
++			_wcd_clsh_ctrl_set_state(ctrl, nstate, CLSH_REQ_ENABLE, mode);
+ 		break;
+ 	case WCD_CLSH_EVENT_POST_PA:
+-		_wcd_clsh_ctrl_set_state(ctrl, nstate, CLSH_REQ_DISABLE, mode);
++		new_state = old_state & ~nstate;
++		ctrl->state = new_state;
++		if (ctrl->codec_version < WCD937X ||
++		    (new_state == WCD_CLSH_STATE_IDLE && new_state != old_state))
++			_wcd_clsh_ctrl_set_state(ctrl, nstate, CLSH_REQ_DISABLE, mode);
+ 		break;
+ 	}
+-
+-	ctrl->state = nstate;
+ 	ctrl->mode = mode;
+ 
+ 	return 0;
 -- 
 2.43.0
 
