@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467935;
-	b=1f/248vFkDypAWDR/sdlZUT0zCt3GU53QcaHutqqWNyjwsp5F6bH/mNYA8ZlyRBFKGKi
-	 jkYDWgP3Xu/KEqsyb1GjKqGilX3i4220nmsdONeOltd6nbbMo2xgHgWzxdpIdwucDtHg2
-	 cXVpIvbsZWoUCqBYpgAz/UnIsP9pkxAEgfhrM8Bj5cYq/VWlCFmnu26CYd0oGKqBOwnhY
-	 jTdHEEz7UHT7KH9Rb8hdnLNMkHI/RWIULoYPVHADCb5w2DAH9nlztZthRBfoJSnA06vHK
-	 S+ZsfU90II3qR680xFoRcHIwkMcOj6zpgrUidZiwRRkZpIuDS/qKPrfiIhsX7xDR+kA==
+	t=1798469435;
+	b=JXiKoi4BLT7r+pAZzH2Iq+pBZC1W0zxWGoKHLaCzLS6M7YhEpRZOl4uZkET0+sYg2JlO
+	 +/XuP9Qdj8ALSFRO27yuxFZVxE0FnXkTziFXuEyzO3qnzAU1eA/+oUB6mLJophExV8XN4
+	 1VmS9pEGG9ubxwCPyDsFZmri4ZCIbhygHQvRLBdQIGDVWcYfcl21T8VoNbVRvbUTJSH3J
+	 qDd4Im6QWzB05jqlrpfAf0LVWaKKN7uF5LEdRYGh+rWU86cmuF9rs4nqNKqTorLrmyDCE
+	 JCpEIcNL6ba9RoDNmouQxKkl/6VEWdZeBxResGe2EUVE6e9j6hK5qHd3OWT6zVOu81g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469435;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=HBs9DBbk7rh6yZw4+90GZj8XAwKTi51mwQXYDZr1djY=;
-	b=zH+aErXaxYr0nu3/oyKFqoDN/CaY+RgbcisHf5kZr5yt0jd09ZshOdXFKTfKqKogUAVG
-	 g/2PSJbpAV9F1zzfvleblcQu2fdnwfrSREAfIDrJEsDBZ8jB26hFpvN9c9h85tlKYrHfo
-	 QUwA5EoyCqBNvVOIOFiyKyEMDEpvHPHf4n8Ar5pEdAHrqXAXlWHc0ysvZEDYY4VU3BzM0
-	 OniCzRXPvFUKgSZ4ixJyhPyiuW5hpcgz/bRV/gCVU5GRqIQw2kP1abSIGagLP2kzq1Wop
-	 pYeEfpoJC2JUBUSMAuzr/d3SZgVzsmfy5bHVJtSyeLZh2zxpJRMqac5btSfvxLGtf8g==
+	bh=8rm6yJ9cYeSZnCldowaDMRw7W2B7ovrpQI2DKEJfwto=;
+	b=FTijwXy8Z84KHUXJEnAj3KY1GkPNvbNgJVmdECMx7d7RYEqpTRTwoFrdFKJjMIYlPERT
+	 ij/DzN1x2yshxJr5M/lcCXSAzOyWBS47EFZN7H0XmLtmLkC6UZBgt3+ungHGtkv1rKDXg
+	 8t7mC8mVH1VO/oJNJeHPvMhFmPmZ0ttfnOw+f8rxVsmmhsFLbNV3o+3BBjFfeIfVnXWdx
+	 UE7qj0eNQkE38KqbTjuBNVxcr1BLvuzOYFqfRa3YGCeCUlGp6Iii2En+uu82V5LqlUvap
+	 SwzQHWe4zXZlTQMPm4vu+zijgvgGoGCYT0NHNVPiXI1tl71ZixJ1W+3n/hdoW7U5iZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2CTWexo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hF/jzug2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF57D606A6A4
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 14:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CE7606A31F;
+	Mon, 28 Dec 2026 14:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2CTWexo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F7271F000DA;
-	Mon, 28 Dec 2026 14:25:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF/jzug2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE981F000D9;
+	Mon, 28 Dec 2026 14:50:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798467935;
-	bh=HBs9DBbk7rh6yZw4+90GZj8XAwKTi51mwQXYDZr1djY=;
+	s=k20260515; t=1798469434;
+	bh=8rm6yJ9cYeSZnCldowaDMRw7W2B7ovrpQI2DKEJfwto=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=h2CTWexo+M/pfOeDlGYQ6ZNvEHBJ4n1/TFEyqooud1gJz+KWczbmuzw45JQEPd1Gt
-	 7qfjsQFFy3XTRqSxPdnYATRMlmJyEnX81ZML+IbFpoLs83L11CgNhzjcCdEHNUEB29
-	 TphVXarvqrQkTng9cwsbb7LkYGEFw8VvmrC7h9OetoPklo1Ldq+LU8j2botHK2iINo
-	 kBBEaJMzvZAsUhPpBCrv/6wpe9D18IEMVxneEEGR9QBMJ0tWDV5Yyfo5M7zWNUy2IZ
-	 WOoyWF5wgyzY+Qkcmde6oX50CL+jGBUxoOQCtjInxuQP2bNRLyocqm9Bc5N+DmXacT
-	 +qM450U8htevg==
+	b=hF/jzug2iZbMF+UUZrC25N/9a63Xx6HNG8gXmxCIRMYlacoZTFIN2UvQJLqlxi9Pw
+	 8n5jtoMojMX6wr+pUPmp02H2pL/tu4jWIEmzmmFx8IKAKyWWVISD3CIscgH7D9AjCT
+	 sVKsTklaZ+Ng2GgAqWuuBGIbA4lyfWm+sC/wKUYMyl4slqUrmLTEhFQiSJ/0hYi3XF
+	 tlsEZ8JVqrHvxa1a51p3etCYRoO0LUur4v5amrlozCwLTi830+7T3MymPhI4jLbipt
+	 YCYXf+MTF5LSkTkKw44Jvi1k4a9EtPRtULz5Wri3aF912aWblumnpD2qfjWwrMCwG4
+	 7fAgirHBMyo0Q==
 Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 466044279579; Mon, 28 Dec 2026 14:25:09 +0000 (GMT)
-Date: Mon, 28 Dec 2026 14:25:09 +0000
+	id 30204427A8E0; Mon, 28 Dec 2026 14:50:28 +0000 (GMT)
+Date: Mon, 28 Dec 2026 14:50:28 +0000
 From: Mark Brown <broonie@kernel.org>
-To: phucduc.bui@gmail.com
-Cc: Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Sugar Zhang <sugar.zhang@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	cassiogabrielcontato@gmail.com, linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 0/3] ASoC: rockchip: rockchip_i2s: Improve runtime PM
- clock management
-Message-ID: <acfe5914-e330-4ec5-92cf-f594edc72a1b@sirena.org.uk>
-References: <20261228111426.153806-1-phucduc.bui@gmail.com>
+To: River Zhou <riverzhou2000@163.com>
+Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev, srini@kernel.org,
+	david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+	lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, i@seaslug.moe,
+	j@metarealtyinc.ca, gregkh@linuxfoundation.org, arpith99@gmail.com,
+	hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+	linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 0/17] ASoC: qcom and codec fixes for SM8250/Y700
+Message-ID: <61ec3b3d-5c74-4920-b5f9-986c9b6ab77f@sirena.org.uk>
+References: <03-audio-cover-20261228@163.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -66,37 +67,33 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="D6IBAADAV6JdBN8Y"
+	protocol="application/pgp-signature"; boundary="A6agx2hINB3C9F8x"
 Content-Disposition: inline
-In-Reply-To: <20261228111426.153806-1-phucduc.bui@gmail.com>
+In-Reply-To: <03-audio-cover-20261228@163.com>
 X-Cookie: Phasers locked on target, Captain.
 
 
---D6IBAADAV6JdBN8Y
+--A6agx2hINB3C9F8x
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 06:14:23PM +0700, phucduc.bui@gmail.com wrote:
+On Mon, Dec 28, 2026 at 02:29:38PM +0800, River Zhou wrote:
+> This series contains ASoC: qcom and codec fixes for SM8250/Y700 for the Lenovo Legion Y700 Gen1
+> (TB-9707F, SM8250-AC).  It is a focused subset of the Y700 out-of-tree
+> work rebased onto Linux 7.3.11; each patch is intended to be reviewed
+> independently by the subsystem maintainers.
 
-> Link v2:=20
-> https://lore.kernel.org/all/20261223125105.4862-1-phucduc.bui@gmail.com/
-> Changes since v2:=20
->  - Add Heiko Stuebner's Reviewed-by tag.
->  - Add a blank line between the two clk_prepare_enable() calls.
+This doesn't apply against current code, please check and resend.
 
-I already have v2 in my CI queue, please send an incremental change for
-the blank line.
-
---D6IBAADAV6JdBN8Y
+--A6agx2hINB3C9F8x
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJxRAAKCRAv73Ows9A4
-iSytAQDhSoLVQ1Tl3XjM3aYa6VjBueA/CIEk6UAzguLPoVTDzwEAh33w4tO+hdmf
-ZSpndcUz9qszsip54yqy7y1QOZlxMQw=
-=NM4e
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJ3MwAKCRAv73Ows9A4
+iWe0AQCFeEBQrVtN0TykIIxnpJQiSY9Ighsmd5tcqXABFHyeWgEAtHRV+6Z+XFch
+0MxU+i3Ieo97F6gI5E0o0ZwJLsYNhgA=
+=jV53
 -----END PGP SIGNATURE-----
 
---D6IBAADAV6JdBN8Y--
+--A6agx2hINB3C9F8x--
