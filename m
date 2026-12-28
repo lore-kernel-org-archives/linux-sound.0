@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470432;
-	b=xb+8ulrUKjEKBI6fyid8y5zAIMRew0pMClIgMlo1VSmGVYZJAU4ltI1scVT2Fq6frmhm
-	 2sejAUDwHqS7LmcO/PugMSZGmc+KjCCocEDVWqAjRUGuAsMqfKOskCXOTG4BsOZcDNA7c
-	 H4b0CfCEY2ZbtFJbTJRZ8fI532Ih6G+Pw+rchfaOJM344fHnbpDkuA+yHcRWH4WskfguD
-	 S/5oNFvaicLuBKUGq+4AjnnvszEVvV2dmxib0xCNsmkYLcGLskk1EziUdgN86f0dpF0Tm
-	 eWCcSRla43IUfacz2ItlgDakr8AecPerrjZ0mHQVomguTUXl5eziE2PDfHZVo2/y0gw==
+	t=1798470497;
+	b=VJiRGc+Jcqsjem3TTN1Bky3ch1CjzRez9OZW5oiDkR6REwQec9Jnw16/iLgKikpyhQrD
+	 oELAeHJ6JqfT3PTQeyKJqOtzzUUyeVk9g/bpTIY9JMA/jXl43x1Ft16WnEmbPhNWHVX1l
+	 eBDeoBrSyvJwHUM1Zj7ILf9tFiYOSlyjOp3LC7Qios/Gn+1Gni1vVbDjRKu744E+Vtqp3
+	 iZHKww6D6RrLjVGyvA2CfwkKpy2jsm8Ey406Q495i59hYpi5i6J+EnJrenHuJaqInHFu2
+	 ieH/aGmE3cCzSfGYbBh68DBLR55pBtNQA7asdQnHv9d6nG0TNP2h1spNGQLeTh8Dlpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470432;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XRvN338xsXmruRX3UOy8ZdB2JNZoUGhAh5L0f5a8jgg=;
-	b=SWuehp5oEmzrRjbjw/zy59znLC3wVU432HfoiQubMFgXI63os7VPMem+56OTWF3f2n8S
-	 X1+2+5bigRVSLhR9tylPxu8UHVUJ2xD8X6zqSKwbuIDLH2a5dux3Ibv5yX2rI2ecIem4O
-	 9L84I6cRWu74XemKnfK/lQtp5H14A3mu1nMZZPjfEanl6ved0NvnXoFUNrdc+b41Y3tIo
-	 Sq1X8hBtZfBnVC8RtkMCLRzqoGJ6t9O/XPngg9i4gcz8h8swQralEnr02lxC7IDaa4S9u
-	 h4dwHjYnCDLWxfJYwogRYA84Zz83Tgcb5wWTi4QQMb2R37FCvztk4wv0eXtMrahcFZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470497;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 From:Subject:Disposition-Notification-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=zIUK4qHIkduCVsU+pUzlpI2TEZeS4+uw/I/1rXzNVyI=;
+	b=aWA1G45W18jHgpDSrUeHJaceyTAu+FOG90xXvx4qTNzWqSxWSvtz7d18jXlWWCf6i11L
+	 NSwisTumyA3jY9PWxks17vCOF6wsDyOT9b3QEBotpKd3Y3pwlXeLcrHGov4TMJqwLzdAe
+	 ktgsCRh73vrEnS/F6GDI5kffI+wbQPvoEoI0H6/S2s42M+9XGwq9qvODu4ulGEtjmVdeR
+	 2u/of2Tix3h5JscyM3EoB7CihQkHX9fj+DkJ4pQC4tImMryZ6RPpkPl/TLnL9dWsFK2iV
+	 kL6AbbsN54xlLKnn2TBznlGKVx1VNO06PJ06vmWhbDpXIZhm5KCRr7Slf3JLgmVQM2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuGsRs+N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=masche.org;
+	spf=pass smtp.mailfrom=masche.org;
+	dkim=pass header.d=masche.org header.i=ralf@masche.org header.a=rsa-sha256 header.s=s1-ionos header.b="s2LT/U2n";
+	arc=none smtp.remote-ip=212.227.17.24
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC48606A31F;
-	Mon, 28 Dec 2026 15:07:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD28606A31F
+	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 15:08:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDD28606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=masche.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=masche.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuGsRs+N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12411F000DA;
-	Mon, 28 Dec 2026 15:07:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798470432;
-	bh=XRvN338xsXmruRX3UOy8ZdB2JNZoUGhAh5L0f5a8jgg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JuGsRs+NMZ6x7pBHxdEE35jAiXI1VMl0F4fehyKOAwIBtMysZWmV1gpMMdRBFlOHZ
-	 d1P3d+qppwpYEkanvZ8BZXD13SdZKluOvTN+m98Z+5wJe7Ats9jBDOq58Hq7sy7BnY
-	 tF/q5k6FA+uxqSm2NhwlL84RAwboUCvp9e3Lji4XKCSWlrrVp8dQX88Z5Ka8O4tU8t
-	 then5REOksMxV8i97LH4XIbE4MQKmHW7JK8ME6/SaMFL8c5vz+DPUKuSzbO6q3WttX
-	 0lu4Omdln297NBDRAFHZCOzljSvZSYEPZbB4klQtLU9XAEYP6Ev7RSDCTZe7xIhBJF
-	 I9iLZckmigmYA==
-Message-ID: <sashiko-outbox-290570@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] ASoC: qcom: Add MDM9607 machine driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stephan Gerhold" <stephan.gerhold@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228-qdsp6-pcm-v1-7-27884c52e380@linaro.org>
-References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
- <20261228-qdsp6-pcm-v1-7-27884c52e380@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=masche.org header.i=ralf@masche.org header.a=rsa-sha256 header.s=s1-ionos header.b=s2LT/U2n
+DKIM2-Signature:  i=1; m=1; t=1798470487;
+ mf=PHJhbGZAbWFzY2hlLm9yZz4=;
+ rt=PGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZz4=;
+ d=masche.org;
+ s=s1-ionos:rsa-sha256:fbE2WWgTPTgY5V9vfG0bqolGNgqO
+   hdbIBq1jZDkGW4FARDWKhBrEoAlVFsSsEbsQm1NcCUrpQ36N5IwHU6kD478eCfOV+g9xIfTXUaK
+   JRltzpM9ZovNvxLzQNIgVybji5HWWFLQ4E1HX+ZsNrHSUxY48jxXJH51cxiBJCufrdypKDgq1ol
+   2xvQdB9mYw7PW6v2jtYCQISGtd+W6PTvkf1EoYEJkTbTClj+cQ6/DDpiteeLFIdR1U975ZGgfPK
+   PBy5gkc5jJOyqb1tZznVx3ghk2rMxHR0rHb1G7v+gMaeGrxnBDpk3lRBac5LDhVhL+f3bMH7HDA
+   d78ezWrAgYNyvg==;
+Message-Instance:  m=1;
+ h=sha256:
+   o/yUL3pN5RlKekIXBL7+0i24SrCbfPyR7bpO12MvpFw=:
+   zIUK4qHIkduCVsU+pUzlpI2TEZeS4+uw/I/1rXzNVyI=,
+  sha512:
+   p7A37LsSkWw5xeoshufSejNywM8afecMK6YdECf8bLAdb0lGGiFxDKs0DsCWsD8cBKHmb6XrWSnJaA5NorDXFg==:
+   1jtLagMI15FqdqD/G0sh47hvfa7KhWt7jt1daIhXODgJ8TEZcUJqs0ZSATtlwfjDzoWadZ2whk8UMQhR5RcXaQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=masche.org;
+	s=s1-ionos; t=1798470487; x=1799075287; i=ralf@masche.org;
+	bh=zIUK4qHIkduCVsU+pUzlpI2TEZeS4+uw/I/1rXzNVyI=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=s2LT/U2njXN2bCA74Iims+NFYh8BGLTF1/7ZQw8iQ4jTHND+e6c9l5+Ws8aszHbV
+	 h7tSO1veYxNv82EDBwAN7dXfjIBWmqviYf7MiHYnTn5pmG2IGJwj0VcG9VGsV7/hh
+	 dS6sr07tCJgZSRssQcLqZmdWIBsi6dQVgsyAq6aWczuvH7a5tLiXfAuz0aNfDkwZ6
+	 khAS+gmJGtC0vfuQ6029x3Y0rYEsBUgX97kI58Hv7VBySrRak/8OofOgWDGIO+0MA
+	 0b0fD/v2h/c8A73q/QGpBKw5dslAAgL2xPLFCqiIAnxyLg9FD2QSlPur/p6A6bMts
+	 qjWGGTiTBLMENamL5g==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue107
+ [213.165.67.113]) with ESMTPSA (Nemesis) id 1MzQTm-1yUe993Npo-00xiBA for
+ <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 16:08:07 +0100
+Message-ID: <157b89eb-b99e-40e2-9061-a22fea9ad9ea@masche.org>
+Date: Mon, 28 Dec 2026 16:08:07 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,114 +79,95 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 15:07:11 +0000
+User-Agent: Mozilla Thunderbird
+To: linux-sound@vger.kernel.org
+From: Ralf Masche <ralf@masche.org>
+Subject: ALSA: hda/realtek: no sound from internal speakers on Blackview
+ AceBook 16 (ALC269VC, SSID 2782:1813)
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:EpMD0IxcnFhpWaguI4If5RDqoCNFnmkzRs8nuteuhgvz290UgfO
+ eg0pXe1BwMny7nKPqHfu8gQ4rgppwXKaDwVzZCTiuClxb8/FMAwO2wsvoy6PDoa8SmHW8ci
+ gwdscrbtzdfZ7na+1xo1x0FKbJGNuV4u/RmR5r3dM8g6zv0mpZM8qmnA7KR4FEiCnQQrvCQ
+ euHltLM/QyWm++79OXw9g==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:doO1lE2ZaPw=;O5FaOgtQvFT+RywFChzPfReL/co
+ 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
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: qcom: mdm9607: unbounded channels in
-  mdm9607_be_hw_params_fixup()
-- [Medium] ASoC: qcom: mdm9607: skipped IOMUX programming on card rebind
---
+Hello,
 
-commit 47d00769f0e3a0a98048a0ef4851f50b23ea46c4
-Author: Stephan Gerhold <stephan.gerhold@linaro.org>
+the internal speakers on my laptop stay silent under Linux. They work=20
+under Windows on the same machine.
 
-ASoC: qcom: Add MDM9607 machine driver
+Hardware:
+- Laptop: Blackview AceBook 16 (Shenzhen DOKE)
+- CPU: Intel Core 5 210H (Raptor Lake)
+- Codec: Realtek ALC269VC
+- Vendor Id: 0x10ec0269
+- Codec Subsystem Id: 0x27821813
+- Revision Id: 0x100203
+- Driver: snd_hda_intel
 
-This commit adds an ASoC machine driver for Qualcomm MDM9607 boards using
-QDSP6 and the primary PCM interface, configuring TDM slots from DT, routing
-the I/O mux, and deriving the shared bit clock for playback and capture.
+Systems tested:
+- Linux Mint Cinnamon (live USB): no sound from the speakers
+- Bliss OS 20.2 (Android x86): no sound from speakers or headphones
 
-> diff --git a/sound/soc/qcom/mdm9607.c b/sound/soc/qcom/mdm9607.c
-> new file mode 100644
-> index 0000000000000..a73ebe8be3720
-> --- /dev/null
-> +++ b/sound/soc/qcom/mdm9607.c
+Observations (codec dump mostly taken under Bliss OS):
+- PCM 0 (ALC269VC Analog) is in RUNNING state during playback
+- DAC 0x02/0x03 have an active stream, mixers 0x0c/0x0d are unmuted
+- Pin 0x1b: default 0x90170110 (fixed internal speaker), output enabled=20
+during playback
+- Pin 0x14: default 0x40000000 (not connected)
+- Pin 0x15: default 0x02214020 (headphone jack)
+- GPIO: 2 lines, both disabled by default
 
-[ ... ]
+Tried without success:
+- Enabling output, EAPD and unmute on pin 0x14 with hda-verb
+- Trying all data values 0x00-0x03 on the two GPIO lines with hda-verb
 
-> +static int mdm9607_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
-> +				      struct snd_pcm_hw_params *params)
-> +{
-> +	struct snd_interval *channels =3D hw_param_interval(params, SNDRV_PCM_H=
-W_PARAM_CHANNELS);
-> +	struct snd_interval *rate =3D hw_param_interval(params, SNDRV_PCM_HW_PA=
-RAM_RATE);
-> +	struct snd_mask *fmt =3D hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMA=
-T);
-> +	struct snd_soc_dai *cpu_dai =3D snd_soc_rtd_to_cpu(rtd, 0);
-> +	unsigned int num_channels;
-> +
-> +	switch (cpu_dai->id) {
-> +	case PRIMARY_PCM_RX:
-> +		num_channels =3D mdm9607_dai_tdm_num_slots(cpu_dai, SNDRV_PCM_STREAM_P=
-LAYBACK);
-> +		break;
-> +	case PRIMARY_PCM_TX:
-> +		num_channels =3D mdm9607_dai_tdm_num_slots(cpu_dai, SNDRV_PCM_STREAM_C=
-APTURE);
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	rate->min =3D rate->max =3D MDM9607_PCM_RATE;
-> +	channels->min =3D channels->max =3D num_channels;
+The output of alsa-info is attached. I am happy to test patches or run=20
+further commands. I am not a developer, so step-by-step instructions=20
+would help.
 
-[Severity: Medium]
-Can this force an unsupported channel count onto the backend when a board DT
-omits explicit TDM slot masks?
+Thank you,
+Ralf
 
-When neither dai-tdm-slot-tx-mask nor dai-tdm-slot-rx-mask is set in DT,
-snd_soc_xlate_tdm_slot_mask() sets all bits up to slots (8 or 16).  Setting
-channels->min and channels->max to hweight32() of that mask then causes
-q6pcm_hw_params() to fail with -EINVAL because q6afe_pcm_cfg.slot_mapping
-only supports up to 4 channels.
-
-Similarly, if DT specifies only the opposite direction's mask,
-snd_soc_xlate_tdm_slot_mask() leaves the active stream mask at 0, which sets
-channels to 0 and passes it into codec hw_params() before q6pcm_hw_params()
-rejects it.
-
-[ ... ]
-
-> +static int mdm9607_pcm_init(struct snd_soc_pcm_runtime *rtd)
-> +{
-> +	struct mdm9607_data *data =3D snd_soc_card_get_drvdata(rtd->card);
-> +	struct qcom_snd_tdm_slot_cfg cpu_cfg, codec_cfg;
-> +	struct snd_soc_dai *codec_dai;
-> +	unsigned int bclk;
-> +	int i, ret;
-
-[ ... ]
-
-> +	bclk =3D MDM9607_PCM_RATE * cpu_cfg.slots * cpu_cfg.slot_width;
-> +	if (!data->bclk) {
-> +		data->bclk =3D bclk;
-> +		/* Route the primary interface to PCM and the TLMM pins */
-> +		writel(MODE_MUXSEL_PCM, data->iomux + LPAIF_PRI_MODE_MUXSEL);
-> +		writel(SPKR_CTL_TLMM_SCLK_EN, data->iomux + LPAIF_SPKR_CTL);
-> +	} else if (bclk !=3D data->bclk) {
-> +		return dev_err_probe(rtd->dev, -EINVAL, "Inconsistent PCM bit clock ra=
-tes\n");
-> +	}
-
-[Severity: Medium]
-Will gating the IOMUX writes on !data->bclk skip restoring PCM routing when
-the card rebinds?
-
-When a bound component unregisters, such as during a QDSP6 subsystem restar=
-t,
-snd_soc_component_unregister_unlocked() calls snd_soc_card_unbind(card, tru=
-e)
-without reprobing the mdm9607 platform device, leaving data->bclk non-zero.
-On snd_soc_card_rebind() -> mdm9607_pcm_init(), both writel() calls are
-skipped, leaving primary PCM routing unconfigured if the LPASS registers we=
-re
-reset.  Writing these idempotent IOMUX registers unconditionally (as
-apq8016_dai_init() does) or clearing data->bclk on card unbind would avoid
-this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qdsp6-pcm-=
-v1-0-27884c52e380@linaro.org?part=3D7
