@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798447195;
-	b=k9CQPWe/xCOwRqIx7Pm7+AbzWaqWn0Tn7jLODUfl5/AioDYH777Up5L6S/OQAirlaMiO
-	 oC5sbLd81303Eq9WMvq3bhs7iqiVyknl5YvTEy3Yq45Yu4/+E35oHF6txFFt2S7JueSQ4
-	 J8TFrXCI2xFpOV4mHY67Jd/UnuXd98F/S0k3isJKbVmiAYHKLrueh+0/PSBm79deBD1fY
-	 djXyNyuJLfp/DabKPWrMmhjce3nwsMVkXXr0RNUxH4/UDdviL7uiU5Djp3MJGGnMBTYmr
-	 K/LwGGz1FyU09z3AuG/pOnLcdGazyyJZC5DUj9ZXDksmDr/oXk29WZRgdhvF9oUsLsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4CzQbdUfs4YXURF4c2uT1FjYe+gsaem1NGI8gSasjPM=;
-	b=rFinFF6nfY6IG7Zg7cXx8VVXvQPIt3gGSV73q2nxrrbcZ9J9XAYye4SE1bAWvChWzm5X
-	 LTJwdQSOo8L13mQVC6uv2CP1XrdKxsKyqbHg3E2k2X0Xge8Ql6JN8gi3Ed+0Tw45i414M
-	 khlyR9gqw9sfcmUj5SDw3PSZ1TMVFk+x59JuM/+mqgQy8ts94XAcsoJ9Il4xihle04WWW
-	 6MA9kOjqm6yi4LSkO3SUlErnDSBuk9gzNeEssVoG2ijrKF6RXFgndSUgq6W3yAzdkkY/s
-	 O4NS9Igkjk8Cq8tBfTJjTx7Auqc2ln+osDoBBoR7gcpv8VVvG+KFBsDh99HW8LD27yw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DB+GdeWy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798447495;
+	b=raqm6VW24u6l3wqlEE1sof9bNQqLegdhCnpPHaJOEOLS5nTZ/JRj7iv6CSQzy9/bum6O
+	 uTwdOyZT5BfRP8TH3g0Qf9SNBJi0X4JLwnio4X0BUhE5ohUaXWpARMlNVY3ZclVt+8E7z
+	 C9E3kBjTXGKlr/ffpd9QnygdvJNCbIozhEkdRERIhr66gTHhyNndB9drRADNskgmPCPV7
+	 YAmsnyDhYizRVqEhK6XmHHfLNq2WIVK+zkJVhDmixPJ5V51XHC+bTAXtjB1oTCX9xIK8o
+	 ZqIqC15hZd48ibLTJqIY/EYJgyMM/d6/ZV++gfwG3K5MzfZG7BqwVVG47IijgF2dJ2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447495;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=sdU6yIAxHGHcMydEq7nUNFxACn/V193jgPHVnqzm2X0=;
+	b=4p8H86KZ2pIkoQVyJO90ifvRraMKPAcX8Vg38UhH0mTxyE130n0NMUdbIZPdMO2rkuHR
+	 QwRwNRpzkhvJVc95OFQVc5+Fr84rRRyVYQ8VTdODsSN2yH6Es5NteJZ7XIkJTIRsqA1jg
+	 gQOjnyxTuBr7iEj3em8QithtuqlfJOb9DbtKwyb3dF1Q+i+5AJgNIbAf0XcVQN/UblYWu
+	 cQJd0C6pocGTvX+OQqx0yzUqAuwtykSpUQ2UzUbL+GaNCtPiGa7JbKzk2UurvI+uMdQ6D
+	 jm2FRJFkqznxou73QOwz+4uaPUkj0j93OFZcq8+zNu4NO7gxXE+pK7H/Mt3GtEj7wPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QmObcgnK;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40C5606A683
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 08:39:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B40C5606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D08606A31F;
+	Mon, 28 Dec 2026 08:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D08606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DB+GdeWy
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b90fc39805so46794517b3.1
-        for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 00:39:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798447194; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jlSB1ILuO2Bmy/2JjHZ2hNyLsb+wKIlTSj5bUNvLSRpc9+3JHk7tPuw1zo0bSUrPME
-         30gYuy5P3BhA15IiDoWOdaQgze41sZ6SHKp8E24+F+yU1gn4XKn0z/sj0W2bDDD40Joj
-         ozpBuQIwgx0x7WmUFLgHZU7RX985fI45HQ12AUsUpniIZBhZKdSEtHk7jNUqhO5yj679
-         ZBWrZgBuLj4xMeA0eMaecf6gzUZ0qDGIFZ/FR9m1uomk87FZV+DxFurbY4DcFzbWFEAF
-         ZwxJH3hB64kxU5DMYKiGm+h3mt/9fO5dhCGOVYXGdRktnFpqWZlmvU9fyDxRsEDTaJ/p
-         CU1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4CzQbdUfs4YXURF4c2uT1FjYe+gsaem1NGI8gSasjPM=;
-        fh=d4pQycjtz5z0eq3Scp8dAW/jkOvOEzIRoTHa+yB+IBE=;
-        b=J1x4RUOrbTZtf1tT0YXuN7ySX4Na4Ns6qE7ZkRfs00ZmDH6rlXqRYebqTIsTJ/4FUv
-         XLVK3Sax0FaCL0STF5Uju34lSFTVwy7ym32lN0xmZflK8c5m9u3jOgha8ELHfkDbCgg2
-         IHHLoo00qRgsLLQovajv7XGxllsc9sYH5wLhBLY+jq65ZR0uh1N4OqqffvKMq/0eyiW0
-         nghJNZyEQB73TGqTYCZUDyMGfqz0U1UZ4FFxC75r5Fq1HShrrAbcKnDGe9WhYXi3qJRy
-         mdcztZ6JlLEgoejyYqexBgT4LSK/qLzZG8XVT7JqG2FLm5CdcFsLJFjwgYjKAs16m0BB
-         xWrw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QmObcgnK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798447194; x=1799051994; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4CzQbdUfs4YXURF4c2uT1FjYe+gsaem1NGI8gSasjPM=;
-        b=DB+GdeWyoWrA4HXzZri40R2WGVvNEzGsrxoGcq8bpo0hMqXfQ+eyc3cSFEoXWlRs5k
-         vLeHcN4MIzbS+/LTwrmpPmaHKcSKd7Js1aK7v+AcNX9AwVbzLCVEWq4O2FmFATuabgPG
-         2VHqu37fiT813ZbFN0CsOX4ntrJjtUxiE2PQ2sW+SCyminZgaoNxlSpgvZdyBQhSrgt4
-         9ItSLW5mTGtZL9tWJjxOl+9TKsoRb+ngE4/LhUf4Mq6uTerIIXOSedPvonZrIPgxQNKl
-         nQBxXooMyXejGkCDg6w7KrtbYkqLkrg02tKp9mIichqhOfkiOJcxyg0rVbWKbQlcgpMT
-         MW4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798447194; x=1799051994;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4CzQbdUfs4YXURF4c2uT1FjYe+gsaem1NGI8gSasjPM=;
-        b=n0/9cLgjBKS5kiB9jYfobHTezGyE8B9hTVeXXIdpvxz8hqckhfTb8fyPS+I5X+XMrS
-         tmYPKefZi7aRnZ3eK4RL4zo4+grml+ks8Vvk08Mp66gx1/XJYfZPF9r6X6T+MPL+56WM
-         Syd7b/oKd/RHvMH4AI0H/2XhYW3cIaKvh7pimLwHLXTGLBvTWVkv1R4kuplUwC3pCFMz
-         s865tUPaycoh1FVcAUuYAz0SnyVzkm+9CEJbkFil9hDnEE1DeULqhSr5W/+wvhVdu3XC
-         EJ7/0ZdfxKfpeBH8TBuAdMgege7e/ey216LZn20nBIVSQMQ8RDWXQpzkycpqvpYFEyVy
-         7tYQ==
-X-Forwarded-Encrypted: i=1; AL+hErGhNUHQqkC4X3pOlQ0Gz4+2rXt1N4h7eVouPrxH/CpB5L5EaMffG5FTNpO854x/d+E9Sa6Rfqwr0WZEHQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsxl6GLERed0QM3eg2nyZvryNVyTQhtYkHMsm2AvhFbK58OHjr
-	byqwYiQVbqdvAZvRVEJNPEsYbOaDBCE6hInXTBS5cPLQhyfJaIf23WoxVoAsoJQaKBymovq6f5g
-	ZD8f9w5uCoyHwCcmQkjL8ixEgtZp0zbY=
-X-Gm-Gg: AZFdTZduRs5SrWMDD3FNv+f3lE3togTOa81ttLq3b7vZrMydua0J81HUj8m1AON+hti
-	aDqzgoI8HBj/UccMohMVu4WQ06QY3V7XGgaZSxM8HmxjRUWqiX8nY8NIobvE8MUaAP5d2LgyxHt
-	R1bJDOgITARiYW55DGNEjoK92XYtTYvJb3QSsJk5NifngnHBcUJxVL8eIcc+w1MVBZb5/Re1aZE
-	RUv6C8JVfmCWQ58ZBhjkrpPhIY1maAb12iIBkM5/q41z/+5ZJYDjRp1dQumdM+RYKZrCFeO7VPE
-	JUkGyjcfNRB37V9FNCw/s8MVBaNkaxEF6jt3ErigcejGME4COGVw2kDWDbStZeMDEzyMr9KcTo2
-	NvF2JwbcxsECFwebSDIpV8kQL0u+ESBTxAiz01S4YYLTMYb4yjC8F5N62wb20Kw6FfU8T2E+tlg
-	A4hol6P/5yN83I5kw=
-X-Received: by 2002:a05:690c:13:b0:8b5:f48f:5d6d with SMTP id
- 00721157ae682-8b9193a83f1mr60945077b3.56.1798447193746; Mon, 28 Dec 2026
- 00:39:53 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798447495; x=1829983495;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=sdU6yIAxHGHcMydEq7nUNFxACn/V193jgPHVnqzm2X0=;
+  b=QmObcgnKdpzLKlDxGJf4Ji4pUu+XWKLNGc4RZtW13uaEX2gy2xBgIWYq
+   7j8VQ036UHD6V7MWjnXRj+w6gWGMinHiz8KDCmRNSZxXIrk7StdcBIbMT
+   pUrvk8Jz/Z3qkWVgRFqEKmWemxoxerKfB2afZdGkaVRDEo/PWXYyg2e/2
+   WbWyM3AaSG8putN6GNmwT6sB+DQScTxL4binegLlrbuhx++e56A9u+yHX
+   ElvELYKELXNkFjbJUGWcRGniCXztYsYF0ChzLXP7Gg3NtFHka/X43ybob
+   WvNTYUwMA/uLB+VnuV0s2uiIQb4nI+zOGJVbpWUoCE2iUwOhKbNqTle9x
+   g==;
+X-CSE-ConnectionGUID: k7RMG1sQSie4z/tCs6z2OA==
+X-CSE-MsgGUID: YViXUcDDSIuvgJY5LoJOOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7520327"
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
+   d="scan'208";a="7520327"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 00:44:55 -0800
+X-CSE-ConnectionGUID: 6cbGbd6wSvmL23h8ZYTq4g==
+X-CSE-MsgGUID: ZTxfKS+mSdyuJwC6PGqQiw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
+   d="scan'208";a="22128140"
+Received: from smoticic-mobl1.ger.corp.intel.com (HELO [10.245.245.136]) ([10.245.245.136])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 00:44:51 -0800
+Message-ID: <4bc556ab-750a-49cb-8357-10a4a83cf361@linux.intel.com>
+Date: Mon, 28 Dec 2026 10:44:58 +0200
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -105,82 +72,150 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227171446.1873479-3-bestswngs@gmail.com> <sashiko-outbox-289699@kernel.org>
-In-Reply-To: <sashiko-outbox-289699@kernel.org>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Mon, 28 Dec 2026 16:39:17 +0800
-X-Gm-Features: Aa3M54qNWdiQA5AN8gODoXWHEUr-FUrvFp6RenCKilvKuSyuyZs_BABve46tMLc
-Message-ID: <CANgPUi2AvLVABpDM=_sa5QaicHDzqgkCVYtCMrp1UM-gtb0u8g@mail.gmail.com>
-Subject: Re: [PATCH] ALSA: virtio: skip PCM-less entries in virtsnd_pcm_build_devs()
-To: sashiko-reviews@lists.linux.dev
-Cc: virtualization@lists.linux.dev, linux-sound@vger.kernel.org, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Mon, Dec 28, 2026 at 1:23=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] ALSA: virtio: malformed Signed-off-by trailer missing closing
->   angle bracket
-> --
->
-> commit f2ad3db9e16c268d435d51e87b34bec71df177f5
-> Author: Weiming Shi <bestswngs@gmail.com>
->
-> > ALSA: virtio: skip PCM-less entries in virtsnd_pcm_build_devs()
-> >
-> > virtsnd_chmap_parse_cfg() calls virtsnd_pcm_find_or_create() for each
-> > channel map's hda_fn_nid. When a device reports at least one PCM
-> > substream on one functional group node ID and a channel map on another
-> > node ID without PCM substreams, snd->pcm_list contains a virtio_pcm
-> > entry with zero substreams.
-> >
-> > The first loop of virtsnd_pcm_build_devs() skips entries with no
-> > substreams and leaves vpcm->pcm NULL, but the final loop lacks that
-> > check and passes vpcm->pcm to snd_pcm_set_managed_buffer_all(), causing
-> > a NULL pointer dereference in preallocate_pages_for_all() during
-> > virtsnd_probe():
-> >
-> >   KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7=
-]
-> >   RIP: 0010:snd_pcm_set_managed_buffer_all (sound/core/pcm_memory.c:404=
-)
-> >   Call Trace:
-> >    virtsnd_pcm_build_devs (sound/virtio/virtio_pcm.c:489)
-> >    virtsnd_probe (sound/virtio/virtio_card.c:244)
-> >    virtio_dev_probe (drivers/virtio/virtio.c:349)
-> >    really_probe (drivers/base/dd.c:637 drivers/base/dd.c:715)
-> >
-> > Skip entries with a NULL vpcm->pcm in the final loop of
-> > virtsnd_pcm_build_devs(), matching virtsnd_chmap_build_devs().
-> >
-> > Found with an LLM-assisted code review and reproduced in QEMU; fix and
-> > changelog drafted with AI assistance and build-tested.
-> >
-> > Fixes: 29b96bf50ba9 ("ALSA: virtio: build PCM devices and substream har=
-dware descriptors")
-> > Cc: stable@vger.kernel.org
-> > Reported-by: <co+705c4b84e2357b9d@bugs.sh>
-> > Signed-off-by: Weiming Shi <bestswngs@gmail.com
->
-> [Severity: High]
-> The Signed-off-by trailer is missing the closing '>' on the email address=
-,
-> which fails Developer Certificate of Origin trailer validation.  It shoul=
-d
-> be:
->
->   Signed-off-by: Weiming Shi <bestswngs@gmail.com>
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227171446.18=
-73479-3-bestswngs@gmail.com?part=3D1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ASoC: SOF: pcm: set up the DSP widgets in hw_params
+ again
+To: Stefan Ghetu <stefan.ghetu@nxp.com>, Mark Brown <broonie@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>
+Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Ranjani Sridharan <ranjani.sridharan@linux.intel.com>,
+ Daniel Baluta <daniel.baluta@nxp.com>,
+ Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org, LnxRevLi@nxp.com, stable@vger.kernel.org
+References: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
+From: =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>
+Content-Language: en-US
+In-Reply-To: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 
-Sorry for missing the closing '>'.
-I'll fix the Signed-off-by trailer and send v2.
 
-Best regards,
-Weiming Shi
+On 27/12/2026 18:22, Stefan Ghetu wrote:
+> Commit f462697680aa ("ASoC: SOF: pcm: Split up widget prepare and setup")
+> moved the setup of the DSP widgets from the hw_params to the prepare
+> callback of the FE. The BE is prepared before the FE, and this powers up
+> the codec. So with IPC4 the DSP now configures its DAI only after the
+> codec is powered up.
+> 
+> This is too late if the codec takes its MCLK from that DAI. On the
+> i.MX95 EVK the WM8962 is the clock provider and gets MCLK from the SAI.
+> It loses the register writes done without MCLK, its DAC stays off and it
+> does not output the bit clock. The first playback after power on fails:
+> 
+>   aplay: pcm_write: write error: Input/output error
+> 
+> The next ones work because the SAI is still configured.
+> 
+> Set up the widgets at the end of hw_params, as before that commit. The
+> FE hw_params runs after the BE one, so the link DMA is already assigned.
+> The prepare callback still calls sof_pcm_hw_params(), which sets up the
+> widgets again if they were freed by a suspend or an xrun.
+> 
+> Fixes: f462697680aa ("ASoC: SOF: pcm: Split up widget prepare and setup")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> ---
+> Changes in v2:
+> - Set up the widgets in the hw_params of each FE, instead of setting up
+>   all the FEs of a BE when the BE is prepared. v1 touched other FEs without
+>   their locks and changed the order on Intel, as reported by Sashiko.
+> - New subject.
+> 
+> v1: https://lore.kernel.org/all/20261227152524.3678075-1-stefan.ghetu@nxp.com/
+> 
+> Tested on the i.MX95 19x19 EVK (IPC4, v7.4-rc1 based): the first playback
+> after power on failed 6 out of 6 times before and 0 out of 6 times with
+> this patch. Playback and capture at the same time, xrun recovery and
+> playback after s2idle with pm_test=devices work. Also tested on the
+> FRDM-IMX8MP with IPC3 on linux-next.
+> 
+> Not tested on Intel or AMD hardware. After a suspend the widgets are still
+> set up in prepare, as before f462697680aa.
+
+Can you open a PR with this so it will be tested in CI?
+
+> 
+>  sound/soc/sof/pcm.c | 36 +++++++++++++++++++-----------------
+>  1 file changed, 19 insertions(+), 17 deletions(-)
+> 
+> diff --git a/sound/soc/sof/pcm.c b/sound/soc/sof/pcm.c
+> index b4305dc43d61e..1eac423db9e37 100644
+> --- a/sound/soc/sof/pcm.c
+> +++ b/sound/soc/sof/pcm.c
+> @@ -123,8 +123,10 @@ static int sof_pcm_hw_params(struct snd_soc_component *component,
+>  	const struct sof_ipc_pcm_ops *pcm_ops = sof_ipc_get_ops(sdev, pcm);
+>  	struct snd_sof_platform_stream_params *platform_params;
+>  	struct snd_pcm_runtime *runtime = substream->runtime;
+> +	struct snd_soc_dapm_widget_list *list;
+>  	struct snd_sof_widget *host_widget;
+>  	struct snd_sof_pcm *spcm;
+> +	int dir = substream->stream;
+>  	int ret;
+>  
+>  	/* nothing to do for BE */
+> @@ -203,6 +205,20 @@ static int sof_pcm_hw_params(struct snd_soc_component *component,
+>  	/* save pcm hw_params */
+>  	memcpy(&spcm->params[substream->stream], params, sizeof(*params));
+>  
+> +	/*
+> +	 * Set up the widgets now and not in prepare: the BE is prepared before
+> +	 * the FE and that powers up the codec, which may need the clocks that
+> +	 * the DSP provides once its DAI is configured.
+> +	 */
+> +	list = spcm->stream[dir].list;
+> +	ret = sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
+> +	if (ret < 0) {
+> +		spcm_err(spcm, dir, "widget list setup failed\n");
+> +		spcm->stream[dir].list = NULL;
+> +		snd_soc_dapm_dai_free_widgets(&list);
+> +		return ret;
+> +	}
+> +
+>  	return 0;
+>  }
+>  
+> @@ -319,11 +335,7 @@ static int sof_pcm_prepare(struct snd_soc_component *component,
+>  	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+>  	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(component);
+>  	const struct sof_ipc_pcm_ops *pcm_ops = sof_ipc_get_ops(sdev, pcm);
+> -	struct snd_sof_platform_stream_params *platform_params;
+> -	struct snd_soc_dapm_widget_list *list;
+> -	struct snd_pcm_hw_params *params;
+>  	struct snd_sof_pcm *spcm;
+> -	int dir = substream->stream;
+>  	int ret;
+>  
+>  	/* nothing to do for BE */
+> @@ -356,20 +368,10 @@ static int sof_pcm_prepare(struct snd_soc_component *component,
+>  		return ret;
+>  	}
+>  
+> -	list = spcm->stream[dir].list;
+> -	params = &spcm->params[substream->stream];
+> -	platform_params = &spcm->platform_params[substream->stream];
+> -	ret = sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
+> -	if (ret < 0) {
+> -		dev_err(sdev->dev, "failed widget list set up for pcm %d dir %u\n",
+> -			le32_to_cpu(spcm->pcm.pcm_id), dir);
+> -		spcm->stream[dir].list = NULL;
+> -		snd_soc_dapm_dai_free_widgets(&list);
+> -		return ret;
+> -	}
+> -
+>  	if (pcm_ops && pcm_ops->hw_params) {
+> -		ret = pcm_ops->hw_params(component, substream, params, platform_params);
+> +		ret = pcm_ops->hw_params(component, substream,
+> +					 &spcm->params[substream->stream],
+> +					 &spcm->platform_params[substream->stream]);
+>  		if (ret < 0)
+>  			return ret;
+>  	}
+
+-- 
+Péter
+
