@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=61.135.153.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451495;
-	b=ZMFxQnbPa1+GFykkzAr/Pi6PGeQbm47mH5Q78r6VIVhsB+ec65v+wa3DwDbEwJFQs9zW
-	 Hu37xEoj7RFnOwxzMkIuV2XUvZtenLqRYfJdDBlbyWxCTwvpawE4/Pcl+BGXh7ZT3/cDT
-	 2jcSJZsdhG/ULD0On79KPt4EBLfivmWYtyxZK5ArJH5iRFMy7nywUTYuZcvipkpDKQnYy
-	 QTP6lUgLx+YB7O6NveoMrTjX96CQ4YojLUfwJe/aEsGWODQ4R+qfHM0+vSc4WdOWp0Z/n
-	 jiw4gg2Zf66W1qV2TnTv/s0+TsKTVtB7CLY0snyZHqpkwD2I79AOuF7pdp4x+TcamYA==
+	t=1798452775;
+	b=r2A1ZD1ceSjTEJxkU+tgqelzL9MIryg1VqEFHC7Ai5QAuLZNn9V7y/tLpKu4m6Rc/FNj
+	 p/pn/4eNMZa3qnlkKOPzlK9wsBq5gRYYTkKbzY8/UcVxrd8Ud7ry+4uuefAK1SfrT2esa
+	 g4l/a6Bx4pKkWOYq5O7qbJIBlIjU0/od6uaLiSDMY01DQ4cWqeXn5iTBPLoKraY2RrzDt
+	 hCKdPOmcA+5zE9DlPfHLB+7DiKF91KENmBMvqNZNPYEaLuBhZTErCRjSHs2wVIYIervD5
+	 IB+g2cyD4sfeEr8WiJbZSoEppzE4o8bkJeVlX+E5JpWDoeWE3y/ps+dTAWIkHOkT6tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451495;
-	h=DMARC-Filter:Received:X-Sender:X-Auth-ID:X-SMAIL-MID:X-SMAIL-UIID:
-	 From:To:Cc:References:In-Reply-To:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 Thread-Index:Content-Language;
-	bh=NfVFSUYCQyYljJ9wDKgyBOunpo9/QoVgwX7IA5spvjk=;
-	b=ftqmyIYN7ZDPkJfsgk6hP3EA//l0qxSbuu2aFTyb4zqgMn2EbzmtCxcpluMMfMkfQkKN
-	 b/ZSAyElQAy21Ath8CyUO5c/hnARDJP+auACh/qr7AfUEVyMtPcsCVWlP4VXxC3MSF9eZ
-	 d8W045FfCrtm/8KacoCXeHsTtc3UGjv/2JVXmYH/F6hMxCcehN4EK6bt49OkTT/HFI/B5
-	 EdMFsXlRb7dzHOz6riWzUVy9Xz6H8BehHVCofahXyD+aOpGuurybbGpbmT/vAkCq7PZBq
-	 eBKkzgXYsw9mhGvbeRtz1NZqZYKnQ44YPAFX6LJkv0ceuRThQP1Z5se5fgODRLUzijw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452775;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mA2CzJb4Ptdbygzzn9jYBtDw8GP4UnvxJMvc7zj/pr4=;
+	b=xets00iyU+Uwz9uBWa6SGsV+hqSwJNZw9vCuKHtcLhGeA0Ka7X8UCHM0lJCbw0RD/7Gt
+	 eXOiP6OaOVS4J6icUc/N9WqS8GvXBP1Nx4epPx5WBQkUgGXKs4NHTiurtAgHUTJqj/hm4
+	 NYV3FHzTEx7d8+nOe5xrTMxlpWIOyvNaBiMYgeVQPQ41QsgE8v8RCeK73EH+W/FntyuTf
+	 dULWZwxsF34svuXlG0I3H9Y8kZltdVavzMk2FL/6zshDYglBNAklcIN6GIn1bVH7ObCIL
+	 Nvx3EHD2UbmcX6Jo4lVPbvuD+4MvqAlFhYeWYeOWv66j49o1QWBfYuS/EVtcF0EnTsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=everest-semi.com;
-	spf=pass smtp.mailfrom=everest-semi.com;
-	arc=none smtp.remote-ip=61.135.153.176
-Received: from smtp153-176.sina.com.cn (smtp153-176.sina.com.cn [61.135.153.176])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hOQnzzw+;
+	arc=none smtp.remote-ip=95.215.58.228
+Received: from out-228.mta1.migadu.com (out-228.mta1.migadu.com [95.215.58.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15B3606A682
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 09:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D15B3606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=everest-semi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everest-semi.com
-Received: from unknown (HELO DESKTOPQJC4P40)([58.38.107.94])
-	by sina.net (10.54.253.38) with ESMTP
-	id 6B3231190000056C; Mon, 28 Dec 2026 17:51:21 +0800 (CST)
-X-Sender: zhangyi@everest-semi.com
-X-Auth-ID: zhangyi@everest-semi.com
-Authentication-Results: sina.net;
-	 spf=none smtp.mailfrom=zhangyi@everest-semi.com;
-	 dkim=none header.i=none;
-	 dmarc=none action=none header.from=zhangyi@everest-semi.com
-X-SMAIL-MID: BD4166C4F3BA49659719CF2885DEBDC8
-X-SMAIL-UIID: BD4166C4F3BA49659719CF2885DEBDC8-20261228-175121
-From: <zhangyi@everest-semi.com>
-To: <alex092lap@gmail.com>,
-	<broonie@kernel.org>
-Cc: <lgirdwood@gmail.com>,
-	<perex@perex.cz>,
-	<tiwai@suse.com>,
-	<linux-sound@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-References: <03d601dd9678$8f217780$ad646680$@everest-semi.com> <20261228092820.3731118-1-alex092lap@gmail.com>
-In-Reply-To: <20261228092820.3731118-1-alex092lap@gmail.com>
-Subject: =?gb2312?B?u9i4tDogW1BBVENIIDEvM10gQVNvQzogY29kZWNzOiBFUzgzODk6IA==?=
-	=?gb2312?B?a2VlcCB0aGUgcGluIHB1bGxzIG9uIHBvd2VyLWRvd24=?=
-Date: Mon, 28 Dec 2026 17:51:22 +0800
-Message-ID: <03df01dd96b0$ff868780$fe939680$@everest-semi.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26478606A31F
+	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 10:12:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26478606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hOQnzzw+
+X-Envelope-To: linux-sound@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=d+RrOF1ebF7tGYxeEwy8XGezAZNVHisnJWmMTFOUDhE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798452772; v=1; x=1799057572;
+ b=hOQnzzw+6QlQ2r2A5mtiAKg98g3KGihkN6Pg98DE01RE9w4l+Ax8yZL3FBZCU1VVBWNjuY57
+ +Rc2JCcOG52YRqDO7UrUpub/6rIULko/MHFtSqZQGVOvbgJMkv7/v8Kvru/8sHob0IzM5mRyoL2
+ zNdz15TGJkQpgJGDwpaSElYg=
+X-Envelope-To: linux-sound@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aa1eb81222ad74ce;
+	Mon, 28 Dec 2026 10:12:52 +0000
+X-Mizu-Trace-ID: aa1eb81222ad74ce
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <febfa787-ab0c-437f-8217-5f294bca2516@linux.dev>
+Date: Mon, 28 Dec 2026 11:10:03 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,31 +58,83 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="gb2312"
-Content-Transfer-Encoding: 7bit
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: AQGGeqdsH25f4rWuVukktRRhuNwNrwHpbRn5uBEguuA=
-Content-Language: zh-cn
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 02/11] soundwire: amd: add ACP7B/7E/7F hardware backend
+To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>, vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, Sunil-kumar.Dommati@amd.com,
+ venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
+ Mario.Limonciello@amd.com, Poojitha.N@amd.com, deep.harsora@dell.com,
+ Richard.Gong@amd.com, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
+ <20261217111601.3595292-3-Vijendar.Mukunda@amd.com>
+ <88d88cfe-b4e4-495b-b5f4-70c1f10ae0cb@linux.dev>
+ <6f24dd28-f335-47ba-a399-77cb459ff998@amd.com>
+ <22f9454e-959c-4495-a038-83de5606ef2d@linux.dev>
+ <100b4157-fa4d-457c-b977-033a0846b3b4@amd.com>
+ <2329eb65-cf9c-4f95-9479-1c585d275853@linux.dev>
+ <f56cd7a7-f085-4695-a6df-94687a68f4db@amd.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <f56cd7a7-f085-4695-a6df-94687a68f4db@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On 12/28/26 04:15, Mukunda,Vijendar wrote:
+> 
+> 
+> On 12/27/26 14:44, Pierre-Louis Bossart wrote:
+>>> The concern is a specific corner case: clock scaling with a fixed
+>>> frame shape, where only the clock frequency changes (for example,
+>>> frame fixed at 64x8, clock 3.072 MHz to 6.144 MHz). If the new
+>>> stream's DMA starts before the bank switch commits, bus clash
+>>> errors are reported, and the bitslot overlap between the new
+>>> stream and the existing stream causes the existing stream's audio
+>>> data to get corrupted. When the new stream is closed, the
+>>> existing stream audio is restored cleanly.
+>> Humm, does anyone actually care about this corner case? It's allowed by
+>> the SoundWire spec, but it makes more sense to keep the frame *rate*
+>> constant rather than to keep the frame *shape* constant. It's also a lot
+>> more intuitive, i.e. when you increase the bus clock by 2x you make the
+>> frame 2x larger by doubling the number of columns (except for the 12MHz
+>> case).
+> Yes — AMD ACP7x platforms require fixed frame shape support.
+> Some platform configurations define the frame shape (rows and
+> columns) via ACPI, and only the clock frequency changes when
+> additional bandwidth is needed. This is a real hardware
+> requirement, not a theoretical corner case.
+> 
+> The AMD SoundWire bandwidth calculation is fundamentally
+> different from Intel's. Intel's sdw_compute_bus_params()
+> derives the number of columns from a fixed frame rate target.
+> AMD's amd_acp7x_sdw_compute_bus_params() selects a
+> pre-defined frame shape based on clock frequency — the frame
+> rate is a result of the selection, not a fixed target. As a
+> result, AMD does not mandate a fixed frame rate.
+> 
+> AMD ACP7x platforms support both dynamic frame shape and
+> fixed frame shape with clock scaling, selected via the
+> dynamic_frame ACPI property.
 
->OK, I'll drop patch 1 if your fix works here.
+If ACP7x support both dynamic frame shape and fixed frame shape, is
+there any reason why the fixed frame shape would be selected?
+
+> Both the 48 MHz and 49.152 MHz clock families support
+> constant and varying frame rates. In dynamic frame mode,
+> when the frame shape is selected to maintain a constant
+> frame rate, both families achieve this. The 49.152 MHz
+> family, for example, maintains a constant 48,000 fps by
+> doubling columns as the bus clock doubles:
+>   64x2 at 3.072 MHz bus clock
+>   64x4 at 6.144 MHz bus clock
+>   64x8 at 12.288 MHz bus clock
 >
->It's odd though. Replaying the writes from es8389_remove() one by one
->with i2cset, the codec stays at 0x10 until the last one, 0xF2=0x00. Then
->it's at 0x12. Writing 0xF2=0x7F at 0x12 brings it back. There's no 0x7E
->write to ES8389_RESET in between.
->
->Only writing 0xF2=0x00 while the codec is running doesn't move it.
->
->Is ASDOUT also the address pin? That would explain it, if 0xF2 turns off
->the pull on it.
+> Dynamic frame mode works correctly without any delay in
+> post_bank_switch.
 
-I checked with the designer, and you can change the ES8389_PULL_DOWN setting
-to 0x10.
-This won't cause any other issues.
+That makes the fixed frame shape even less desirable, no?
 
-ZhangYi
+Even if you want to support this mode, then why not add an if test to
+only add the delay for the static frame shape?
 
 
