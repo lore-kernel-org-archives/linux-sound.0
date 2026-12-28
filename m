@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462333;
-	b=vzo0Jk8ZHPSBIKqBHmUvvRGWQh9YPJECnLrDhviwpY6QjQyRlkxAGUWmL9X9dEiBZ0vu
-	 jST+Gk7abketPhoAj074QiuXUJPHfnmaH1dcJK5+tK8DDTzDepdo7Z0YjmlDY2RsfDSi6
-	 c90+lipeijpx2U92m1yUNJM5FwW2/VRUGQ02azjUJqjGgvPfCHSRNJmP+fGn1KCCyJnwW
-	 N6tQH/uqUkxN4OzFvgcA4tgkN7E5zB3hnNH3A6zAELrlbbrmG/b4OAaaCLrpFHKTcZsg7
-	 cCrIVH7WYo7ZOTH4vtAJm0nxfv/IO2WMmF5ErEzxtgX6QLH/A/YWD9m7jnG5lzIUDrw==
+	t=1798462354;
+	b=0mcX8vxy/j3vtqaogx+xL9eg+JwJQaf9pSxafAh3F6YracOCLLmzDA8Wa+XXmjur95bd
+	 O2Sr6/0wb0L05I87OTmfHT0rmvFCUB/QpFHIE/fI8noP/Pz6kkT5Xac18sX4FX0slSDsg
+	 kc+JTSuVhCcIHdqvxZpsb+nn1MWjfywdUeP5POXriAvWKAcvIdYkfoSe4b8sNr0+f1ohP
+	 /btDw1WPKjuFpS4nmXhgofjnmZ1yKnJstJnfhT95yGh+fgVS1N4Vb32kWeWsflxB87LYG
+	 Tv8z1BxkeMlWZTJzQ+LbFhgDCVj/Cbg6dtsMfbJtqI9+TkqC2IE1rt88yw4YOAT13Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462354;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=X3F5EGOMdtkdQcCFvObOyBH/HSpdJlQLpbN50//QDHg=;
-	b=m1I3LcsGbqWl9Qmx4lPuhRsODx9KB98J68wZXVAcRDQEC9/j60f36yovDoMZuYgiIDbO
-	 qr9SBeGDVNnqaCn1jnXtFJRvF8Mnp0G4TZgsMvPdGqiTniokQLmgDb39Oq9oD2O1erV4p
-	 7/VKooyHoixWqqAc/0/Ik5GqULNhPS5Byp6DZaH/0yQ34I8LrsOZWzewtuUuCWAJXHfeK
-	 1dgRk4POf5LJlbTK2mYbSkoO5/BzUVLo470qo2pVnlp/SEl7EPVc/bTcRPix8D2A1jGBu
-	 fszUtVbcZKZ1ywzzZqw3Mcvyx+j4IRzf47zbPf/jST+scAWL30S/dZL/+beXN4ffMJw==
+	bh=cbhx/X87tQF4ilUuPVbZJlTGhD+zQF66BkIg4VnTKwk=;
+	b=WcJTnBP3pMFTAeplKKydxv+DMUXbg/iziJByYMD5PZSQFQBqgvBFBUwl3fNj9BPVGCRN
+	 Ry5A74zvPHgAQQYK9GU1ANnv+rT8AtiQgOCGm/TVD42ZoYVhw0mtPWckJQkpwFA+5sxE2
+	 A9322TB3WqDttFSv8VQTAsY/ux83gTwp1g2uo8VM6rUE6wzekMOXj/0cPhpUTScRdaTzL
+	 AmBXVA7xS5O7liKBpGmiKBPNzzUZaccKTN8CGWLo6BWC571rOBIPe5XwHx97oORA9ovAE
+	 EBr0M0HAjdZfyI3kUfmwGe6NhAM4NBpj/a4Wo02lGeXx3kkrM06lRj3RbSDG4QK3W4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REWni1Io;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BpW8oueW;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08935606A31F;
-	Mon, 28 Dec 2026 12:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08935606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5774B606A68E;
+	Mon, 28 Dec 2026 12:52:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5774B606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REWni1Io
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BpW8oueW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=X3
-	F5EGOMdtkdQcCFvObOyBH/HSpdJlQLpbN50//QDHg=; b=REWni1IoKA14h7Bqs7
-	ht/4gxRTNEWtTIdqrk4KUCeyUWwMxS3pY2kKHG5NSuhZmYXkgzm7xRoD2qi76C5U
-	gw0zZfgGQQhp9L1v7cGuSyyt02Lb46YULPcqbqUiYRYogBP7M0zHzxvRmoP0eqrv
-	YUGDaRO5Zdfh3MLVg4+pxUtGQ=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=cb
+	hx/X87tQF4ilUuPVbZJlTGhD+zQF66BkIg4VnTKwk=; b=BpW8oueWW0GvrIQ6lL
+	gChfk4uG76JdkMinEscUh2ytExytMRva8k8jpHKfgWW04Zl6TVCyoQevI1Ol5GUA
+	7/0GfS+ayH/AFU0SiegzBBNAPx/sGgWRBbRLzgUw/3P0s+dO/V3ydOUfCB2L98Yd
+	oT1aejjivKdqi8dS8V+v24mh4=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wAXHZYKWzJrS6DrQw--.12371S2;
-	Mon, 28 Dec 2026 20:50:19 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P55JWzJr5A70OQ--.4844S2;
+	Mon, 28 Dec 2026 20:51:22 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: vkoul@kernel.org
 Cc: yung-chuan.liao@linux.intel.com,
@@ -65,9 +65,9 @@ Cc: yung-chuan.liao@linux.intel.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/4] ASoC: qcom: q6asm: expose MSB-aligned 24-bit capture as S32_LE
-Date: Mon, 28 Dec 2026 20:50:14 +0800
-Message-ID: <20261228125014.3941-1-riverzhou2000@163.com>
+Subject: [PATCH 4/4] ASoC: qcom: sm8250: cap Y700 playback to 48kHz for CS35L45 protection DSP
+Date: Mon, 28 Dec 2026 20:51:17 +0800
+Message-ID: <20261228125117.3969-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <river-03-audio-cover-20261228@163.com>
 References: <river-03-audio-cover-20261228@163.com>
@@ -81,80 +81,32 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAXHZYKWzJrS6DrQw--.12371S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr4xGr4fXrykXF18Cr4DJwb_yoW5Aw45pa
-	97WwsrKryrAFyfAF1DGr48WFn3A3y8AF9xKr1DZ340kr1YkF95XF12kr1qgw45K3y5GrWx
-	Xr4qq3yF9rZ3G3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3HUDUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wtARGsyWwuwZgAA37
+X-CM-TRANSID:PygvCgD3P55JWzJr5A70OQ--.4844S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7JFy5Zw1kXw4kWF4UGFykZrb_yoW3Arc_Ga
+	1Yga1ruayqkrs8A3yqqrsxtrW5ZrZ2v3yqq3ZagF4UKryDta95AryUXrs3WFZ3Wrs3Aw15
+	u3Wqgay8ta4IgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0gAw7UUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7ApQVGsyW0rosgAA3w
 
-The ADSP linear-PCM capture with bits_per_sample=24 writes each 24-bit
-sample MSB-aligned in a 32-bit word (low 8 bits zero).  ALSA S24_LE
-expects the valid bits in the low 24 bits, so requesting S24_LE produces
-8-bit-shifted samples - the q6asm capture S24_LE misalignment that forced
-WirePlumber to pin the microphone at S16LE.
-
-Offer S32_LE instead of S24_LE for capture.  q6asm_dai_hw_params() already
-maps S32_LE to bits_per_sample=24, and q6afe TX CODEC DMA port only
-accepts 16/24-bit widths (bit_width=32 is rejected by the AFE with
--EINVAL), so pass 24 valid bits in q6dma_hw_params() for S32_LE capture.
-The ALSA buffer is then a normal signed 32-bit word carrying 24 valid
-bits: 24-bit ADC resolution in a 32-bit container.
-
-Verified on Lenovo Legion Y700 (TB-9707F, SM8250), kernel build #62:
-PipeWire with audio.format=S32LE on the microphone shows S32_LE in
-hw_params and captures 24-bit data.
 ---
- sound/soc/qcom/qdsp6/q6afe-dai.c | 13 ++++++++++++-
- sound/soc/qcom/qdsp6/q6asm-dai.c |  4 ++--
- 2 files changed, 14 insertions(+), 3 deletions(-)
+ sound/soc/qcom/sm8250.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/sound/soc/qcom/qdsp6/q6afe-dai.c b/sound/soc/qcom/qdsp6/q6afe-dai.c
-index ce7e9ebcd..c6348ac5a 100644
---- a/sound/soc/qcom/qdsp6/q6afe-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6afe-dai.c
-@@ -484,7 +484,18 @@ static int q6dma_hw_params(struct snd_pcm_substream *substream,
- 	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
- 	struct q6afe_cdc_dma_cfg *cfg = &dai_data->port_config[dai->id].dma_cfg;
+diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
+index ba93032d9..2e74ba8a8 100644
+--- a/sound/soc/qcom/sm8250.c
++++ b/sound/soc/qcom/sm8250.c
+@@ -76,6 +76,10 @@ static int sm8250_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
  
--	cfg->bit_width = params_width(params);
-+	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
-+	    params_width(params) == 32) {
-+		/*
-+		 * S32_LE capture means 24 valid bits in a 32-bit container:
-+		 * q6asm-dai configures ASM with bits_per_sample=24. The TX
-+		 * CODEC DMA port rejects bit_width 32 (AFE returns EINVAL),
-+		 * so tell AFE the same 24 valid bits it gets for S24_LE.
-+		 */
-+		cfg->bit_width = 24;
-+	} else {
-+		cfg->bit_width = params_width(params);
-+	}
- 	cfg->sample_rate = params_rate(params);
- 	cfg->num_channels = params_channels(params);
- 
-diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-dai.c
-index 2055a7b36..44a047f82 100644
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -97,7 +97,7 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_capture = {
- 				SNDRV_PCM_INFO_INTERLEAVED |
- 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
- 	.formats =              (SNDRV_PCM_FMTBIT_S16_LE |
--				SNDRV_PCM_FMTBIT_S24_LE),
-+				SNDRV_PCM_FMTBIT_S32_LE),
- 	.rates =                SNDRV_PCM_RATE_8000_48000,
- 	.rate_min =             8000,
- 	.rate_max =             48000,
-@@ -166,7 +166,7 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_playback = {
- 				  SNDRV_PCM_RATE_176400 |		\
- 				  SNDRV_PCM_RATE_192000),		\
- 			.formats = (SNDRV_PCM_FMTBIT_S16_LE |		\
--				    SNDRV_PCM_FMTBIT_S24_LE),		\
-+				    SNDRV_PCM_FMTBIT_S32_LE),		\
- 			.channels_min = 1,				\
- 			.channels_max = 4,				\
- 			.rate_min =     8000,				\
+ static int sm8250_snd_startup(struct snd_pcm_substream *substream)
+ {
++	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
++		snd_pcm_hw_constraint_minmax(substream->runtime,
++					     SNDRV_PCM_HW_PARAM_RATE, 44100, 48000);
++
+ 	unsigned int fmt = SND_SOC_DAIFMT_BP_FP;
+ 	unsigned int codec_dai_fmt = SND_SOC_DAIFMT_BC_FC;
+ 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
 -- 
 2.43.0
 
