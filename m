@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499146;
-	b=EkIIqtLMjHj+S6qhu8VKe0YJwWK0wr1iFSBZZ3tWnw2CSMtJNtpNUVvqo2uthtZNV6+8
-	 ZYxsw3op+YOJHRHbK9h6zn9DKnX5Q5Bd8xmfc1bWXiIFbZqniGJeu2A+BaxkbGmTr+oVV
-	 wmfxxUuqq7/3xdyAHkSDhoRfy+vIAEzSIxDmbjUyEb68na79TVDfZt4CLmtrMnys6laat
-	 qRj2XdjEy7rY8+/ifmLMI6ApB+iWmAp/ptWKJotjIYs0m/MHnhyy0l4Scv0Bdid8I/lnz
-	 4V5mmQOBBxTHkjO3Kv/F3G6eNmlBk41IffakmIJXSThnpKPFxv1CMlt4xZOeLvufTvg==
+	t=1798499651;
+	b=NA3tUZ3Hh5deNnDgTKdG6hd5Qmm+WQP5oV1asIRdAMgRf8bvmbQKQo5YSHdrV40ipTOb
+	 hNCaY2F5tDm2U0hHO7HaE3QHcIse/M6Flhl0X66fRu/V1SU+wJYr2PNU4S/hym+Wxc7o+
+	 xAg5PB06dAwUYCZajJIRGsmX8KfBAb71RenE6fPqysuUFVTM/LSiEK6UXlgjRqcyTZnGc
+	 NIsJm+sHWdLunzTsSUbu5iU6p2vTaRbO3rRfzWTrH3GHEizYbpx3UWMFktE3LRTf0D53c
+	 djkrgNrRKtBybd9qDbsKoUEyZ4Qs8MiNiNPHUUkvCaUgxzSk+sm5vCYAWCcwTdjUNMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499146;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=RHtXMGmNsLacQWey72QZ1feRg9sWH9DMAnQkAOm95Z4=;
-	b=wHsK7YJJbiNZRwQRCHGvukCkbO54O6pOdV0+uiavGOc/U7JfASvorP/iYqHAuxUfeihY
-	 ZFTfJh1h/nR6EUB83FKHVTNSwNLSSDVqAqZ3sk04+Rse2l2n1B2vxKbIMJqkpLvBXgcyt
-	 YnYCOo3zhGCyaICZDCABH3dgxTAkBEw6uoofZBrqBcJNMZqVTzOS3RnnDIz+rPIjR/i75
-	 NRC0b9tOmoZdaTt/Z3yu0qWRXn9Td6dOPG/uqUtq1empJk6PAM+yEIAjZBkSIVgXhRkRA
-	 9IgxxyVC1muk1CWyNpWNWQ340K3pow6Rez01DJoZdX54X3bKMrFr4XWyxCvYHp6gDuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499651;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/WtZebQYa0MhFx9xwsPzu+wdFaXSjwPl8QYu0tCmJ5k=;
+	b=oBuOS7i+3cXmlQ79h5zHfe6OsIb2+UJvvhT7QPMuAN4rz9Khdht3kv7tk0nD74Nbxncw
+	 5P9PxrBZZkGLOyUrFJvgR1o/AqFGABXutQXP+oabWfAQwBBWWeyV9MALpWmbvfNs497fS
+	 FcZLRnIOzwkFikIqdP4UvFGpiwKUXTag6xm0eeXxuPPW5GeUhrkb3yjTpdWzLT8/jl/94
+	 xX6xXnmUodL7GP0UH6fwRSu0UulRCAqVcWlI30QMv4oKYyKaZUONEpFNMyuUR5zx1bxTy
+	 Ilp7m6X9O5hO4Vju3/TCaTB2CPvMZwYPQycrwA3HOu4HfVPwABavcXgvePbxlYuNmQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDx+b6jU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I2ZD/Ve9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67CD4606A686;
-	Mon, 28 Dec 2026 23:05:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BDBA606A31F
+	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 23:14:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDx+b6jU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27D1C1F000DB;
-	Mon, 28 Dec 2026 23:05:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2ZD/Ve9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD7091F000DA;
+	Mon, 28 Dec 2026 23:14:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499146;
-	bh=RHtXMGmNsLacQWey72QZ1feRg9sWH9DMAnQkAOm95Z4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dDx+b6jUwQ6pPt0HKEnRIbZvTEMZR/xV1QuQ/nxnGlpgo5gXsopW/bTmwVjnUVrfF
-	 JEIwMuvvRerNl5ZloJ+SBQXEb5oVA++jajdK31dziI3omr7BQY0fwwWqRj5a3bEMkh
-	 9WjK+/mBZTxUKBvLY6d8ay5rQlGYVYYfuirKtkBJ20p8D/In8VKa2XD6nURiqpQQgE
-	 tD0IrFF3tr93fkt2deVaSFvH7XS5WdHmKTsjuK7BRNhCxzVDQZZZIXRMB0kN+yk6bZ
-	 TNsPWipWIdh/zC61OL64WQgPmE3+rf4UeSPzygF8nJzoKu/eEOYD8WI+8gCl01d7A6
-	 /8CbQ2b7zVBJg==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 29F10436367F;
-	Mon, 28 Dec 2026 23:05:44 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: krzk+dt@kernel.org, lgirdwood@gmail.com, conor+dt@kernel.org, 
- robh@kernel.org, Shenghao Ding <shenghao-ding@ti.com>
-Cc: 13916275206@139.com, devicetree@vger.kernel.org, 
- linux-sound@vger.kernel.org, baojun.xu@ti.com, k-lu@ti.com
-In-Reply-To: <20261218232048.1318-1-shenghao-ding@ti.com>
-References: <20261218232048.1318-1-shenghao-ding@ti.com>
-Subject: Re: [PATCH v1] ASoC: dt-bindings: ti,tas2781: TAS2573 product link
-Message-Id: <179841293950.962067.10622624591370007966.b4-ty@b4>
-Date: Sun, 27 Dec 2026 23:08:59 +0000
+	s=k20260515; t=1798499650;
+	bh=/WtZebQYa0MhFx9xwsPzu+wdFaXSjwPl8QYu0tCmJ5k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I2ZD/Ve9nWOYnY5LYrLcNwaNeQLNlJLJz9VLTf/fATDMExqX7HmR0kf5FDCmXi9l+
+	 xDd91Spq302hpfFQY5DXHL5PD/8QN6yL5Lp2d+usDYkrBtLyW1m8bC+1QnE0BJh9BG
+	 +1O2+jz4gaw/1hBq3S/QIf5haIQJBioMs87T7zacXla341OLYR2elhifftTYeDCnP4
+	 Zb1Dt6itUqNFAjQBQhnSg95i4o8arHfZFDz75rO6DWiWQmaaJqhvdWqb7FGgyrhAUp
+	 j0rycL7c5uvXbdcGibdTUMFX9NuDsAIj+cyT5s+cKGM8f76a1BTFRN7NZok0hulmWj
+	 oL+guChmo6avQ==
+Message-ID: <sashiko-outbox-290984@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] ALSA: hda/realtek: Wait for headset mic detection
+ at probe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Oleg Kucheryavenko" <oleg.kucheryavenko2018@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261228225928.17700-2-oleg.kucheryavenko2018@gmail.com>
+References: <20261228225928.17700-1-oleg.kucheryavenko2018@gmail.com>
+ <20261228225928.17700-2-oleg.kucheryavenko2018@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,46 +61,164 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1121; i=broonie@kernel.org;
- h=from:subject:message-id; bh=INrfrepPz/p8IN2eb8Nk0lNzaxvfWmZ5GrfmN486JgY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXnusZN2UEpz8+hbH5pe+BqI7NV7yv/KS/jezq3fP3
- i2usbKtHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjI1rWMDOv89HjXFn8KjlXQ
- 0Eh+J7Xx6uRFxyVumd24Vrt57RWh6W8YGV6aXJSOtugp/z/5q/f3zRvb7hgcful0xOkkU4HvCoV
- V5zkA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Date: Mon, 28 Dec 2026 23:14:10 +0000
 
-On Sat, 19 Dec 2026 07:20:48 +0800, Shenghao Ding wrote:
-> ASoC: dt-bindings: ti,tas2781: TAS2573 product link
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] ALSA: hda/realtek: stale jack cache and skipped auto-mic
+  after wait
+- [Medium] ALSA: hda/realtek: 1s probe sleep in
+  alc_wait_headset_mic_detect()
+- [Low] ALSA: hda/realtek: raw pin sense read bypasses read_pin_sense()
+- [Low] ALSA: hda/realtek: alc2xx_fixup_headset_mic() waits when restart
+  no-ops
+- [Low] ALSA: hda/realtek: hp_pin sense checked immediately after HP JD
+  reset
+- [Low] ALSA: hda/realtek: unlocked core.registered read races with
+  register
+--
 
-Applied to
+commit ff0d0361bb9fc2433a242ec629d5cd5b0511df35
+Author: Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+ALSA: hda/realtek: Wait for headset mic detection at probe
 
-Thanks!
+This commit adds alc_wait_headset_mic_detect() and calls it from
+alc2xx_fixup_headset_mic() during HDA_FIXUP_ACT_INIT to poll pin 0x19
+for up to one second at probe when the headphone jack is plugged in.
 
-[1/1] ASoC: dt-bindings: ti,tas2781: TAS2573 product link
-      https://git.kernel.org/broonie/sound/c/c2048fd43c3d
+> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
+/alc269.c
+> index 4c0da98cfe426..c1ea5093462ae 100644
+> --- a/sound/hda/codecs/realtek/alc269.c
+> +++ b/sound/hda/codecs/realtek/alc269.c
+> @@ -4035,6 +4035,29 @@ static void alc287_fixup_bind_dacs(struct hda_code=
+c *codec,
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+[ ... ]
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+> +static void alc_wait_headset_mic_detect(struct hda_codec *codec, hda_nid=
+_t nid)
+> +{
+> +	hda_nid_t hp_pin =3D alc_get_hp_pin(codec->spec);
+> +	int i;
+> +
+> +	if (codec->core.registered || !hp_pin ||
+> +	    !snd_hda_jack_detect(codec, hp_pin))
+> +		return;
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+[Severity: Low]
+Can the unlocked read of codec->core.registered race with
+snd_hda_codec_register()?
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+snd_hda_codec_register() enables runtime PM and calls snd_hda_power_down()
+before taking bus->core.reg_lock to set codec->core.registered =3D true.  On
+ASoC hdac_hda platforms where pm_runtime_allow() is active without an
+autosuspend delay (or during sysfs reconfig_codec() reprobe), the codec can
+suspend and then resume concurrently before registered becomes true:
 
-Thanks,
-Mark
+CPU0                                CPU1
+snd_hda_codec_register()
+  pm_runtime_enable()
+  snd_hda_power_down()
+                                    print_codec_info()
+                                      ...
+                                        alc_wait_headset_mic_detect()
+                                          codec->core.registered  <-- race
+  spin_lock_irq(&bus->core.reg_lock)
+  codec->core.registered =3D true
+  spin_unlock_irq(&bus->core.reg_lock)
 
+This is a data race on codec->core.registered, and a concurrent runtime
+resume observing false will enter the polling loop.
+
+> +
+> +	for (i =3D 0; i < 50; i++) {
+> +		if (snd_hda_codec_read(codec, nid, 0, AC_VERB_GET_PIN_SENSE, 0) &
+> +		    AC_PINSENSE_PRESENCE)
+> +			return;
+> +		msleep(20);
+> +	}
+> +}
+
+[Severity: Medium]
+Does returning here without invalidating the jack cache leave the headset m=
+ic
+unplugged and auto-mic stuck on the internal microphone?
+
+During snd_hda_codec_build_controls(), alc_init() runs snd_hda_gen_init()
+before HDA_FIXUP_ACT_INIT.  On systems with an HDA internal mic
+(spec->auto_mic set), snd_hda_gen_init() calls snd_hda_gen_mic_autoswitch(),
+which reads pin 0x19 before alc_combo_jack_hp_jd_restart(), caches the
+unplugged state with jack->jack_dirty cleared, and selects the internal mic.
+
+After the wait completes, snd_hda_jack_add_kctls() and
+snd_hda_jack_report_sync() call jack_detect_update(), which skips re-reading
+pin 0x19 because jack->jack_dirty is 0, and call_mic_autoswitch() is never
+re-run.  Marking the jack dirty and running snd_hda_jack_poll_all() after
+detection would refresh both the reported jack state and the capture mux.
+
+[Severity: Medium]
+Is a synchronous 1-second polling loop here acceptable when probe holds
+codec->bus->core.codec_bind_lock and is not always asynchronous?
+
+Whenever mic-less headphones or external speakers are plugged in, the loop
+sleeps for 50 * msleep(20) while holding codec_bind_lock, delaying sibling
+codecs on the HDA bus, sound card registration, and synchronous paths such =
+as
+hdac_hda_codec_probe(), cix_ipbloq_hda_probe(), and sysfs reconfig_codec().
+
+Setting codec->core.registered =3D true in snd_hda_codec_register() before
+snd_hda_power_down(), then calling snd_hda_jack_set_dirty_all() and
+snd_hda_jack_poll_all(), would close the pre-registration unsolicited-event
+window for all codecs without adding probe latency.
+
+[Severity: Low]
+Should this check is_jack_detectable() and use read_pin_sense() instead of
+reading AC_VERB_GET_PIN_SENSE directly?
+
+Unlike snd_hda_jack_detect() above, the raw verb read skips
+AC_VERB_SET_PIN_SENSE when AC_PINCAP_TRIG_REQ is set and ignores
+codec->inv_jack_detect, so an inverted-sense hint causes the loop to exit
+early or time out.  Omitting is_jack_detectable() also lets jack_detect=3D0
+hints or non-detectable pins sleep for the full second.
+
+> @@ -4054,6 +4077,7 @@ static void alc2xx_fixup_headset_mic(struct hda_cod=
+ec *codec,
+>  	case HDA_FIXUP_ACT_INIT:
+>  		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
+>  		alc_combo_jack_hp_jd_restart(codec);
+> +		alc_wait_headset_mic_detect(codec, 0x19);
+>  		break;
+>  	}
+>  }
+
+[Severity: Low]
+Can alc_wait_headset_mic_detect() run even when alc_combo_jack_hp_jd_restar=
+t()
+did nothing?
+
+alc_combo_jack_hp_jd_restart() is a no-op for codecs outside its vendor ID
+list, including ALC287 (0x10ec0287), which chains to ALC2XX_FIXUP_HEADSET_M=
+IC
+via ALC287_FIXUP_ACER_MICMUTE_LED.  Those machines incur the full 1-second
+probe stall with mic-less headphones connected even though no HP JD restart
+occurred; returning a bool from alc_combo_jack_hp_jd_restart() would gate t=
+he
+wait cleanly.
+
+[Severity: Low]
+Can checking hp_pin right after alc_combo_jack_hp_jd_restart() read a
+transient unplugged state and skip the wait?
+
+If hp_pin has no jacktbl entry yet at HDA_FIXUP_ACT_INIT (for example when
+spec->suppress_auto_mute is set or fewer than two output types exist),
+snd_hda_jack_detect() performs a live hardware read immediately after Reset
+HP JD is pulsed, whereas alc225_init() waits msleep(30) after clearing COEF
+0x4a bit 15 before reading hp_pin.  Checking hp_pin presence before
+alc_combo_jack_hp_jd_restart() would avoid reading it while HP JD is
+settling.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228225928.1770=
+0-1-oleg.kucheryavenko2018@gmail.com?part=3D1
