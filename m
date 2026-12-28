@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474493;
-	b=bLOSRNQfCvnXVkS6+HvGTXJGd9AQCtZ1ROFSs8bF60OvwNeCfabp4YbQUMdwNRyUf3RJ
-	 ZsMNvuzzEdRsiqj41Mw3fN8Z5iIfcAWGK9AW1+i5bI5PcD8ekiGXqfZtPxoGbl7CLwJcV
-	 W1i0s0QeLwRVMpbG58CqMydQ8buPVsRe7i+qMoGPlcm4I+zlsK7DYrja90Sm6txo05rr3
-	 MZWhL4IcmRrX5J2El621lF1NFLKt3n+duEByXmOdzYECBKnahwVZHfxmbIozZJrIp0E7h
-	 VdqLg0LRqbPVJDAjBy+yVfOUsKbrPIH6sUUDObPZM12Ag6mx6bwOiMsBsIjX2CXK53w==
+	t=1798474621;
+	b=vjq4LJw8TnOm8TWfCxkVNfMMFY1sR82GuF9RrMH6Ca4RIZuB67nhQSBEIr1HspFJYQRD
+	 zauy146xRmUwF8wcAw6iQ0Ht6XZ0RQquj+ijzPfzkTBOUfxKsdiM8z76S0lrWYCtBTEG3
+	 p0MhykWKdIbFGsjslphfhTvCbu9mMz8QJIgVQaf/tLh3jnkr7OQeFj119vrvZ9rIzYZX6
+	 RSjP+GpEYL2EX2bt+4ds1sLZYuyd4eiOjKAPHw4BiAdnzX9zljAVRpbY9CbI9XuXTlbOG
+	 26AQMCywPh+Cw9w723Xp8o/4RLGiH+uveZriMp76bpdQG1zmcvc8su7H4aWXcG8bw/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474621;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=Pz5vsAXMZyrEKGyew8+Xy6cgMZItMDPPyB1ej96iWPQ=;
-	b=ZyRVVaGn4gAyglAhtXdNtOkZry53jkYtWclQYoUmMy2g1BPjuhGtw/bImPXIjwhDxUx6
-	 INlENiEvqV53QtzqdVH58GE7Lha4wUckRqJd42ncx/diEayzkbZaNjpvpl/hsD34TZNcg
-	 gPGRmh/5/rlwwjprmBBwmTGuluoK9jADoRiSeLtNgnEHlocxCQLzpRMam7XkXWQQ10hbq
-	 mg0gYs1lmgUDRj6qhaG7fKtmqvvu/HktYlyOCR6OVahvHdaQmWu1/zHMmjyGADWwxINaP
-	 mwATsatoJbj9Y4qukPuc3etwuT+1s3pjcgQQyWqqg6tfgUW/SIXm1dzA/snty5ibFEQ==
+	bh=/B/UEMNX90iqebqjDKk6fC9omFPMqic5BIr9hIjFGmw=;
+	b=T12HoD3otGVI9DEHTo0zeBAioEu4r8W/m9xV4dl1PC8DhUC/M9XqzV6kk1PaH/Hhghsx
+	 kVPtcuBJCYGKbvDCnW5Ny+RT2a7exeOk0lSPUtbI9E4hWW/oJd/yj8drd643daDSatTGF
+	 g53PqyEx3yG3mKbtnolRKF03qHaFtna+qovkFwsTH0WrFo0dmP7sFCQ1KWEgCzPzLuk3V
+	 0spmcgBfcUW5kbksipmPdzsE0C+V7NImWqq8xOKv0MRxjOVJwyBluz4JPmFB6BKw17zVc
+	 0sVGbU9R6iN6O3VUFwICx2sH7OTabR+gzbv21Jbmw14njPqUzyxV22wluRp/R10e6dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yo8SueLp;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ezbYVZ0K;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42EA606A31F;
-	Mon, 28 Dec 2026 16:14:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42EA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234F8606A31F;
+	Mon, 28 Dec 2026 16:16:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 234F8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yo8SueLp
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ezbYVZ0K
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Pz
-	5vsAXMZyrEKGyew8+Xy6cgMZItMDPPyB1ej96iWPQ=; b=Yo8SueLppoXOVMFmF2
-	QrvJwch8vHmwiyXBP5C2iG8az0XmXyLB11fcxRxRSANnrnkMo/zjqJn1HbWudAIH
-	eB3xk9L2m3No3dxILGF7q+9bgv69zK+sUGSZCb21RgWoA5MZa5dVXQC9KZIXurC6
-	mH2AdXBRYD3uvo8MfcC0jI3/s=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/B
+	/UEMNX90iqebqjDKk6fC9omFPMqic5BIr9hIjFGmw=; b=ezbYVZ0KHVJyBorWVm
+	vXBNQWWRE9C6T42ykuwEJuLCS7bO5botmpAhvBfGUidEYQst8fNmjZkGhXPXNi5K
+	gE0MIxoobJlIuNmyLz7DlUG2yheWA3xHNyJ5EKVmCyO5eBjZTmnSB5TBnBmkqo+X
+	tWugomLg3TG+SjPJL+iOmkF9Q=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDH34zZijJrajG8Rg--.20859S2;
-	Tue, 29 Dec 2026 00:14:18 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD332v6ijJrb5dZSQ--.13474S2;
+	Tue, 29 Dec 2026 00:14:51 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: vkoul@kernel.org
 Cc: yung-chuan.liao@linux.intel.com,
@@ -55,9 +55,9 @@ Cc: yung-chuan.liao@linux.intel.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/4] ASoC: cs35l45: fix boot remap, SYNC and hibernate handling
-Date: Tue, 29 Dec 2026 00:14:16 +0800
-Message-ID: <20261228161417.2804-1-riverzhou2000@163.com>
+Subject: [PATCH v2 2/4] ASoC: qcom: q6asm: expose MSB-aligned 24-bit capture as S32_LE
+Date: Tue, 29 Dec 2026 00:14:49 +0800
+Message-ID: <20261228161449.5038-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <river-v2-03-audio-cover-20261228@163.com>
 References: <river-v2-03-audio-cover-20261228@163.com>
@@ -71,172 +71,82 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDH34zZijJrajG8Rg--.20859S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3ArWDJFy5XFWDtF15tw1xGrg_yoWxAF1kpF
-	sxZayUKFs3Xa4akr1rtr4Uu3WF9ryIvr43Gr1jvwn7JrnrtFyUXF1jyF10gF4fWrW0kFy3
-	Ar47K3y3Jr1UtrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UWT5dUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BtARGsyittT6QAA3B
+X-CM-TRANSID:_____wD332v6ijJrb5dZSQ--.13474S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr47Cr4fCFWDAF1xCr47XFb_yoW5CrWDpa
+	97WwsrKryrAFyfAF1UGr48WF1fA3y8AF9xKr1DZ340yw1YkF95XF12kr1qgr45K3y5GrWx
+	XrsFq3yrurs3G37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U_3kZUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BtITGsyivtW4wAA3u
 
-- flush the wm_adsp download work before the core reset and follow the
-  vendor sequence (core soft reset, then CCM with PM_REMAP set) so the
-  core starts the firmware instead of the ROM
-- add the SYNC Enable switch used by the stock HAL (amp-to-amp SYNC)
-- add the optional "cirrus,firmware-uid" property so the two Y700
-  amplifiers (spk1/spk2) pick their own firmware
-- skip the wm_adsp hibernate path unless the board allows it
+The ADSP linear-PCM capture with bits_per_sample=24 writes each 24-bit
+sample MSB-aligned in a 32-bit word (low 8 bits zero).  ALSA S24_LE
+expects the valid bits in the low 24 bits, so requesting S24_LE produces
+8-bit-shifted samples - the q6asm capture S24_LE misalignment that forced
+WirePlumber to pin the microphone at S16LE.
+
+Offer S32_LE instead of S24_LE for capture.  q6asm_dai_hw_params() already
+maps S32_LE to bits_per_sample=24, and q6afe TX CODEC DMA port only
+accepts 16/24-bit widths (bit_width=32 is rejected by the AFE with
+-EINVAL), so pass 24 valid bits in q6dma_hw_params() for S32_LE capture.
+The ALSA buffer is then a normal signed 32-bit word carrying 24 valid
+bits: 24-bit ADC resolution in a 32-bit container.
+
+Verified on Lenovo Legion Y700 (TB-9707F, SM8250), kernel build #62:
+PipeWire with audio.format=S32LE on the microphone shows S32_LE in
+hw_params and captures 24-bit data.
 Signed-off-by: River Zhou <riverzhou2000@163.com>
 
 ---
- sound/soc/codecs/cs35l45-tables.c |  2 ++
- sound/soc/codecs/cs35l45.c        | 45 +++++++++++++++++++++++++++++--
- sound/soc/codecs/cs35l45.h        |  3 +++
- 3 files changed, 48 insertions(+), 2 deletions(-)
+ sound/soc/qcom/qdsp6/q6afe-dai.c | 13 ++++++++++++-
+ sound/soc/qcom/qdsp6/q6asm-dai.c |  4 ++--
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/codecs/cs35l45-tables.c b/sound/soc/codecs/cs35l45-tables.c
-index 764dbaa35..9215bb862 100644
---- a/sound/soc/codecs/cs35l45-tables.c
-+++ b/sound/soc/codecs/cs35l45-tables.c
-@@ -196,6 +196,7 @@ static bool cs35l45_readable_reg(struct device *dev, unsigned int reg)
- 	case CS35L45_DSP1_SCRATCH2:
- 	case CS35L45_DSP1_SCRATCH3:
- 	case CS35L45_DSP1_SCRATCH4:
-+	case CS35L45_DSP1_CORE_SOFT_RESET:
- 	case CS35L45_DSP1_CCM_CORE_CONTROL:
- 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
- 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
-@@ -233,6 +234,7 @@ static bool cs35l45_volatile_reg(struct device *dev, unsigned int reg)
- 	case CS35L45_DSP1_SCRATCH2:
- 	case CS35L45_DSP1_SCRATCH3:
- 	case CS35L45_DSP1_SCRATCH4:
-+	case CS35L45_DSP1_CORE_SOFT_RESET:
- 	case CS35L45_DSP1_CCM_CORE_CONTROL:
- 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
- 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
-diff --git a/sound/soc/codecs/cs35l45.c b/sound/soc/codecs/cs35l45.c
-index 167fabf05..f0e560f41 100644
---- a/sound/soc/codecs/cs35l45.c
-+++ b/sound/soc/codecs/cs35l45.c
-@@ -129,9 +129,25 @@ static int cs35l45_dsp_preload_ev(struct snd_soc_dapm_widget *w,
- 		if (cs35l45->dsp.cs_dsp.running)
- 			return 0;
+diff --git a/sound/soc/qcom/qdsp6/q6afe-dai.c b/sound/soc/qcom/qdsp6/q6afe-dai.c
+index ce7e9ebcd..c6348ac5a 100644
+--- a/sound/soc/qcom/qdsp6/q6afe-dai.c
++++ b/sound/soc/qcom/qdsp6/q6afe-dai.c
+@@ -484,7 +484,18 @@ static int q6dma_hw_params(struct snd_pcm_substream *substream,
+ 	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
+ 	struct q6afe_cdc_dma_cfg *cfg = &dai_data->port_config[dai->id].dma_cfg;
  
+-	cfg->bit_width = params_width(params);
++	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
++	    params_width(params) == 32) {
 +		/*
-+		 * PRE_PMU only queued the download (wm_adsp boot_work); the core
-+		 * reset below needs the firmware in place.
++		 * S32_LE capture means 24 valid bits in a 32-bit container:
++		 * q6asm-dai configures ASM with bits_per_sample=24. The TX
++		 * CODEC DMA port rejects bit_width 32 (AFE returns EINVAL),
++		 * so tell AFE the same 24 valid bits it gets for S24_LE.
 +		 */
-+		flush_work(&cs35l45->dsp.boot_work);
-+
- 		regmap_set_bits(cs35l45->regmap, CS35L45_PWRMGT_CTL,
- 				   CS35L45_MEM_RDY_MASK);
++		cfg->bit_width = 24;
++	} else {
++		cfg->bit_width = params_width(params);
++	}
+ 	cfg->sample_rate = params_rate(params);
+ 	cfg->num_channels = params_channels(params);
  
-+		/*
-+		 * As the vendor driver: core soft reset (also clears CCM), then
-+		 * the core stopped with PM_REMAP set before cs_dsp starts it.
-+		 * Without PM_REMAP the core can run the ROM and never initialise
-+		 * the firmware (mailbox commands then fail).
-+		 */
-+		regmap_write(cs35l45->regmap, CS35L45_DSP1_CORE_SOFT_RESET, 1);
-+		regmap_write(cs35l45->regmap, CS35L45_DSP1_CCM_CORE_CONTROL,
-+			     CS35L45_CCM_PM_REMAP_MASK);
-+
- 		return wm_adsp_event(w, kcontrol, event);
- 	case SND_SOC_DAPM_PRE_PMD:
- 		if (cs35l45->dsp.preloaded)
-@@ -605,6 +621,9 @@ static const struct snd_kcontrol_new cs35l45_controls[] = {
- 			 -409, 48,
- 			 (CS35L45_AMP_VOL_PCM_WIDTH - 1) - 1,
- 			 0, cs35l45_dig_pcm_vol_tlv),
-+	/* stock HAL turns this on: amp-to-amp SYNC data used by CSPL */
-+	SOC_SINGLE("SYNC Enable Switch", CS35L45_BLOCK_ENABLES2,
-+		   CS35L45_SYNC_EN_SHIFT, 1, 0),
- 	WM_ADSP2_PRELOAD_SWITCH("DSP1", 1),
- 	WM_ADSP_FW_CONTROL("DSP1", 0),
- };
-@@ -982,7 +1001,8 @@ static int cs35l45_runtime_suspend(struct device *dev)
- {
- 	struct cs35l45_private *cs35l45 = dev_get_drvdata(dev);
- 
--	if (!cs35l45->dsp.preloaded || !cs35l45->dsp.cs_dsp.running)
-+	if (!cs35l45->allow_hibernate ||
-+	    !cs35l45->dsp.preloaded || !cs35l45->dsp.cs_dsp.running)
- 		return 0;
- 
- 	wm_adsp_hibernate(&cs35l45->dsp, true);
-@@ -1001,7 +1021,8 @@ static int cs35l45_runtime_resume(struct device *dev)
- 	struct cs35l45_private *cs35l45 = dev_get_drvdata(dev);
- 	int ret;
- 
--	if (!cs35l45->dsp.preloaded || !cs35l45->dsp.cs_dsp.running)
-+	if (!cs35l45->allow_hibernate ||
-+	    !cs35l45->dsp.preloaded || !cs35l45->dsp.cs_dsp.running)
- 		return 0;
- 
- 	dev_dbg(cs35l45->dev, "Runtime resume\n");
-@@ -1350,8 +1371,19 @@ static const struct cs_dsp_region cs35l45_dsp1_regions[] = {
- static int cs35l45_dsp_init(struct cs35l45_private *cs35l45)
- {
- 	struct wm_adsp *dsp = &cs35l45->dsp;
-+	const char *firmware_uid;
- 	int ret;
- 
-+	/*
-+	 * Optional per-board firmware identity.  The Y700 has two CS35L45
-+	 * amplifiers with separate speaker tuning: spk1 and spk2.  wm_adsp
-+	 * only uses system_name (and its per-component suffix) when it is set;
-+	 * without it both amplifiers request the same un-suffixed firmware.
-+	 */
-+	if (!device_property_read_string(cs35l45->dev, "cirrus,firmware-uid",
-+					 &firmware_uid))
-+		dsp->system_name = firmware_uid;
-+
- 	dsp->part = "cs35l45";
- 	dsp->fw = 9; /* 9 is WM_ADSP_FW_SPK_PROT in wm_adsp.c */
- 	dsp->toggle_preload = true;
-@@ -1380,6 +1412,15 @@ int cs35l45_probe(struct cs35l45_private *cs35l45)
- 	unsigned long irq_pol = IRQF_ONESHOT | IRQF_SHARED;
- 	int ret, i, irq;
- 
-+	/*
-+	 * Do not let runtime autosuspend hibernate the protection DSP on the
-+	 * Y700.  Stock does not use this optional property; resuming the
-+	 * hibernated DSP makes the CS35L45 mailbox reject RESUME (cmd 2), so
-+	 * the first playback after boot is silent.  Keep this opt-in so other
-+	 * boards keep the upstream behaviour.
-+	 */
-+	cs35l45->allow_hibernate = device_property_read_bool(dev, "cirrus,allow-hibernate");
-+
- 	cs35l45->vdd_batt = devm_regulator_get(dev, "vdd-batt");
- 	if (IS_ERR(cs35l45->vdd_batt))
- 		return dev_err_probe(dev, PTR_ERR(cs35l45->vdd_batt),
-diff --git a/sound/soc/codecs/cs35l45.h b/sound/soc/codecs/cs35l45.h
-index 7a790d2ac..8944e43ec 100644
---- a/sound/soc/codecs/cs35l45.h
-+++ b/sound/soc/codecs/cs35l45.h
-@@ -144,6 +144,7 @@
- #define CS35L45_DSP1_SCRATCH2			0x02B805C8
- #define CS35L45_DSP1_SCRATCH3			0x02B805D0
- #define CS35L45_DSP1_SCRATCH4			0x02B805D8
-+#define CS35L45_DSP1_CORE_SOFT_RESET		0x02B80010
- #define CS35L45_DSP1_CCM_CORE_CONTROL		0x02BC1000
- #define CS35L45_DSP1_YMEM_PACK_0		0x02C00000
- #define CS35L45_DSP1_YMEM_PACK_1532		0x02C017F0
-@@ -181,6 +182,7 @@
- 
- /* BLOCK_ENABLES2 */
- #define CS35L45_ASP_EN_SHIFT			27
-+#define CS35L45_SYNC_EN_SHIFT			8
- #define CS35L45_AMP_DRE_EN_SHIFT		20
- #define CS35L45_AMP_DRE_EN_MASK		BIT(20)
- #define CS35L45_MEM_RDY_SHIFT			1
-@@ -501,6 +503,7 @@ struct cs35l45_private {
- 	unsigned int i2c_addr;
- 	enum control_bus_type bus_type;
- 	struct regmap_irq_chip_data *irq_data;
-+	bool allow_hibernate;
- };
- 
- extern const struct dev_pm_ops cs35l45_pm_ops;
+diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-dai.c
+index 2055a7b36..44a047f82 100644
+--- a/sound/soc/qcom/qdsp6/q6asm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
+@@ -97,7 +97,7 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_capture = {
+ 				SNDRV_PCM_INFO_INTERLEAVED |
+ 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
+ 	.formats =              (SNDRV_PCM_FMTBIT_S16_LE |
+-				SNDRV_PCM_FMTBIT_S24_LE),
++				SNDRV_PCM_FMTBIT_S32_LE),
+ 	.rates =                SNDRV_PCM_RATE_8000_48000,
+ 	.rate_min =             8000,
+ 	.rate_max =             48000,
+@@ -166,7 +166,7 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_playback = {
+ 				  SNDRV_PCM_RATE_176400 |		\
+ 				  SNDRV_PCM_RATE_192000),		\
+ 			.formats = (SNDRV_PCM_FMTBIT_S16_LE |		\
+-				    SNDRV_PCM_FMTBIT_S24_LE),		\
++				    SNDRV_PCM_FMTBIT_S32_LE),		\
+ 			.channels_min = 1,				\
+ 			.channels_max = 4,				\
+ 			.rate_min =     8000,				\
 -- 
 2.43.0
 
