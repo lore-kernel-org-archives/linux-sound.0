@@ -1,103 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456498;
-	b=b2dXTm6KipdgMn7IIDD/uP3tNQtXq9x/mgwRAfVJoQpX8T8OG1RvuGOeSw0YMFCJhiMz
-	 wXnhDBzi4ia2+2EP3pm9K0mg9ctTSWaRqPxdYkx+N+34MHX2LnZlNyX/MRRpPwbXg3+1m
-	 c7rlAdjyHj8Xls9jnKBjFeo1+hL7D0ANbvpX7coDsJIj1JJxYhXTKd78Bo6Y0SJkDV1o1
-	 3krGXdh0mQ6gNDeOtPM6MakRxVq+6OLBZ/+TAzkLsrFFaGubAlV9WRp9x9jnlzPC8YQo/
-	 ++pgknEFF8EoYXDgnHwFaxUT1Bi7rhA5T9TUpg/9ksIw4MWie9GA6TFNo1kxXAiCV4g==
+	t=1798456533;
+	b=YKXKfXeHGrxeOCCcI+1BV9YF75y84kxNWze5skxzk3WaoC4glKVWSVf6tvARXXP2cS+r
+	 XJKAQxZjimEl6T5XvMTe2IG1VzGi+Jltkpg2eyfbs//WNhQYLyAmkz9NXE4cr+LrMlWwt
+	 lBNURmgUltHi6wttjlkqD//WZzL4oSw57ne7+f3NB0b+zL5DYQ0HyIVAMQTyn/gr36oYu
+	 OMqDUIWs5SMT1sV2LB3wEXMY8kLqM3hQkAXpZ/Q+YkaIT+O02Ui0gm1+XWpeInscILxDT
+	 0uKKck5DXlgTIQOH6Lu6Ykx2Tno/VzN1aJsTvgG0vPnitxGUmsm9pZUdydlYa3SAs8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456533;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WWfk3AYGwAXuiz3+84/PxT9slkkMBd5aJiKz3W16CiA=;
-	b=btq5SIB1//XmJYVOoHNhB/ogkZ7N0zCi6qa7onjLO4C1LlFBEWYhLo40fxf82TVV8HYj
-	 KqmcK3plpYbpMLhXY2RT4sXGsJW2YDFuKtdZ4/6CjMyaH20VCWY1ernL6o1nIa/n0ksD+
-	 /RX9mIERz5xO9wRZiH33iXpjUx4HiYG5srDogqosFCTD0TFHmEKroHKt8q72Cmf80RdWS
-	 zpamPD6rR8Mrzh83C+8Cx3KjjhafPeoUrfm1p4x6aMsGlcCEUhI0ALFYeJYR99Dm0Z+3B
-	 vtkLSQtYgXTWt6AwrTHAv2eXEqpxqg5JmCzol3lpEvbfH2+aukbGbMqF9zdaQfciK1g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p96ieaZ+HrGqlcfLBkRds3ZUWchOBr/SxRw69J6YtOY=;
+	b=GWLRZdKJ1nMD+gAaEEHuXE/ZxuQWYO8dGU6R+mRueYtyEb9m+9qSLDlVTJz14pGvH6lu
+	 lfFGJVbTR6f95ehtq1VnCbTxCbGxcK2V7cV1Y7CLlI7wBmoKGB1Gwcs+I7ilh//oCZt9H
+	 Aq980MDA3uVRPMTO2glduCX6RhS2aBbtKEslp0x2SyfoaY9CWYueP+zA6PgzsrzSQI2Jd
+	 aPTc2EkY/RHYyWd1Ssu7e52vsKN28oQg9VOjzJ//ojQwBdcsSlaN14/9xGYD1psb1xaz8
+	 8kACjtiJTHDDDLJ4/zzo7ZAFtzzF0tQWL70xu1+fzb7GUTYHhouaZRP8UQDonk0/kFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dCiZD1FJ;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="K2S/ev7F";
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ED6606A31F
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 11:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76ED6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7030606A31F
+	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 11:15:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7030606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dCiZD1FJ
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso3527193a12.2
-        for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 03:14:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K2S/ev7F
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f596345d15so26321475ad.1
+        for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 03:15:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798456498; x=1799061298; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WWfk3AYGwAXuiz3+84/PxT9slkkMBd5aJiKz3W16CiA=;
-        b=dCiZD1FJgv/YXNfBge5sV6FxNFQluwghLpVk7s/16blX/Sn+bxjWYthhqiOYhaT2Np
-         J06oDQ4ZfIfIDgjFzKyUYV7RAlqXn/Qs6/OyAGwI9TNJ9BNHYZITIOI/Q5yCCSSqpQMZ
-         gA3NG/IGoR9XWbCyXTUksr0L8kgvbfVjwOoJH6PU1xvu+Zz2ynW+Dj+s2aPdPW7Ae3pL
-         Th2EaHJU6/bFHYA0RSx1N5y258/f6Vr177CKh1fbfhE+WDUYiZ5WR7E6/F63/bufXjq4
-         2q7l2WWyHs57X2CSobAroC+nNW9pJWbGyeHCnVLf6cCkkiRtGGJ/06gTHxjaXNpYBfMg
-         +NkA==
+        d=gmail.com; s=20260707; t=1798456532; x=1799061332; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p96ieaZ+HrGqlcfLBkRds3ZUWchOBr/SxRw69J6YtOY=;
+        b=K2S/ev7FRGFl2FaaXZNaif448CeApcva3G9GNhnwCAzNeHdtAGoKDT1ABKFrIf72aU
+         rYzhmalfp+eOoeSGtSNuFySqdyNwTU7R6AyKYoeamEk+t243uwrLA0JNL54YWS7SUmlb
+         KxUVbNhTqSK07KxtZpEa1QUQ0AwEGJF3DHVLBcaWQJvZNK0lFK2pmpMcWOqmlHFAWQnC
+         Fie9hBvppOIKhW7taxJyOnJ6jOXLto4h9ojpYj8vz3aC4YBmNqJ6QGb3oao3rjvizYH6
+         QjsHI+f24Q3TJ2Fg20gJytlffmsZfea+MchHlNWQHyv+yhL0N7OMeuUZYfEVrowBJ3ty
+         qO9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798456498; x=1799061298;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WWfk3AYGwAXuiz3+84/PxT9slkkMBd5aJiKz3W16CiA=;
-        b=2Eak76Un5g2g1+zOm2wkBL3QBJIwhtt0HmEL2tIwuF1Lmbtxvj82PY3iySEccB2+ZC
-         75hhyzzYMTb1u+Ys8sKHJWpfxK/axI8r974pOVEkhgDCR9GxZzDitD0a33Jnz4shyBcD
-         hvfZ1VlLbre4Gr1FP40NoKvC/e58Yl418SPNVQjn/TTiMR54fV5D7AjDnoGAvuvUS8Qb
-         epfFLoe3bcBUE2AT112AJR2lyflf6Zn9Onm4ru+un4NTcoKDZZtplzYL8K7Mc73qOgOR
-         6bt9IYoUWWwwPfRmcIvZ8wZaxrS4hTqrQsuGIzHHt9sPib2cIPzh11CzGeRlqkkd1TFR
-         HSQQ==
-X-Forwarded-Encrypted: i=1; AL+hErFokt1mWXqSQ4Yxth+McXwEHU9y/aQiU555xoqFSRQhQKak8Ttx6EaXIRCbSmLOtMogSA3gReCKiJz2gA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uET5iRJnt5yySg9LzOKR+3i9CRroXJT6Nz1wU1pvsPi43fgcLQF
-	FZwWbfSyuLYNBy7SsyQMJQBkXn2zLGgANzimsObDmq3rSzpIemJ+ms9J
-X-Gm-Gg: AZFdTZeUJqKEy0IhCY71WS7qloDnm8JDmh1JqouasflFVDgbsN07KbUMNpnVH9E+Qln
-	HJVJZRRMXLP5xhxydUv/t4/G5RsO4V11DAwEHe06vt577u9aSdZvQEnNubTdbEzfk/bw3FY0MD/
-	sRvm9jfHkn4BSH3qGTlLHIBIyl8gnvsqy2ytpf6WJmPIt2WN4z1d92t+c+F0jDDSCIyFoql27Um
-	S7ncsEEYC+P7SjTDJ5bmrzXjlXCVfIPBQDiRrRX/4JZUlBm39UEejTWFfqihwQCuyeBUhxfuGED
-	NftKiIiF7P8X75yeJCnlso2ZKqaxFtGBKWj2+1356/eNslyEIbCK0J2HzO7BggDMijB2DqyaCuJ
-	uIas/8Lbpas06s311pE9mBQRXfVOO2iFg0Dxa00rfMh7nczF5T+dVHvcKxGRkcH604u2mq+J0FR
-	4JtgLptsid73zFE2ukf3k/UCPUsLQnfnC4/CjT9AePh2u8yaUzULbgzqOC9zj/CZevulcZGgUDz
-	1sbS8nOdWviqEjHqfVSECLTDM7Wd1Obp8dr4Br/13ryfkkWKF9KkVeotn+OKefLxXi5MeyArl8K
-	COcDQ6UAS9aNE4tp8dcw26ehVi+nLvjSPEzZDBfvlSkJVvRZdLro7w17Hq88/ICBui1ONTZcix3
-	ZmaRpShfZEAgt6e9a8CLXmkcpepdzFobSf1vqAcUbw9LvebBFZG/e/PLzUzv7pcDUfA==
-X-Received: by 2002:a05:6300:218d:b0:42f:2fca:38c4 with SMTP id adf61e73a8af0-430de5e70a0mr17533035637.70.1798456497708;
-        Mon, 28 Dec 2026 03:14:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798456532; x=1799061332;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p96ieaZ+HrGqlcfLBkRds3ZUWchOBr/SxRw69J6YtOY=;
+        b=z9lNx3GCOPY5hovD4NIJXskydUfOZQx5usXdsY2rg+fV8007GMelOYDUP5N3n3iWx0
+         0kXHFCxo7Co4ZoMdAn/ENe8TaEf98bj06z1r7+lRr7UEUsKT1CnCclFRw2lZuSdmuCW8
+         HOzQprdf9GVIV/V7mcNMKlNTGbJSCfztCBJdsutcNZTBsvaYjBHJ6AKlAyDKYq9wPay9
+         LTw/4gT4IHMxun9qzOaszzOvQpTSfXoQUHTjEHgerqUZ/IULdQq0gHkzcVS950binNVS
+         TgmFM2nLINLBkElczzJEvXCCwaBakSD5zwKTosUd3dqoMb4z+iilcXZaaoTab6giNi5S
+         1caA==
+X-Forwarded-Encrypted: i=1; AL+hErHglr75ij9mZWhNEvXpVEUYam/vjDFkJSjShbr8ItlkF+w6oDk66Is+iX38pPpOfU+IQlzvspcPfa9GIw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhDcP67JmkOCrJVgQZXX9l3cHLxm9bAvRqLecFnEccVttp549G
+	uW6heQ6hnpnMrxD1U2dTwHzY2plTRmEJGUv6WC74Kvnnex30QKYwOnay
+X-Gm-Gg: AZFdTZdyjbneVor1FRxNVO/advunG42dltV6XAz+axiW+Y5tUo3SqO2nfrDdTSc0aJa
+	SY/zjm0MGkkGbPMkcoPIopzkSrGUzfurucyGt1bbZmx6Dxkuo7gJKV1OGldu0LwdRB8QZCIN144
+	AFZqm1wpyHoXdPnIxgA9pz+jNFqM7h6qhzPhoJD/4fXsweBR7nSPj2Cglq2N97lgzaMBs4puzoh
+	XamQ1X3VCLfY3j9mx2G9qk1eU63PByRbSLpvPWop/q8uM4OF10FlLCNCKJXa3QFNBxNKEg+y1Ms
+	LhaTFR8+y2gfikBq/mG9ntWwsE6vYoIylRWHXeD1YxQ8SAB5jn5Rll6iNWSP6uCgO19thdO1WSm
+	vrPjNEFM+4m13rr0XesZfVKRz8mDsHpcqWYTthm87vCgLWay8cBnceSQ8DKnWbqOuseRv4M0f8+
+	oVBj4228ejvVmD/LvNSvc6ESjyT6P8w+tIA4Kk79tGbYFLmdoLCRn69zNfMyCp/QMPsS0HBO7X/
+	nqIoiN+x6ObuAs2ki1tZ2uRdg+H+k8w7hG1eEiskuexAIp2SngpzbR/72GuyODq8ZjRjuuWvKA3
+	TC0+zxkyP+G/TokxxNGhINK39nj4xcdGEr+gBD2s0Q08+S+6ckwJQvScBveBlCtunJeEBaO5J38
+	cP07bd9CvtBAZRyOwclA8wjbcyF/ciYpjUQxIV7oRwZ9f/eV3g+vcmcWG/EcTKo5erA==
+X-Received: by 2002:a17:903:9ce:b0:2f5:331f:fe2e with SMTP id d9443c01a7336-2f77210bc24mr175701885ad.3.1798456531884;
+        Mon, 28 Dec 2026 03:15:31 -0800 (PST)
 Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce472a28a66sm4472905a12.13.2026.12.28.03.14.54
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f76c346984sm131037545ad.43.2026.12.28.03.15.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:14:57 -0800 (PST)
+        Mon, 28 Dec 2026 03:15:31 -0800 (PST)
 From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org
+To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Sugar Zhang <sugar.zhang@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	cassiogabrielcontato@gmail.com,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Hsieh Hung-En <hungen3108@gmail.com>,
+	Bob Hui <bg9oxa@163.com>,
+	Binbin Zhou <zhoubinbin@loongson.cn>,
+	Chancel Liu <chancel.liu@nxp.com>,
+	Kees Cook <kees+treewide@kernel.org>,
 	linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	Romain Perier <romain.perier@collabora.com>,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v3 3/3] ASoC: rockchip: rockchip_i2s: Let runtime PM control hclk
-Date: Mon, 28 Dec 2026 18:14:26 +0700
-Message-ID: <20261228111426.153806-4-phucduc.bui@gmail.com>
+Subject: [PATCH] ASoC: codecs: es8328: Fix output volume range and scale for ES8388
+Date: Mon, 28 Dec 2026 18:15:15 +0700
+Message-ID: <20261228111515.153885-1-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261228111426.153806-1-phucduc.bui@gmail.com>
-References: <20261228111426.153806-1-phucduc.bui@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -111,89 +110,126 @@ Content-Transfer-Encoding: 8bit
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-hclk is acquired with devm_clk_get_enabled(), so it stays enabled until
-the driver is unbound, even while the device is runtime suspended. This
-wastes power.
+The driver uses the ES8328 output volume scale for both codecs, but
+the datasheets describe different ones for LOUT1/ROUT1/LOUT2/ROUT2:
 
-Get hclk with devm_clk_get() and enable it from the runtime PM callbacks
-together with mclk, so that it is only on while the device is active.
+  ES8328 (Rev 1.0): -30 dB to +6 dB, 1 dB steps, maximum 0x24
+  ES8388 (Rev 5.0): -45 dB to +4.5 dB, 1.5 dB steps, maximum 0x21
 
-As hclk is now off until the first runtime resume, set the regmap to
-cache-only mode in probe() to avoid accessing the registers before then.
+As a result, the dB values reported to userspace do not match the
+ES8388 datasheet, and values above the documented maximum can be
+written.
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Register the output volume controls per codec variant, each with its
+own maximum and TLV scale.
+
+On the ES8388 the maximum control value changes from 0x24 to 0x21.
+
+Fixes: 5f166156dbd4 ("ASoC: es8328-i2c: Add compatible for ES8388")
 Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
 
-Note: Compile-tested only; no hardware testing has been performed.
-It would be great if someone with Rockchip hardware could test this
-patch and help verify its power-saving benefits.
+Note: 
+Tested on ArmSOM Sige5 (RK3576) with ES8388 codec.
+Playback and Output 1 Playback Volume control tested.
+Output 2 Playback Volume control not verified.
 
-Changes since v2: 
- - Add a blank line between the two clk_prepare_enable() calls.
-Changes since v1: 
- - Set the regmap to cache-only mode in probe()
 
- sound/soc/rockchip/rockchip_i2s.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ sound/soc/codecs/es8328.c | 40 +++++++++++++++++++++++++++++++--------
+ sound/soc/codecs/es8328.h |  4 ++++
+ 2 files changed, 36 insertions(+), 8 deletions(-)
 
-diff --git a/sound/soc/rockchip/rockchip_i2s.c b/sound/soc/rockchip/rockchip_i2s.c
-index 0791045bb790..424b7c81361b 100644
---- a/sound/soc/rockchip/rockchip_i2s.c
-+++ b/sound/soc/rockchip/rockchip_i2s.c
-@@ -92,6 +92,7 @@ static int i2s_runtime_suspend(struct device *dev)
+diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
+index 554e0bd94d91..5a0fd72bd00a 100644
+--- a/sound/soc/codecs/es8328.c
++++ b/sound/soc/codecs/es8328.c
+@@ -97,6 +97,7 @@ static const char * const adcpol_txt[] = {"Normal", "L Invert", "R Invert",
+ static SOC_ENUM_SINGLE_DECL(adcpol,
+ 			    ES8328_ADCCONTROL6, 6, adcpol_txt);
  
- 	regcache_cache_only(i2s->regmap, true);
- 	clk_disable_unprepare(i2s->mclk);
-+	clk_disable_unprepare(i2s->hclk);
++static const DECLARE_TLV_DB_SCALE(es8388_play_tlv, -4500, 150, 0);
+ static const DECLARE_TLV_DB_SCALE(play_tlv, -3000, 100, 0);
+ static const DECLARE_TLV_DB_SCALE(dac_adc_tlv, -9600, 50, 0);
+ static const DECLARE_TLV_DB_SCALE(bypass_tlv, -1500, 300, 0);
+@@ -198,18 +199,30 @@ static const struct snd_kcontrol_new es8328_snd_controls[] = {
+ 			ES8328_LDACVOL, ES8328_RDACVOL,
+ 			0, ES8328_DACVOL_MAX, 1, dac_adc_tlv),
  
- 	return 0;
- }
-@@ -101,9 +102,16 @@ static int i2s_runtime_resume(struct device *dev)
- 	struct rk_i2s_dev *i2s = dev_get_drvdata(dev);
- 	int ret;
+-	SOC_DOUBLE_R_TLV("Output 1 Playback Volume",
+-			ES8328_LOUT1VOL, ES8328_ROUT1VOL,
+-			0, ES8328_OUT1VOL_MAX, 0, play_tlv),
+-
+-	SOC_DOUBLE_R_TLV("Output 2 Playback Volume",
+-			ES8328_LOUT2VOL, ES8328_ROUT2VOL,
+-			0, ES8328_OUT2VOL_MAX, 0, play_tlv),
+-
+ 	SOC_DOUBLE_TLV("Mic PGA Volume", ES8328_ADCCONTROL1,
+ 			4, 0, 8, 0, mic_tlv),
+ };
  
-+	ret = clk_prepare_enable(i2s->hclk);
-+	if (ret) {
-+		dev_err(i2s->dev, "hclk enable failed %d\n", ret);
++static const struct snd_kcontrol_new es8328_only_controls[] = {
++	SOC_DOUBLE_R_TLV("Output 1 Playback Volume",
++			 ES8328_LOUT1VOL, ES8328_ROUT1VOL,
++			 0, ES8328_OUT1VOL_MAX, 0, play_tlv),
++
++	SOC_DOUBLE_R_TLV("Output 2 Playback Volume",
++			 ES8328_LOUT2VOL, ES8328_ROUT2VOL,
++			 0, ES8328_OUT2VOL_MAX, 0, play_tlv),
++};
++
++static const struct snd_kcontrol_new es8388_only_controls[] = {
++	SOC_DOUBLE_R_TLV("Output 1 Playback Volume",
++			 ES8328_LOUT1VOL, ES8328_ROUT1VOL,
++			 0, ES8388_OUT1VOL_MAX, 0, es8388_play_tlv),
++
++	SOC_DOUBLE_R_TLV("Output 2 Playback Volume",
++			 ES8328_LOUT2VOL, ES8328_ROUT2VOL,
++			 0, ES8388_OUT2VOL_MAX, 0, es8388_play_tlv),
++};
++
+ /*
+  * DAPM Controls
+  */
+@@ -824,6 +837,17 @@ static int es8328_component_probe(struct snd_soc_component *component)
+ 
+ 	es8328 = snd_soc_component_get_drvdata(component);
+ 
++	if (es8328->type == ES8328_TYPE_ES8388)
++		ret = snd_soc_add_component_controls(component,
++						     es8388_only_controls,
++						     ARRAY_SIZE(es8388_only_controls));
++	else
++		ret = snd_soc_add_component_controls(component,
++						     es8328_only_controls,
++						     ARRAY_SIZE(es8328_only_controls));
++	if (ret)
 +		return ret;
-+	}
 +
- 	ret = clk_prepare_enable(i2s->mclk);
+ 	ret = regulator_bulk_enable(ARRAY_SIZE(es8328->supplies),
+ 					es8328->supplies);
  	if (ret) {
--		dev_err(i2s->dev, "clock enable failed %d\n", ret);
-+		clk_disable_unprepare(i2s->hclk);
-+		dev_err(i2s->dev, "mclk enable failed %d\n", ret);
- 		return ret;
- 	}
+diff --git a/sound/soc/codecs/es8328.h b/sound/soc/codecs/es8328.h
+index 6c175b3ee23e..f967637bfb09 100644
+--- a/sound/soc/codecs/es8328.h
++++ b/sound/soc/codecs/es8328.h
+@@ -264,6 +264,8 @@ int es8328_probe(struct device *dev, struct regmap *regmap,
  
-@@ -114,6 +122,7 @@ static int i2s_runtime_resume(struct device *dev)
- 	if (ret) {
- 		regcache_cache_only(i2s->regmap, true);
- 		clk_disable_unprepare(i2s->mclk);
-+		clk_disable_unprepare(i2s->hclk);
- 	}
+ #define ES8328_OUT1VOL_MAX (0x24)
  
- 	return ret;
-@@ -783,7 +792,7 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
- 	}
- 
- 	/* try to prepare related clocks */
--	i2s->hclk = devm_clk_get_enabled(&pdev->dev, "i2s_hclk");
-+	i2s->hclk = devm_clk_get(&pdev->dev, "i2s_hclk");
- 	if (IS_ERR(i2s->hclk))
- 		return dev_err_probe(&pdev->dev, PTR_ERR(i2s->hclk),
- 				     "Can't retrieve i2s bus clock\n");
-@@ -805,6 +814,9 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
- 		return PTR_ERR(i2s->regmap);
- 	}
- 
-+	/* hclk is off until the first runtime resume */
-+	regcache_cache_only(i2s->regmap, true);
++#define ES8388_OUT1VOL_MAX (0x21)
 +
- 	i2s->bclk_ratio = 64;
- 	i2s->pinctrl = devm_pinctrl_get(&pdev->dev);
- 	if (IS_ERR(i2s->pinctrl)) {
+ /* LOUT2 Amplifier */
+ #define ES8328_LOUT2VOL 0x30
+ #define ES8328_LOUT2VOL_MASK (0 << 5)
+@@ -276,6 +278,8 @@ int es8328_probe(struct device *dev, struct regmap *regmap,
+ 
+ #define ES8328_OUT2VOL_MAX (0x24)
+ 
++#define ES8388_OUT2VOL_MAX (0x21)
++
+ /* Mono Out Amplifier */
+ #define ES8328_MONOOUTVOL 0x32
+ #define ES8328_MONOOUTVOL_MASK (0 << 5)
 -- 
 2.43.0
 
