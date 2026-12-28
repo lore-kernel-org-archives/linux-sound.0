@@ -1,48 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470417;
-	b=G4s6ldy6NXcuHB0fPzU+yrx0nh3htd1I4pnlsSfciOiPy/56PN3emo4/hSzprcBNcvHi
-	 OBcG4mqmK5kHGJMfKOxxWAcXVx8QjirsUJJ22XUid0qtgubjjiKbrqzYNKYZdsOBGupXr
-	 tRC885HWq0M2PZZqfKqzKu7uA8Gy+msBoArx0yBjUGEpYeuaA3zaTOgxziYbJefSFqwiz
-	 gv5N7EctSZAy6ZtXy/GRYJhbiTf8pTk6TagBj81iWf3DjijTZ2etvevkFYFfCSwgc9Pfc
-	 btn7i7OSDQwem1YopvLr5irn2gUCcWl+h9ntXwllMnXHkk6G2j2+lzpt/1CmEGMmpkg==
+	t=1798470432;
+	b=xb+8ulrUKjEKBI6fyid8y5zAIMRew0pMClIgMlo1VSmGVYZJAU4ltI1scVT2Fq6frmhm
+	 2sejAUDwHqS7LmcO/PugMSZGmc+KjCCocEDVWqAjRUGuAsMqfKOskCXOTG4BsOZcDNA7c
+	 H4b0CfCEY2ZbtFJbTJRZ8fI532Ih6G+Pw+rchfaOJM344fHnbpDkuA+yHcRWH4WskfguD
+	 S/5oNFvaicLuBKUGq+4AjnnvszEVvV2dmxib0xCNsmkYLcGLskk1EziUdgN86f0dpF0Tm
+	 eWCcSRla43IUfacz2ItlgDakr8AecPerrjZ0mHQVomguTUXl5eziE2PDfHZVo2/y0gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470417;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LkGUUn+irJ6CPWLgG4LHK4e0zgleUzjifDOOf3uNOnc=;
-	b=YJEylAVhw25d3YUEzGlsfkxJHtBoKpjb/HYYuf3qIt86pnUwEvIIMZxnyNudDujzusWf
-	 9Vht7FLEHyx3alNouyOVXhPg7D4pQdIHlEcpzTV3PBDitXRqgtYQDwR1qUS8UBiLCu7Dc
-	 BONEUbAnLElDyqt85SU5Jo/KvRcis/WF17BcFfWYhj833xSEcBUfR6j9pF6tmi2/AjUez
-	 TE1/SnQe9uKXpE220qQbXQ2IjZowQmMg+lV7vBYLbGTGTIaPLXnJw1MBJ/uIQKufCHL31
-	 9AtTtodDr+ThMtbjhLr+OfuydmQoHE0bPzerGvxGAy64Ot+2Bwc0ENGs3uuXzx8mq+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470432;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XRvN338xsXmruRX3UOy8ZdB2JNZoUGhAh5L0f5a8jgg=;
+	b=SWuehp5oEmzrRjbjw/zy59znLC3wVU432HfoiQubMFgXI63os7VPMem+56OTWF3f2n8S
+	 X1+2+5bigRVSLhR9tylPxu8UHVUJ2xD8X6zqSKwbuIDLH2a5dux3Ibv5yX2rI2ecIem4O
+	 9L84I6cRWu74XemKnfK/lQtp5H14A3mu1nMZZPjfEanl6ved0NvnXoFUNrdc+b41Y3tIo
+	 Sq1X8hBtZfBnVC8RtkMCLRzqoGJ6t9O/XPngg9i4gcz8h8swQralEnr02lxC7IDaa4S9u
+	 h4dwHjYnCDLWxfJYwogRYA84Zz83Tgcb5wWTi4QQMb2R37FCvztk4wv0eXtMrahcFZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bCT1CYi/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuGsRs+N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F67606A31F
-	for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 15:06:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC48606A31F;
+	Mon, 28 Dec 2026 15:07:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCT1CYi/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A651F000D9;
-	Mon, 28 Dec 2026 15:06:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuGsRs+N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12411F000DA;
+	Mon, 28 Dec 2026 15:07:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798470416;
-	bh=LkGUUn+irJ6CPWLgG4LHK4e0zgleUzjifDOOf3uNOnc=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=bCT1CYi/ngDmGv36cExZxd3yxr15LbF2oFIUE+7Gc09H7lLb1EhRNc1r6CeHTS2fV
-	 dw15JFDeWhR4kz75SggRUAi3MlwBjEe3ArHgYPTsPvRRlG2XKOx7/G7RII5v942ifN
-	 nYNwOhSOwRH936K7KqY6JokraArakjA3Fn6cvxIxVx1fOcpsZoTfKbXCHwm9VtDYrf
-	 orp5+c9LqM+9vb0I9nbiV2s+Qg1Q2P1CQU72jI/Zbis4A48w9lRM7f8jvw4e0fn0Ji
-	 +xj2N2rXIzDpBnO/tLXDsziinw6pky72bAIp/cCyTkXnoA0LJrooizYXzytot7/JMN
-	 8ruYnky3nk4dA==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 7F7A442AF800;
-	Mon, 28 Dec 2026 15:06:42 +0000 (GMT)
+	s=k20260515; t=1798470432;
+	bh=XRvN338xsXmruRX3UOy8ZdB2JNZoUGhAh5L0f5a8jgg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JuGsRs+NMZ6x7pBHxdEE35jAiXI1VMl0F4fehyKOAwIBtMysZWmV1gpMMdRBFlOHZ
+	 d1P3d+qppwpYEkanvZ8BZXD13SdZKluOvTN+m98Z+5wJe7Ats9jBDOq58Hq7sy7BnY
+	 tF/q5k6FA+uxqSm2NhwlL84RAwboUCvp9e3Lji4XKCSWlrrVp8dQX88Z5Ka8O4tU8t
+	 then5REOksMxV8i97LH4XIbE4MQKmHW7JK8ME6/SaMFL8c5vz+DPUKuSzbO6q3WttX
+	 0lu4Omdln297NBDRAFHZCOzljSvZSYEPZbB4klQtLU9XAEYP6Ev7RSDCTZe7xIhBJF
+	 I9iLZckmigmYA==
+Message-ID: <sashiko-outbox-290570@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 7/7] ASoC: qcom: Add MDM9607 machine driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stephan Gerhold" <stephan.gerhold@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261228-qdsp6-pcm-v1-7-27884c52e380@linaro.org>
+References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
+ <20261228-qdsp6-pcm-v1-7-27884c52e380@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -52,69 +60,114 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3] ASoC: amd: acp: add DMIC capture switch for Renoir
-From: Mark Brown <broonie@kernel.org>
-To: =?utf-8?q?Bahad=C4=B1r_Hamza_=C3=96zt=C3=BCrk?= <bahadirhamza2@gmail.com>
-Cc: broonie@kernel.org, lgirdwood@gmail.com, Vijendar.Mukunda@amd.com, 
- venkataprasad.potturu@amd.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org
-In-Reply-To: <20261226130734.22061-1-bahadirhamza2@gmail.com>
-References: <20261226130734.22061-1-bahadirhamza2@gmail.com>
-Date: Mon, 28 Dec 2026 15:06:40 +0000
-Message-Id: <179847040056.962067.10415928107312176334.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1581; i=broonie@kernel.org;
- h=from:subject:message-id; bh=lB7EstJFDdk7D592v2WF+z82QzUH5UHxNv/lSxq9wmA=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNqpmSLCY8USi/cWixjBFX6Pf7gr+/hpZvv9bq3Bp+9
- 6qfh2ZHRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZScZfhf8JjTqaEO0JNX6s4
- NizdaynsbMvTKXF6lgG7mWdH9pOnMxkZ7iUEar04ONVDUS5l24eb8wVdzO7tUpyt/vL0y7Lu+Xy
- F7AA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Date: Mon, 28 Dec 2026 15:07:11 +0000
 
-> On Renoir machines using the ACP PDM microphone, e.g. Huawei MateBook
-> D15 AMD with the acp3x-es83xx machine driver, the internal digital
-> microphone has no capture switch. User space can only mute it in
-> software, so the mic mute LED (platform::micmute from huawei-wmi)
-> cannot follow the mute state.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: qcom: mdm9607: unbounded channels in
+  mdm9607_be_hw_params_fixup()
+- [Medium] ASoC: qcom: mdm9607: skipped IOMUX programming on card rebind
+--
 
-> +static void acp_dmic_mute_update(struct acp_chip_info *pdata,
-> +				 struct snd_pcm_runtime *runtime,
-> +				 struct acp_stream *stream, u64 total,
-> +				 u32 buffersize)
+commit 47d00769f0e3a0a98048a0ef4851f50b23ea46c4
+Author: Stephan Gerhold <stephan.gerhold@linaro.org>
+
+ASoC: qcom: Add MDM9607 machine driver
+
+This commit adds an ASoC machine driver for Qualcomm MDM9607 boards using
+QDSP6 and the primary PCM interface, configuring TDM slots from DT, routing
+the I/O mux, and deriving the shared bit clock for playback and capture.
+
+> diff --git a/sound/soc/qcom/mdm9607.c b/sound/soc/qcom/mdm9607.c
+> new file mode 100644
+> index 0000000000000..a73ebe8be3720
+> --- /dev/null
+> +++ b/sound/soc/qcom/mdm9607.c
+
+[ ... ]
+
+> +static int mdm9607_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
+> +				      struct snd_pcm_hw_params *params)
 > +{
-> +	bool mute = READ_ONCE(pdata->dmic_mute);
-> +	u64 from = stream->dmic_last_pos;
-> +	u64 to = total;
-> +	u64 settled;
+> +	struct snd_interval *channels =3D hw_param_interval(params, SNDRV_PCM_H=
+W_PARAM_CHANNELS);
+> +	struct snd_interval *rate =3D hw_param_interval(params, SNDRV_PCM_HW_PA=
+RAM_RATE);
+> +	struct snd_mask *fmt =3D hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMA=
+T);
+> +	struct snd_soc_dai *cpu_dai =3D snd_soc_rtd_to_cpu(rtd, 0);
+> +	unsigned int num_channels;
 > +
-> +	stream->dmic_last_pos = total;
-> +	acp_dmic_update_gate(pdata, mute);
+> +	switch (cpu_dai->id) {
+> +	case PRIMARY_PCM_RX:
+> +		num_channels =3D mdm9607_dai_tdm_num_slots(cpu_dai, SNDRV_PCM_STREAM_P=
+LAYBACK);
+> +		break;
+> +	case PRIMARY_PCM_TX:
+> +		num_channels =3D mdm9607_dai_tdm_num_slots(cpu_dai, SNDRV_PCM_STREAM_C=
+APTURE);
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
 > +
-> +	/* The byte count started again from zero, e.g. after a pause */
-> +	if (total < from) {
-> +		if (mute || stream->dmic_clearing)
-> +			acp_dmic_clear_old_lap(runtime, from);
-> +		from = 0;
-> +		stream->dmic_open_pos = U64_MAX;
+> +	rate->min =3D rate->max =3D MDM9607_PCM_RATE;
+> +	channels->min =3D channels->max =3D num_channels;
+
+[Severity: Medium]
+Can this force an unsupported channel count onto the backend when a board DT
+omits explicit TDM slot masks?
+
+When neither dai-tdm-slot-tx-mask nor dai-tdm-slot-rx-mask is set in DT,
+snd_soc_xlate_tdm_slot_mask() sets all bits up to slots (8 or 16).  Setting
+channels->min and channels->max to hweight32() of that mask then causes
+q6pcm_hw_params() to fail with -EINVAL because q6afe_pcm_cfg.slot_mapping
+only supports up to 4 channels.
+
+Similarly, if DT specifies only the opposite direction's mask,
+snd_soc_xlate_tdm_slot_mask() leaves the active stream mask at 0, which sets
+channels to 0 and passes it into codec hw_params() before q6pcm_hw_params()
+rejects it.
+
+[ ... ]
+
+> +static int mdm9607_pcm_init(struct snd_soc_pcm_runtime *rtd)
+> +{
+> +	struct mdm9607_data *data =3D snd_soc_card_get_drvdata(rtd->card);
+> +	struct qcom_snd_tdm_slot_cfg cpu_cfg, codec_cfg;
+> +	struct snd_soc_dai *codec_dai;
+> +	unsigned int bclk;
+> +	int i, ret;
+
+[ ... ]
+
+> +	bclk =3D MDM9607_PCM_RATE * cpu_cfg.slots * cpu_cfg.slot_width;
+> +	if (!data->bclk) {
+> +		data->bclk =3D bclk;
+> +		/* Route the primary interface to PCM and the TLMM pins */
+> +		writel(MODE_MUXSEL_PCM, data->iomux + LPAIF_PRI_MODE_MUXSEL);
+> +		writel(SPKR_CTL_TLMM_SCLK_EN, data->iomux + LPAIF_SPKR_CTL);
+> +	} else if (bclk !=3D data->bclk) {
+> +		return dev_err_probe(rtd->dev, -EINVAL, "Inconsistent PCM bit clock ra=
+tes\n");
 > +	}
 
-What if the new count is not below the old one?  PAUSE_PUSH doesn't read
-the position, it just leaves whatever it had before.  This should
-probably track with when acp_dmic_dai_trigger() actually restarts
-things.
+[Severity: Medium]
+Will gating the IOMUX writes on !data->bclk skip restoring PCM routing when
+the card rebinds?
 
-> +/*
-> + * Not documented: with this bit set the PDM data input is gated and the
-> + * decimator outputs a constant value instead of microphone data.
-> + */
-> +#define PDM_MISC_DATA_GATE      BIT(5)
+When a bound component unregisters, such as during a QDSP6 subsystem restar=
+t,
+snd_soc_component_unregister_unlocked() calls snd_soc_card_unbind(card, tru=
+e)
+without reprobing the mdm9607 platform device, leaving data->bclk non-zero.
+On snd_soc_card_rebind() -> mdm9607_pcm_init(), both writel() calls are
+skipped, leaving primary PCM routing unconfigured if the LPASS registers we=
+re
+reset.  Writing these idempotent IOMUX registers unconditionally (as
+apq8016_dai_init() does) or clearing data->bclk on card unbind would avoid
+this.
 
-It'd be good to get some confirmation of what this actually does, or at
-least confirmation it works on more hardware.  We have AMD people on the
-thread...
-
--- 
-Mark Brown <broonie@kernel.org>
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qdsp6-pcm-=
+v1-0-27884c52e380@linaro.org?part=3D7
