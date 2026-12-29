@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536406;
-	b=umoeYDMf8/DedBWy39NypgOLal4hM9zTYFGiwFmT4aNmeeROaoE+vkyMaRL0yQw5CMtS
-	 0eT0+clTY79pX+BNUvJadHoayU0sqpJJSlXWa/+ZCl1KBZAm1cRmS+sx7SkLtLNUKLdcJ
-	 FCcKGTDUFJH6XcVfZQcfsgFEFVK7p5xtlfMWQrWg/DzbE+eUoxamRvCyNNKKndW5O0u7x
-	 r4Sp+K8VEXjVx1iuAVAhJoafdLL+Ahp9LU42cHvmcgapGHJP69+wyv2PvKKePE5HurMft
-	 Yw+CdN+YJco2bqVbOQnhLXQttjAPBLKp/zoXGLcnJCwYsvNhpJ/uGvFf9F+fFu4jYqA==
+	t=1798536409;
+	b=qHzBRdNewI2JXphPiuTNbCdpjz9coxxzSqKnDc3TYDikGA9ydLfcTKs30QOXDa01j6nT
+	 oqYj5MrkQOM0TqJ7atYRu+udQzm+hOQVd+MDJYrFwZvYVycaIbmCAjlnQ/I18HLgRK7O4
+	 Otb516alkVi4cUzPqsxrttkIssWNvFZ1FsJ10Psq7iefVHMB9QInvlrdxuoLgHaRogqaS
+	 WEj21EJoBJ1tTMu82l2OGeOs5TuYlIb/NpEtzp8WL43TFSI+8/6TMhGMDgG9jYXyKE2iK
+	 g+j0twaOvwMHfBQ7jD7+V1kV403hHzqnctK68Jim97AQQzSnGt2CyLTAcjjtNSUfVNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798536409;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qLeKnaNQuK80Imb38XcV9dP/AVRmL+z47gALJ973A9k=;
-	b=jvFAOZb7eZtYyiesM36UsA6dAHlyXc5iz2xkB2asN4WOq8Jzl3rg/qsFDbc6jO68bAA+
-	 TDPQbNgapU6YTy5x2J9WFwQOYyuxEVOATlxmPI/HIK2407LNW+LN5EjHYdiL+cJvy7mNb
-	 26I3h1pMjS1IGi3iVCyHbhat4cnOQUDMPBMCO4PjQLpDHaG3EQ7RQyL5NazC41EgOIlPn
-	 USRrHrPqZ6eGbFC26GGp8Sg0rnVNSXhkPJH9J1smPDhmnmrZRZuIkcHnDMX46OaoX4l9X
-	 CPEUUPnvt3mpTKukaXtv/ffqjM8q2t72nqAkC/fbs+HjiWV0n8QNJ+vRFkfRl7U5ZBg==
+	bh=I2d5LF4tYTT1mX1jaIwOF/kz6O3Dfah9NWmRV7YDFoE=;
+	b=V7B+aqZYD9EABrOOCHhh5WYWaGHetCOzoihfq9YkfpQ9kGCEO7h6qj2Dkl062kysQM5W
+	 wctutxgHi761ns6v7ADpJd+g20QLX+jWKGe734OelVl68KIjGR5ZTxh3shPewwjkE7U/d
+	 0IG7UDRxDgU6GyA9YlM1QcnI7RQkVeDRy2gcLrgxRELT6R2XGg7NafKldHxO/U6xTPqmt
+	 EFH5hdanTYGapMk4qsX/DoEFM2SG6q1FWcuJzuJbxgH8wSDSjEPqgP54uZjzGMYm50faa
+	 cOcpEFnZePJyG1RIInf6ihVjJwcjRSbWy8rKkzg8R9xZHisjkifwQPYxxUdOc9P7nhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFHfZRSX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APeJxNvU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D40606A31F;
-	Tue, 29 Dec 2026 09:26:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B833606A685;
+	Tue, 29 Dec 2026 09:26:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFHfZRSX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75891F000D9;
-	Tue, 29 Dec 2026 09:26:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APeJxNvU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 979D11F000DA;
+	Tue, 29 Dec 2026 09:26:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798536405;
-	bh=qLeKnaNQuK80Imb38XcV9dP/AVRmL+z47gALJ973A9k=;
+	s=k20260515; t=1798536408;
+	bh=I2d5LF4tYTT1mX1jaIwOF/kz6O3Dfah9NWmRV7YDFoE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jFHfZRSXZ28CyovjMGpS7qtDOKAApscOIKRV/GeHp19c6vO0/rHYYpU+MDdzJw2Ci
-	 rtHmkmnm51x/FXmCS9WQPOBrdcLvHjjRV/LZuy0GQdkczD/k02J66MZ64g0vA5alGI
-	 uwNU5qJwB6XGS/N/dvnGq07MFqcsyFerF9HN6ITMXM0Wg6yuiXC4OxlEePvkkjqyyR
-	 QDWsR63HSZWCkoBCb+0USmJPBd66+12kydFXPsnz+BU1yYKe4nIcFFMhdkSqTmMnfz
-	 0IJ9fFNyy/iJXfOyaPQ270X6/si9D+Cu6sFEq1iP+lWGdnDkLZTX8RAXDHV6AHwU3R
-	 b8ahzTKspKVKA==
-Date: Tue, 29 Dec 2026 10:26:41 +0100
+	b=APeJxNvUN03SpM6dQCeE3FuYRVrkz4QbCO42OoPFZ4Ra+fZVstXqAz0s7vv/AuPJl
+	 UREewIHMHpmC9BELw/tH+VotCZM4E4ueVgeHT4P7Kn5I7rQbxgmWA1xrJnAr2SQSp6
+	 iernVs8+hfGUB2uvUEvXfXQfs/CH06xWq5dkawyihomekhSGVtGZ2GJmv+WQdp0AZ3
+	 jVZi655ycMUE17jGpGVH2iZMsOVSa3TiJTQNF1GkxOrd6fh6qrQSMSUsUTiu9R9CeK
+	 HB3vVjA71grPOgU1S2WU7ZnTLFoUInQW8DI3d/2tGhQvZprYhLflxqriu6z6tp5PCB
+	 DJzGfZvj7r6cQ==
+Date: Tue, 29 Dec 2026 10:26:44 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Stephan Gerhold <stephan.gerhold@linaro.org>
-Cc: Mark Brown <broonie@kernel.org>, 
-	Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6/7] ASoC: dt-bindings: qcom,apq8016-sbc-sndcard: Add
- MDM9607
-Message-ID: <20261229-daft-urban-potoo-b5efaf@quoll>
+Cc: linux-arm-msm@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Rob Herring <robh@kernel.org>, linux-sound@vger.kernel.org, 
+	Takashi Iwai <tiwai@suse.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/7] ASoC: dt-bindings: qcom,q6dsp-lpass-ports: Add PCM
+ port and clock IDs
+Message-ID: <20261229-elegant-chivalrous-nuthatch-debea6@quoll>
 References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
- <20261228-qdsp6-pcm-v1-6-27884c52e380@linaro.org>
+ <20261228-qdsp6-pcm-v1-1-27884c52e380@linaro.org>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -64,34 +63,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261228-qdsp6-pcm-v1-6-27884c52e380@linaro.org>
+In-Reply-To: <20261228-qdsp6-pcm-v1-1-27884c52e380@linaro.org>
 
-On Mon, Dec 28, 2026 at 03:51:54PM +0100, Stephan Gerhold wrote:
->    reg:
-> -    items:
-> -      - description: Microphone I/O mux register address
-> -      - description: Speaker I/O mux register address
-> +    minItems: 1
-> +    maxItems: 2
->  
->    reg-names:
-> -    items:
-> -      - const: mic-iomux
-> -      - const: spkr-iomux
-> +    minItems: 1
-> +    maxItems: 2
->  
->    audio-routing:
->      $ref: /schemas/types.yaml#/definitions/non-unique-string-array
-> @@ -69,12 +68,24 @@ patternProperties:
->        cpu:
->          description: Holds subnode which indicates cpu dai.
->          type: object
-> +        $ref: tdm-slot.yaml#
 
-I think this warrants separate binding file - if your children reference
-different schemas then they are quite different.
+On Mon, 28 Dec 2026 15:51:49 +0100, Stephan Gerhold wrote:
+> Add DAI IDs for the primary through senary PCM interfaces supported by
+> Q6AFE. Each interface has separate RX and TX ports, similar to MI2S and
+> TDM. The binding already defines bit clock IDs for the first five PCM
+> interfaces. Add IDs for the internal and external bit clocks of the senary
+> interface so DT consumers can request them as well.
+> 
+> Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
+> ---
+>  include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h | 15 +++++++++++++++
+>  1 file changed, 15 insertions(+)
+> 
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
