@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561200;
-	b=Bd+KQH03bNBVi+bMN7Cxj1pe9uib9phPMRT2neccGnA9aMtpREFn9jWvEk/xxBr5OnIl
-	 7oYnrODAbDXYtCH3FlCBpvOT2lJ0H69tR/PTIXToeBp8Dpw3V6oIiU+LqBZhs4iQLtxbK
-	 vya0B7Fu4ga+CtN8YeaRXoUj30AbR7P7Qa1DLK9GsNrbJHswGZtuehB6iRsz9Ozpw9X2d
-	 8AT5LtlxzQrnQoO78mLfeeoMFXIftiPQxenWiqXJSL0EOF6Nz27pYXg5DX7TimgZ0XnOE
-	 31B/v+eENVw9xqIllMZkXrJM0MMrQ/O+/cKpVW8kJjmg+ZK3hy8KtVaiWRtnUnk1BPA==
+	t=1798561197;
+	b=ltMJpAxiPUMXwcM3op7v2VW3BAATzP7W7t3nzV9duIPaQHPr7yYWh+l/o+l7RkW85afR
+	 rRx3e1ar84UgLDi8PJiI5Cr1iFscQXdttUynCOcSnp/AmvlyVAIYuSKREbvWT53q3G0fs
+	 YC5/73RUaoouTJB/eF2X5xWyZTsCzgc+h7PbtWnbFZ7190k32QRvB2VhJcy61vMl2i1rs
+	 xPn7V/g6ccZ+K1C3eR9KW2SndIpvb02Sn1aArXZzEdiHTyiA7RUKfATM19FCE2Qhbs/ps
+	 WdYN8yZN30lZmSgxWzE9GYXi3TS32T2041X8pvsVkub3vBP63pjkNmMjGUDFgSCl9Gg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561197;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h1oRXwkYC4/BeSnu1/HrmGoaSy4mgh4duCoilIslmWo=;
-	b=vBSM6jyIMGU9/N1oAmo663ENXzr90ZSmZHNzXPvRRMnO2ABOE1KAUcgJfB222qcqY5sv
-	 7Au8orIQAOavz08n0P1uKr9KzwZ/hlUh8sN6em/ft09U2hu+VhUJyQzskSZRcAirlWcwB
-	 AzCvchRXhC4qszC0Hn7mVNYPR2fYlBwDmUiW9n7F2lTwdupUW2ZC+LgfQ+aOLEUNTaUrE
-	 t59iuLtSN5TyEc5YOd6udNXNNrDe3UV8AtYAuPxPupUiPRb3JMnqTgHEP8MEjM2ipaPQL
-	 AzZ/uDyMdLqlk1BifQTTS8kUODMz+we7l6tA+hoHH4M4eu1drpvJIxtISqeddBTu6FA==
+	bh=GbJ+Ke0CO7aZh4TdKPJdF6rknuBmRGQiEFTjX+hlc/U=;
+	b=IRcx6ZXZ3dWN8Iir/ZPW2xp1T010v3lrcQdbkFJC7w3oF80nD3LsCpJnQn3i8EdTA93U
+	 y7sx7T4n4E1kaIxSJI3cxU+RFezV/ZNDw1GIr9Z+yKhQJh+B2JpAx+qdTc6pK4gorkQE7
+	 HTD0/BpSsWGxxJeaOiH6QMLULvrmhP3YYMD91AbA22Kt2d9Vjalp7/AqTpRAegCCFXPmT
+	 hntn2jxJ/kBFhtaq1mNKxMXYd1MFkuO9K0BuuJe1Ck9AXBjUZj0VFtVP+MWAruiHDB8iJ
+	 1xl9sMvxwpIp+6NgUFBD2XKIuE9Qeut8Br8FgbRizD3ZGQUWggMudPhkcymd58jdwCQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8J6QQn8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXVlQOwz;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87247607B821;
-	Tue, 29 Dec 2026 16:20:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B33606B208;
+	Tue, 29 Dec 2026 16:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8J6QQn8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXVlQOwz
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561200;
-	b=YdDGm8wRtGvN7q85XtWgPhfYwbaNtJNphJDwH+cv1CUuB63jFQMMP418fkEZZzVOYJxP
-	 5KIwZlDX8yiGCyD5kqrpJUqAG5dS+FLmgfzZJJi3MSWikvVOsaz6GSl0eQwW6GB6ley3p
-	 c6L66Ipo7R18hAtaK8IReS2NT/sRoj1dAaYOZ542nA4pu+lKlzDnYGmL9nzQ2rNZl50gG
-	 Lg0ghRRcnLa+PtSzBjVOCjedsEzfs2BodTJfWTNN0vPJ5HmGb+tGcO9Z9XKMX9BQulGHw
-	 PBoJjFCAe0TqFojhy/Q9wMa/ctgr32dw+bG687RhfwD+zPnuCgrxCjM9tX/uIpRLmjQ==
+	t=1798561197;
+	b=gzz16Hnl1p68wRREg23xh4HiPkR2hxJnvpUqOSDtvp3SkhIVAMq0PCnLAW37M85H373U
+	 SJMqfayIqXVn78YVDZ/CAcapxkyfhvZG+aiTZPYiMjP2YXr1eRk7H4xNzEBrbjaig6E48
+	 nQl7FZBaAJYBiZ7TECSRvLAAqtn2QkcFHl6Vjdg3zq0KUr2tvyp31mk7L/MASHdpKwzLe
+	 +hdvk1p0XpdvjzbDn0gmIGcvbafjf16xmWgy60nGFjUud87y09JRj4ZQMS+lxOTWxTDqi
+	 /UuNhCLmXvuxcLML0ENJUB8poNq92zp2FEHY6jyE644RfwmSFLY16k3ifHd5f8pbW1g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561200;
+	c=relaxed/relaxed; t=1798561197;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h1oRXwkYC4/BeSnu1/HrmGoaSy4mgh4duCoilIslmWo=;
-	b=OgTemMviA8bh9VWvtxlpdfGexYfdlba4NG8nRVBehUWNmVhY4mcyR0BJgKGbirANIgBi
-	 A1zfAN6KE41LIK9NpHgYt1HBob5CXEpZ/z6YNDxjiAM7mvcQqrzCKIzPTrdY98ez8nxZ5
-	 /Xa4J/icqw0UFd8r7tulw8mhtyahirRg2kjUxlOww5NWTKXjXV9tHUhUA01km9Fvgn3c+
-	 vAAlUgmWaEOss1FMYZtQ/xYapCwByTwhg8O7cGj0MC8AkdtFryrTa3OHtuzAIewaQhHHD
-	 XKf5vr+DVkBL4TNWAbbqw3kWb4wR58kdzyI+mDCuxeN2J7P79Prxs4x2tk5RnYVdqZw==
+	bh=GbJ+Ke0CO7aZh4TdKPJdF6rknuBmRGQiEFTjX+hlc/U=;
+	b=gthQg1Z2HDDbuN9mGrHx5lPyWtKxH0BvdgEkSW3EmvKuFNjdtNLXpkOgbw0Y+nfq76AW
+	 iQNTzvOThIKz7w0TjVnnEC2ezD/XPn62a9LOepCHlZ/Wti46hgA0/gBJ3xhD4W1mTBdc+
+	 bnhtxglbQ3QSXNBP2khaZVGOJWagO9RvkNu++QE9OEUQUvyOhLqRzN1kb4K/8Q7eAUFP1
+	 5Mz1L7GGAuQ4m9O2nI+QftnGppS82zJ7WIy07sLZ0IW2r+r6d1teEgcycYs0M0804ErCr
+	 QAg7LrzVMxmEgqB8knuxhgxCf6hVfL7FZums2PnRY0zLMU1qdkT6PSX4lt8DEEn/bGg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 954AD1F01555;
-	Tue, 29 Dec 2026 16:19:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 615B71F000DC;
+	Tue, 29 Dec 2026 16:19:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561200;
-	bh=h1oRXwkYC4/BeSnu1/HrmGoaSy4mgh4duCoilIslmWo=;
+	s=k20260515; t=1798561197;
+	bh=GbJ+Ke0CO7aZh4TdKPJdF6rknuBmRGQiEFTjX+hlc/U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=D8J6QQn8OkH1IvO3Bs4RWcvQlsmaqQgEqmmA0xiG0D67s3Cm9aVh6rzVmBlFJimTx
-	 rUdfz+NNsBJSX3+Ury4i5ex8tezB0ZGvLsYeWMfOy7XRDsU4u6Q+rLiUW1nrdh1wOr
-	 lg+ctRQeXuUV8eMEhW6iG4vf0nVe7P2STImpawgM73jWFwepB7uV77GOUhd5/onHb8
-	 oI4yYISqPOgJEucfsvAcQ7xnZJUJFZkxoHGFJ/k43143YcQBRKLRsdqpjfqWrFK9DP
-	 HlBSEPWPxLCX7CE9elsi3a1gVGaVg3847vU5Gh7h23YiGXB08Q77E1rc7w2rpMo9u7
-	 A5qntYySF9tWQ==
+	b=EXVlQOwzAIe01mOYggQEYH1MlQ4zPzW45UGk9b5krkRcLA8gD6coyZGYA+URXTLhw
+	 82X3m5IbaX+sIbJgC3jeV5E534wJAiwOTqUsCSyllk09x+K7dCwzhd0PXRxFuaOsyk
+	 gk0cGQXOsimcau1oQ4Kp/ri/g/gb43e8wCAV9+vJhFzdR3M4bhK799u+MYHVWbeZGa
+	 LeFWUAjbyH+UjGxUm1UPhJujfNpBMddews2D5WjJmjdOhmUJQmsXyHqRIWtUYVtuH+
+	 eKsyAQOAi9PdynT8Ah/5gJeln20Luxb9GIwi7r+UFOUF+7Z/O7qvDK3ckt6HbvtJ0H
+	 uHf/8ZIaVON4g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 77C9658817;
-	Tue, 29 Dec 2026 16:19:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1822B58803;
+	Tue, 29 Dec 2026 16:19:25 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:47 +0200
-Subject: [PATCH RFC v2 51/55] arm64: dts: qcom: qcs6490-rb3gen2: Describe
- PMICs in the board file
+Date: Tue, 29 Dec 2026 18:17:42 +0200
+Subject: [PATCH RFC v2 46/55] mfd: qcom-spmi-pmic: Describe PMK8350
+ functions
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-51-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-46-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=17958;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2275;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=mwiFhmXcIgAjbmRCbULtKb6M+iaHIVBd6+gPPH3vox8=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM910QIleHl1l61jDenbPz2vA9oROEbCb7RGnc
- TSEIavyACeJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPddAAKCRCLPIo+Aiko
- 1RxqB/9MJ9MOMPAaX1IS/avqkOz4+5pvP9Ncu8UlN9r7Vx50yIDImhd0qWQ/0xvpuGiedal7znb
- 1h6pYSyk8cUeCmB1foHncGKuLzqvS41tthTbBpS6W8sCeaeDFfrkAy49v/RmVbJ899szdiVmiQh
- KaEdnKHgePws1fG5FePlhzgGtBzUY/cocz7khYDJhDo/Vmf+/8SPMvP3I2sNRDCWV7xsRiN0QYE
- TCq1u4JFI27bPvegU8zWbTp4lAKBYg5eQ3yeRyZ5T+SxD4IANdb3SSIzUmP4V7WMrp2/XHYVJlw
- GGfk1MREfevW+O2ql3pPYagmk1APdgsqKhlbVl4HCKmE817Y
+ bh=k/YJFt3/jEXNSgLW1qYq64E8oqSZq//NOVXpNomFjjA=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91pNaPAToaK4LaH9Ys0tqTIyJuTebJHNYn6f
+ TAfspGn2RWJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdaQAKCRCLPIo+Aiko
+ 1U/FB/9jHC9UHpDPUNXMoGPdSLuPFF47pT7stpf5/lf7lOTv5KNGmLv8Du3imz6PmLAPjVgqgsA
+ 83BAiilGjHOXqJFK14BeQBoD/n1unQEhjvwqaYRkhEP0NGcVV7AAd0SvxqzcY0nYVlPGvT14Vb/
+ OYu9vGZbHgMim+V1kAE5+zgb72Ay/cDmxTrw4HM1c0msvGRmMxM5GRVGrd29ExYEI1fuuGEX2wj
+ flCqSEjwcyuHsUVN0+oGOm/hoQ16SRLv+gYTNPOUIgiHOlMofvpY6RbrktOKNTTPX6Z+tHlqZta
+ BUpcBEQq2I49DowuUvU4TAY4QhvzDZKGG05DWZKb5Ze/IPp4
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,795 +142,71 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Description of the PMICs is split between the board file and four PMIC
-DTSI files, with the latter describing the internals of the PMICs and the
-former overriding parts of them. PM7250B can use different user IDs, so the
-board also has to define them before including the corresponding file.
+RB3 Gen 2 can't use the new bindings for PMK8350, since the driver has no
+description of its functions.
 
-Switch to the new bindings, which leave only the board-specific data in the
-device tree, and describe the PMICs in the board file. The thermal zones,
-the reboot mode and the ADC channels of PM7250B come from the PMIC DTSI
-files.
-
-The thermistor zones refer to the ADC channels, which are marked for
-monitoring instead of being described again in the adc-tm nodes.
-
-All SDAM modules of PMK8350 are now a single NVMEM device. The LPG uses the
-cells covering SDAM 21 and 22 instead of the devices. The reboot reason is
-still stored at the same place, but it is now the byte 8 of the second
-128-byte page, so the name of the cell in sysfs changes from
-reboot-reason@48,1 to reboot-reason@88,1.
+Add one, covering the GPIOs, SDAM, ADC, thermal monitoring, the keys and
+the RTC. The reboot mode is stored in SDAM, so it doesn't need a function
+of its own.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts | 649 ++++++++++++++++++---------
- 1 file changed, 425 insertions(+), 224 deletions(-)
+ drivers/mfd/qcom-spmi-pmic.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-index 6cdaf5d23546..bf21f67d1daa 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-@@ -5,20 +5,16 @@
- 
- /dts-v1/;
- 
--/* PM7250B is configured to use SID8/9 */
--#define PM7250B_SID 8
--#define PM7250B_SID1 9
--
- #include <dt-bindings/iio/qcom,spmi-adc7-pmk8350.h>
- #include <dt-bindings/iio/qcom,spmi-adc7-pm7325.h>
-+#include <dt-bindings/iio/qcom,spmi-vadc.h>
-+#include <dt-bindings/input/input.h>
- #include <dt-bindings/leds/common.h>
-+#include <dt-bindings/nvmem/qcom,pmic-sdam.h>
- #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+#include <dt-bindings/spmi/spmi.h>
- #include "kodiak.dtsi"
--#include "pm7250b.dtsi"
--#include "pm7325.dtsi"
--#include "pm8350c.dtsi"
--#include "pmk8350.dtsi"
- #include "qcs6490-audioreach.dtsi"
- 
- /delete-node/ &ipa_fw_mem;
-@@ -183,7 +179,7 @@ gpio-keys {
- 
- 		key-volume-up {
- 			label = "Volume Up";
--			gpios = <&pm7325_gpios 6 GPIO_ACTIVE_LOW>;
-+			gpios = <&pm7325 6 GPIO_ACTIVE_LOW>;
- 			linux,code = <KEY_VOLUMEUP>;
- 			linux,can-disable;
- 		};
-@@ -240,9 +236,83 @@ vph_pwr: regulator-vph-pwr {
- 		regulator-max-microvolt = <3700000>;
- 	};
- 
-+	reboot-mode {
-+		compatible = "nvmem-reboot-mode";
-+		nvmem-cells = <&reboot_reason>;
-+		nvmem-cell-names = "reboot-mode";
-+		mode-recovery = <0x01>;
-+		mode-bootloader = <0x02>;
-+	};
-+
- 	thermal-zones {
--		sdm-skin-thermal {
--			thermal-sensors = <&pmk8350_adc_tm 3>;
-+		pm7250b-thermal {
-+			polling-delay-passive = <100>;
-+
-+			thermal-sensors = <&pm7250b>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <95000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <115000>;
-+					hysteresis = <0>;
-+					type = "hot";
-+				};
-+
-+				trip2 {
-+					temperature = <145000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		pm7325-thermal {
-+			polling-delay-passive = <100>;
-+
-+			thermal-sensors = <&pm7325>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <95000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				pm7325-crit {
-+					temperature = <115000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		pm8350c-thermal {
-+			polling-delay-passive = <100>;
-+
-+			thermal-sensors = <&pm8350c>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <95000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				pm8350c-crit {
-+					temperature = <115000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		quiet-thermal {
-+			thermal-sensors = <&pmk8350_vadc PM7325_ADC7_AMUX_THM1_100K_PU>;
- 
- 			trips {
- 				active-config0 {
-@@ -253,8 +323,8 @@ active-config0 {
- 			};
- 		};
- 
--		quiet-thermal {
--			thermal-sensors = <&pmk8350_adc_tm 1>;
-+		sdm-skin-thermal {
-+			thermal-sensors = <&pmk8350_vadc PM7325_ADC7_AMUX_THM3_100K_PU>;
- 
- 			trips {
- 				active-config0 {
-@@ -266,7 +336,7 @@ active-config0 {
- 		};
- 
- 		xo-thermal {
--			thermal-sensors = <&pmk8350_adc_tm 0>;
-+			thermal-sensors = <&pmk8350_vadc PMK8350_ADC7_AMUX_THM1_100K_PU>;
- 
- 			trips {
- 				active-config0 {
-@@ -281,7 +351,7 @@ active-config0 {
- 	vreg_pcie0_1p05: regulator-pcie0-1p05v {
- 		compatible = "regulator-fixed";
- 		regulator-name = "PCIE0_1.05V";
--		gpio = <&pm7250b_gpios 4 GPIO_ACTIVE_HIGH>;
-+		gpio = <&pm7250b 4 GPIO_ACTIVE_HIGH>;
- 		regulator-min-microvolt = <1050000>;
- 		regulator-max-microvolt = <1050000>;
- 		enable-active-high;
-@@ -292,7 +362,7 @@ vreg_pcie0_1p05: regulator-pcie0-1p05v {
- 	vreg_pcie0_3p3: regulator-pcie0-3p3v-dual {
- 		compatible = "regulator-fixed";
- 		regulator-name = "PCIE0_3.3V_Dual";
--		gpio = <&pm7250b_gpios 1 GPIO_ACTIVE_HIGH>;
-+		gpio = <&pm7250b 1 GPIO_ACTIVE_HIGH>;
- 		regulator-min-microvolt = <3300000>;
- 		regulator-max-microvolt = <3300000>;
- 		enable-active-high;
-@@ -303,7 +373,7 @@ vreg_pcie0_3p3: regulator-pcie0-3p3v-dual {
- 	vdd_ntn_0p9: regulator-vdd-ntn-0p9 {
- 		compatible = "regulator-fixed";
- 		regulator-name = "VDD_NTN_0P9";
--		gpio = <&pm8350c_gpios 2 GPIO_ACTIVE_HIGH>;
-+		gpio = <&pm8350c 2 GPIO_ACTIVE_HIGH>;
- 		regulator-min-microvolt = <899400>;
- 		regulator-max-microvolt = <899400>;
- 		enable-active-high;
-@@ -315,7 +385,7 @@ vdd_ntn_0p9: regulator-vdd-ntn-0p9 {
- 	vdd_ntn_1p8: regulator-vdd-ntn-1p8 {
- 		compatible = "regulator-fixed";
- 		regulator-name = "VDD_NTN_1P8";
--		gpio = <&pm8350c_gpios 3 GPIO_ACTIVE_HIGH>;
-+		gpio = <&pm8350c 3 GPIO_ACTIVE_HIGH>;
- 		regulator-min-microvolt = <1800000>;
- 		regulator-max-microvolt = <1800000>;
- 		enable-active-high;
-@@ -713,7 +783,7 @@ lt9611_codec: hdmi-bridge@2b {
- 		#sound-dai-cells = <1>;
- 
- 		interrupts-extended = <&tlmm 24 IRQ_TYPE_EDGE_FALLING>;
--		reset-gpios = <&pm7250b_gpios 2 GPIO_ACTIVE_HIGH>;
-+		reset-gpios = <&pm7250b 2 GPIO_ACTIVE_HIGH>;
- 
- 		vdd-supply = <&lt9611_1v2>;
- 		vcc-supply = <&vreg_l11c_2p8>;
-@@ -886,7 +956,7 @@ tc9563: pcie@0,0 {
- 
- 		i2c-parent = <&i2c0 0x77>;
- 
--		resx-gpios = <&pm8350c_gpios 1 GPIO_ACTIVE_LOW>;
-+		resx-gpios = <&pm8350c 1 GPIO_ACTIVE_LOW>;
- 
- 		pinctrl-0 = <&tc9563_resx_n>;
- 		pinctrl-names = "default";
-@@ -1004,138 +1074,6 @@ pci-ep-bus@4 {
- 	};
+diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
+index d1bc061b73a7..9fb10053731f 100644
+--- a/drivers/mfd/qcom-spmi-pmic.c
++++ b/drivers/mfd/qcom-spmi-pmic.c
+@@ -328,6 +328,40 @@ static const struct pmic_spmi_cell pm8916_cells[] = {
+ 	},
  };
  
--&pm7325_gpios {
--	kypd_vol_up_n: kypd-vol-up-n-state {
--		pins = "gpio6";
--		function = PMIC_GPIO_FUNC_NORMAL;
--		power-source = <1>;
--		bias-pull-up;
--		input-enable;
--	};
--};
--
--&pm7325_temp_alarm {
--	io-channels = <&pmk8350_vadc PM7325_ADC7_DIE_TEMP>;
--	io-channel-names = "thermal";
--};
--
--&pmk8350_adc_tm {
--	status = "okay";
--
--	xo-therm@0 {
--		reg = <0>;
--		io-channels = <&pmk8350_vadc PMK8350_ADC7_AMUX_THM1_100K_PU>;
--		qcom,ratiometric;
--		qcom,hw-settle-time-us = <200>;
--	};
--
--	quiet-therm@1 {
--		reg = <1>;
--		io-channels = <&pmk8350_vadc PM7325_ADC7_AMUX_THM1_100K_PU>;
--		qcom,ratiometric;
--		qcom,hw-settle-time-us = <200>;
--	};
--
--	sdm-skin-therm@3 {
--		reg = <3>;
--		io-channels = <&pmk8350_vadc PM7325_ADC7_AMUX_THM3_100K_PU>;
--		qcom,ratiometric;
--		qcom,hw-settle-time-us = <200>;
--	};
--};
--
--&pm8350c_pwm {
--	nvmem = <&pmk8350_sdam_21>,
--		<&pmk8350_sdam_22>;
--	nvmem-names = "lpg_chan_sdam",
--		      "lut_sdam";
--
--	#address-cells = <1>;
--	#size-cells = <0>;
--
--	status = "okay";
--
--	led@1 {
--		reg = <1>;
--		color = <LED_COLOR_ID_GREEN>;
--		function = LED_FUNCTION_INDICATOR;
--		function-enumerator = <3>;
--		linux,default-trigger = "none";
--		default-state = "off";
--		panic-indicator;
--	};
--
--	led@2 {
--		reg = <2>;
--		color = <LED_COLOR_ID_GREEN>;
--		function = LED_FUNCTION_INDICATOR;
--		function-enumerator = <2>;
--		linux,default-trigger = "none";
--		default-state = "off";
--	};
--
--	led@3 {
--		reg = <3>;
--		color = <LED_COLOR_ID_GREEN>;
--		function = LED_FUNCTION_INDICATOR;
--		function-enumerator = <1>;
--		linux,default-trigger = "none";
--		default-state = "off";
--	};
--};
--
--&pmk8350_rtc {
--	status = "okay";
--};
--
--&pmk8350_vadc {
--	channel@3 {
--		reg = <PMK8350_ADC7_DIE_TEMP>;
--		label = "pmk8350_die_temp";
--		qcom,pre-scaling = <1 1>;
--	};
--
--	channel@44 {
--		reg = <PMK8350_ADC7_AMUX_THM1_100K_PU>;
--		label = "xo_therm";
--		qcom,hw-settle-time = <200>;
--		qcom,pre-scaling = <1 1>;
--		qcom,ratiometric;
--	};
--
--	channel@103 {
--		reg = <PM7325_ADC7_DIE_TEMP>;
--		label = "pm7325_die_temp";
--		qcom,pre-scaling = <1 1>;
--	};
--
--	channel@144 {
--		reg = <PM7325_ADC7_AMUX_THM1_100K_PU>;
--		qcom,ratiometric;
--		qcom,hw-settle-time = <200>;
--		qcom,pre-scaling = <1 1>;
--		label = "pm7325_quiet_therm";
--	};
--
--	channel@146 {
--		reg = <PM7325_ADC7_AMUX_THM3_100K_PU>;
--		qcom,ratiometric;
--		qcom,hw-settle-time = <200>;
--		qcom,pre-scaling = <1 1>;
--		label = "pm7325_sdm_skin_therm";
--	};
--};
--
--&pon_pwrkey {
--	status = "okay";
--};
--
--&pon_resin {
--	linux,code = <KEY_VOLUMEDOWN>;
--
--	status = "okay";
--};
--
- &qup_spi3_cs {
- 	drive-strength = <8>;
- 	bias-disable;
-@@ -1315,6 +1253,341 @@ can@0 {
- 	};
- };
- 
-+&spmi_bus {
-+	pmk8350: pmic@0 {
-+		compatible = "qcom,pmk8350", "qcom,spmi-pmic";
-+		reg = <0x0 SPMI_USID>;
-+
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-ranges = <&pmk8350 0 0 4>;
-+
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+
-+		pmk8350_vadc: adc {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#io-channel-cells = <1>;
-+			#thermal-sensor-cells = <1>;
-+
-+			channel@3 {
-+				reg = <PMK8350_ADC7_DIE_TEMP>;
-+				label = "pmk8350_die_temp";
-+				qcom,pre-scaling = <1 1>;
-+			};
-+
-+			channel@44 {
-+				reg = <PMK8350_ADC7_AMUX_THM1_100K_PU>;
-+				label = "xo_therm";
-+				qcom,hw-settle-time = <200>;
-+				qcom,pre-scaling = <1 1>;
-+				qcom,ratiometric;
-+				qcom,adc-tm;
-+			};
-+
-+			channel@103 {
-+				reg = <PM7325_ADC7_DIE_TEMP>;
-+				label = "pm7325_die_temp";
-+				qcom,pre-scaling = <1 1>;
-+			};
-+
-+			channel@144 {
-+				reg = <PM7325_ADC7_AMUX_THM1_100K_PU>;
-+				qcom,ratiometric;
-+				qcom,hw-settle-time = <200>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "pm7325_quiet_therm";
-+				qcom,adc-tm;
-+			};
-+
-+			channel@146 {
-+				reg = <PM7325_ADC7_AMUX_THM3_100K_PU>;
-+				qcom,ratiometric;
-+				qcom,hw-settle-time = <200>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "pm7325_sdm_skin_therm";
-+				qcom,adc-tm;
-+			};
-+		};
-+
-+		nvram {
-+			nvmem-layout {
-+				compatible = "fixed-layout";
-+				#address-cells = <1>;
-+				#size-cells = <1>;
-+
-+				reboot_reason: reboot-reason@88 {
-+					reg = <PMIC_SDAM(2, 0x08) 0x1>;
-+					bits = <1 7>;
-+				};
-+
-+				pmk8350_sdam_21: sdam@a00 {
-+					reg = <PMIC_SDAM(21, 0x0) 0x80>;
-+				};
-+
-+				pmk8350_sdam_22: sdam@a80 {
-+					reg = <PMIC_SDAM(22, 0x0) 0x80>;
-+				};
-+			};
-+		};
-+
-+		pwrkey {
-+			linux,code = <KEY_POWER>;
-+		};
-+
-+		resin {
-+			linux,code = <KEY_VOLUMEDOWN>;
-+		};
-+	};
-+
-+	pm7325: pmic@1 {
-+		compatible = "qcom,pm7325", "qcom,spmi-pmic";
-+		reg = <0x1 SPMI_USID>;
-+
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-ranges = <&pm7325 0 0 10>;
-+
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+
-+		#thermal-sensor-cells = <0>;
-+		io-channels = <&pmk8350_vadc PM7325_ADC7_DIE_TEMP>;
-+		io-channel-names = "thermal";
-+
-+		pinctrl {
-+			kypd_vol_up_n: kypd-vol-up-n-state {
-+				pins = "gpio6";
-+				function = PMIC_GPIO_FUNC_NORMAL;
-+				power-source = <1>;
-+				bias-pull-up;
-+				input-enable;
-+			};
-+		};
-+	};
-+
-+	pm8350c: pmic@2 {
-+		compatible = "qcom,pm8350c", "qcom,spmi-pmic";
-+		reg = <0x2 SPMI_USID>;
-+
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-ranges = <&pm8350c 0 0 9>;
-+
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+
-+		#thermal-sensor-cells = <0>;
-+
-+		pinctrl {
-+			ntn_0p9_en: ntn-0p9-en-state {
-+				pins = "gpio2";
-+				function = "normal";
-+
-+				bias-disable;
-+				input-disable;
-+				output-enable;
-+				power-source = <0>;
-+			};
-+
-+			ntn_1p8_en: ntn-1p8-en-state {
-+				pins = "gpio3";
-+				function = "normal";
-+
-+				bias-disable;
-+				input-disable;
-+				output-enable;
-+				power-source = <0>;
-+			};
-+
-+			upd_hub_rst_state: upd-hub-rst-state {
-+				pins = "gpio4";
-+				function = "normal";
-+
-+				bias-disable;
-+				input-disable;
-+				output-enable;
-+				output-high;
-+				power-source = <0>;
-+			};
-+
-+			tc9563_resx_n: tc9563-resx-state {
-+				pins = "gpio1";
-+				function = "normal";
-+
-+				bias-disable;
-+				input-disable;
-+				output-enable;
-+				power-source = <0>;
-+			};
-+		};
-+
-+		pwm {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#pwm-cells = <2>;
-+
-+			nvmem-cells = <&pmk8350_sdam_21>, <&pmk8350_sdam_22>;
-+			nvmem-cell-names = "lpg_chan_sdam", "lut_sdam";
-+
-+			led@1 {
-+				reg = <1>;
-+				color = <LED_COLOR_ID_GREEN>;
-+				function = LED_FUNCTION_INDICATOR;
-+				function-enumerator = <3>;
-+				linux,default-trigger = "none";
-+				default-state = "off";
-+				panic-indicator;
-+			};
-+
-+			led@2 {
-+				reg = <2>;
-+				color = <LED_COLOR_ID_GREEN>;
-+				function = LED_FUNCTION_INDICATOR;
-+				function-enumerator = <2>;
-+				linux,default-trigger = "none";
-+				default-state = "off";
-+			};
-+
-+			led@3 {
-+				reg = <3>;
-+				color = <LED_COLOR_ID_GREEN>;
-+				function = LED_FUNCTION_INDICATOR;
-+				function-enumerator = <1>;
-+				linux,default-trigger = "none";
-+				default-state = "off";
-+			};
-+		};
-+	};
-+
-+	pm7250b: pmic@8 {
-+		compatible = "qcom,pm7250b", "qcom,spmi-pmic";
-+		reg = <0x8 SPMI_USID>, <0x9 SPMI_USID>;
-+
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-ranges = <&pm7250b 0 0 12>;
-+
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+
-+		#thermal-sensor-cells = <0>;
-+		io-channels = <&pm7250b_adc ADC5_DIE_TEMP>;
-+		io-channel-names = "thermal";
-+
-+		pm7250b_adc: adc {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#io-channel-cells = <1>;
-+
-+			channel@0 {
-+				reg = <ADC5_REF_GND>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "ref_gnd";
-+			};
-+
-+			channel@1 {
-+				reg = <ADC5_1P25VREF>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "vref_1p25";
-+			};
-+
-+			channel@6 {
-+				reg = <ADC5_DIE_TEMP>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "die_temp";
-+			};
-+
-+			channel@7 {
-+				reg = <ADC5_USB_IN_I>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "usb_in_i_uv";
-+			};
-+
-+			channel@8 {
-+				reg = <ADC5_USB_IN_V_16>;
-+				qcom,pre-scaling = <1 16>;
-+				label = "usb_in_v_div_16";
-+			};
-+
-+			channel@9 {
-+				reg = <ADC5_CHG_TEMP>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "chg_temp";
-+			};
-+
-+			channel@e {
-+				reg = <ADC5_AMUX_THM2>;
-+				qcom,hw-settle-time = <200>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "smb1390_therm";
-+			};
-+
-+			channel@1e {
-+				reg = <ADC5_MID_CHG_DIV6>;
-+				qcom,pre-scaling = <1 6>;
-+				label = "chg_mid";
-+			};
-+
-+			channel@4b {
-+				reg = <ADC5_BAT_ID_100K_PU>;
-+				qcom,hw-settle-time = <200>;
-+				qcom,pre-scaling = <1 1>;
-+				qcom,ratiometric;
-+				label = "bat_id";
-+			};
-+
-+			channel@83 {
-+				reg = <ADC5_VPH_PWR>;
-+				qcom,pre-scaling = <1 3>;
-+				label = "vph_pwr";
-+			};
-+
-+			channel@84 {
-+				reg = <ADC5_VBAT_SNS>;
-+				qcom,pre-scaling = <1 3>;
-+				label = "vbat_sns";
-+			};
-+
-+			channel@99 {
-+				reg = <ADC5_SBUx>;
-+				qcom,pre-scaling = <1 3>;
-+				label = "chg_sbux";
-+			};
-+		};
-+
-+		pinctrl {
-+			upd_pwr_en1_state: upd-pwr-en1-state {
-+				pins = "gpio1";
-+				function = "normal";
-+
-+				output-enable;
-+				input-disable;
-+				power-source = <0>;
-+			};
-+
-+			lt9611_rst_pin: lt9611-rst-state {
-+				pins = "gpio2";
-+				function = "normal";
-+
-+				output-high;
-+				input-disable;
-+				power-source = <0>;
-+			};
-+
-+			upd_pwr_en2_state: upd-pwr-en2-state {
-+				pins = "gpio4";
-+				function = "normal";
-+
-+				output-enable;
-+				input-disable;
-+				power-source = <0>;
-+			};
-+		};
-+	};
++static const struct pmic_spmi_cell pmk8350_cells[] = {
++	PMIC_CELL_GPIO_BASE("pmk8350-gpio", 0xb000),
++	PMIC_CELL_SDAM("pmk8350-sdam", 0x7000),
++	{
++		.name = "qcom-spmi-adc7",
++		.node = "adc",
++		.reg = { 0x3100 },
++		PMIC_IRQS(PMIC_IRQ(0x31, 0, IRQ_TYPE_EDGE_RISING)),
++	}, {
++		.name = "qcom-spmi-adc-tm5-gen2",
++		.node = "adc",
++		.child_prop = "qcom,adc-tm",
++		.shared = true,
++		.reg = { 0x3400 },
++		PMIC_IRQS(PMIC_IRQ(0x34, 0, IRQ_TYPE_EDGE_RISING)),
++	}, {
++		.name = "pmk8350-pwrkey",
++		.node = "pwrkey",
++		.reg = { 0x1300, 0x800 },
++		PMIC_IRQS(PMIC_IRQ(0x13, 7, IRQ_TYPE_EDGE_BOTH)),
++	}, {
++		.name = "pmk8350-resin",
++		.node = "resin",
++		.reg = { 0x1300, 0x800 },
++		PMIC_IRQS(PMIC_IRQ(0x13, 6, IRQ_TYPE_EDGE_BOTH)),
++	}, {
++		.name = "pmk8350-rtc",
++		.node = "rtc",
++		.optional = true,
++		.reg = { 0x6100, 0x6200 },
++		PMIC_IRQS(PMIC_IRQ(0x62, 1, IRQ_TYPE_EDGE_RISING)),
++	},
 +};
 +
- &swr2 {
- 	status = "okay";
+ #define N_USIDS(n)							\
+ 	(&(const struct pmic_spmi_data) { .num_usids = (n) })
  
-@@ -1341,49 +1614,6 @@ right_spkr: speaker@0,2 {
- 	};
- };
- 
--&pm8350c_gpios {
--	ntn_0p9_en: ntn-0p9-en-state {
--		pins = "gpio2";
--		function = "normal";
--
--		bias-disable;
--		input-disable;
--		output-enable;
--		power-source = <0>;
--	};
--
--	ntn_1p8_en: ntn-1p8-en-state {
--		pins = "gpio3";
--		function = "normal";
--
--		bias-disable;
--		input-disable;
--		output-enable;
--		power-source = <0>;
--	};
--
--	upd_hub_rst_state: upd-hub-rst-state {
--		pins = "gpio4";
--		function = "normal";
--
--		bias-disable;
--		input-disable;
--		output-enable;
--		output-high;
--		power-source = <0>;
--	};
--
--	tc9563_resx_n: tc9563-resx-state {
--		pins = "gpio1";
--		function = "normal";
--
--		bias-disable;
--		input-disable;
--		output-enable;
--		power-source = <0>;
--	};
--};
--
- &tlmm {
- 	gpio-reserved-ranges = <32 2>, /* ADSP */
- 			       <48 4>; /* NFC */
-@@ -1552,35 +1782,6 @@ &edp_hot_plug_det {
- 	bias-disable;
- };
- 
--&pm7250b_gpios {
--	upd_pwr_en1_state: upd-pwr-en1-state {
--		pins = "gpio1";
--		function = "normal";
--
--		output-enable;
--		input-disable;
--		power-source = <0>;
--	};
--
--	lt9611_rst_pin: lt9611-rst-state {
--		pins = "gpio2";
--		function = "normal";
--
--		output-high;
--		input-disable;
--		power-source = <0>;
--	};
--
--	upd_pwr_en2_state: upd-pwr-en2-state {
--		pins = "gpio4";
--		function = "normal";
--
--		output-enable;
--		input-disable;
--		power-source = <0>;
--	};
--};
--
- &sdc2_clk {
- 	bias-disable;
- 	drive-strength = <16>;
+@@ -370,6 +404,7 @@ static const struct of_device_id pmic_spmi_id_table[] = {
+ 	{ .compatible = "qcom,pmi8994", .data = N_USIDS(2) },
+ 	{ .compatible = "qcom,pmi8998", .data = N_USIDS(2) },
+ 	{ .compatible = "qcom,pmk8002", .data = N_USIDS(2) },
++	{ .compatible = "qcom,pmk8350", .data = PMIC_CELLS(1, pmk8350_cells) },
+ 	{ .compatible = "qcom,pmp8074", .data = N_USIDS(2) },
+ 	{ .compatible = "qcom,smb2351", .data = N_USIDS(2) },
+ 	{ .compatible = "qcom,spmi-pmic", .data = N_USIDS(1) },
 
 -- 
 2.47.3
