@@ -1,96 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798579869;
-	b=M1M9l1lzVkndcziq0AE0U/6nb1cVK16f6J7AVACaI39ZWQg+0c+Wl2K0UQ29VM8V0g9Q
-	 hPsVyrh0cJYiOnrdQKc7qy4pRHf62w4KrOPdrXS9pObX8HIU/oA6FjvoIQTMx3VWJVxLF
-	 w7slTMVf/KT1C7+bGlJvx9gU6TgOWuYUw2mnFv2TelHckJCFrf43JM2inVdt8A1BITtQM
-	 L+0OdVwa/CBij2i0K9Boxz8mpdBmFUEwTrnnC/CV+8cPvbW4LpWhffn2G2WyBmOtLeNXd
-	 Dh468tMohJ710c5tCOZC/5d9jfPGDlXL8A4GlZ0Xx0LkSgEVMKQmvWDh+PEUREoXpHA==
+	t=1798582164;
+	b=tM8MRSQ2Wpdw2UdhtVgh1TRbqolzk9PZUa8aeZ7DsTIM7+mrJ2E1nU3ROpBZA5WVYt9u
+	 2Q6XdPsURZFKvkePcur8o5k5quYfy3Fk6mMUhwbZ28lH0Zsd/m2lDDpe2/WKxvWJvazK4
+	 HI26sCl0/5QHa3bxNHL6bqkC4jTsd9PFBa5IcV/b9rsBpr7/OgVSTDRdEJqq2+GEnzwxv
+	 VQdYmgUouoLfwpX38r062DdKk6I1DGjY/7vkotL8Zbw/pSOW0O/DQII0U3dwEkMZPmI4/
+	 Z1m5HPcueDDos4cTYqt13JSU+HuVF1oYZTXaZFf+kWkSnqVgv8KhM2MUrMo5Kn4tpeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798579869;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KQsDtNoT6lFilWNMfoRdKO5dWQkCbD5S45WmQmjt30o=;
-	b=wD4qE7xlMounpOXSgZMZCriqJOXQEV2vk8W8dQq2dASC8Jstmj4f39yZV5e3ocENIoVE
-	 im5IHaM2MmptpTCJ9Sx1UTkNfHz9+56VHPQX4yhaLMOU5SfYT2PUBnGYaFyxDEL2BraFY
-	 Kkfowtj2lTMBeLT0qSgDYagaWw5WmkOL/7Pttez/0Uu0zJ82242HhH7puCH7EaHeZCcNX
-	 S4v/F+vtJ7GVzHUXbaxgwO5v5M8GvvCjqomnDJONKWnmLhfuu36q0iLHeJgprzS9jEYLs
-	 orQFpbyvsUYcM9l2NAKAkXcksbckF1cOx3H70bxXn+cOmicJufXNspTJXjvCA2sqsfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798582164;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:From:
+	 Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=CGgZ1pBDzry+GKMnUis+voeyYpN0bTtlLyPZcmvyms4=;
+	b=g9FcNuVxlPOikTmvYCiuy4MDG3HYFc1/bqBS4fw1BU2P6Zuyj7G/WljiYdYNEqRGkxG9
+	 RKfFdy5PAqz5QQmyUbRGhwpA9qXNyfIgh8OdQCsJcF/jofWJqghgzArPk6GAc/o0bJJv6
+	 uEsAgAjpSwJ2nXZ4INO2BxJZ7uFkPXtKq6hAN4nUGBFSVnahIQvvroDyy8u2hUyd5os1a
+	 31hT9EFoXIULFNMPB2G5AtSm2VYRd9BrkkDN7+1fPvzqukK+zXn5mcQ9H9jooNwJp3WgK
+	 8T1Fskk9/A76Pd+SMfGCAiQYQwtnjIn/s8qdoWmSE+uSSW5Df4l7TdAmgfhKzAliDwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=none header.from=jers.net;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FzHNYwjS;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503D9606A31F
-	for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 21:31:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 503D9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA4D606A31F
+	for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 22:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA4D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jers.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FzHNYwjS
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-868753f7578so545338a34.3
-        for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 13:31:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798579868; x=1799184668; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KQsDtNoT6lFilWNMfoRdKO5dWQkCbD5S45WmQmjt30o=;
-        b=FzHNYwjSpgXgZgaVlRBWuAZSMeKZeUehc+0skRGeTPQWLXB+jXpujWbVqiVKZZnYUX
-         rQYWxPdM60/73C1SLDT4+aXayLcyirIV2yyPa8N3mPcNClIa8jfNmX66SJG3pdU+IZr8
-         3NL/IPw5P5BiLIN2p/ygHlxLv0lSZi6TBe4piqjtuSdy55cfjgBgPbM3BVDjQM/nSSPP
-         UspL9iOrUvOBkcGEgxY1J8h5KCHj1jlU1r1f/9CvoB2bpIUXOGgID94D/+UXtVfNv/Vs
-         GqqPcQPSL1PaOM1Dzwl9HR9Q+znrCRMYlMWcu8Kn3yKHmp5ff9vXDH+AP+0yfM+QR3Iz
-         0lVw==
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bca87acdd7so1079326a91.0
+        for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 14:09:23 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798579868; x=1799184668;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KQsDtNoT6lFilWNMfoRdKO5dWQkCbD5S45WmQmjt30o=;
-        b=HEU8/9YAdrqBT3AByMa6myXvih8vRvJG6pbWoyp02HN5K+ERUGC+c1hl6Ipu2L2Wjt
-         DqPp7dl25c9cf1ZZZIOdnitVp+Ux5WJcQRsfJGzCQM3+z9nVmn/znlPknadgn2JFRRqG
-         +ZXP7AoJDMSYxd19iY+l6eMYw1spg3iy/AH5bBmMnTPHc72bMSsqWQPanGBb/8z0Gcyj
-         iZ9BOCBKHV/NxONpMGiB2Zl+8zjJJQ9oeMnCzsFQ/sri+NejwW75soxRDvTs5RzULs3Y
-         GRz/S3j846OzlCyCy5nitAVMPWvH04w4rFy/wlSsA49sLopBvGnvrzhapKBzg6wlu0f/
-         p+Dw==
-X-Forwarded-Encrypted: i=1; AL+hErG+oRCZHDqQpHK4uVsMlRaSO7tJ7KV2myQ6EwQoHvM8ipXgjk6WqSWsvLabqvuoYrzZnZFrjddXVaXzPw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7fl/okzqJ6ca8SyMvW/kA6YipE3/E33Xg/YoMTe6+j1bp16e6
-	Csyt26ZmFn562g4FhOpY/5mIovNg016lzplv0PXgjMZRizWkugEaJU9f
-X-Gm-Gg: AZFdTZehXZgf5OZaQXMGFqKLstkYdBrhIhP4hShBrkUtDEOP6JJ0bvYWtCBBAclT0XW
-	k9G7giYOsufDVwQRVn4o7OI/ajNRNhm3dqmkZjNtWRXIV80LfqHH7ghbUShFz32HtqF7B5rw3VO
-	CiNWJM7HWfmbIkAK32g3B/PA2GgxwI0YnFGB4IAiiPa6+FHq8H8Um3domHJPHHXJV6OKZmjz7+N
-	6m+pgEorthZIZPgfyM6UO1gDX4Rf883y4amTkaM546sIKaxGRsrnDZNtZ2Hcmap0JgcxGKkEIn/
-	+USkqy5Wn6XmjtpOnmiPymLyeSq8lq3O7MXA/sPdWL9chOHJDr06YUagS6naDs3YICJMDIrAMrr
-	iRCTQ+9B4JkEdYRoPTNz7RLSDd+Zlstj/NVUrZTGJnFWztJ2LHhzbTKElBigRMEP8W/GF72Mqp1
-	INpadb9+FtpT22uUUtVWHwNJW94VTA5NVHorDYDHsEcb2tsSR+tMggUXNJdDErMPF8lH0AUEkTx
-	5/d45OB4AmkzbAeF/EjtfTuTBVMsXUSKp4f+Cyt46rgHjQvZryN3O6ixa3YXpSuRHwPlloOXmSV
-	n3vTTNKTjsQ6Y+jUs3LKY58+WQd+IFoywL1WpTob3+GrT2zA/4WNpW0G1VIZhjsfdHBDQov9KBh
-	+7mA2EYsbmnghHtX8AOzYQMBmdWqlRIbAdZZUZl/+VTaZ7OZeUjcxg+201GYgXeWR3uUplZGl6j
-	+uE38wPt23Kw0Z
-X-Received: by 2002:a05:6830:264c:b0:866:6b2d:67a9 with SMTP id 46e09a7af769-86684080f2cmr20847644a34.28.1798579868205;
-        Tue, 29 Dec 2026 13:31:08 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab7besm31028130a34.5.2026.12.29.13.31.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 13:31:07 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Joonho Lee <mynameisjune111@gmail.com>,
-	linux-sound@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] ALSA: virtio: Keep query and TLV buffers alive until completion
-Date: Tue, 29 Dec 2026 21:30:53 +0000
-Message-ID: <20261229213102.319572-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1798582163; x=1799186963;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CGgZ1pBDzry+GKMnUis+voeyYpN0bTtlLyPZcmvyms4=;
+        b=Dkfeqpw36vxD5q4ig9/Wp5tZlx/Wvx9LmgEOzGb0jxqTSUa/GLEl2GuWvB96lZh3iu
+         QWE7ipajUIVg5B6ctNSGYFaskHqHMuv0x48RtrATBZ5QhgrMYo/FzfPQcGV2EcCfySA5
+         W4WRxYpLp35Cmp49TTVlTt7xESX467K0CNLTg+QEJek+4c6L9f/UA56zuSmqOdlOY2TJ
+         jxRK6itfvE2B4peLQa8TCUdAVScQj7w4BZyasChOZuoGJvjWsnK+C9gq+29H1elRyN5o
+         X6mzPzB/Oaokc/Qap0EdUDGDeJRv9EJMjSXYFfylkJitQ5r6TbMBjRDGWo8exv1TiQJ1
+         HyfQ==
+X-Gm-Message-State: AB4q+uE3GqSSrnY29KSmSGV1Nw0FlpGCOF6wvy4C7QOFqc38P9F+quMS
+	iY3Hm/tWBshollWptmUSdTnUNdyk2yEU1vJBtzqhNpCkvw+Rf9e1ksAM1/E1Xg==
+X-Gm-Gg: AZFdTZctnZuNVJQ9pPN3mNHm5bMInARiMA6IaiaxMV0HwYTWPV+Ul+M2L7BmJhsUSLq
+	8astrAE1g5pzG+f49GvPY4dzxKxnmBP4NjY10Grxn+fNV1nuz0/r/Obad3Im7mIlmkd9WUsQ0PS
+	9fLOoQpkijn2vCwfh+XO8rQjFXSQJV+uH7Y7KxsLvnEnM5JAixh34mkb2VNU+NTzBIp06/LzUfl
+	i5aqTho8w0JmkPT1GOwvsu/zkx7oIVlP5AVGZt/ydFx9Pn3OoefwhPmF1aZNFOEZ94DtmXXFgax
+	N/iYuqiDFr8Epk/igPcIxOEH/pIVSm/0Kb3lKzNnVZ8eZo0lWY/D9ZlBzFXxzi1zsxGSuLZEvaj
+	7760gcec4nlhLXW//lJlvAwagIXS6wNAcuF5IBAgezW2xqraagW2FrneLbEnI3jj0HeFdEKzH6J
+	pm96HSqnspi4U2nn9IFpey6vkZq8cUz5r8VhsRG3ZBAkjbx+lCqdpFrMUXuh33Fy0PEZksJc1i7
+	opaP+JbnV8VM1GcESBco5EHSZvXx/t90Ls3KNo29veERrWjqJnpaF3LNJeu9xvDMhw6AlUcD2ul
+	fgh9uk/G460NaQu/Ujko+XaRhGg/Rr3WVWJzEktwCCyVYqEmyyoWt20gTfUV+SfKZHNjrs0mhr8
+	3
+X-Received: by 2002:a17:90b:3ecd:b0:3bb:6c5f:bf7c with SMTP id 98e67ed59e1d1-3bbbb443927mr12802782a91.13.1798582162851;
+        Tue, 29 Dec 2026 14:09:22 -0800 (PST)
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com. [74.125.82.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c5242847sm52534173a91.9.2026.12.29.14.09.22
+        for <linux-sound@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 14:09:22 -0800 (PST)
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b6202bd026so2204606c88.0
+        for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 14:09:22 -0800 (PST)
+X-Received: by 2002:a05:701a:cc85:20b0:1be:6443:787c with SMTP id
+ a92af1059eb24-1c9b581540fmr18831865c88.2.1798582161707; Tue, 29 Dec 2026
+ 14:09:21 -0800 (PST)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -100,191 +78,49 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Jeremy Garff <jer@jers.net>
+Date: Tue, 29 Dec 2026 15:09:10 -0700
+X-Gmail-Original-Message-ID: <CAKbvp-OnNERj+KwH7-VUQ3nrD_wa=yhvipSSi22uKJZDYDLWUw@mail.gmail.com>
+X-Gm-Features: Aa3M54pU6ImPFWlHi6RvTevqWovJSunFQAIbPX0Ili1VByZTPXPgUGvuR2MndhI
+Message-ID: <CAKbvp-OnNERj+KwH7-VUQ3nrD_wa=yhvipSSi22uKJZDYDLWUw@mail.gmail.com>
+Subject: [PATCH] ALSA: hda/realtek: Add quirk for Alienware x17 R1
+To: linux-sound@vger.kernel.org
+Cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Content-Type: text/plain; charset="UTF-8"
 
-An interrupted or timed-out control request can remain queued after
-its caller returns. The caller can then free a query or TLV buffer
-while the device can still access it.
+The Alienware x17 R1 (Realtek ALC289/ALC3281) has a second speaker
+pair (woofers) on pin 0x17 which the BIOS leaves unconnected, so
+Linux plays only the tweeters. Add the machine to the
+ALC289_FIXUP_DUAL_SPK quirk table (same fix as Alienware m17 R3,
+commit eb296114d5ba): pin 0x17 becomes a speaker on DAC 0x02, one
+volume control covers both pairs, and the Dell4 mic-no-presence
+fixup chains through so the microphone keeps working.
 
-Keep those buffers with the control message and hold a reference
-through reply copyout.
+Subsystem ID 1028:0a8f confirmed via sysfs on an actual x17 R1
+(Tiger Lake-LP 8086:43c8, 2026-12-29).
 
-Fixes: 9d45e514da88 ("ALSA: virtio: handling control messages")
-Fixes: d6568e3de42d ("ALSA: virtio: add support for audio controls")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Boot-tested on the same machine with a 7.3.11-arch1 based kernel
+carrying this patch: pin 0x17 now reports "Pin-ctls: 0x40: OUT" with
+an active connection to DAC 0x02 (previously Pin-ctls 0x00 with no
+connection), and a "Bass Speaker" playback control appears and is
+enabled. Bass speakers verified producing sound.  Microphone recording
+and playback verified working after boot.
+
+Target trees: v7.3.11-arch1 and current master of archlinux/linux.
+
+Signed-off-by: Jeremy Garff <jer@jers.net>
 ---
-An LLM helped write and run the reproduction test.
-
-Tested on sound.git for-next e98de5351ed1 (x86_64), QEMU with KVM and
-virtio-sound-pci:
-- make W=1 sound/virtio/: no warnings.
-
-The stale write comes from the device, which KASAN does not see, so the
-reproduction used a kernel without KASAN booted with slub_debug=FZPU,
-then /sys/kernel/slab/*/validate. Test-only changes, not part of this
-patch: QEMU got one control element with a readable TLV (QEMU has no
-virtio-snd controls) and a delay before it answers control requests;
-the kernel got a sleep before the reset in virtsnd_remove(), used only
-in the PCM_INFO case to widen the window between the free and the
-reset.
-
-- A 6000-byte TLV read that times out (msg_timeout_ms=200, reply after
-  500 ms) or is interrupted by a signal. Without the patch, 6/6 runs:
-    [Poison overwritten] 0xffff8b5e82772000-0xffff8b5e8277376f @offset=8192. First byte 0x1 instead of 0x6b
-    Freed in virtsnd_kctl_tlv_op+0xbd/0x1d0 age=4076 cpu=1 pid=76
-  With the patch, no reports in 6/6, and a TLV read that completes
-  still returns the device's data.
-- A PCM_INFO query that times out at probe (reply after 1500 ms,
-  2 s sleep before the reset). Without the patch, 3/3 runs:
-    [Poison overwritten] 0xffff89e7023b9a00-0xffff89e7023b9b3f @offset=6656. First byte 0x0 instead of 0x6b
-    Freed in virtsnd_pcm_parse_cfg+0x3e3/0x4e0 age=2051 cpu=0 pid=1
-  With the patch, no reports in 3/3.
-- The same three cases on a KASAN kernel with the patch: no reports.
-
- sound/virtio/virtio_ctl_msg.c | 31 ++++++++++++++++++++++++++++---
- sound/virtio/virtio_ctl_msg.h |  2 ++
- sound/virtio/virtio_kctl.c    |  6 +++---
- 3 files changed, 33 insertions(+), 6 deletions(-)
-
-diff --git a/sound/virtio/virtio_ctl_msg.c b/sound/virtio/virtio_ctl_msg.c
-index 6433c870f271..1ad47ca65697 100644
---- a/sound/virtio/virtio_ctl_msg.c
-+++ b/sound/virtio/virtio_ctl_msg.c
-@@ -15,6 +15,7 @@
-  * @list: Pending message list entry.
-  * @notify: Request completed notification.
-  * @ref_count: Reference count used to manage a message lifetime.
-+ * @payload: Optional buffer owned by the message.
-  */
- struct virtio_snd_msg {
- 	struct scatterlist sg_request;
-@@ -22,6 +23,7 @@ struct virtio_snd_msg {
- 	struct list_head list;
- 	struct completion notify;
- 	refcount_t ref_count;
-+	void *payload;
- };
- 
- /**
-@@ -45,8 +47,10 @@ void virtsnd_ctl_msg_ref(struct virtio_snd_msg *msg)
-  */
- void virtsnd_ctl_msg_unref(struct virtio_snd_msg *msg)
- {
--	if (refcount_dec_and_test(&msg->ref_count))
-+	if (refcount_dec_and_test(&msg->ref_count)) {
-+		kfree(msg->payload);
- 		kfree(msg);
-+	}
- }
- 
- /**
-@@ -106,6 +110,14 @@ struct virtio_snd_msg *virtsnd_ctl_msg_alloc(size_t request_size,
- 	return msg;
- }
- 
-+/* Give the unqueued message a payload that lives until its final put. */
-+void *virtsnd_ctl_msg_alloc_payload(struct virtio_snd_msg *msg, size_t size)
-+{
-+	msg->payload = kzalloc(size, GFP_KERNEL);
-+
-+	return msg->payload;
-+}
-+
- /**
-  * virtsnd_ctl_msg_send() - Send a control message.
-  * @snd: VirtIO sound device.
-@@ -261,21 +273,34 @@ int virtsnd_ctl_query_info(struct virtio_snd *snd, int command, int start_id,
- 	struct virtio_snd_msg *msg;
- 	struct virtio_snd_query_info *query;
- 	struct scatterlist sg;
-+	size_t length = count * size;
-+	int rc;
- 
- 	msg = virtsnd_ctl_msg_alloc(sizeof(*query),
- 				    sizeof(struct virtio_snd_hdr), GFP_KERNEL);
- 	if (!msg)
- 		return -ENOMEM;
- 
-+	if (!virtsnd_ctl_msg_alloc_payload(msg, length)) {
-+		virtsnd_ctl_msg_unref(msg);
-+		return -ENOMEM;
-+	}
-+
- 	query = virtsnd_ctl_msg_request(msg);
- 	query->hdr.code = cpu_to_le32(command);
- 	query->start_id = cpu_to_le32(start_id);
- 	query->count = cpu_to_le32(count);
- 	query->size = cpu_to_le32(size);
- 
--	sg_init_one(&sg, info, count * size);
-+	sg_init_one(&sg, msg->payload, length);
- 
--	return virtsnd_ctl_msg_send(snd, msg, NULL, &sg, false);
-+	virtsnd_ctl_msg_ref(msg);
-+	rc = virtsnd_ctl_msg_send(snd, msg, NULL, &sg, false);
-+	if (!rc)
-+		memcpy(info, msg->payload, length);
-+	virtsnd_ctl_msg_unref(msg);
-+
-+	return rc;
- }
- 
- /**
-diff --git a/sound/virtio/virtio_ctl_msg.h b/sound/virtio/virtio_ctl_msg.h
-index 7f4db044f28e..ff1018c6a8ce 100644
---- a/sound/virtio/virtio_ctl_msg.h
-+++ b/sound/virtio/virtio_ctl_msg.h
-@@ -23,6 +23,8 @@ void *virtsnd_ctl_msg_response(struct virtio_snd_msg *msg);
- struct virtio_snd_msg *virtsnd_ctl_msg_alloc(size_t request_size,
- 					     size_t response_size, gfp_t gfp);
- 
-+void *virtsnd_ctl_msg_alloc_payload(struct virtio_snd_msg *msg, size_t size);
-+
- int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
- 			 struct scatterlist *out_sgs,
- 			 struct scatterlist *in_sgs, bool nowait);
-diff --git a/sound/virtio/virtio_kctl.c b/sound/virtio/virtio_kctl.c
-index ed8031b91eab..9458e06040cc 100644
---- a/sound/virtio/virtio_kctl.c
-+++ b/sound/virtio/virtio_kctl.c
-@@ -297,7 +297,7 @@ static int virtsnd_kctl_tlv_op(struct snd_kcontrol *kcontrol, int op_flag,
- 	if (!msg)
- 		return -ENOMEM;
- 
--	tlv = kzalloc(size, GFP_KERNEL);
-+	tlv = virtsnd_ctl_msg_alloc_payload(msg, size);
- 	if (!tlv) {
- 		rc = -ENOMEM;
- 		goto on_msg_unref;
-@@ -312,11 +312,13 @@ static int virtsnd_kctl_tlv_op(struct snd_kcontrol *kcontrol, int op_flag,
- 	case SNDRV_CTL_TLV_OP_READ:
- 		hdr->hdr.code = cpu_to_le32(VIRTIO_SND_R_CTL_TLV_READ);
- 
-+		virtsnd_ctl_msg_ref(msg);
- 		rc = virtsnd_ctl_msg_send(snd, msg, NULL, &sg, false);
- 		if (!rc) {
- 			if (copy_to_user(utlv, tlv, size))
- 				rc = -EFAULT;
- 		}
-+		virtsnd_ctl_msg_unref(msg);
- 
- 		break;
- 	case SNDRV_CTL_TLV_OP_WRITE:
-@@ -341,12 +343,10 @@ static int virtsnd_kctl_tlv_op(struct snd_kcontrol *kcontrol, int op_flag,
- 		WARN_ON(1);
- 		goto on_msg_unref;
- 	}
--	kfree(tlv);
- 	return rc;
- 
- on_msg_unref:
- 	virtsnd_ctl_msg_unref(msg);
--	kfree(tlv);
- 
- 	return rc;
- }
-
-base-commit: e98de5351ed1f153c653cd434b09554201607764
--- 
-2.56.1
-
+--- a/sound/hda/codecs/realtek/alc269.c 2026-12-29 17:23:36.612837675 +0000
++++ b/sound/hda/codecs/realtek/alc269.c 2026-12-29 17:47:55.661154702 +0000
+@@ -7438,6 +7438,7 @@
+       SND_PCI_QUIRK(0x1028, 0x0a58, "Dell", ALC255_FIXUP_DELL_HEADSET_MIC),
+       SND_PCI_QUIRK(0x1028, 0x0a61, "Dell XPS 15 9510", ALC289_FIXUP_DUAL_SPK),
+       SND_PCI_QUIRK(0x1028, 0x0a62, "Dell Precision 5560",
+ALC289_FIXUP_DUAL_SPK),
++       SND_PCI_QUIRK(0x1028, 0x0a8f, "Alienware x17 R1",
+ALC289_FIXUP_DUAL_SPK),
+       SND_PCI_QUIRK(0x1028, 0x0a9d, "Dell Latitude 5430",
+ALC269_FIXUP_DELL4_MIC_NO_PRESENCE),
+       SND_PCI_QUIRK(0x1028, 0x0a9e, "Dell Latitude 5430",
+ALC269_FIXUP_DELL4_MIC_NO_PRESENCE),
+       SND_PCI_QUIRK(0x1028, 0x0b19, "Dell XPS 15 9520", ALC289_FIXUP_DUAL_SPK),
