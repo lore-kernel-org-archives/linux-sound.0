@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561158;
-	b=toyaU3vWcUSqRxRvevRDMbN6Y1ndbFGRIcgixQyE8aJI3emCk52Gp8ARejY6d+5iox/6
-	 VflLdDRcOE/zF7giTgU0aRM39eGXBWppei6/gTZMVGpGk2Fs3HcBkIjxCWToBDnH4Edp5
-	 EejtSDoQPkkQn4RJBvGowaXaTZYAOhV58zlmkSegjJDaTMnSRAYRMDCvWwRnsaIR+xXD1
-	 71Go181ENmUIcpQNHp5/wbHECd4bJmOt1F4pDYrDWbAnjfyKClsQEVL0YKajIP5iqI7il
-	 8K0j4H36T581vRppHcxdj7gunw1AWTaUimN0wIFSm3gCqSTIwykkMdl2x/eju2DN8kA==
+	t=1798561167;
+	b=XFL/n7wUfjA00pVGONxorJADQr2BDlfC9YeVosU96jSb85UN1CrqkWEmgCkdAPRjONIM
+	 Dd5XZNdakVJ9EJGjsBuc32niYlFkWruLgiGanMdbeYF6P3BLAGQ9gYBwyHakpwsECOQp/
+	 16aN6mUW4IqNAV8MSgrPqUHzxNsfxGP/OEeoGcGnvBF8nxnrs6x56tYIwXbUdCql28LwB
+	 +02vVRzzG2vJMv47QEomyz5LMb7RVYgN10aAsCSn9ZvHWxIyfS4g9bmlXFSPbXWhjHsmY
+	 q2IXWEgXuR8YUYnOMNvDx0ozkyLBB8AOLEaxpulu6K6D9Z01Ao33zG39q9yCj+Q0rNA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561167;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Qv2ThsQiD1b4pJAeCe+S1u6lDKgdGdy/h3RbUAEbcUU=;
-	b=0lnXs7VPTTi7pUQ9vcCo/ZMDKQSoQEuYa0QPh3FXzr9rCHOuhzyd8JX3cqADnlC4GKUx
-	 x94NHIH3wXncXCo2YqplgWy+2+IDFQPfUatoAH3Cdq8DRIuVh7wb/ljoRbujeAPOP9QCx
-	 L3xzT4RvGniPRZYJILJgOGy6MW4NnpfSGonob+VTRS4GzMGwbapYvepkoqU6yv+agTm/U
-	 gMbrE2q11vrZApS8d99EyD4cPqpt/BDbjRAbrZ9beFKe0x612fRxdMai60arVy/idInqa
-	 DtW559AJkpYQPGZewie+0CDsYrsvNYgN5W3LLc1cEh8UssRBozCgUoto2PiD4YOb5/w==
+	bh=VgSECHU3FPSqcOc3D+op5F07PjI6jKOnXypx1ZlcHp4=;
+	b=Cku6fJnXSA6Jt7MFwUuysTl3WEHEX+8w2mWUjRpOCPf9+nGuiq9IE+PQhyAMXrApd2I2
+	 QS2cVr8qn25Lqk3jZDYzIeXVbyj+9cW3oq9huNTNGWKd1bOKrUzrvDGQ0iwiptxj9SUmt
+	 fiI+ElzEbMWwXW7VrCvADF+1Sq60ABWVZd1UWwo3pia1pOi4e4VKvNKIpp/pbmTALCmak
+	 jwq9fm9wM0s/AcLUj8jHVyAuMQ8OQ2OQDCJk+uQMVWbqM8mgVQekbN/0c9edjN9hpS4fi
+	 CU52wq0I9xBksFkyEuoPEiXOcikGgffeBxPQ3Crln+C9e+HhLQJ5OjiBZ6+engq7X1g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICGDONXm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1hziIYR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BEC606A6A6;
-	Tue, 29 Dec 2026 16:19:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B75F606A335;
+	Tue, 29 Dec 2026 16:19:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICGDONXm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1hziIYR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561158;
-	b=YR6d0yybsNPajghH7Wg/Lzztr2VY3zzt/I94FOGCyPbsCBN/EhPjhCBkgQtJIWfB9EOg
-	 GfwNogkCkU5mCSjg7ShnKKtHzqQMyGShWSAJBbN418Ho0WdnylKFBYtdEgHnA/h6KcaAk
-	 efUDHuNyHxvcFe2yeiGYWgUZEAHoKIFYTA68AdgpX/NriOtPHhLe2fRc3AFxts4fZr+7n
-	 JA3sRHXgkkCYXu4ofJtEAL0kZXu1Fdkx+tRhXvISVAhPlhPxSGkLQdR268fjqARgqbrEB
-	 t23MaaT8KfHsD09IHwdDAJ/4QjH1g+DlFHiOJBbT4J4i6NaBAkTzjv4v7CjklkaLXtQ==
+	t=1798561167;
+	b=n1tiCrNdyFPPOzC4ia7cTXtG6VNbqEMuhuBvtUeF6P4uJ7G4FhOfBfDM6/vPoK5rgmTW
+	 akxvBRQWZcLCQIvRWf4xMaUSr+JSM7OtGqLaqGxQZsUya5HtmrZEHXD7h8WP03R/RqWQY
+	 6XjTF+eyDLVOwn2b1A/s0ha53kQYpxEIClKlVLN0Q6iezsjX3gG7cqmAiY0RMyfK+7A/3
+	 SBFUdCPT9SaXVgn4yEzznuh8wuuVmdhYK8XmE59jcrH+j4MYU00p2yqpL362v9ISXYqYt
+	 py2VUBzkf0T61jSuuesyWyyrN5BEZK+1O9KSGpP1ro5ewzNaR/9BnyEiV7UZm1GK64w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561158;
+	c=relaxed/relaxed; t=1798561167;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Qv2ThsQiD1b4pJAeCe+S1u6lDKgdGdy/h3RbUAEbcUU=;
-	b=tiBPVEM1dxRVDFo9BR+vyJmVLik9QrfunVeVfo2A7NO8BxoKmb/5FL51K5Rin1angQ+r
-	 jAWXjcdjDF5p423d1WWsLjVeTQIA0/WVbYkWoKiE6Fu1eJy2sfIkiQkFEylm3IgV/z31x
-	 bNFG7PvvWGOjkEyEL3/v25EX4yd2L0jRF7aszKDCSKUYo8f5Sm0nGOfKtvg0gwZdjj/Su
-	 d0m1T5wwD/i2vFZWL0s96n4YuwP/cbASzSGKI2uS6g8mZBNNccXeE1ylHM7yPYWc+OGaP
-	 5fko7nIJV+4B6jrR3nECzpfgQBdlWD3+1ZQzXo6o7xl3eLJwxQ4kPkddEjtaot7w+xQ==
+	bh=VgSECHU3FPSqcOc3D+op5F07PjI6jKOnXypx1ZlcHp4=;
+	b=CgOP45d5bNyHUKX0Ub4UzNqbME0iOZApqEyiBn05en8MS75YlHpq/aIHki6dX1wMBKA/
+	 uej+/+1bqs/NJp71AaVwZOwrWmadioFcBWKVXMhFgpLEkGyA2cm0E348u7DHa0dbSitCP
+	 oLC5IkVMmfYtbc/QBMgr59jt/lHswQ9BBG0+X4dLmZIwW3LKaHSCZ1Fq4UDuRS2s0gfwX
+	 CcX11TchGQksqnjBch0v3eSvL0kHyJtDMSTsGRPJTAUs6o3ccw1kjRpKDVJKJf/evXQnS
+	 uP8iRJPL6TbwDKjJ+mo3yIkpPM/ZLFpqV5VdjMwcdItE1CfndjHZxY42grBkXgiFs/w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6B21D1F000E4;
-	Tue, 29 Dec 2026 16:19:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 496F91F01542;
+	Tue, 29 Dec 2026 16:19:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561158;
-	bh=Qv2ThsQiD1b4pJAeCe+S1u6lDKgdGdy/h3RbUAEbcUU=;
+	s=k20260515; t=1798561167;
+	bh=VgSECHU3FPSqcOc3D+op5F07PjI6jKOnXypx1ZlcHp4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ICGDONXm4dCKyGLLFYvFimyKG7MkVn5Wgx5bxOL8+6UxHZvKqY3hc0cL06Wv3Qq18
-	 ZR/QKZWsCq5GmR8oW7wCUQY/CCkS610skrBoAey6w3o2gGrnglCztFjPvDtaBl4DfF
-	 UEGMVjCeeUS4HRDRw3YXvkR2LewP2lJ50/zbelWQdiJHsiVhk3Bhal5wA/1e6wHfeh
-	 hNDMkC2S0TsNx1XbYBpvCDuD9jI6ch4ugMR0bQd7BoDN65ZyGCigUYBevJ8bHmgxYY
-	 472OaUiC8J87r9KWp+pu9yj3ouByVnSLrw2GPhN6gxYI2jNZnJbQhawP1H5rUE07JM
-	 U7JMBY1qo3UWw==
+	b=h1hziIYR5qRTd5sPAQKubxXBaKHQb306twaOGwVVbTq2aKS6QoSbIrNPxHX1XA2g2
+	 5++975TKvQj72tznFmwLkGsGifmkHbfEeewRjvaTQqzP1zSFpVfun4zCIRCfUPD8Sd
+	 ht0YVJVIVsPAMrhL7g6r3hDVlv3pTBzQB2Bpy1/vAhHDtV1ZopiE+vxUurd1pMgipA
+	 cpnPWK+7Ufxtl0NJ6lx8CMqhJ8wIYjYL6AlbD/YFoNvR7UlaK2AdNevwhhkTX59Z8N
+	 YQS8uE4UG7LgLzz/gCfJHIfTKUDgzMWf+ICv1i+TSB6TGhznRqFxifmL6Yvd76vEDh
+	 AhYyOJZf7iHZA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A7D9258768;
-	Tue, 29 Dec 2026 16:19:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8B00358774;
+	Tue, 29 Dec 2026 16:19:14 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:01 +0200
-Subject: [PATCH RFC v2 05/55] pinctrl: qcom: spmi-mpp: Make direction
- changes exclusive
+Date: Tue, 29 Dec 2026 18:17:04 +0200
+Subject: [PATCH RFC v2 08/55] dt-bindings: leds: leds-qcom-lpg: Allow using
+ NVMEM cells for SDAM
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-5-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-8-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3313;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3108;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=Ne5IFyjewvuW3ce5EO7sf0538Pvfgou04fPHiDb5f2E=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90lKlf2CZ3/C2xEwZJ3aT8a2f9Ghf4fYh0u9
- 4yp67a0H1mJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdJQAKCRCLPIo+Aiko
- 1XsPB/40dgElgkGhbvORk5eYoRCsgGkzRXwnK++EoCttskPqGsn381hvsGoydQ06GEABBmPdQbe
- NTl4d/8ThyzGJ/jN0/UJNs2N7F3wVTWf8hVleJbgPejYr1vnNne6/u8Qs/Ulk/2r89xPobhyK6P
- fxH/AqMrrDZBUqQFxrHTLz+FQITJUh+YCPLw4C5R0Vt/QUJu7RX5paHgVYgFypzo13M/4Cxr/fM
- urf/bz6mU8qgPHDOfTEnfqww65YwA8RCDbagGx4ewCC1CqVuPHHmLScSp8KtkgFlqkVklfOS7A8
- 0jhIADtz1UEIhw1EaBLFijswx3usyFp4TUVkmdqiRHlYaksQ
+ bh=EkWItfkkXVWbC6z/G5/nsEe7ikEd5DoMjTHl3S5AppM=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90pTPlYhyPeJtz6NvgteRhU/ao4huQoxnDDm
+ 64GQ56OOxqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdKQAKCRCLPIo+Aiko
+ 1eQ9B/0ZA1ViV5AWmRL2yZQDRuGQkQSec0YLyO/FySNwP7dQbrIVASfDDksvn5i/s9yvjMCpC2o
+ 0WeQtEAAvM6PQsBnw/au2I29ExiqieyT8pkZZ1y8mrZUlm3eA4CU4vGLmxTaZ2PP30B7z4Es1if
+ +GT6ytvq1NGefZy+kS7iTxUlLXwox3QLapOgdy/1v2Xu0zwpRj1swWN3qkNWd/yONSpOI4MQJV3
+ qcKjMecgL/OktrmNL58CdM1ZhxCu7e1MGswdyKzdNtCu6iXcDGS5GEbIM58xDFVzFm2WSAES363
+ sIFlffbpl2/WUElj0atqMD7MY4BzBq6tBfcRGWTLecQuYo1u
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,84 +142,118 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Neither direction callback clears the opposite buffer: .direction_input()
-only enables the input and .direction_output() only sets the level. As
-pmic_mpp_populate() seeds input_enabled and output_enabled from
-MODE_CTL, an MPP left as an output (or bidirectional) by the bootloader
-or by an earlier .direction_output() ends up in the bidirectional mode
-when it is switched to input, still driving the line, and an MPP left as
-an input becomes bidirectional instead of an output.
+The LPG uses the nvmem property to refer to the SDAM modules with the
+channel data and the LUT, which requires each module to be an NVMEM device.
+This is not the case for the PMICs described by a single node: they have
+one NVMEM device for all SDAM modules and the nvmem property has no way to
+select one of them.
 
-Disable the output when switching to input and the input when switching
-to output, so that the digital mode becomes DIGITAL_INPUT or
-DIGITAL_OUTPUT, never both, and support PIN_CONFIG_OUTPUT_ENABLE for it,
-like the GPIO driver does since commit 19fc4240358b ("pinctrl: qcom:
-spmi-gpio: make direction changes exclusive"). Bidirectional MPPs can
-still be described through pinconf.
+Allow describing the modules with the NVMEM cells instead.
 
-Fixes: cfb24f6ebd38 ("pinctrl: Qualcomm SPMI PMIC MPP pin controller driver")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pinctrl/qcom/pinctrl-spmi-mpp.c | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ .../devicetree/bindings/leds/leds-qcom-lpg.yaml    | 56 ++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-index d7a0c041c169..eec1183596c0 100644
---- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-+++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-@@ -372,6 +372,9 @@ static int pmic_mpp_config_get(struct pinctrl_dev *pctldev,
- 			return -EINVAL;
- 		arg = 1;
- 		break;
-+	case PIN_CONFIG_OUTPUT_ENABLE:
-+		arg = pad->output_enabled;
-+		break;
- 	case PIN_CONFIG_LEVEL:
- 		arg = pad->out_value;
- 		break;
-@@ -449,6 +452,9 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
- 		case PIN_CONFIG_INPUT_ENABLE:
- 			pad->input_enabled = arg ? true : false;
- 			break;
-+		case PIN_CONFIG_OUTPUT_ENABLE:
-+			pad->output_enabled = arg ? true : false;
-+			break;
- 		case PIN_CONFIG_LEVEL:
- 			pad->output_enabled = true;
- 			pad->out_value = arg;
-@@ -565,22 +571,26 @@ static const struct pinconf_ops pmic_mpp_pinconf_ops = {
- static int pmic_mpp_direction_input(struct gpio_chip *chip, unsigned pin)
- {
- 	struct pmic_mpp_state *state = gpiochip_get_data(chip);
--	unsigned long config;
-+	unsigned long configs[2];
+diff --git a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
+index 3da0fe532e74..f350152779c7 100644
+--- a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
++++ b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
+@@ -94,6 +94,22 @@ properties:
+       - const: lpg_chan_sdam
+       - const: lut_sdam
  
--	config = pinconf_to_config_packed(PIN_CONFIG_INPUT_ENABLE, 1);
-+	configs[0] = pinconf_to_config_packed(PIN_CONFIG_OUTPUT_ENABLE, 0);
-+	configs[1] = pinconf_to_config_packed(PIN_CONFIG_INPUT_ENABLE, 1);
++  nvmem-cells:
++    description:
++      The same SDAM modules as in the nvmem property, described by the cells
++      covering the whole memory of the module (128 bytes). It has to be used if
++      the PMIC provides a single NVMEM device for all of its SDAM modules.
++    minItems: 1
++    items:
++      - description: SDAM module with the channel data
++      - description: SDAM module with the LUT
++
++  nvmem-cell-names:
++    minItems: 1
++    items:
++      - const: lpg_chan_sdam
++      - const: lut_sdam
++
+   qcom,pbs:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description: >
+@@ -142,6 +158,9 @@ patternProperties:
+ required:
+   - compatible
  
--	return pmic_mpp_config_set(state->ctrl, pin, &config, 1);
-+	return pmic_mpp_config_set(state->ctrl, pin, configs,
-+				   ARRAY_SIZE(configs));
- }
++dependentRequired:
++  nvmem-cells: [ nvmem-cell-names ]
++
+ additionalProperties: false
  
- static int pmic_mpp_direction_output(struct gpio_chip *chip,
- 				     unsigned pin, int val)
- {
- 	struct pmic_mpp_state *state = gpiochip_get_data(chip);
--	unsigned long config;
-+	unsigned long configs[2];
+ allOf:
+@@ -165,6 +184,8 @@ allOf:
+       properties:
+         nvmem: false
+         nvmem-names: false
++        nvmem-cells: false
++        nvmem-cell-names: false
  
--	config = pinconf_to_config_packed(PIN_CONFIG_LEVEL, val);
-+	configs[0] = pinconf_to_config_packed(PIN_CONFIG_INPUT_ENABLE, 0);
-+	configs[1] = pinconf_to_config_packed(PIN_CONFIG_LEVEL, val);
+   - if:
+       properties:
+@@ -177,6 +198,10 @@ allOf:
+           maxItems: 1
+         nvmem-names:
+           maxItems: 1
++        nvmem-cells:
++          maxItems: 1
++        nvmem-cell-names:
++          maxItems: 1
  
--	return pmic_mpp_config_set(state->ctrl, pin, &config, 1);
-+	return pmic_mpp_config_set(state->ctrl, pin, configs,
-+				   ARRAY_SIZE(configs));
- }
+   - if:
+       properties:
+@@ -190,6 +215,18 @@ allOf:
+           minItems: 2
+         nvmem-names:
+           minItems: 2
++        nvmem-cells:
++          minItems: 2
++        nvmem-cell-names:
++          minItems: 2
++
++  - if:
++      required:
++        - nvmem
++    then:
++      properties:
++        nvmem-cells: false
++        nvmem-cell-names: false
  
- static int pmic_mpp_get(struct gpio_chip *chip, unsigned pin)
+ examples:
+   - |
+@@ -306,3 +343,22 @@ examples:
+         label = "blue";
+       };
+     };
++  - |
++    #include <dt-bindings/leds/common.h>
++
++    led-controller {
++      compatible = "qcom,pm8350c-pwm";
++
++      #address-cells = <1>;
++      #size-cells = <0>;
++      #pwm-cells = <2>;
++
++      nvmem-cells = <&lpg_chan_sdam>, <&lut_sdam>;
++      nvmem-cell-names = "lpg_chan_sdam", "lut_sdam";
++
++      led@1 {
++        reg = <1>;
++        color = <LED_COLOR_ID_GREEN>;
++        function = LED_FUNCTION_INDICATOR;
++      };
++    };
 
 -- 
 2.47.3
