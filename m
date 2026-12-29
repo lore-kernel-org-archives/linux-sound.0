@@ -1,61 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551767;
-	b=YvJQXzzgPKce833SzcxqbSMYd5ed7HRlWpTdwmgLkYlWGyyVIID9e3ToVcR8otuP4n5p
-	 e//wsLFwmXtLhAO0I0WeBF/hj9mn3mtKEwK7ICTiFD+552+p+5vTJ/iIcBiRzJc7UpRIW
-	 usuIycX49suYryU/cEkfCYc2cIFP4Sjqk5Qix8xDmht6DpxH8AqccQjH2AdA08HAu5bOQ
-	 k/3TWj+DXhDxBrIER8XZxtWLQCqd8vEasgNFDosYu6x7PTCir3itpRCmeAP4bbXuQnJmk
-	 r3igruVfJEVesEh4hFwYUVjCrb6nlSCfMFH8LYAqcbXy8gc+JVg9XXG3vhD/ID9jUuQ==
+	t=1798551891;
+	b=eo0NUOvQNVDbjohB19MMKJwbIMpbJXb5h+ibQC9O9ClVo+/E0DDxlo7NkakeY5x/Q+zl
+	 0EUtGOBFPX9Cwn8eFlqvtzZAWvbPsTEu9DxNE8LAM7roqlqn02V13+OTyVg+VJ+Z3nR05
+	 rPP66+6nDOeZ4WwHAHEavqCjcgn3l03phAOt0d+ME8BJH6ghQv0yPJp9UHGeWF1YwGTD0
+	 GlIUOCNQ7Wrn6JrZGewm4ls1IMHn/n+6zXJDAO71VXCpabbeQhEWOCjWmOpJqoHQRA4hK
+	 +TmykQLt7jgVPPoz7Bk3mfltG4SuQ5qOn2qb3QIiw8FtrmTFE6LsKDfcN9C0vfRUS9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551767;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Infomaniak-Routing;
-	bh=NXq2QfUIYptIILDYpfiOocIWs8leAWwagegp3P/FBY4=;
-	b=4GpeBbXNZ7m+l/dpq6vroMw9ubzU6m/DHdaTld/l3bBPgf2WMIj093TjCCmF6O5PDHGR
-	 YlSn4yL+iLpWQaVB3TnZYxmbZpY592tfe4fePT5/25NcHZNuZRW9W9OqnBxIOO4SIPRKX
-	 7AgmyfCzk9NL0WHUDFz5Z2SlMEgRspBEjO/d8KilhRE+Le4OrhYo0n/K61FLqzWoV3SFE
-	 wGKa470jNOEuo8iPEIqn3sfRe+wevMUg0xf3hWnXXU5H+QdQvv383cE3bpHfAp+jYuq6T
-	 D/NEy5eAHjSKrKziRe7fX6/bMSxOp7Zo9zNEXbMxqBl+7R7/ygAGKFtrC0aL1VKDOzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551891;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Message-ID:In-Reply-To:References:Subject:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=PhT63l6Ip3Mn/wgeW+Y52kgiOrQSgNQEiV1/vEC/lF8=;
+	b=WGC5YIsuLRhJXp+CUNBcGJ6iKyGEtuI3IZP/da/Tia/d5aZG8+p59noHNs/qoMtlSVA7
+	 Dp/fS7ivw+YS0Si93fGuNP6MiWYkDnf0bezKabcQIxXfBTEDYtUeQEah+I7lVsFQEOOfm
+	 w5ED5czP2/G0xj0LbG1xzXJFKFdxd4oHwZno4JZRnqYsIFUDYbBZ3ph2Mf2rYArK4VdMq
+	 +2pZE2rw2f6OhxJGhjVrEhNNL2stybTI1Ws9oePL3H6bf8mNQyaevpKXolagmHhf4qoYR
+	 BDV7mEIQ1HkO9aSFCN7q7tb530wo+MzQ6foQne22Tv1U4hm7OvPXWIrU76ulWuoVUFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cinemaone.ch;
-	spf=pass smtp.mailfrom=cinemaone.ch;
-	dkim=pass header.d=cinemaone.ch header.i=@cinemaone.ch header.a=rsa-sha256 header.s=20250113 header.b=l6m+4LNV;
-	arc=none smtp.remote-ip=83.166.143.171
-Received: from smtp-8fab.mail.infomaniak.ch (smtp-8fab.mail.infomaniak.ch [83.166.143.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z6Dzq3DF;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CE4606A31F
-	for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 13:42:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07CE4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cinemaone.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cinemaone.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE82606A683
+	for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 13:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE82606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cinemaone.ch header.i=@cinemaone.ch header.a=rsa-sha256 header.s=20250113 header.b=l6m+4LNV
-Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jzDsl5N5DzCR8;
-	Tue, 29 Dec 2026 14:42:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cinemaone.ch;
-	s=20250113; t=1798551755;
-	bh=NXq2QfUIYptIILDYpfiOocIWs8leAWwagegp3P/FBY4=;
-	h=From:To:Cc:Subject:Date:From;
-	b=l6m+4LNVHVDrws//CayEPspiv8J+oOx+EtbsWARDsGxY4lC0YOi0r6CpZ7nqqVVnn
-	 J+Ls2AMxngniag7Iw7GvAkkXs9YD02HHojY9G7bhceWb+GxfjqE5Z4m075BA0gS4JK
-	 PGd2xZKbYQGvNoNHaQIfa50QtaunhIe+vq+StuMyb2an3FeSTRhZBwW496l7Acv6m+
-	 EQWwcMCfLWfoWXNk/hQQKrdVembmIBRgdvk29wyhEqiSllFny1z40bLkLex1wmcM7u
-	 oxBBCBJcUle85X2OqD5dPlVk0sev5LAuSHSpHqg74RtDR8Ja1z8GobqOIl+5dY7cIQ
-	 LdO5OxiH7F74g==
-Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jzDsk6QG8zPDK;
-	Tue, 29 Dec 2026 14:42:34 +0100 (CET)
-From: Adrian Betschart <adrian.betschart@cinemaone.ch>
-To: tiwai@suse.com,
-	perex@perex.cz
-Cc: linux-sound@vger.kernel.org
-Subject: [PATCH] ALSA: hda/hdmi: Allow IEC 61937 carrier rates for E-AC-3, DTS-HD and MLP
-Date: Tue, 29 Dec 2026 14:42:13 +0100
-Message-ID: <20261229134213.83368-1-adrian.betschart@cinemaone.ch>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z6Dzq3DF
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3282db206d3so10356503eec.0
+        for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 05:44:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798551890; x=1799156690; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:subject:references:in-reply-to:message-id:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PhT63l6Ip3Mn/wgeW+Y52kgiOrQSgNQEiV1/vEC/lF8=;
+        b=z6Dzq3DFONruc9GCNp7YqljkmNYIrV9cA/a36J7TgVbC4c5Zz8SjpXXvj05/Ll1exD
+         oDNdIYhRlyIS6B+RktM2g/HiKmaS9K4flZGdwAiDgNOsa3Fs5dqMz0fnDn5cF6NCmXt5
+         bRRPjsgJQ64UrUQfUTNjK9bFGnDS9MlaQIvI3YAp1kteaIaqbfbf1Qjpw2OC2WCB6J3L
+         jpdRdlYtFC+lzA0rqm+2qX+riOzz4/WqqA1AsDW9TXrhKEVY6+EmdtlZVuph1eHz+W+b
+         QC5taQpV6j2SYjdE4TokJC+qEyfKaGhChdl7WVOQUFje/xDvS86SQsgFp8UOiMiF5sLK
+         TRLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798551890; x=1799156690;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:subject:references:in-reply-to:message-id:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PhT63l6Ip3Mn/wgeW+Y52kgiOrQSgNQEiV1/vEC/lF8=;
+        b=j5Ml5zMm+q1a9vmKzvmrebGB66ig6fDQ2aV2+Gf1WywibZ5T29c2K5dM6iSLxeDsVs
+         DVHw84oUVcHXm0YlYRZYd/sdlJxTTk6Ue6oE+uMmMlyg7g2P+PZRhcZPHadf3mB7bvzK
+         uQOysjs8BlJ8WlrfjI8z9sDh1C2glHM/Hl10bCK0WUEB/QkhezxCm5zGJa0T0+I1kdTv
+         Ich4OGrmPQdvNkxNLj8/YyPAa3MsLqbJL5RRjOr9YXZzIrbH1USdgXzTyUM2TMt3BLWu
+         mQAABDWZkmbMBiLEUFojuJRl7vC0G9FPwTWpFc+jfjjEJXzUwqeesW00uSskrwoD406/
+         t5Ag==
+X-Forwarded-Encrypted: i=1; AL+hErGNvIy4KDTCHce8ooZKMePhGzuITVYU0Pg/5TXm/vD+FC+k0BzQwGGrp+Zbk6EKiRT/TTUbF2bmQirF+g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEt2evjgzl1pa9tTCu89pOaN6W7YEjjNsRXn2gAwpRl0zJa1wXS
+	olMc5BUv4UMWUFBQzrJEc1PdLUcPLOKHo48I7X+9C70DNPfL8GTIurnUlpqoAZyzAow=
+X-Gm-Gg: AZFdTZfCg4SOTYydi3sHZBo9s9stzVQX37YGDAMwSZhaaeCbdQ8S7N5oYHs8JcPd1HU
+	MXzaJPwtsMXQql21MpOBvKqjhLXmRMOZAZAX3dyNq78MEWXcPTgFcFOgtxXq+g4oi8k87zmthxQ
+	qvgJu8ysLyXTCaxFkR6+93ZVfNUhaj7j913xN6nIAMu/pSOjdNsyFk7Mt3aLBNaP1bT/4TynY2R
+	ysnKjtMLN4Ew20Zgy2yLoDD28m/EWb5I4xyVv5dJK/Axg4+bfmKBw1aunE1KkUFQnrJF8Gq/MP8
+	jMZqAYaC2+vpGr3Y01sFx/YynswW2GQ0ukEN+uiWTQ3StUOi4w9sImjV3oIwW3nTDmPaDu4qTx/
+	CUJ8oaAvRo+ZVnIPjyjDBoa5xTHTIsaEtcUzhmEDbOsTXMTsPZwaqWvKIk4PdgfkY2BGcwguGTz
+	Jl6jLqV5tcZBaXDDjBMQ52qqaXFe4T6oWxf1gpqhDHrPuq0cLXJ6iygDWVRufTUPdAlFyLGjsVE
+	b81HevIA2wf9HpB8qPIBiYkOZ6Wa+ER5VqeWHAyZrT30MTBrn2zTrqNsDmxjskrk/YVipuoAZhZ
+	nS3ia4sn7ViN9xxZdafZ2d8B12h8qqxGNfBMACphmIxLkYXYXph1a8fivZExPI57gBcBsOl5fYr
+	aA8BSqELZX6xCGvbJpShs6tJnab5P6HKCND3dOFZOnhZXyJTNHUyawndSyqWX7bviKi6DaxHi
+X-Received: by 2002:a05:7300:214b:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38b2790fdcemr35936485eec.16.1798551890084;
+        Tue, 29 Dec 2026 05:44:50 -0800 (PST)
+Received: from ?IPv6:2800:a4:aa8:3400:9161:ad42:6c3a:f925? ([2800:a4:aa8:3400:9161:ad42:6c3a:f925])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm75749666eec.3.2026.12.29.05.44.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 05:44:49 -0800 (PST)
+Date: Tue, 29 Dec 2026 10:44:45 -0300
+From: David Diaz Fernandez <davidiazfz@gmail.com>
+To: Kailang <kailang@realtek.com>
+Cc: "=?utf-8?Q?tiwai=40suse.com?=" <tiwai@suse.com>, 
+ "=?utf-8?Q?perex=40perex.cz?=" <perex@perex.cz>, 
+ "=?utf-8?Q?linux-sound=40vger.kernel.org?="
+ <linux-sound@vger.kernel.org>, 
+ "=?utf-8?Q?linux-kernel=40vger.kernel.org?="
+ <linux-kernel@vger.kernel.org>
+Message-ID: <81C3D3F6-6EC5-4D2C-A606-01571E4A7C64@getmailspring.com>
+In-Reply-To: <a75e47b8011a431099707a5f09f37a5a@realtek.com>
+References: <a75e47b8011a431099707a5f09f37a5a@realtek.com>
+Subject: Re: [BUG] ALSA: hda/realtek: No speaker output on HP Pavilion
+ x360 14m-dh1xxx (ALC295, codec SSID 103c:866e)
+X-Mailer: Mailspring
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,95 +105,39 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Infomaniak-Routing: alpha
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-The SADs of compressed formats describe the audio inside the stream, not
-the PCM stream that carries it. E-AC-3, DTS-HD and MLP (TrueHD) at 48 kHz
-are carried at 192 kHz, DTS-HD and MLP on 8 channels.
-snd_hdmi_eld_update_pcm_info() limits the PCM device to the rates in the
-SADs, so on a sink that lists only 32, 44.1 and 48 kHz the device refuses
-the carrier, and formats the sink advertises can't be passed through
-unless static_hdmi_pcm=1 is set.
+Hi Kailang,
 
-Commit 04b49b90caee ("ALSA: pcm: fix ELD constraints for (E)AC3, DTS(-HD)
-and MLP formats") fixed the same problem in pcm_drm_eld.c. Use the
-mapping of its sad_rate_mask() and sad_max_channels() for these three
-formats here, too, in addition to what the SADs list, so that nothing
-that opens today is refused.
+Thank you. 0x0d = 0xa023 works on this machine.
 
-At open the driver can't tell PCM from a compressed stream, so on such a
-sink the device now also accepts PCM at 176.4 or 192 kHz, which the sink
-doesn't list for LPCM. An application that had to convert such PCM so far
-may now send it unconverted. The rules in pcm_drm_eld.c allow the same.
-Sinks without these formats are not affected.
+I tested it with COEF 0x07 left at its original value (0x0200):
 
-Tested on a Radeon 780M with a Panasonic TV whose SADs list 32, 44.1 and
-48 kHz for LPCM and E-AC-3 and 48 kHz for MLP. Before, the device offers
-32 to 48 kHz and both TrueHD and E-AC-3 are refused. After, it also
-offers 176.4 and 192 kHz, TrueHD opens with 8 channels and E-AC-3 with 2
-channels, both at 192 kHz, and AC-3 still opens at 48 kHz. The TV plays
-2-channel 16-bit PCM at 176.4 and 192 kHz correctly, too.
+  COEF 0x0d   Speakers
+  0xa02f      silent     (original value)
+  0xa023      work
 
-Claude Code (Claude Opus 5.6) traced the cause and wrote the code and this
-description, starting from the report of refused passthrough.
+The speakers also work after reloading snd_hda_intel with your verb in
+the patch file. The headphones work and are clean, with no whine.
 
-Fixes: bbbe33900d1f ("ALSA: hda - Restrict PCM parameters per ELD information over HDMI")
-Signed-off-by: Adrian Betschart <adrian.betschart@cinemaone.ch>
----
+I can test a kernel patch for codec SSID 103c:866e.
 
-Notes:
-    Tested on 7.3.0, where the function is the same. On for-next it is only
-    built (W=1, no warnings). DTS-HD has not been tried, for lack of a sink
-    that lists it.
+Thanks,
+David
 
- sound/hda/codecs/hdmi/eld.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+On Dec 29 2026, at 4:02 am, Kailang <kailang@realtek.com> wrote:
 
-diff --git a/sound/hda/codecs/hdmi/eld.c b/sound/hda/codecs/hdmi/eld.c
-index fc6fe1b08..0bfa23898 100644
---- a/sound/hda/codecs/hdmi/eld.c
-+++ b/sound/hda/codecs/hdmi/eld.c
-@@ -187,6 +187,29 @@ void snd_hdmi_write_eld_info(struct hdmi_eld *eld,
- }
- #endif /* CONFIG_SND_PROC_FS */
- 
-+/*
-+ * IEC 61937 carries these formats at 4x the base rate the SAD lists, like
-+ * sad_rate_mask() and sad_max_channels() in sound/core/pcm_drm_eld.c.
-+ */
-+static void eld_add_iec61937_caps(const struct snd_cea_sad *a, u32 *rates,
-+				  unsigned int *channels_max)
-+{
-+	switch (a->format) {
-+	case AUDIO_CODING_TYPE_DTS_HD:
-+	case AUDIO_CODING_TYPE_MLP:
-+		*channels_max = 8;
-+		fallthrough;
-+	case AUDIO_CODING_TYPE_EAC3:
-+		if (a->rates & (SNDRV_PCM_RATE_44100 | SNDRV_PCM_RATE_88200 |
-+				SNDRV_PCM_RATE_176400))
-+			*rates |= SNDRV_PCM_RATE_176400;
-+		if (a->rates & (SNDRV_PCM_RATE_48000 | SNDRV_PCM_RATE_96000 |
-+				SNDRV_PCM_RATE_192000))
-+			*rates |= SNDRV_PCM_RATE_192000;
-+		break;
-+	}
-+}
-+
- /* update PCM info based on ELD */
- void snd_hdmi_eld_update_pcm_info(struct snd_parsed_hdmi_eld *e,
- 			      struct hda_pcm_stream *hinfo)
-@@ -210,6 +233,7 @@ void snd_hdmi_eld_update_pcm_info(struct snd_parsed_hdmi_eld *e,
- 		rates |= a->rates;
- 		if (a->channels > channels_max)
- 			channels_max = a->channels;
-+		eld_add_iec61937_caps(a, &rates, &channels_max);
- 		if (a->format == AUDIO_CODING_TYPE_LPCM) {
- 			if (a->sample_bits & ELD_PCM_BITS_20) {
- 				formats |= SNDRV_PCM_FMTBIT_S32_LE;
-
-base-commit: e98de5351ed1f153c653cd434b09554201607764
--- 
-2.56.1
-
+> Hi David,
+> 
+> Could you test again with below verb?
+> 
+> [verb]
+>  0x20 0x500 0x0d
+>  0x20 0x400 0xa023
+> 
+> 0x0d : 0x3000  this value was wrong.
+> 
+> BR,
+> Kailang
