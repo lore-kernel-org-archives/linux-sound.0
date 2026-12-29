@@ -1,95 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562593;
-	b=2qPNG/TrDk2HyshDR9Xz5BN/yd9B+nBl17dfCOeo3JXP/AQ0F8dwIXRfVzHcnW2yv7lC
-	 POginKyvho2HRaCrvrctSfH9bnyXyrGBwlqiJi/hn9NMNoiZq7Md8jRpylm8V0tS/E+C9
-	 fXv0mes3jB0nsoRNNEbFyalzc2tFpHOJaawAr42cy0kjysA0vbr0Pxw0rxbUYvjO+q0pe
-	 WveKHDYT1ulCt+f6h209vVuH1lHRT4usQRtlL15zLuNC/AEV6qu6cYsK6VjAeejq5DjjQ
-	 0hAWrCBQruHNzouC1Lqu2TTLQfbTtnwBeNccC3pTsQ0TvFCnBdyMQ6jvfYm9rgor4Ow==
+	t=1798562599;
+	b=wifJwloJEd+cuGqv0ymHmBhq0xTs5GwBqVzdtwkDzNyQxXnmhfgcRu5hPwioYIt9ALnn
+	 +3G9sWniFQ1LY7rd5ApT6s3Ie+RB9Ao92vlMWnjNbb1OmmGYBs2IHXCP237Pg5C2+JwMK
+	 YgFtD7Qzht+FiGhrHZG8gAkAYB2YkaCOmh3SA4Za3U/TpKYc9T70/VRfIxu4CMJnNuE+c
+	 EKYOyt6P0Z635nDfsMGPj+yIvQMfrnz3T6bVCVPtN3d8CkND6l2phiD9DrX2beaFN1tSD
+	 3ZIVOue5HRtz1sXSmcfBFgg8Xlh72fca5GknKnsuZv6eWvpC+FwbbAOpzZIb0hynKCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562593;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=8ST0uvvNlS+xWBAGRgjAUVRMXTnh5YdkG0y4qnX57tQ=;
-	b=TTIUqorXw7g6trqwcRbmHhmrdG9Pg141IjyQ/mEl9pgYSbzyWZtuVrt4qVXe7nkKK0OS
-	 8w48Ou115yuSRopvRmAJPqdxJbslqIjKYTd2/oGJ8+sDe8o0vZAWyXdBawUD+Ku6kEZ5A
-	 YRjoYHK6UX12t/WZfXgRLT3Ld07pGaYb8W98FBMm6MlPSbeQluqwqIDiukRtQdrc+Gu9K
-	 OXqh54PCObo+Ris0mnVzAe0AcctLqzC6ihXIDUeXn79xjOL2ynFAdkJfSohokoamu4ah7
-	 bKBNu0gFuM/EOwcsMaragw2EVpuPoMjKK3Mf+x+CYFmLoPXH1U/5arIYU5rIc25j0Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562599;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1NyOXNk3NRRgdcJrSep8I4SZ26dUtcYhBLNC5Bzlm0g=;
+	b=q+2yOg8LuX8qJ5WOCHYyHoGa887jpeByhQzZaYFlZdsx69Lr2JZSyAkLee6/TpchAnFr
+	 Uf8d2fmO0S6nVrXAgZqRj6xj7ktI9oX22D6RrrTeXCClKJfi9oGVHhUWDRww10j7/xra/
+	 uSsDaTbRZhLOZKdgyK6Yw6cQ1PAK2nPMSqFTo61BRmJef71l0uuy878xhAE2Oq+CyrVQM
+	 69r/YNJSC2N7P3Xl6skdeHnsXqkgUBtPRUs4MWXlQxNo5w496uaSvme1FyvsXT3yYRMNA
+	 YrsPBvie5BBscofmLCZNEQ/J+SUoaWOl1VLdU1onaDL+av4+lzPZpLYmLkcOHCY3xKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WOQBtarN;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ouf9eWK/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDED606A686
-	for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 16:43:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDED606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13023606A31F;
+	Tue, 29 Dec 2026 16:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WOQBtarN
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so42258025e9.1
-        for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 08:43:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798562592; x=1799167392; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8ST0uvvNlS+xWBAGRgjAUVRMXTnh5YdkG0y4qnX57tQ=;
-        b=WOQBtarNokb9NGy9RO/ra9xGrW0WaO9M/s9+ubwIc2hPbOUDg+NTKZ8u6eOZWBBSPW
-         fEpMj6T9hsCiZTrlJBRod2BkP2Ce7T0O9c7FK0ftxiZ3Ge+Cv0EwA63XaH7d8e/7a1np
-         JTcmKPDapLY54shIgi1CICY/74xFX0Uh5TFgQygtIp9823Gm11u8WhCDDIPrPE0BaZTN
-         wO8JOfzXtBKYespIQhqfVhXJ4IEO/rmWdeisFP7DLYbc/3kLwUM8qTvN1Rb6SVCvMt2O
-         ZTTSFcANCBNPzk/jBdxeGakK97Y1qGCcPfydfCIJPK+f08Udc2rKHjqdfTOzsnRXtDS3
-         IzeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798562592; x=1799167392;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8ST0uvvNlS+xWBAGRgjAUVRMXTnh5YdkG0y4qnX57tQ=;
-        b=LHn6NUJqrLtN1d+9B5ovu2twg9zI0FrhB5mgJbIW6sHlK1aAPwehPGWWxvSZdB1Ywd
-         AwfEKd4to4h3Mh0WNUU9xbH3sU+QcOW4zc1+0r5hHGnaKVXTjGcHNG8ZqO27OzBBxwUp
-         2oZud2BKezSf7kIsBo9WadOB7HrCTwdF9PQZ/KJBKkmFG3N1mkPG8IlbN6fTYhIqYrdP
-         I3ehDC35O7aPM/tBrxaIq3YTiZ1FlylP/tlOuqiJYH6uTjaUGDgZFfuv61ywQcLjo0ST
-         CEmlhZxiZEOvMfvRKklTX7NupF1pGsdS1dW1IeJ0FYXDxC5tbhukok4SJRQuixtA6ypg
-         P0Jw==
-X-Gm-Message-State: AB4q+uG/BbmFdpzyRcGU7Szby6/F6UdnR7mSOt1P4shwzCh3+gKDowE7
-	uKbblAmiUurJW+7aZEP8HjV/J9/OTFwYHpBSqxMEtr+ZWoSI4xs83Nj2
-X-Gm-Gg: AZFdTZcr0DG8ZX1YBvjcYZvo2rie6BavioF0MRMUxcKZ3GFzlmHTgqvosuLLCJJ+A5j
-	MI6i4bc9idd0khXta56+AYAiZfExmFb9YKbeTVmfIzEgbcbcPCsbrM71tUcTEO99U+pF+uVorQo
-	Nhg6NKQIMPmGIBDFqwQ2gTQd98dCI1R7Vq9icGsp5riyfGgIVOJKu/FyrCTeczuc2yAXcdvztiQ
-	YnCyJhHECW9/+2HAkhNrO4aPACD2RaG2tVqCabuJcfXzuIFpi7GMgsasTJy6tZ8xlvmAcl0jh7N
-	kDbKd6RnMGXObqfleAmBLI+3+9LbqZe5SV/PvsMxhHb2+9Ohk4JC8ql+cr7Feefy0Jjswkd3+2y
-	L7G3dUi4UfwcIkWuKRRxXF7t99TRyAPoxC8+4ysC+FX3+dlWiCo3Ajr8oXJLmqzaYIXRrc8paIm
-	EftPB0+qvbhhrXHeIUnLNRLqkoMle/NNJcdbtQ9S5HX1wyLy3W/0IXVW/gdhPWlYgXcNnd+F2ZY
-	PtpR6BurwA40Il9lXLW45OAeV1yFGYq3DFdxXIl+f7fslpikHBrNVEOG89H1+I5aumUD5SvKtds
-	t4DsAKAX8EYCTUDEcTbadBX+GKEImXrdJBvWvwmIVFCBpMw=
-X-Received: by 2002:a05:600c:620b:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bdcf8b0938mr377629805e9.22.1798562591616;
-        Tue, 29 Dec 2026 08:43:11 -0800 (PST)
-Received: from owl5 ([2001:861:3201:3d10:21d4:3664:9500:2a70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm852183615e9.13.2026.12.29.08.43.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:43:11 -0800 (PST)
-Date: Tue, 29 Dec 2026 17:43:09 +0100
-From: Gary Bisson <bisson.gary@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
-	robh@kernel.org, conor+dt@kernel.org,
-	angelogioacchino.delregno@collabora.com
-Subject: Re: [PATCH 1/4] ASoC: mediatek: mt8188-mt6359: drop SOF links when
- there is no ADSP
-Message-ID: <azPjHXTFUF-SqCct@owl5>
-References: <20261229-mtkaudio-v1-0-07b0e52667f0@gmail.com>
- <20261229-mtkaudio-v1-1-07b0e52667f0@gmail.com>
- <sashiko-outbox-291740@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ouf9eWK/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2A5B1F000D9;
+	Tue, 29 Dec 2026 16:43:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798562598;
+	bh=1NyOXNk3NRRgdcJrSep8I4SZ26dUtcYhBLNC5Bzlm0g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ouf9eWK/zPmXsNIA1k8RxgONp/HNpIL+HDMyLr3h6D3QIHtjMRMzzkBFJNuVvbQjf
+	 1c2ZLHdr/xSA8Aw+++NTZEF4aZbfv7i0PXRlX0Ciyo3vRKRf98f2DwmGmEq2Fba1FZ
+	 d2x8pqKpxb++Xm7xeDK8oAOpBHgSsHpcgCnfAO4NkLjQIMQaV98iWUgkiBib44GRXf
+	 QvYCNEtZsPT1z9GcI8AMRhi0nlwO86fwm4cJ71FYh8FlPDgcp3m2Rk7Nhk5Xs+DpKj
+	 rS/yrL9i5cG4Fh6wVilcqHOwV62a4sreMjhcUJAxJ3/TAmZgj0ZXWehxzXs970t4t5
+	 K2u3tYaTOELug==
+Message-ID: <sashiko-outbox-291841@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v2 38/55] mfd: qcom-spmi-pmic: Support PMICs
+ described by a single device node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-38-93df25316059@oss.qualcomm.com>
+References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+ <20261229-b4-spmi-pmic-flat-v2-38-93df25316059@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,74 +62,64 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-291740@kernel.org>
+Date: Tue, 29 Dec 2026 16:43:17 +0000
 
-On Tue, Dec 29, 2026 at 03:38:15PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] ASoC: mediatek: late num_links truncation skips SOF link
->   cleanup
-> - [Medium] ASoC: mediatek: static card num_links not restored on unbind
-> --
-> 
-> commit 15280a826d32da357508bbf8f37332631e506967
-> Author: Gary Bisson <bisson.gary@gmail.com>
-> 
-> ASoC: mediatek: mt8188-mt6359: drop SOF links when there is no ADSP
-> 
-> This commit sets card->num_links to DAI_LINK_REGULAR_NUM in
-> mt8188_mt6359_soc_card_probe() when soc_card_data->sof_priv is NULL,
-> omitting the AFE_SOF_* DAI links when no ADSP is configured.
-> 
-> > diff --git a/sound/soc/mediatek/mt8188/mt8188-mt6359.c b/sound/soc/mediatek/mt8188/mt8188-mt6359.c
-> > index f07aeb6371083..0406e3bcaa407 100644
-> > --- a/sound/soc/mediatek/mt8188/mt8188-mt6359.c
-> > +++ b/sound/soc/mediatek/mt8188/mt8188-mt6359.c
-> > @@ -1336,6 +1336,9 @@ static int mt8188_mt6359_soc_card_probe(struct mtk_soc_card_data *soc_card_data,
-> >  	if (legacy)
-> >  		return -EINVAL;
-> >  
-> > +	if (!soc_card_data->sof_priv)
-> > +		card->num_links = DAI_LINK_REGULAR_NUM;
-> > +
-> >  	for_each_card_prelinks(card, i, dai_link) {
-> >  		if (strcmp(dai_link->name, "DPTX_BE") == 0) {
-> >  			if (dai_link->num_codecs &&
-> 
-> [Severity: Medium]
-> Is truncating card->num_links inside mt8188_mt6359_soc_card_probe() too
-> late?
-> 
-> mtk_soundcard_common_probe() runs the platforms->of_node loop and
-> parse_dai_link_info(card) across all links before calling
-> pdata->soc_probe().  Without adsp_node, it writes platform_node into the
-> static AFE_SOF_* links and acquires any codec references parsed on them.
-> 
-> After card->num_links is shortened to DAI_LINK_REGULAR_NUM,
-> clean_card_reference() skips the AFE_SOF_* entries on error or unbind,
-> leaking those codec references and leaving dangling codecs pointers.
-> The SOF links should be excluded before those loops run.
-> 
-> [Severity: Medium]
-> Does mutating card->num_links here leave static mt8188_mt6359_soc_card
-> permanently truncated across unbind and rebind?
-> 
-> mtk_soundcard_common_probe() saves orig_num_links, but only restores it on
-> probe failure under err_restore_dais and not on unbind.  A later rebind
-> with mediatek,adsp present (for example via a DT overlay) then loses the
-> AFE_SOF_* links and fails with -EINVAL in mtk_sof_dailink_parse_of().
-> 
-> Registering a devm action to restore orig_num_links on unbind, similar to
-> mtk_soundcard_restore_name(), would keep the static card intact.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mfd: qcom-spmi-pmic: pass chip ID instead of cell arrays in
+  of_device_id.data
+--
 
-That's fair, in order to properly remove the adsp links it would require
-to change the common code in mtk-soundcard-driver.c.
+commit 7380e7d446f8383e898d5f6868cebfb4c738fe0d
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-As it becomes a larger patch, I'll drop this fix from the series in my
-v2 in favor of enabling the adsp in the device tree. But that means that
-the adsp isn't really optional afterall.
+mfd: qcom-spmi-pmic: Support PMICs described by a single device node
 
-Regards,
-Gary
+This commit adds support for registering PMIC child functions from
+driver-supplied cell tables when a Qualcomm SPMI PMIC is described by a sin=
+gle
+device tree node, starting with PM8150.
+
+> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
+> index 5ac75acc3c77a..f4dd400311a97 100644
+> --- a/drivers/mfd/qcom-spmi-pmic.c
+> +++ b/drivers/mfd/qcom-spmi-pmic.c
+
+[ ... ]
+
+> +#define N_USIDS(n)							\
+> +	(&(const struct pmic_spmi_data) { .num_usids =3D (n) })
+> +
+> +#define PMIC_CELLS(n, _cells)						\
+> +	(&(const struct pmic_spmi_data) {				\
+> +		.num_usids =3D (n),					\
+> +		.cells =3D (_cells),					\
+> +		.num_cells =3D ARRAY_SIZE(_cells),			\
+> +	})
+> =20
+>  static const struct of_device_id pmic_spmi_id_table[] =3D {
+>  	{ .compatible =3D "qcom,pm660", .data =3D N_USIDS(2) },
+> @@ -44,7 +204,7 @@ static const struct of_device_id pmic_spmi_id_table[] =
+=3D {
+>  	{ .compatible =3D "qcom,pm8019", .data =3D N_USIDS(2) },
+>  	{ .compatible =3D "qcom,pm8028", .data =3D N_USIDS(2) },
+>  	{ .compatible =3D "qcom,pm8110", .data =3D N_USIDS(2) },
+> -	{ .compatible =3D "qcom,pm8150", .data =3D N_USIDS(2) },
+> +	{ .compatible =3D "qcom,pm8150", .data =3D PMIC_CELLS(2, pm8150_cells) =
+},
+>  	{ .compatible =3D "qcom,pm8150b", .data =3D N_USIDS(2) },
+
+[Severity: Low]
+This isn't a bug, but MFD convention prefers storing a chip enum or integer=
+ ID
+in of_device_id.data rather than passing child cell arrays through the match
+table.
+
+Selecting num_usids and the static const cell array with a switch in
+pmic_spmi_probe() would follow that convention and avoid emitting an anonym=
+ous
+compound-literal struct pmic_spmi_data for each match-table entry.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-b4-spmi-pm=
+ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D38
