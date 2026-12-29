@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798521878;
-	b=SWZMU+wIuKvOoYbcixB2VqOmSnz1EMdKzpI3YhKn7o5GBr++gPFmzVs4rtQ9+uAciWrb
-	 5P8gdzw52mRd40E+cW39S+x2qy255BDzoYZQujFeXOYaKlVIPrme8vZRS4t8zq6TYGAlz
-	 R1Md8I2IzFHBFdnuN3e9omliAWE9or21nw72vvaEneVTLcio6ZwZKCJ9u6PykQXwh36hD
-	 T7qMHEXwjRpFan5DPbue+2soiny1t2iDNM94gzeeiGfBXxZk/8c95U+9hCDdbC7262L7G
-	 SSRO5d7eWv41mH+nabeZN0WH/59Mc5TcL93/Dqy4md8aA0srAkjNfx6/E1OLkDfkwXQ==
+	t=1798521919;
+	b=Dtdd42VOkaQbZaEKQjbG4XWvpIgCsS7YhpzyQAwckj0ekcBiffRuc8UAOPb9zqRkHOG1
+	 qUkk9QQ9fQa0o8EK4fGL6MSvsL7kQiX/4uhbxt0yh2wZWm/02efUdclhnUp8HnNOtXvtJ
+	 bM/UlYQEJHvnubBsliwgRAFNdvt4VqmCMLcuemha3HqDFAIeiDhkSqkb1duvVcoRW71l6
+	 TXceFxumh5Btbin9ffu9+UXaXLGeERdikCImtwI38B3Rhf546C4PkSQooZNpBbh8IkBzy
+	 U+bT3vguPqDX1ULA9HUXQFm3O1kz+6xh4dbDJGanNsnWvTMxUV9YnPNo34sr+km5u3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798521878;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QSvjhjktxiOnN6U1kMF/Z2O2Yu0uFIO+pay+/xX9tYw=;
-	b=X+MEKCWxS/Whl5yi1n2jMiKt+z/cwFyFBnSl4LWYTssQKM18kWczeBnK9Q9ujctSA/6L
-	 JaTc/Ag0OdrXNqVHjqizr2ADdxXC2syIsbHBujgg2nRZPGB65O4CUPhYC0ebN+0t231Ej
-	 cKwzIyd2F46YqvKYcEKnKdk3Tc5I+3U6BafhIm1bBtQ+qMTrMZGspI9K1UBeFuCRAGYFU
-	 MMh3nGFyP9MYOGF93lhskdQ6JqVXaCLhJ8Szn+CNptvhJDcKVjCTXgsSud/nGwTQnSSqQ
-	 HlXkXmvJcls7nJfXmYY3rCrtE5z8+3rthBZkvZtdiU9vooBYIAhOxqO4Q6vvXHURARQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798521919;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fPp6M1dkyYmZNlVeGRvxwBcaNgBmq1f8tmCrqwx2vx8=;
+	b=GBIRvSbJqqOPnO0TAAyj17a3+IKM/1wpxLua8KHorsYeY+ttuir8ETtGiiD194TigOdM
+	 nrsj7Pzn4MNW5hN1AZ6aCQay4u7NENNDN2rtyo7lT8sz89MMcrwU0xglf9LKJHe1TkYVq
+	 6wXlXib4XkRfG6GD/Ix1cDLtOoUU3ZGUgOIV6/PBRzVwpIg3J6ShKSlwbudDgM0ubdOAb
+	 1du+7nchXYUyujF7QOS8ukl/cQFKGw4nNASCoMQ+8WvpAO55X/8z2+ft4E+/vhGuRNXR/
+	 Qmt/g8Cy/2qs01JJus4nkWWT2NQE8qrCiXXQKh2KZqY7NRwk97dD0M2vObG9mwKtLVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLU9d2vT;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPnnx3vW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E14606A31F
-	for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 05:24:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E14606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A70606A684
+	for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 05:25:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLU9d2vT
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b2f59de176so4120580b3a.2
-        for <linux-sound@vger.kernel.org>; Mon, 28 Dec 2026 21:24:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798521878; x=1799126678; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QSvjhjktxiOnN6U1kMF/Z2O2Yu0uFIO+pay+/xX9tYw=;
-        b=gLU9d2vTjO2i4833qYIw1qDFxZTxo2jiVupP4uELF7u7dJUqmkdOH2dT2HDIcDU/fH
-         glNapFxjy+yjo4crF21jQEEh+gq94GQq0xQbbrH0DeRfaT8aazojQY7KxhDxoRlWFxrV
-         2Fgoaj0s+335G5tkru8ov6vffEyEzX7X7YeKoPEioH+7Vua0atH/2bG/2Vp5URitxc/O
-         GDvPWRFh2T1fWYgDOehH/Z9Ls+mgj6OxGonX9JvZ3oAiwGq5YZXu4ms8RdbOZwGyq2g/
-         zQPmCkU9e8b0BFGOn9DYz6C2F32pUAz+w392hN6NO3FTtpwPt4fHQcC+UZSsqo6RwoqA
-         pMXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798521878; x=1799126678;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QSvjhjktxiOnN6U1kMF/Z2O2Yu0uFIO+pay+/xX9tYw=;
-        b=o5zCTmiv9skwwo2Tp0HjL4o47twRliKAsmISyvqgEpgR6xSMIqk7+e9AVaWnxWzXRM
-         eDsS0RrYfoBUiGMVwlIReXSmHbT/5m78/ckEsLNXIcgpYl5yjRYbLp2lwS9KHfqSzMsZ
-         5xPskP+obTpC0heZVL3PblsBbAbk7lRRBQIjeG0ZI0LrOHtEDWHxmn8Jebzy1vjoFjr/
-         PE/fZfPTEv6sRUMGEfRPN6BsA+BW+V7qesUAVkr1mhcEHdfOrbxH5TpjV/brsmVkKsAn
-         o7YRVpekB6A5VtjrMvS7cbBoQtvLcNUyW5WG+MMercSoBW8BCmNIE4SpnwOWdYKwUdua
-         fr/w==
-X-Forwarded-Encrypted: i=1; AL+hErH2n5OoHauJ8ubJE9Ahk52kwNd/eoWrBeCFvg94QLhQgMypWyeCWpHCOvtpSKddnuaSjfB+UOj1a+Ifow==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwkAIKq3u/3gCmYjXmAos+bwIWinytYEmDZgIPs3XGjEVszoHW
-	0/G0+JgFlwK/exi3Vsy9e8YE0rG3p8cCoaIOwCUq6maNCn5F1Pq5Mtra
-X-Gm-Gg: AZFdTZdQE1WZozGBBIAcwOyUS4IbVK/weZUN57WUSu9tJZZAzcYLDDgNrBijUOJODEM
-	+KwXBVbXK5eHXu/4MkjSh8IUHBy8OecbbIZExqIF5JN/zV5oIPzhhnCBgyPKwO7Y288KXgvEmWy
-	e7x4zmZAT9GGgxtuMVaxQvH1gPePAlIiOvd+9bcj8Izlx25dRIB1f2R5nEpLrnO1GdKsMfawHw1
-	QKxK8RbJTQ/0mXduHZRle9Qf2a3ymeopYsKAaS1l7uJD0cAcGRQfFjEyqjGNqgULl6ukMS7Z/lc
-	BYI/H65FcF8XqlZc9WB67YDrlZ0MNsSat/YRx8yZpwGXVxuggRrc6g8BKgqsMV3aVO0p1mCUmg/
-	DezIQcvD53UYSyp5wFjPFFa7wxdzYIxqNm/1LVt4+BDpchk5XjUzFind26FTTUIWMoTpBEEz+PY
-	PWFaHqmnR8SrTcUj1pMe/li+0ZFtRRZScxXnkSJVj73HqUs+gcW3UkMWjNTw2OpEJWwjIbKzY5o
-	qDTsqPhkAIpTSPvR2Zk3++4FEvZGBG6r7PlTiLOmAluFVIUB5gJOSntAG16B9qvS02+pGRdLd55
-	HDqdqddClkv0pJUq4j6S1okTgBmiZ6LFjfSWckxsmM3KntUJx2FhxlBdIl9F7Q65R+FOG27YkX7
-	kDl53/eO8vjzaWZk+sNxvBuo5r8R3JlgE7pm0PBqjEYL23OB5GM5/eWswuZrCsu1yXA==
-X-Received: by 2002:a17:90b:2784:b0:3b3:cde6:d8c8 with SMTP id 98e67ed59e1d1-3bbbb7daaa1mr17813937a91.46.1798521877574;
-        Mon, 28 Dec 2026 21:24:37 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm46177034a91.5.2026.12.28.21.24.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 21:24:37 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Sugar Zhang <sugar.zhang@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	cassiogabrielcontato@gmail.com,
-	linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH] ASoC: rockchip: rockchip_i2s: Add a blank line between clock enable calls
-Date: Tue, 29 Dec 2026 12:24:21 +0700
-Message-ID: <20261229052421.17802-1-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPnnx3vW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697551F000D9;
+	Tue, 29 Dec 2026 05:25:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798521918;
+	bh=fPp6M1dkyYmZNlVeGRvxwBcaNgBmq1f8tmCrqwx2vx8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kPnnx3vWPXJP20ZIj/wwv7fuGgXTI33RcAJwCfJSw6Ay13LGVIQSTWe2CoOhR3YV7
+	 D9fl1jJnSzm76y79Kt1O6TM88Xr6hmeIHLsU+gwhYE4s0BHF0deBh8keeSSiW2PCu+
+	 HvSSpzZ7iJTk446NO4cctL1U9Vpjo/5v6l5gz4FnT9uA7dYclJYv6sVjdQPboBYVLX
+	 9LBwR8D0H+WV0HoxB8zEG4IL43o0xUuV+hqk9fQCM9Nis1qiz/BN02kO5oUq5gMF4O
+	 ze6jfUVuR/Ko/Y2oFGRX0SvF404StwWjsz20EMtdilupmajpHNUyDuieRHiNebmkZ9
+	 vawKfNpqJZGew==
+Message-ID: <sashiko-outbox-291174@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ASoC: codec: pcm1681: Establish contact with the DAC
+ from prepare
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261229051135.3517643-1-mohammad.rafi.shaik@oss.qualcomm.com>
+References: <20261229051135.3517643-1-mohammad.rafi.shaik@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,35 +60,215 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 05:25:18 +0000
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] ASoC: pcm1681: system resume leaves active streams stuck in
+  cache-only mode
+- [Medium] ASoC: pcm1681: priv->ready and cache-only stay stale after
+  host stops SCK
+- [Medium] ASoC: pcm1681: clearing cache_only before poll races with
+  kcontrol writes
+- [Medium] ASoC: pcm1681: regcache_mark_dirty() skips default writes if
+  SCK stays on
+- [Low] ASoC: pcm1681: unconditional regcache_mark_dirty() breaks
+  partial-sync retry
+--
 
-Add a blank line between the two clk_prepare_enable() calls.
+commit 2d5f84f5e6b386995a7ea2a9ab77ce1b72984939
+Author: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
+ASoC: codec: pcm1681: Establish contact with the DAC from prepare
 
-Note: 
-This change addresses Heiko Stuebner's review comment. I initially planned 
-to include it in v3, but since v2 is already in the CI queue, I'm sending 
-it as an incremental change as requested.
+This commit keeps the pcm1681 regmap in cache-only mode across probe and
+runtime resume, and adds a DAI prepare callback that polls the zero-detect
+status register until the DAC responds before syncing the register cache.
 
- sound/soc/rockchip/rockchip_i2s.c | 1 +
- 1 file changed, 1 insertion(+)
+Link: https://lore.kernel.org/all/20261204173012.3644350-1-mohammad.rafi.sh=
+aik@oss.qualcomm.com/
 
-diff --git a/sound/soc/rockchip/rockchip_i2s.c b/sound/soc/rockchip/rockchip_i2s.c
-index 0aa0c1410e29..424b7c81361b 100644
---- a/sound/soc/rockchip/rockchip_i2s.c
-+++ b/sound/soc/rockchip/rockchip_i2s.c
-@@ -107,6 +107,7 @@ static int i2s_runtime_resume(struct device *dev)
- 		dev_err(i2s->dev, "hclk enable failed %d\n", ret);
- 		return ret;
- 	}
-+
- 	ret = clk_prepare_enable(i2s->mclk);
- 	if (ret) {
- 		clk_disable_unprepare(i2s->hclk);
--- 
-2.43.0
+> diff --git a/sound/soc/codecs/pcm1681.c b/sound/soc/codecs/pcm1681.c
+> index 2aae372389ad6..459bde9243903 100644
+> --- a/sound/soc/codecs/pcm1681.c
+> +++ b/sound/soc/codecs/pcm1681.c
 
+[ ... ]
+
+> @@ -90,21 +95,67 @@ struct pcm1681_private {
+
+[ ... ]
+
+> +static int pcm1681_ensure_ready(struct pcm1681_private *priv, struct dev=
+ice *dev)
+>  {
+> -	unsigned long rate =3D clk_get_rate(priv->sck);
+> +	unsigned int val;
+> +	int err =3D 0, ret;
+> +
+> +	if (priv->ready)
+> +		return 0;
+> +
+> +	regcache_cache_only(priv->regmap, false);
+> =20
+>  	/*
+> -	 * sck is optional, so there may be no clock to wait on, and its rate
+> -	 * is not always discoverable. Only wait when the cycle count can be
+> -	 * converted into a delay.
+> +	 * The status register is volatile, so the read is not served from the
+> +	 * cache and fails for as long as the device does not answer.
+>  	 */
+> -	if (rate)
+> -		fsleep(DIV_ROUND_UP_ULL(PCM1681_SCK_SETTLE_CYCLES *
+> -					(u64)USEC_PER_SEC, rate));
+> +	ret =3D read_poll_timeout(regmap_read, err, !err, PCM1681_READY_POLL_US,
+> +				PCM1681_READY_TIMEOUT_US, false, priv->regmap,
+> +				PCM1681_ZERO_DETECT_STATUS, &val);
+> +	if (ret) {
+> +		if (err)
+> +			ret =3D err;
+> +		goto err_cache_only;
+> +	}
+
+[Severity: Medium]
+Can clearing cache-only mode before read_poll_timeout() race with concurrent
+mixer kcontrol writes?
+
+pcm1681_prepare() runs under card->pcm_mutex, while mixer kcontrols run
+under card->controls_rwsem and write to priv->regmap concurrently while
+pcm1681_ensure_ready() sleeps between poll iterations:
+
+CPU0                                CPU1
+pcm1681_prepare()
+  pcm1681_ensure_ready()
+    regcache_cache_only(map, false)
+    read_poll_timeout(...)
+      /* DAC still resetting */
+                                    snd_ctl_elem_write()
+                                      soc_put_volsw()
+                                        regmap_update_bits()  <-- -ENXIO
+                                          map->cache_ops->drop(reg, reg + 1)
+
+The kcontrol write fails with -ENXIO, and _regmap_raw_write_impl() evicts
+the inclusive pair [reg, reg + 1] from REGCACHE_MAPLE.  Even if the poll
+later succeeds, regcache_sync() skips the evicted registers, leaving the
+hardware at reset defaults (such as 0 dB full volume or unmuted).
+
+Polling with regmap_read_bypassed() while keeping cache-only enabled until
+the DAC answers would avoid exposing live writes during the reset window.
+
+> +	/*
+> +	 * The reset the device has just come out of left its registers at
+> +	 * their defaults, so only the values that differ from them have to be
+> +	 * replayed, which is what marking the cache dirty asks for.
+> +	 */
+> +	regcache_mark_dirty(priv->regmap);
+> +	ret =3D regcache_sync(priv->regmap);
+
+[Severity: Medium]
+Will calling regcache_mark_dirty() here skip default-valued writes when sck
+is never gated?
+
+sck is optional, and may also be always-on or shared with another consumer,
+so the DAC does not reset during runtime suspend and keeps its previous
+non-default register values.  Because runtime resume now leaves the regmap
+in cache-only mode, a subsequent pcm1681_hw_params() or mixer write that
+reverts a register to its default value (for example, disabling de-emphasis
+in PCM1681_DEEMPH_CONTROL when switching from 44.1 kHz to 96 kHz) only
+updates the cache.
+
+regcache_mark_dirty() sets map->no_sync_defaults =3D true, so regcache_sync=
+()
+skips any register whose cached value matches pcm1681_reg_defaults[],
+leaving the hardware stuck at the stale non-default setting.
+
+> +	if (ret) {
+> +		dev_err(dev, "Failed to sync regcache: %d\n", ret);
+> +		goto err_cache_only;
+> +	}
+
+[Severity: Low]
+Does the unconditional regcache_mark_dirty() also break regmap's
+partial-sync retry handling?
+
+When regcache_sync() fails partway through after writing some non-default
+registers, regmap keeps cache_dirty =3D true and clears no_sync_defaults =3D
+false so the next retry writes all cached registers, including defaults.
+If a partially written register is reverted to its default while cache-only
+is re-enabled, calling regcache_mark_dirty() again on the next
+pcm1681_prepare() re-enables no_sync_defaults and leaves the hardware out of
+sync with the cache until the next suspend.
+
+Marking the cache dirty once in pcm1681_i2c_probe() alongside
+regcache_cache_only(priv->regmap, true) (matching pcm1681_runtime_suspend())
+would preserve regmap's retry behavior.
+
+[ ... ]
+
+> @@ -430,6 +503,7 @@ static int pcm1681_runtime_suspend(struct device *dev)
+>  	 */
+>  	regcache_cache_only(priv->regmap, true);
+>  	regcache_mark_dirty(priv->regmap);
+> +	priv->ready =3D false;
+
+[Severity: Medium]
+Can priv->ready and cache-only mode go stale once the host stops driving
+sck?
+
+pcm1681_runtime_suspend() is the only post-probe site that clears
+priv->ready and re-enables cache-only mode, and pcm1681_dai_ops has no
+hw_free or shutdown callback.  On stream close, soc_pcm_clean() runs CPU
+DAI shutdown (stopping sck on host-gated platforms such as q6i2s_lpass_dai)
+before runtime PM suspends the codec, which is deferred by use_pmdown_time
+(5 s default) and the 100 ms autosuspend delay, or never runs under
+!CONFIG_PM or power/control=3Don.
+
+During that unclocked window, mixer writes or a back-to-back stream's
+pcm1681_hw_params() hit the clockless DAC with live I2C writes, failing
+with -ENXIO and dropping cache entries.  If the next stream's
+pcm1681_prepare() runs before runtime suspend, pcm1681_ensure_ready()
+returns early on priv->ready, skipping both the reset poll and
+regcache_sync().
+
+> @@ -447,16 +521,12 @@ static int pcm1681_runtime_resume(struct device *de=
+v)
+>  		return ret;
+>  	}
+> =20
+> -	pcm1681_sck_settle(priv);
+> -
+> -	regcache_cache_only(priv->regmap, false);
+> -	ret =3D regcache_sync(priv->regmap);
+> -	if (ret) {
+> -		dev_err(dev, "Failed to sync regcache: %d\n", ret);
+> -		regcache_cache_only(priv->regmap, true);
+> -		clk_disable_unprepare(priv->sck);
+> -		return ret;
+> -	}
+> +	/*
+> +	 * The cache is replayed from prepare rather than here, because the
+> +	 * device is not necessarily reachable yet and resuming is neither a
+> +	 * reason to fail nor a reason to stall for a clock that may never
+> +	 * start. Nothing needs the device to be reachable until a stream runs.
+> +	 */
+
+[Severity: High]
+Does deferring the regcache sync to prepare() break system resume for
+active streams?
+
+pcm1681_pm_ops uses DEFINE_RUNTIME_DEV_PM_OPS(), so system suspend runs
+pcm1681_runtime_suspend(), which disables sck, clears priv->ready, and
+enables cache-only mode.  On resume, snd_soc_card_resume_deferred() calls
+snd_soc_playback_digital_mute(card, 0) without calling prepare(), and on
+platforms advertising SNDRV_PCM_INFO_RESUME (such as q6apm-dai),
+SNDRV_PCM_IOCTL_RESUME resumes the stream via snd_pcm_do_resume() ->
+trigger(SNDRV_PCM_TRIGGER_RESUME) without ever calling pcm1681_prepare().
+
+As a result, pcm1681_ensure_ready() never runs after resume: the DAC
+hardware stays at its reset defaults (such as LEFT_J format in
+PCM1681_FMT_CONTROL), and the unmute and subsequent mixer writes remain
+trapped in the cache until a future prepare().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229051135.3517=
+643-1-mohammad.rafi.shaik@oss.qualcomm.com?part=3D1
