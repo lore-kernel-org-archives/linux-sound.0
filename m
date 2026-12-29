@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545162;
-	b=cK+2mpfOhCOzTeHjV8zh2X+T8rWtdjQyvWbYCe/A15YHg6VPAy/Uo+BxR6/GvQSHz/MY
-	 Dtp2DLERgUWGd2cddM3BhPpb0IfhOxwgxuYyItndZEWzqstelt8qGeE40FGqW/DLU2B3K
-	 Uk6Yrmn1Sx3uuWdLGdhC5+xUMCGngMAt0YYTKtHZiVkfYq2/A3TJiGX5DZhyTWRlzcUhT
-	 J13qM3gtJVfmwAzUjCkMD7hEJJ7YX3LzYJY/FZWonSKWUVSgI5cyZc2ahnaKCfiWbk4YT
-	 N1Bjd5apWytpAla3kPqbeQ6hn0/gxZbAXZpqPv6p4AEWqDq1ptKtOq8hramKsuseIrA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545162;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/vcV/EJdLrvDAqlvLQXzr5pf5p/az4OWpzkzudxKP3M=;
-	b=RN8HMTshaMPah9ihFo20Lfr1aLMf3IAMNZNxzgvliMczcWIy9tUQWPFVggyNvnGfGVM2
-	 C+X13w9CaVutfGCG70LJv5YeCUbkbL96wngVgA3OlXsy4OV8z5VbRs9vMvHTWxLKMoEOz
-	 aW0f7xKkQTmzh7Q9nJrTLfmgB9RHS50pJFXIdJzhrIceNpbhoM95EgUt5VthXHN7gdaHL
-	 zPI+0JKHoV2Ekvo5c+Z5XwQLxYxrV13/Q70pFqK0E/+3cUOocdeiCcQGXDePYcwdeJeyu
-	 FdV/GskRkjZuXkNBGrJfiZmFjh1ywtFDpAQRI9CN3gZhic15o5Qpj+8CT7nT4jkiswQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsM2oEAE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798547560;
+	b=ZysMJJ7OkWfzwHbq4v/YTLHNn6hNo1Nwf66zBP26mARjROSlx821Qbl3qx13iyFtVH4n
+	 CcDF0jarF65pkLms/bOgq07LsqJMi88WGbK6KaDENvTQbXRRshTjEu3zfQo6/gNiZZ8uC
+	 hqOGYXvjwyvRWruxIRiBJzWMXFvUKEOftdCvENJKdKwHAz2d10GOtCqzmd57xRGCb6xVc
+	 QkbJreR5mTWbMetDhNBJUQoFdmGnklZ19Qsw4ZD9s9mUumU68iRo1HsCVgvfzKRKf9mOO
+	 N3a02i327PrNOaRcGV5ZqEC1DGUM1g26AaPI7l7ErMbyqhZ5uBjEKf2rr5AM399auoQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547560;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=CLu+pbui+xdevwYKbhlroeb7XLW3QDxwhXfwtcksGZY=;
+	b=f8ythnXCKkZ0GjPyHoLP9ZYj7t2yAYaq42z+f6mh5RtGpG9bh+juHa0LraSQR3BhKDUw
+	 inQVEFhj1oh6OQ023sfEiTA7omkCoyvXef2C+Z1Dvkep/JLxr8JH7qL57v6lAuefeh0gA
+	 N9eLH2glng6koT89+D9Wv4CRHf5rRVK+lc4ck7EmjC0Vd5gZSbUmOslzQ8Mzb1GI2dk8d
+	 LPMNCZ6GF2I6f57FufcC31AA3cBentdSgr7zf/aJuoRkPD3R3QrrjEEs57LtpIjfQ93Yu
+	 MJBGcoI9Sgn5TFDP6kpl4DHlCobKbfWLJznfDbHt3mIGm5q6XjtvEdvWy4vhlY7h6KA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="guuY1Q/3";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84F7606A31F;
-	Tue, 29 Dec 2026 11:52:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EEDD606A330
+	for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 12:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EEDD606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsM2oEAE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 598EE1F000D9;
-	Tue, 29 Dec 2026 11:52:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798545162;
-	bh=/vcV/EJdLrvDAqlvLQXzr5pf5p/az4OWpzkzudxKP3M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MsM2oEAEua5tPLnRfgz57etC3sU2ncH/xpvpXFi7P0m0aLnQPNBWDaqa4OuyvjC9M
-	 qrugBR1PMXN6LxE1QmHSHM0QBJvN4kQtKIl7qTAVJj+V7+N8jz1S7BA5QmqtB06oyo
-	 qrTPl3xK7EI9veGrA00Ga5MyxmqelJPofzFCLJILPMP3CDhK/Rxxfwptzd7bsu/omf
-	 fv1olhjZUIwBt0siHlVaeACWFxicxwRuA6GHvfIhTT4fPFP762W7lSGOYnWEiTKjU4
-	 9hI2VjDgJHrtr9s98gWxrGnON5Gsk2BNnQ4sMfoWrHr5cSKpiHTH69MDeDe2lQThDj
-	 fnYNjY7fP5xvw==
-Message-ID: <sashiko-outbox-291459@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] ASoC: dt-bindings: amlogic,axg-fifo: Add S7 TODDR
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Carlo Caione" <ccaione@baylibre.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261229-upstream-s7-audio-asoc-v1-1-b92dba53f52e@baylibre.com>
-References: <20261229-upstream-s7-audio-asoc-v1-0-b92dba53f52e@baylibre.com>
- <20261229-upstream-s7-audio-asoc-v1-1-b92dba53f52e@baylibre.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=guuY1Q/3
+Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::ac])
+	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 64B8A201B41;
+	Tue, 29 Dec 2026 13:32:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1798547550;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CLu+pbui+xdevwYKbhlroeb7XLW3QDxwhXfwtcksGZY=;
+	b=guuY1Q/3FZy4FJeQDyVJSPI42Ftt/T4qvLgAJxQRNSwdfFQjy5uzsxALCys1iVWNppA4v4
+	9cwnQL77o7HaCe6vFS+qn10PT/HuEB1lEson+RgUO//bFqr9Ywf3xavGRAlpfWnF7DMfCM
+	bYWC1p8te0YzxIC6p/g5n7qLEXpFyadVq5NKd0Sx2H3Wggebj/RQqKa3+E1T1q5AM4Isds
+	ob98d2DJoHr1hZ0vKJEoQHiAurXAj7fa4P97kVGXOEpTXfXYX71jUD3+6oXl0RExW1I3nx
+	+InFEv13Oq/GXAZQU0UeaKprjWShydJXUu7zMu9tNQRzgsOoc4AiS0Yd2TzkuQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798547550; a=rsa-sha256;
+	cv=none;
+	b=KMTlMfbDGNWRhHo6DhvEx8adVoVYjV7qQV3EAGmNwfRYKKAK8KgV4JqLKNTFAe4HrMlfxF
+	aqDXivemxJ7O6WvyBmrqvcWAeaHjNyE+pEbkVX6uOdjyrf5gkdau2pmW0QtWH+onQGDI5z
+	uNDJKYCB0YL4Twc03IolDhn80Ihg70bzbGpePQcuH/DnH8l7qVt/42MShCqUWkngb1bgvr
+	qb2MBMsZYen6CRy0uIrkAiivY6GF8BD7LB2UvPYplPtlXCx3ZC4GQM2l2nShBXdxw1sfkc
+	U2Naujl5rvDkLK5EOCPBkzNICnVFV30LzRklFt8JW/LWjG6r5OIv6Jhm1k3YYQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1798547550;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CLu+pbui+xdevwYKbhlroeb7XLW3QDxwhXfwtcksGZY=;
+	b=BW7MkIMmAuNZsV0ILrXpdzXQUMt32D/TWXxvXGOI3lNQsSD8B2HD/1X6hNsZbqVB1dAa1M
+	dB5n9gCJj336BcnHupvMdUk9w+pID/gl+V5Bjsx8URBWqnPXdm0tI0LqIHgxYYppGxddSU
+	5dJ1fUedAAKLodfIg8hMDL47qLDKBQEbZf0yqP8tQQdmjGn4/KKMQZEd/0bSinpXaxoq5z
+	0+y/dub/2XHoEm5UHrIqNV72fmDMJpdcA1pOMo3I2BE5qxAtjHvQEUwJ1ezsRxuYkmAXXp
+	fwgXdQO9k8p5k9vB7RX1jGHu/QD/qUMJr22XP7l95hsZUxfpHInDtHXq1SXKWg==
+Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
+	id 45150381548; Tue, 29 Dec 2026 13:32:30 +0100 (CET)
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+Date: Tue, 29 Dec 2026 13:32:28 +0100
+Subject: [PATCH 3/3] ALSA: usb-audio: Name the PC 8 controls
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,50 +85,70 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 11:52:41 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-pc8-db-range-and-names-v1-3-b26e6309ad32@pengutronix.de>
+References: <20261229-pc8-db-range-and-names-v1-0-b26e6309ad32@pengutronix.de>
+In-Reply-To: <20261229-pc8-db-range-and-names-v1-0-b26e6309ad32@pengutronix.de>
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: Timo Gurr <timo.gurr@gmail.com>, linux-sound@vger.kernel.org, 
+ kernel@pengutronix.de, Oleksij Rempel <o.rempel@pengutronix.de>
+X-Mailer: b4 0.14.2
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: sound: amlogic,s7-toddr uses incompatible
-  axg-toddr fallback
---
+Name the PC 8's controls in pc8_map, so that one headset stops answering
+to two sets of names depending on the brand printed on it.
 
-commit 978ba659adf2287be32fc2c18dfceb6545c4965f
-Author: Carlo Caione <ccaione@baylibre.com>
+The device declares nothing useful: no terminal says headset, and every
+string index in the audio control descriptors is zero. So the names come
+from the topology, and the topology is wrong in more than one place.
 
-ASoC: dt-bindings: amlogic,axg-fifo: Add S7 TODDR
+Unit 9: the device calls its output a Speaker, so the control is Speaker
+Playback Volume. check_no_speaker_on_headset() rewrites that to Headphone,
+but only when the card shortname contains "headset". 1395:0025 has it,
+1395:00b0 does not. Same hardware, two names.
 
-This commit adds the amlogic,s7-toddr compatible to the Amlogic AXG
-audio FIFO binding, paired with the amlogic,axg-toddr fallback and the
-two-reset requirement shared with G12A and SM1.
+Units 10 and 13 both hang off the microphone terminal, so the microphone
+gain and the sidetone come out as Mic Capture and Mic Playback, differing
+only in the direction word.
 
-> diff --git a/Documentation/devicetree/bindings/sound/amlogic,axg-fifo.yam=
-l b/Documentation/devicetree/bindings/sound/amlogic,axg-fifo.yaml
-> index b1b48d683101a..638b823fdfb09 100644
-> --- a/Documentation/devicetree/bindings/sound/amlogic,axg-fifo.yaml
-> +++ b/Documentation/devicetree/bindings/sound/amlogic,axg-fifo.yaml
-> @@ -18,6 +18,7 @@ properties:
->        - items:
->            - enum:
->                - amlogic,g12a-toddr
-> +              - amlogic,s7-toddr
->                - amlogic,sm1-toddr
->            - const: amlogic,axg-toddr
->        - items:
+Neither name says headset microphone, which is what PipeWire keys its
+port paths on.
 
-[Severity: Medium]
-Should amlogic,s7-toddr require the amlogic,axg-toddr fallback compatible?
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+---
+Q: Why not a usb_audio_names[] entry instead?
+A: A product_name holding "Headset" would reach unit 9, through
+   check_no_speaker_on_headset(), but not units 10 and 13, and it would
+   change the name a desktop shows for the card.
+---
+ sound/usb/mixer_maps.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-A kernel without amlogic,s7-toddr support will match the fallback in
-axg_toddr_of_match[] and bind axg_toddr_match_data instead of declining to
-bind.  Because S7 TODDR differs in its input mux, threshold width, and
-G12A+ initialization and resets, the AXG path will misprogram the hardware.
+diff --git a/sound/usb/mixer_maps.c b/sound/usb/mixer_maps.c
+index 01f97007b7a0b0a1f3673eda847d53de573883ae..67d644e1828b1d6c9f379e042d0d8a214649417f 100644
+--- a/sound/usb/mixer_maps.c
++++ b/sound/usb/mixer_maps.c
+@@ -364,10 +364,18 @@ static const struct usbmix_name_map razer_barracuda_x_2_4_map[] = {
+  * the top two settings alike. So min_mute marks setting 0, the declared
+  * floor sits one map step below setting 1, and a range given as two
+  * endpoints claims a step at the top that the device does not make.
++ *
++ * The names are mapped as well: unit 10 and unit 13 both source from the
++ * same microphone terminal, so without a mapped name the microphone gain
++ * and the sidetone differ only in the direction word.
+  */
+ static const struct usbmix_dB_map pc8_dB = {-3300, 0, true};
+ static const struct usbmix_name_map pc8_map[] = {
+-	{ 9, NULL, .dB = &pc8_dB },
++	{ 9, "Headphone Playback", .dB = &pc8_dB },
++	/* unit 10 also has an AGC: a row with no .control would name it too */
++	{ 10, "Headset Mic Capture", UAC_FU_MUTE },
++	{ 10, "Headset Mic Capture", UAC_FU_VOLUME },
++	{ 13, "Sidetone Playback" },
+ 	{ 0 }   /* terminator */
+ };
+ 
 
-Fallback compatibles are only for devices that can operate under the
-fallback programming interface, not to satisfy a driver lookup.  Since
-amlogic,s7-toddr is new, could it be declared standalone and matched
-directly in axg_card_cpu_is_capture_fe() in sound/soc/meson/axg-card.c?
+-- 
+2.47.3
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-upstream-s=
-7-audio-asoc-v1-0-b92dba53f52e@baylibre.com?part=3D1
