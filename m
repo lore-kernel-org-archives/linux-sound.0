@@ -1,100 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646514;
-	b=vDWNz8iyEum3U10AVxDCGrL2q1xuEk12RygevXZA9+1CFfcZkJJE7pRDlYFApJYQ7ad2
-	 p0GrqnkYMYw9NPS7Z9+6ttG0549biYPd9euledK/FtHXE+rvDCLvdcDbjUW/pVCzl3tpT
-	 mFDFzUBaDd5hh0Yp29rM/JUUGPFilqg4MH5P5VxMqx95gjO73KUk9Tt6tBAiW//CPiapk
-	 m2azNFKL3p6ZzHnl7o+0Eh8c1j3/GmBzlhybMlELqhJITcmLfrh7EVJeWyDp8tXoHR/oQ
-	 fDpQSj3DNS4qjNmmYEb+hVXXOod61f6onXd0jbtwROWJ8u8eXqP+vGZ8AjOv9hcmsjQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646514;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.67
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798646666;
+	b=WKfN8PT6eLM54paKDQ67RwvpxrNbOlKXK05Dq30pdD7qAiH6kaFZekpDX7Nl8L0Qt25l
+	 oAHDljTkUZhWbixKDkJCQssPLum3J3RTl1M2EgVp9/diRds40gANInjOznuUp6dJEuGWH
+	 lnH+8Tzc3hFRnYuGfdWFnqSabrohxwFDTIaGS4XFlm/4n7JF5kWK260ZUf/n8tY5o3rlP
+	 V8yBtgjErwWvjzQ4QAwZN6gSxxbs5bO7IvmX/rOpavaej2TYoJxvulJnOzqxfod20zHJO
+	 npftMNs6DLrWaQk0RRV/wJr8mJLHmO9F6NTmp+xqAQBGE2bBPTEPZwmFDUa2rJ4RB8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646666;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vvjDBPbwDWXlXyDSOfkUCfPWeLPMCLbBCuP3erIOFhE=;
-	b=2/NgSfkIRdEzt5rlNqAPDD2/PZkmQYDQfjng2LX2rrdYoRiFS8wMaMfKh9Fk4qac7/u0
-	 vqqlOrdu70Dbgt6nkAlwRdLJjt0BYIJztybIML7pu+kGdfI7yovpXam6MF3BXoNXmgKpg
-	 LwJjn3goIqjKTyty+ISerPIJzGKTsF2m5bNErsP5noXx996/UqcIwPj6dJMw3G5oihKSq
-	 2wMM0iTnS2iF6mMbhMmSpA/8wXfEusSedkagMGbWaxMBWvYMB0zT+czx1XsMFXjxSSn1M
-	 3UPAgDW0t4NQuJDYctC2c9VStru8hG9+7lp3q4OkqQLOeKKHlhcOfONtzSyuL1DQSYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=i8EKa2KFknPuGFAH0Qv1bubfOmYceM8KepsB8Kn/OXM=;
+	b=qCNXLAS40sS93zK+C8OEPFOxw00nhU6esBsuIhOXt84yO08jmdgsB2p3Iky6a+JaMKb/
+	 +Shq3MnGQygKKhAgAUTqMceg1UeHp/6/dnU2KX75qfcGeOPNIpywy5O/VT9GtvsohY8uz
+	 fMEl21KrpRh1MwYyvkIaYktItE65hAT6wL6QmWbq9PUBSMUE9zasI5fs9xi7J/84LQpCG
+	 gIlaFyCgijTMAarsFSuO2jOzhgrTAHxjXnfcDv8pBN+kjmum/bJqDrFrIUyL0tavSk17+
+	 HPq32s0CEIswhojj+ikXb/ufFP+7nS9gvMZus8dLZW8AzIko90WFK43NvsO0pDfKdOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mxasNAd0;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cHvargkv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.67
+Received: from mail-dl1-f67.google.com (mail-dl1-f67.google.com [74.125.82.67])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE4B606A31F
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 16:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CE4B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D97E606A683
+	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 16:04:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D97E606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mxasNAd0
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so60011395e9.2
-        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 08:01:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cHvargkv
+Received: by mail-dl1-f67.google.com with SMTP id a92af1059eb24-1c00498b978so4186432c88.0
+        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 08:04:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798646665; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Gcnls7a79mG69JL7OL+Vc0iyOS5pCEXObAS1lLe+xnNXDWwG+OShkVnINF/9AHeE3P
+         8wFkKDQpliA9TFkN147hXbceeKMMWgeEmQm0eLvVoS2JlYqMZF90fmMce4jBQXCa5nav
+         iUr3bPHaq2Zx1tBBZi/cRd4kjAxyO2EUFwOKOGkwh8vBDUbuWcLbvnSwMl7OdU4pWEqG
+         +Vp3SjB1pid4AT0Glb+TWlCvaJh1swARED6tEjUPILl2qCdKsFJ74UErbf5ereawNllJ
+         r2u79y/k2OPgoHLhL/BVfqore7Y7sFPaLKRkb7VB737jADmJ0E3P5RwyToFJWJVMNzu9
+         OPGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=i8EKa2KFknPuGFAH0Qv1bubfOmYceM8KepsB8Kn/OXM=;
+        fh=n3Mht/ImiS3JHm33PWOtl0zU00sN0SO5rsOdLaI+V5s=;
+        b=PyaYAMHPke73UGcuAAym4qTRR5YS7hNsROsN/Q6l7OYZDrrnDxyFQf2dVdkrkYFxIg
+         himovsrMRqekkGXVP58t7/nzGjZVsL27vT1DJvvAbmROiywGBBPScdkgr5G0x8NGyFAG
+         em7Y0eUJNh/0tL60rSBbJPrJaIpr7+sK31cwWZElfTKhRerk7BeculPt55yDGhwrgSTO
+         59sJQmGGg6TiH7nS1aMf+JDIVPTYJ54/jQsOYVqEaVOQ8C+KrRo4aoP1Ob3lGFIhUcRg
+         gDOo7jIjcOI+YcL4bbs10kvmXDt/IstqUhVg3bpgCD2QwPC9QUeLB01NUrcTD1JGh4km
+         v3Ow==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798646512; x=1799251312; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vvjDBPbwDWXlXyDSOfkUCfPWeLPMCLbBCuP3erIOFhE=;
-        b=mxasNAd0MFTQy+ui3Y6cSQjAnNB/t+YbVIUp+Iap5XS68UC0FHSurrcwt8XqNyqvRI
-         HskHuuR1h1QjUIPyih7UvT6xHlYEYXt0Npzh5Nu0ntIPBcws3pDkx7Qc9gZ9fO7zgAmJ
-         6bh0SowMQsT6paysfhhXNQRFHTdIWWXWXYUweSc/5dp2stwAm+GNiKO9izgB3m2ZGZ7r
-         vrtadDc1WPbVb+QJua+zhvjAjcEvGOVZqlm0KZxK76DJUlRPc76Lb9XNwhFKjQoGI6u7
-         AddgIgKBiaOuy6LHWgEm8phXjdB/OQdFzMmeGDOC1RQtjsYbXdXVd45I3d4R/VKypz1c
-         6tPg==
+        d=gmail.com; s=20260707; t=1798646665; x=1799251465; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i8EKa2KFknPuGFAH0Qv1bubfOmYceM8KepsB8Kn/OXM=;
+        b=cHvargkvEdraLDPjbjaB92fP30FNC+/e1GIY+6RP2wKCWSnZj03DHShL3zT2PUIpl2
+         fxSDI9hUzuvvz3ePXEUTWKPvoTeq+t/q0bSTx6qQWNSvN8jYN90wyn2LEx8F9XQhF21m
+         xJA+j3qozTWHJSF1YK+JhcylVI4kDwobxhWtkxuqt/IrKuX4pqXUhNMxvqEdjwFpDXnO
+         H1CvY8ZKwd+GpYtE+cPJ90ArSMHPNmzc3BxgOt5/O+RO93cWbkld0A8A/+xVlzhO88I4
+         r7DW/jPZqKa5P8TUef3lkC5J/2PfJmMXBvWnp9YyF7kz6cnF5vwjT3TQTKaqTuzbGB2P
+         P2jA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798646512; x=1799251312;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vvjDBPbwDWXlXyDSOfkUCfPWeLPMCLbBCuP3erIOFhE=;
-        b=Zgln1LSrqKv4kAQS9pBBuZjErKKiDPeJlcw5T6viKYQ5KfXjAta/6L762KOiQunMjF
-         kjifDUH1joLLJRmWMBK/pyTceT2NmGDgAWPOETjR/epS4e5319uc36fib3WXduPVyI/B
-         HtUuIh2V0l5K3uNWqoA0/ralwLU/d6weKmtjuz+noCYxLmoT88EaKb5Be+Ys4XEA+gbw
-         HgkKYqnOlH/AA6liK/TLiYOx8lyjR2oYXC0kq1UlU+TCgA0NoqAEl0waa4YAdoT+WC/5
-         sBCmfXhk4qr7KufHDLqbyyXOAwOZpJ2IYV62QE05ItHNG3Hx/7N84GXBQiVu63VRPYEh
-         l4KA==
-X-Forwarded-Encrypted: i=1; AL+hErGLziYpXxnv2mrcqeMgjJ90EX+Th2WhNeF1uOBaZFIRTEog0eu8T+25ZEnXCeDfP2kyFe3qnJbeDx4ZDA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7Ai5RNHCITLYR2DmcoGcSoopc4/zCTp9N75pcqsQM8QIzvPxi
-	TxXUnLB8VzaZA8F9vooqtnjDG1LS4kadqgIqxVIjpmmCYmn+5udsQy4D
-X-Gm-Gg: AZFdTZeIb3FcYaANDrEGfMAfY+ikagwRgpV4NQdrPkEphf+9H0q6tMjJwEmM5d5Euu0
-	35XoQiFVCN3qNszhynxqA2WeDIqMYwU8fNy3iI9GZ9p63/mtheLFV/43KEyjd/zYouZPnj8+eaa
-	WPsmO6Z4aRsNNZAmDu3Jfi0k9lpsR+LKVPCYFz8vOXvqQUjDvSRqzbQ+yKYpdKHWCQUrgXCyIMc
-	blRkGVtR6Cw/gmLFdqLTbyYKE9N68rtnRR4VX3bq+Ezbur8qmZu7UX2WufRCECDJWSLOMkAoUAT
-	kFlQL0YKRtCBpbjC8JJg1EAT2dyZuvlkA4pVWJQSkYoGAF5F059eYA/VJDR3WJxJYgmhwdzqPTx
-	av8dIMTCv546HFgGD1ae2Ve0ZHtEvfiyxtGgY/uAxL4EYpSu4V+cwiuASM7qmGOd/c6jWZupCEX
-	XOOyzsfCZ1kNBAuMuA59RZWL+tH6/6F6o1vKgNpiqA3jQZ9D415ZUaEinRdlw/U/8xTiXp3VjMc
-	F3orEC9XPhNOmzYke9f8wxaDELHArAPdtIpdl+K8tdL5I162Bu1d1IRTzb+mJzD0yc42GpxI21d
-	9wemK5HHinFgk6oe40qGZXTN+3QDAKBemin955OLBf5ObdTpRf0pfNKoKyf0zx1+fA22Xm4jYhH
-	mTdg=
-X-Received: by 2002:a05:600d:82e3:b0:4bd:d38b:41fa with SMTP id 5b1f17b1804b1-4bdd38b463dmr406842505e9.24.1798646512294;
-        Wed, 30 Dec 2026 08:01:52 -0800 (PST)
-Received: from PWS-DIONISIO-SW.powersoft.it ([151.41.87.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb3sm19034545e9.1.2026.12.30.08.01.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 08:01:51 -0800 (PST)
-From: Michele Dionisio <michele.dionisio@gmail.com>
-To: broonie@kernel.org,
-	linux-sound@vger.kernel.org
-Cc: michael@amarulasolutions.com,
-	Michele Dionisio <michele.dionisio@gmail.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Xiubo Li <Xiubo.Lee@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH] ASoC: fsl_sai: start linked streams on the same frame
-Date: Wed, 30 Dec 2026 17:01:21 +0100
-Message-ID: <20261230160122.2992183-1-michele.dionisio@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1798646665; x=1799251465;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=i8EKa2KFknPuGFAH0Qv1bubfOmYceM8KepsB8Kn/OXM=;
+        b=m3rUaPwC55VKyA8VnadUDFwIicumGZX0p6QoxSwbB5GReL4ydM3Ag7FwiqPFp1y0KA
+         sja104gX5/VBHxUy7BvB30aDNAVJZHcyWlaf5C3nHXahWgl3aOPF8IyAoM6a32uOQ+KX
+         gSO+AM0rTZfXS1V/OkQ4wqKhbCcRc8rffllsIFMvM0g6pFhTB2ndZsVzYZR8gcr+8YV/
+         1P14bKO4VFvClubSMDqsVMFE+9323HtwczrQXylgtfv0sg6/JKCnpaCXdCncWaaskrLt
+         T+KJm6aC5J73uhilEBvwSlZSu3ZfU4kddEcyMPtE0UclMwOnDmOULaT49D8pzfsW8XAr
+         JUlA==
+X-Forwarded-Encrypted: i=1; AL+hErGXvW1UKSmUXU88pMwR8MM0cBkJkNwzK36gf8F8Qv801Uu0If0NsOhC7YfVRrRpzI9PPhmgFN4omcRf+Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/FDpnagAhBUi4zbo6E6bxEHChU6LcIPmWKX5Hy+o/oPruG9cD
+	lf6e7Q5T/Rf7ILE4e2r+srR93lP1+GOGbjSlWKtrvU+dGpik/f89gHYvLNGVLCWC3PtNTVNensV
+	e1VaIcxyWTgSwRDDHrw92n43EPsv3zkk=
+X-Gm-Gg: AZFdTZd43eyj8qFpaXbqUErDmOj7O0+b3vVXBuy17ODv7A8Nfo4XmXTbf4BWolj/CDo
+	EXh/JnSEYbpIlF/g0TfUSbIYhRJkmM+N9Q0g6DutYWUqo3k+2HEvRCPTZFhhCe0A4SkzMJlVZKL
+	hhgivq5UP+RKtp0cf9r2907rzp09LLomAf223mx80wHRAQu6J3HVhSVyNDd5jzBWEg81kouuSIo
+	UDlPl50c9wO9bBLg6/N0I0aTYuqIToV3Um9jFrFd5xj3nvBQVkFp4+vpGC3zUpul7kKHgNuIt7j
+	RXbHAJeX9z/RmrW9O8DjF6EHvktUPWoIGDHs7SioS5Lpcxe2iwgLd5DerfG31o9TvgVNVHSxGGd
+	eNagRgSLF0DLmUPDt0C0Gw1r7jw5kGmcH8wgB10i3heUBdec1EqmjOj1UArA=
+X-Received: by 2002:a05:701a:cc5e:10b0:182:d0a8:d1a9 with SMTP id
+ a92af1059eb24-1c8a6b150e9mr26194083c88.0.1798646665272; Wed, 30 Dec 2026
+ 08:04:25 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 30 Dec 2026 10:04:24 -0600
+In-Reply-To: <a965bf35-5735-4ff4-90f5-9a85edf42a98@linux.dev>
+References: <59a8eaf5-d406-4996-8834-e45a8c45516f@gmail.com> <a965bf35-5735-4ff4-90f5-9a85edf42a98@linux.dev>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,204 +107,97 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: wu qianyou <qianywu@gmail.com>
+Date: Wed, 30 Dec 2026 10:04:24 -0600
+X-Gm-Features: Aa3M54p6dLcu_9I6GUppaLUqQW8OHgR681ceVFuV2epUvzHbfLv7Y80sT7yEs2c
+Message-ID: <CAFJmquBr_pwo2kvmrovjQHkAN2Tbf0GjiubFn_xVk_S5wq6FNQ@mail.gmail.com>
+Subject: Re: [BUG] sof_sdw Xiaomi Book Pro 14 TM2424 speakers randomly silent
+ - SoundWire link 3 rt721+rt1320 bus clash
+To: Bard Liao <yung-chuan.liao@linux.intel.com>, 
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Cc: Vinod Koul <vkoul@kernel.org>, linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-When Tx and Rx are synchronous, the stream that uses the clocks of the
-opposite direction enables both directions, the stream that provides
-them enables only its own. If playback and capture are linked
-(snd_pcm_link()) and started together, the result depends on the order
-used by ALSA, that is the reverse of the link order:
+Hi Bard, Pierre-Louis, Vinod, and linux-sound,
 
-- the direction that provides the clocks is triggered first: it starts
-  alone and the other one joins it on a later frame, so the delay
-  between Tx and Rx changes at every start;
-- the direction that uses the clocks is triggered first: it enables the
-  opposite direction before its FIFO and DMA are ready, so a transmitter
-  can start with an empty FIFO.
+Following up on this thread and thesofproject/linux#6055 with multi-day
+test results for Intel SoundWire PR #6104 (always setting ACTMCTL.CLDE
+and CLSS on ACE3.x+) on the Xiaomi Book Pro 14 2026 (DMI board TM2424,
+Panther Lake, BIOS XMAPT4B0P0A0A, Link 3 = RT721-SDCA + RT1320-SDCA).
 
-This matters when the SAI is clock consumer and the application needs a
-constant delay between Tx and Rx, for example to compensate it.
+Summary
+-------
+PR #6104 (ACTMCTL = 0x917d) eliminates the AC-mode bus clashes we saw on
+stock Linux (0x117d), but Link 3 still hits frequent control/data word
+bus clashes and parity errors on Battery during active speaker playback.
+By contrast, keeping DACTQE cleared (ACTMCTL = 0x117c, matching the
+approach in thesofproject/linux#6056 for HP OmniBook Ultra 14 / 8EB4)
+ran 5.7 consecutive days with zero clashes or parity errors.
 
-Keep track of the substreams of both directions and, when the opposite
-one is in the same group and in the same state (so it is going to be
-triggered by the same action), let the first trigger only enable FIFO
-requests and DMA. The second trigger enables the direction that uses
-the clocks and then the one that provides them, as RM recommends, so
-both start on the same frame. The interrupts of both directions are
-enabled after them.
+Environment
+-----------
+  Machine        : XIAOMI Xiaomi Book Pro 14, board TM2424 (V14E1)
+  SKU / BIOS     : TM2424-77079 / XMAPT4B0P0A0A (06/17/2026)
+  CPU / Audio    : Intel Core Ultra X7 358H (PTL), PCI 8086:e428
+  Link 3 Slaves  : sdw:0:3:025d:0721:01 (RT721-SDCA, Slave 6)
+                   sdw:0:3:025d:1320:01 (RT1320-SDCA, Slave 1)
+  Kernel         : 7.4.0-6-cachyos + exact PR #6104 applied to
+                   soundwire-intel and snd-sof-intel-hda-generic
+  Firmware / UCM : sof-firmware 2026.09.2-1 (ADSPFW 2.15.0.1),
+                   alsa-ucm-conf 1.2.16.1-1
+  Userspace      : PipeWire 1.6.12, WirePlumber 0.5.21
 
-The state check leaves out the actions that trigger only one stream of
-the group: e.g. snd_pcm_drain() stops a running capture before it starts
-a prepared playback, and that playback starts as before. The drain of a
-playback that never started, linked with a capture that is prepared but
-was not started, still waits for a trigger that does not come, until the
-drain timeout.
+Comparison on TM2424 Link 3
+---------------------------
+Pre-init ACTMCTL is 0x003a. BIOS _DSD programs the exact same timing
+fields as HP OmniBook Ultra 14 (8EB4) in #6056/#6104:
+  CLDS=2, CLSS=1, DOAIS=3, DOAISE=1, DODS=0, DODSE=1, DODSE2=1,
+  DOAISE2=0, CLDE=0 -> stock 0x117d.
 
-Streams of different SAIs in the same group are not aligned with each
-other: each SAI only looks at its own two directions.
+1) Stock Linux (ACTMCTL = 0x117d: CLDE=0, DACTQE=1)
+   Window : Dec 25 10:26 - Dec 28 18:16 (~3.3 days, 7.4.0-3/7.4.0-6)
+   Result : 49 kernel clash/parity lines (34 AC, 15 Battery),
+            21 userspace bus-reset recoveries.
 
-Not linked streams, asynchronous mode and DPCM back ends (their
-substreams are never linked) keep the current behaviour.
+2) PR #6104 (ACTMCTL = 0x917d: CLDE=1, CLSS=1, DACTQE=1)
+   Window : Dec 28 18:17 - Dec 30 23:55 (~53.6 hours, 7.4.0-6,
+            single boot, 12 s2idle cycles)
+   Verified live: intel-registers read VS IOCTL = 0x4, ACTMCTL = 0x917d
+            both after loading and on Battery (ADP1/online=0) at
+            2026-12-30 23:53:22 CST, 14 seconds before a control+data
+            word bus clash at 23:53:36.
+   Result :
+     - AC      : 0 clashes
+     - Battery : 41 kernel error lines / 20 bus-reset recoveries during
+                 active speaker playback (pcm2p RUNNING):
+                 * 28x Bus clash for control word
+                 *  8x Bus clash for data word
+                 *  2x soundwire_intel.link.3: Parity error
+                 *  3x rt721-sdca sdw:0:3:025d:0721:01: Parity error
+                 (Dec 29 22:42-23:43: 37 lines; Dec 30 23:51-23:54: 4)
 
-Co-developed-by: Michael Trimarchi <michael@amarulasolutions.com>
-Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
-Signed-off-by: Michele Dionisio <michele.dionisio@gmail.com>
----
+3) Local no_dactqe DMI quirk (ACTMCTL = 0x117c: CLDE=0, DACTQE=0)
+   Window : Dec 19 16:53 - Dec 25 10:25 (5.7 consecutive days, 7.3.9-1)
+   Result : 0 clashes, 0 parity errors, 0 recoveries across AC, Battery,
+            runtime PM, s2idle, and reboots.
 
-Build-tested only, with W=1: arm64 defconfig and x86_64 allmodconfig.
-Not tested on hardware on this tree yet.
+Analysis & Next Steps
+---------------------
+This aligns with Bard's analysis on PR #6104 for HP 8EB4: CLDE=1 fixes
+RX clock-loopback sampling (clearing the AC clashes on TM2424), whereas
+DACTQE=1 continues to apply the BIOS TX data-out timing qualifiers
+(DOAIS/DODS) that remain unstable on Battery for TM2424 Link 3.
 
-The code and the commit message were written with the help of an AI
-assistant (Claude, Anthropic).
+Full logs, live active 0x917d intel/cdns/slave register dumps, all 20
+clash snapshots, and a proposed DMI quirk patch (matching #6056) are
+archived here:
+  Gist   : https://gist.github.com/qianyouwu/b4d61e232cef4d308427d898baed8ec8
+  Issue  : https://github.com/thesofproject/linux/issues/6055#issuecomment-8226689856
 
- sound/soc/fsl/fsl_sai.c | 85 +++++++++++++++++++++++++++++++++++++++--
- sound/soc/fsl/fsl_sai.h |  2 +
- 2 files changed, 84 insertions(+), 3 deletions(-)
+Would you prefer adding XIAOMI / TM2424 (Link 3, BIT(3)) alongside HP
+8EB4 in intel_no_dactqe_quirk_table (resulting in ACTMCTL = 0x917c once
+#6104 lands)? I can test the combined 0x917c (#6104 + no_dactqe) setup
+across AC/Battery/s2idle next and send a formal patch.
 
-diff --git a/sound/soc/fsl/fsl_sai.c b/sound/soc/fsl/fsl_sai.c
-index ae4e860a06543..f4a9f0f0c38d7 100644
---- a/sound/soc/fsl/fsl_sai.c
-+++ b/sound/soc/fsl/fsl_sai.c
-@@ -900,6 +900,43 @@ static void fsl_sai_config_disable(struct fsl_sai *sai, int dir)
- 	regmap_update_bits(sai->regmap, FSL_SAI_xCSR(tx, ofs), FSL_SAI_CSR_SR, 0);
- }
- 
-+static void fsl_sai_config_enable(struct fsl_sai *sai, int dir)
-+{
-+	unsigned int ofs = sai->soc_data->reg_offset;
-+	bool tx = dir == TX;
-+
-+	regmap_update_bits(sai->regmap, FSL_SAI_xCSR(tx, ofs),
-+			   FSL_SAI_CSR_TERE, FSL_SAI_CSR_TERE);
-+}
-+
-+/**
-+ * fsl_sai_is_started_together - Check if both streams are going to start
-+ * @sai: SAI context
-+ * @substream: substream being triggered
-+ *
-+ * When playback and capture are linked (snd_pcm_link()), ALSA checks that
-+ * all the streams of the group can do the action and then triggers them one
-+ * after the other, so the first one can wait for the second one. The state
-+ * check leaves out the actions that trigger only one stream of the group,
-+ * such as the drain of a playback that never started.
-+ *
-+ * Return: true if the opposite stream of this SAI is triggered as well.
-+ */
-+static bool fsl_sai_is_started_together(struct fsl_sai *sai,
-+					struct snd_pcm_substream *substream)
-+{
-+	bool tx = substream->stream == SNDRV_PCM_STREAM_PLAYBACK;
-+	struct snd_pcm_substream *opposite = READ_ONCE(sai->substream[!tx]);
-+
-+	/* nobody provides the clocks to the other one in asynchronous mode */
-+	if (sai->synchronous[TX] == sai->synchronous[RX])
-+		return false;
-+
-+	return opposite && opposite->group == substream->group &&
-+	       opposite->runtime &&
-+	       opposite->runtime->state == substream->runtime->state;
-+}
-+
- static int fsl_sai_trigger(struct snd_pcm_substream *substream, int cmd,
- 		struct snd_soc_dai *cpu_dai)
- {
-@@ -932,8 +969,33 @@ static int fsl_sai_trigger(struct snd_pcm_substream *substream, int cmd,
- 		regmap_update_bits(sai->regmap, FSL_SAI_xCSR(tx, ofs),
- 				   FSL_SAI_CSR_FRDE, FSL_SAI_CSR_FRDE);
- 
--		regmap_update_bits(sai->regmap, FSL_SAI_xCSR(tx, ofs),
--				   FSL_SAI_CSR_TERE, FSL_SAI_CSR_TERE);
-+		if (fsl_sai_is_started_together(sai, substream)) {
-+			/* The direction that provides the clocks to both */
-+			int clk_dir = sai->synchronous[TX] ? RX : TX;
-+
-+			/*
-+			 * Enable both directions at the second trigger, so the
-+			 * order does not depend on how the streams are linked:
-+			 * the first stream only prepares its FIFO and DMA. The
-+			 * direction that provides the clocks is the last one,
-+			 * as RM recommends: the other one waits for it and both
-+			 * start on the same frame.
-+			 */
-+			regmap_read(sai->regmap, FSL_SAI_xCSR(!tx, ofs), &xcsr);
-+			if (!(xcsr & FSL_SAI_CSR_FRDE))
-+				break;
-+
-+			fsl_sai_config_enable(sai, clk_dir == TX ? RX : TX);
-+			fsl_sai_config_enable(sai, clk_dir);
-+
-+			regmap_update_bits(sai->regmap, FSL_SAI_TCSR(ofs),
-+					   FSL_SAI_CSR_xIE_MASK, FSL_SAI_FLAGS);
-+			regmap_update_bits(sai->regmap, FSL_SAI_RCSR(ofs),
-+					   FSL_SAI_CSR_xIE_MASK, FSL_SAI_FLAGS);
-+			break;
-+		}
-+
-+		fsl_sai_config_enable(sai, dir);
- 		/*
- 		 * Enable the opposite direction for synchronous mode
- 		 * 1. Tx sync with Rx: only set RE for Rx; set TE & RE for Tx
-@@ -1012,8 +1074,22 @@ static int fsl_sai_startup(struct snd_pcm_substream *substream,
- 		ret = snd_pcm_hw_constraint_list(substream->runtime, 0,
- 						 SNDRV_PCM_HW_PARAM_RATE,
- 						 &sai->constraint_rates);
-+	if (ret)
-+		return ret;
- 
--	return ret;
-+	WRITE_ONCE(sai->substream[tx], substream);
-+
-+	return 0;
-+}
-+
-+static void fsl_sai_shutdown(struct snd_pcm_substream *substream,
-+			     struct snd_soc_dai *cpu_dai)
-+{
-+	struct fsl_sai *sai = snd_soc_dai_get_drvdata(cpu_dai);
-+	bool tx = substream->stream == SNDRV_PCM_STREAM_PLAYBACK;
-+
-+	if (sai->substream[tx] == substream)
-+		WRITE_ONCE(sai->substream[tx], NULL);
- }
- 
- static int fsl_sai_dai_probe(struct snd_soc_dai *cpu_dai)
-@@ -1051,6 +1127,7 @@ static const struct snd_soc_dai_ops fsl_sai_pcm_dai_ops = {
- 	.hw_free	= fsl_sai_hw_free,
- 	.trigger	= fsl_sai_trigger,
- 	.startup	= fsl_sai_startup,
-+	.shutdown	= fsl_sai_shutdown,
- };
- 
- static const struct snd_soc_dai_ops fsl_sai_pcm_dai_tx_ops = {
-@@ -1064,6 +1141,7 @@ static const struct snd_soc_dai_ops fsl_sai_pcm_dai_tx_ops = {
- 	.hw_free	= fsl_sai_hw_free,
- 	.trigger	= fsl_sai_trigger,
- 	.startup	= fsl_sai_startup,
-+	.shutdown	= fsl_sai_shutdown,
- };
- 
- static const struct snd_soc_dai_ops fsl_sai_pcm_dai_rx_ops = {
-@@ -1077,6 +1155,7 @@ static const struct snd_soc_dai_ops fsl_sai_pcm_dai_rx_ops = {
- 	.hw_free	= fsl_sai_hw_free,
- 	.trigger	= fsl_sai_trigger,
- 	.startup	= fsl_sai_startup,
-+	.shutdown	= fsl_sai_shutdown,
- };
- 
- static int fsl_sai_dai_resume(struct snd_soc_component *component)
-diff --git a/sound/soc/fsl/fsl_sai.h b/sound/soc/fsl/fsl_sai.h
-index 6d84e5ff2258e..243b41d6609b3 100644
---- a/sound/soc/fsl/fsl_sai.h
-+++ b/sound/soc/fsl/fsl_sai.h
-@@ -322,6 +322,8 @@ struct fsl_sai {
- 	struct sdma_peripheral_config audio_config[2];
- 	struct snd_pcm_hw_constraint_list constraint_rates;
- 	unsigned int constraint_rates_list[FAL_SAI_NUM_RATES];
-+	/* open substreams of this SAI only, indexed by TX/RX */
-+	struct snd_pcm_substream *substream[2];
- };
- 
- #define TX 1
-
-base-commit: d496a20e49f7b4fe3c376e9364d70e107600b9a4
+Thanks,
+Qianyou Wu
