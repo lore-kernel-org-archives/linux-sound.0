@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621027;
-	b=lJNsowKh7Z3TTGU7V5dsGCd1D9cZ+yvlqLC1aX44PNSbKrWSwrSNYSP4t2AegUtFXPU/
-	 CvzJvns4Nd9nrT+5cNH/hykC+DsDG0X9Wta9XA9KCUCb2a1VRF9XYYjOW/2udMN5cc6us
-	 nJHbhrMbOI+RNX938X0ojhMD+clfGtSmNDAtxcEYjUEDhA5kmyuu+BtfApSlZagDIviQr
-	 zFnT7QMWcOXo8Wpr/Y/nBbUZBh6CFXSC/z4sZb6KUwab1/mbYeQXgzxRbCmgXA6Ft6c0Q
-	 kXdAb74utY+7hLFslo8rQKsOJVRqxVN4a9sOXC20038j22agMn8u7LifvzVF030n38g==
+	t=1798621050;
+	b=e0CbhTtBYZKa2ZW04TWz1rx/SZdGBVUPMcIHc6PYELC4N05vE3zj1eb/XQrz3dnjXcD6
+	 cW8R8HiwdrnXRI+RO5PjXVEIdyxpeelyKcwjLif+/vJk7SXQrMLkjkMU0MmiEoYoL42H0
+	 Pg2uFidrQDf7kG0lZjlaQPXAR1xQc1XGaODNSmr0esZqCFoP/zw27eqVGCOYzLvqIEEYH
+	 uepd0mR+P285OnwP9NstuWbhnWZLbzfBxJDFPKWmHj7zQnHv9xc6ZD4k9BuHOowUwZWHo
+	 2Pn5cITNvl/UrRiwGaMg5N0I73Wa0i3S+MShbVpHNjlaS96Z+0uPT1S/mVo+fWtfxuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621027;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uaJIRqLE8oQevV7EhBT0SAjeYTX+jI1uysNJBsKo4Uw=;
-	b=Ok7anUhLITuzRosFVWjNoaoTfZpzX2xIuJKKQFnQ56WBs4Twrjln8OrB6MGZ51btn/0Q
-	 kMwthHaOUyq3G1DpDd+dJMwkVL3zh59OUn7MNHhitmSY6ZKuEKlkPkIyazV8aUeB8ZEYM
-	 C6tYAMcs+kVeeRkOzYspfLhMZL8h7LCQ1p59GMc2i8QpKgjjmb6PSBXzL34PMo3V17hsY
-	 tpwclEyj3bNednoQXPistelZcodb09RBo0K77BFzTwlUhNH9OKmWCR/NzfzAp8Gq/BIKF
-	 Zyarzv0YxbgSj0Q6d/zUmrvwieqeOzwRlMmcep4iy6FAq3LqNoXQ/7NRp5A3CdcLDhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621050;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=hKv8GipSqm/bmwe2zjTgwdJJAQa2OsCuEmJ0wPM34Yg=;
+	b=j8mAZGI46tw9KAAI1S5fHjIYBjCEXse5lAAy+m+dEYh5IcrXts9EhaIAIcdr9JacjnFA
+	 srNPdWvBYcyAEqFvqowEvy+U0LYmsl539kR1PaFDYr4rfFh7h5QFf1ikWC943WpwES0d1
+	 X2WqjpHZ/ic1ghFCDwsjo6kdClwKDQG2YVK7ggPYMAnMsPkejF/3kGNS93BV58q9gTKi3
+	 7XqR56j0nCmSEI0KMBnj+IrCfSebWSNh2R9QIH96PjvMR2ueZla8U5UvaUcgGNDUP7b+u
+	 b83d6+CN+PoaGCGsg3fWAMoziNmqG58th5guGEZa4ty5cR3iUwNLSBeKfQQglzwCPdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0wXvS5K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HThMeI2A;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1112E606A31F;
-	Wed, 30 Dec 2026 08:57:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D88606A31F;
+	Wed, 30 Dec 2026 08:57:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D88606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0wXvS5K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEE9B1F000D9;
-	Wed, 30 Dec 2026 08:57:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798621026;
-	bh=uaJIRqLE8oQevV7EhBT0SAjeYTX+jI1uysNJBsKo4Uw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M0wXvS5KQJAI67G0HthaIkJjBrnYnsraTpWbaAlcLd8JOTS6zvjnQadB5noYdoE4P
-	 i6WlFclC02Gu4qmX9aswxHKcGCFj3vgd//IearQvUBXQzlqmQuF0apCq7/T43D5++2
-	 I67GeVIuh3ZU/T6Ctm5cU7mIe7h3MY3JK32LabNFaUNDXCRp27z1aVTOc5QjN/zxns
-	 bcF1fMwDdBTPxqxGr1+Q4aSTEDzsq0A2VF7tmjymOk5pP8ZwewN+Ak4YJG+JnIIr64
-	 STT1FnP/dpfyuva/KJinVB/wnJT3e74s6Bc+mtMuCkcDk7e2ONDSM4FYLpuf7jJ6+s
-	 Hcb/aOTW+XvOg==
-Message-ID: <sashiko-outbox-292533@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] ASoC: mediatek: mt8188-mt6359: add WM8962
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gary Bisson" <bisson.gary@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-mtkaudio-v2-2-ebe7539ac293@gmail.com>
-References: <20261230-mtkaudio-v2-0-ebe7539ac293@gmail.com>
- <20261230-mtkaudio-v2-2-ebe7539ac293@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HThMeI2A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=hKv8GipSqm/bmwe2zjTgwdJJAQa2OsCuEmJ0wPM34Yg=;
+	b=HThMeI2AKYqPFf8D1XRdyPg9TboBLVP3MQM1eyMDfP3pC5aUSWZp2pOkGmuyIg
+	BdHKfZNbU95+5u7+4QIMYq3s9LwHm/NFC23ibyjbxtR5uAAJx5cDWN9/zV5T5hu2
+	EuiCIDH62BbUOPmVgV7KnOpaojQf5mmQURu5v3Rlfzb6c=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3nxIkxzRreYCaRQ--.29103S3;
+	Wed, 30 Dec 2026 16:56:06 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+ srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+ lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
+ i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
+ arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+ linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v6 1/1] ASoC: qcom: q6asm: allow 96 kHz capture
+Date: Wed, 30 Dec 2026 16:56:06 +0800
+Message-ID: <179862096610.3992.11918646143100123953@163.com>
+In-Reply-To: <179862096512.3992.3158524164715507640@163.com>
+References: <179862096512.3992.3158524164715507640@163.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -61,107 +69,82 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:57:06 +0000
+X-CM-TRANSID:_____wD3nxIkxzRreYCaRQ--.29103S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWw4UKF4xtF1kJrWftry7Jrb_yoW5XF4rpa
+	y0krsrCr95Jr1fXrnru3W0qFs3AayxJF9xKrsFk3yIkr15JFn8Xr47A3WvgF45Kr9rGFy8
+	Xw4qv34S9FsxA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcWrAUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wfi5ms0xye6owAA3O
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: mediatek: ETDM MCLK enabled after WM8962 SYSCLK and
-  DSPCLK_DIV probe
-- [Low] ASoC: mediatek: mt8188-mt6359: accdet jack targets freed
-  Headphone pin
---
+The q6asm capture snd_pcm_hardware and Q6ASM_FEDAI_DRIVER capture DAI
+advertise only rates up to 48 kHz, while the lpass-tx-macro already
+supports 96 kHz and the WCD938X TX rate mask includes 96 kHz. This
+prevents PipeWire/WirePlumber from using the default 96 kHz/24-bit
+capture target.
 
-commit 3a8c901153700d9cfa5c79052e2386c7f734f072
-Author: Gary Bisson <bisson.gary@gmail.com>
+Raise the capture snd_pcm_hardware rates/rate_max and the capture DAI
+rates/rate_max to 96 kHz. Keep the existing 12 kHz and 24 kHz capture
+rates and do not add 64 kHz, which is not supported by the Q6ASM
+playback/compress capabilities. The 96 kHz ceiling is kept in both
+rate_max fields.
 
-ASoC: mediatek: mt8188-mt6359: add WM8962 support
+The 4096-byte capture period cap is unchanged. It still allows 10 ms
+periods for 96 kHz stereo S16_LE capture; 96 kHz stereo S24_3LE is limited
+to 5 ms periods. Raising CAPTURE_MAX_PERIOD_SIZE would change capture
+buffer sizing for all rates and is left as a separate change.
 
-This commit adds support for a "mediatek,mt8188-wm8962" sound card in
-the MT8188-MT6359 machine driver, configuring MCLK at 256 * fs for the
-WM8962 codec and avoiding a mixer control conflict with the card's
-"Headphone Switch".
+Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
+7.3.11 and the corresponding board support: 96 kHz stereo S16_LE capture
+was recorded to a 384044-byte WAV file. The capture rate mask change was
+compile-tested in the Y700 7.3.11 tree; runtime validation of this exact
+mask is pending a reboot.
 
-> diff --git a/sound/soc/mediatek/mt8188/mt8188-mt6359.c b/sound/soc/mediat=
-ek/mt8188/mt8188-mt6359.c
-> index f07aeb6371083..18b58428e8cf8 100644
-> --- a/sound/soc/mediatek/mt8188/mt8188-mt6359.c
-> +++ b/sound/soc/mediatek/mt8188/mt8188-mt6359.c
+Signed-off-by: River Zhou <riverzhou2000@163.com>
+---
+ sound/soc/qcom/qdsp6/q6asm-dai.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-[ ... ]
-
-> @@ -973,6 +987,60 @@ static const struct snd_soc_ops mt8188_es8326_ops =
-=3D {
->  	.hw_params =3D mt8188_es8326_hw_params,
->  };
-> =20
-> +static int mt8188_wm8962_hw_params(struct snd_pcm_substream *substream,
-> +				   struct snd_pcm_hw_params *params)
-> +{
-> +	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
-> +	struct snd_soc_dai *cpu_dai =3D snd_soc_rtd_to_cpu(rtd, 0);
-> +	struct snd_soc_dai *codec_dai =3D snd_soc_rtd_to_codec(rtd, 0);
-> +	unsigned int mclk =3D params_rate(params) * 256;
-> +	int ret;
-> +
-> +	ret =3D snd_soc_dai_set_sysclk(cpu_dai, 0, mclk, SND_SOC_CLOCK_OUT);
-> +	if (ret) {
-> +		dev_err(rtd->dev, "failed to set cpu sysclk: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	ret =3D snd_soc_dai_set_sysclk(codec_dai, WM8962_SYSCLK_MCLK, mclk,
-> +				     SND_SOC_CLOCK_IN);
-
-[Severity: Medium]
-Is MCLK actually running when WM8962 enables SYSCLK and probes
-DSPCLK_DIV?
-
-mtk_dai_etdm_set_sysclk() only records the MCLK rate and defers enabling
-hardware MCLK output to mtk_dai_etdm_enable_mclk(), which runs on
-SND_SOC_DAPM_PRE_PMU of the ETDM*_MCLK supply widget.
-
-During cold stream startup, dapm_power_widgets() runs
-wm8962_set_bias_level() -> wm8962_configure_bclk() before dapm_seq_run()
-enables ETDM*_MCLK.  On codec-master links, reading WM8962_DSPCLK_DIV
-without MCLK can misprogram BCLK_DIV and AIF_RATE and break clocking.
-
-Additionally, in dapm_seq_run(), WM8962's SYSCLK, Charge Pump, and TOCLK
-supplies use default subseq 0 while ETDM*_MCLK uses SUPPLY_SEQ_ETDM_MCLK
-(1), so those codec supplies still power up ahead of MCLK.
-
-[ ... ]
-
-> @@ -1289,7 +1357,8 @@ static void mt8188_fixup_controls(struct snd_soc_ca=
-rd *card)
->  	struct mtk_platform_card_data *card_data =3D soc_card_data->card_data;
->  	struct snd_kcontrol *kctl;
-> =20
-> -	if (card_data->flags & (NAU8825_HS_PRESENT | RT5682S_HS_PRESENT | ES832=
-6_HS_PRESENT)) {
-> +	if (card_data->flags & (NAU8825_HS_PRESENT | RT5682S_HS_PRESENT |
-> +				ES8326_HS_PRESENT | WM8962_PRESENT)) {
->  		struct snd_soc_dapm_widget *w, *next_w;
-> =20
->  		for_each_card_widgets_safe(card, w, next_w) {
-> @@ -1299,6 +1368,9 @@ static void mt8188_fixup_controls(struct snd_soc_ca=
-rd *card)
->  			snd_soc_dapm_free_widget(w);
->  		}
-
-[Severity: Low]
-Does freeing the "Headphone" widget here leave the MT6359 accdet jack
-pointing at a removed pin?
-
-Because mt8188_wm8962_soc_card reuses mt8188_mt6359_dai_links,
-mt8188_mt6359_accdet_init() binds the Headset Jack to
-mt8188_headset_jack_pins ("Headphone") when mediatek,accdet is set in
-DT.
-
-After mt8188_fixup_controls() frees that widget, jack reports hit
-__dapm_set_pin() with -EINVAL ("ASoC: DAPM unknown pin Headphone") and
-never toggle WM8962's "Headphone Jack" widget.  Selecting
-nau8825_jack_pins when WM8962_PRESENT is set would keep them in sync.
-
+diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-da=
+i.c
+index 57cbce2..ff98047 100644
+--- a/sound/soc/qcom/qdsp6/q6asm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
+@@ -92,9 +92,13 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_ca=
+pture =3D {
+ 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
+ 	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
+ 				SNDRV_PCM_FMTBIT_S24_3LE),
+-	.rates =3D                SNDRV_PCM_RATE_8000_48000,
++	.rates =3D                (SNDRV_PCM_RATE_8000_48000 |
++				 SNDRV_PCM_RATE_12000 |
++				 SNDRV_PCM_RATE_24000 |
++				 SNDRV_PCM_RATE_88200 |
++				 SNDRV_PCM_RATE_96000),
+ 	.rate_min =3D             8000,
+-	.rate_max =3D             48000,
++	.rate_max =3D             96000,
+ 	.channels_min =3D         1,
+ 	.channels_max =3D         4,
+ 	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
+@@ -152,13 +156,15 @@ static const struct snd_pcm_hardware q6asm_dai_hardware=
+_playback =3D {
+ 			.stream_name =3D "MultiMedia"#num" Capture",	\
+ 			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
+ 				  SNDRV_PCM_RATE_12000 |		\
+-				  SNDRV_PCM_RATE_24000),		\
++				  SNDRV_PCM_RATE_24000 |		\
++				  SNDRV_PCM_RATE_88200 |		\
++				  SNDRV_PCM_RATE_96000),		\
+ 			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
+ 				    SNDRV_PCM_FMTBIT_S24_3LE),		\
+ 			.channels_min =3D 1,				\
+ 			.channels_max =3D 4,				\
+ 			.rate_min =3D     8000,				\
+-			.rate_max =3D	48000,				\
++			.rate_max =3D	96000,				\
+ 		},							\
+ 		.name =3D "MultiMedia"#num,				\
+ 		.id =3D MSM_FRONTEND_DAI_MULTIMEDIA##num,			\
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-mtkaudio-v=
-2-0-ebe7539ac293@gmail.com?part=3D2
+2.43.0
+
