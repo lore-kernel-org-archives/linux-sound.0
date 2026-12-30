@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624431;
-	b=qWahYHjctaTMGCkYxh1vJaZ0A21FKJ+WHrzUzb2gi3OIdhf8M6OqSIwA9dMJFiK7niSm
-	 D4IMM3+ZxpjA8SbJl0v6z6s0tWLsUifha19DNBrMvnsjWU5Zm8HZnqhqK/wZD1azQExjd
-	 Xt33GE3K1ytbTJbozVtxOKcN78InvmDN7L5r/qDVjO9dZXPVKZOkn5uQL4ebW+I7Cr2+0
-	 z5vKskSDylmrR/C4yGC9+4VOKnP2RT7NM7pVKktMaZOhyLkXfxpOKLhQMI4Ep0OnpbjdJ
-	 VOxtOO/kCCVmgUftNSRCa8IVETUwMiLUPxZcVvzOnrFCMjk8x5hhFnFRcnjblv0YEuA==
+	t=1798624439;
+	b=BujL0m9QWlwPp0eCSwoOR5EDllUolXIw3uTLSkHq4YIX95ClysRl6Yh90vGeTKfE7Z8y
+	 ns/oWV9itzSn7QeSMvK3rykE1gH8nJ1SluD3yRkwntbSNMGm8gXsBtJ/CXIJSmvVxAPH5
+	 cxva/zpEJ8Emkxe/1pvquECLHqPZBlz/I9PsY/NVzhjB+9AJFOI8vjFPcX+gfXeTOD9q8
+	 Tm6metv7hGB3GTOREnNqGvb+8Pt6QayBcmQQd/UN2P0resxmlfzwTbDTI/jeuhdUz6r6S
+	 EC6PXHdNfPT4Jv7ZUg18EB9t8nRg/blMESVr5kE6ICCf56XOPccDd47orO9feibi4sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624439;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
-	b=CZj0cdGSSMAduprt5iyj8UEM+MSaa5/UZwOHHf3F4D7ugupVNHfIQkRv1rr08/KGu9Q/
-	 bI2+kBtPISuR6mH0PZLdLN2iEtDO/8Eo0gYOS7mpd1Je+LNmGEKZNoSUszw1bmWdoA1QR
-	 9Cklb4mi2+2qjqNBwYR67QNG1wDxggRZtP5XpnFWrtrLz2ICX+0Jv22kBZeT6VPWEf3bD
-	 Mf76cB2hXbzEiPy4Vr22tJv/7PBArO9MwufB3gegnHq0NMA7OJD/K0u20pbNjait20jsp
-	 pvi+jxjCL+YVKZerXHhDqST79Wxj7pFHXItFHLKpf8qB2PVgY6eM6MPRMhCBu57A6iQ==
+	bh=UFI2FCNz3/OUUYdNi78KpI03W5/ZsojwTumlWb4jMac=;
+	b=SZ0jo9qxF1SHZx6spcN8O47zNxoQGeHSgDNacJpI151vZq8uqETu50tfUiVpVsikrBYy
+	 qkfmX1I1qECLKVyPHOX3UZ5w8LxTXlN1PnknboHouRX100TYvY39K9oXqPF9YoJ4A6D2L
+	 7lIxpU6dI6PcdNjIKK06cwOTHphpKSqIDPvM88g1jROUodmkAzE4VFSggzMUT3iq5/vST
+	 RND3KmLSTWpvdf9AHPzNk1IxpZCpVpaAquoR8V75IKFAsYOHlZZhOiIZKgNS2SZnan5gD
+	 L4JyIpHRUnhaTV26v4VHzcJkbnHbvpZb/pzjAoXeyIBqmVEx4lf5JodhSBSVHLhaeOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ufc2hKt9;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzHeSR9L;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77300606A684
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 09:53:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77300606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3D9606A335
+	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 09:53:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF3D9606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ufc2hKt9
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f712c0186cso41154005ad.3
-        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 01:53:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzHeSR9L
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8f23e273f34so3156508b3a.1
+        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 01:53:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798624431; x=1799229231; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798624438; x=1799229238; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
-        b=Ufc2hKt903jgvw0QOL9/opF4l2PGY+cubRK0EfRXk7Lz6Q0DwavO+oLOOPPpRtQxv5
-         P01x9bdmXwXhAYuPslyVIAt7Kq9e3wfJFteMkiTfRN7kO6weShu2CFBcG0MAnkAlGM72
-         oKftR3tyEqNy9tOV+Z1CtaFtUyGUFsUGjnvp9ye1o9vGDV1wK8d93wV2dvwez57o2aM9
-         tm/kgxQ6evUGGb3o6Vw2L27lSpi4Y/4qKL8VzNek7UsFJZMevZCUuXhQBir9+R3BG5Y2
-         rTaaWqZ8HKOcBrycKLc2x/PwJMm+yKxci1+Q/k3xD6PtPE3fjKEUZL89luksll0g89C/
-         2kwA==
+        bh=UFI2FCNz3/OUUYdNi78KpI03W5/ZsojwTumlWb4jMac=;
+        b=uzHeSR9LQpMiJPzgVXWESAX8DRHKnZYPEB8m/szAkKXmP1V2JLEFebRZfxZbb0ZaQf
+         O7gF+FdqiFCGiDCiyNvT0XIjDIozVOqJJKTaUO26xOYjXizuIa+2kW1uBxEhYVyXwoTn
+         z2uV7I1mSd2+dzj7qH+hyBTkJEns0mwEXtWobe1sLWRXWyl1OeM/j+lzi4ZnjheHlJXZ
+         Jb9LsdpPpLz7g8RtsTIxRIPTk5bo3V6UkdF5ZQLvu8mVFb+ijGsNuraSN7/JP3xjKXyq
+         GrTffDAUVOQVrz1FV1vMZ0OPPszMNZzqyGhrcati4pkVZTaPy3vWekCQ2HSTCyzZMw/Y
+         Lb/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624431; x=1799229231;
+        d=1e100.net; s=20260707; t=1798624438; x=1799229238;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
-        b=BaVzf1wcuo9XLnj6f57JkqrzKTUnMrNMUjQRgSPB4tjF5bi2LaSJ2KE+t7Zk3sw+Tn
-         mgsbXpl6Dyz0YY2gXD3O86Iacz6wJjae57QtsevcieNDhOIW8MjPqDVjpWROZKJbupVK
-         K6jl4yLGS4EKDBWxnRsXikRu8mrd7k3i6xTeSfZU98br+kc2XnlDj+MkSj5ohsAD2KKv
-         Q678BA7RJGEThi2F/ib/I8gpC8YpMShb9VjR5ABs+aGXOQl0d4vmsOEuaIK13Ixfhm7R
-         GSZY88cNhPrICsS4F3vcyfgBr0aiukDMYf8RcgEEUsxbnHLyOKJNxVn0H740AEedNMck
-         uIZg==
-X-Forwarded-Encrypted: i=1; AL+hErGOqMltUJmgt32pQ1ma6O02VVRRO+qxEYtt4FfLKYj3JOcsK8V1fSoQv6+NWX2bDjgEvFxquLLjVrLdwg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4jvx7wcq4bYeKQnCPoFSoD+4URQ37TxFeJwifpw3FPNVSyPXv
-	XGQ0m8zZ/afW07LrLuKVviJucic7q/o2TL+Atx8091i8tqUFl818aExg
-X-Gm-Gg: AZFdTZe6k7K6XCV88tlfyDKbi/H3vb77YpEFJeC7nOjzz246EZp8vF5+73gyXeQ7pFN
-	/EQIE3805k80huapkgiVctdDOZgIPX6k/E+9Bn5kJR4RWd0Jam8bVDhZSin6kLJxRWQ0RzCFN3r
-	ZKkS1RF/dEZbgkt/LT0qnA4/61hbRGC10PcbI37Rq7IIAFaSbsem6yaz2Bjjriuk9twmr4Ws1Dz
-	uk3aqV8hKpV+U0dSh6A2aVASKJCHWDq7vsbmHkJQIe31O56bsCLqNFIJ3/xRG7FL06JEkvDf/7W
-	sjYhHShDfUcByDb7byVzDeXysm+1eIzWHotowQlXEvdxPr0e/FO2EXZStnFk7sxJy5JsyqzY7Az
-	F7SzKYKkj/QCGi0PEnytrbWQzcvvqZIYoEKBVFGyXlMmM1vRnC5FjYHRPiaFxJlMn/WfMN/1mko
-	l/ipsIyDFeCyx9N7GbHUtFTB65ndpYhkduqw8Yj4LgyjHuk/w6NeobkSGSSCnScWst0jiO0dZe3
-	N7fajPrm9wLFM+H5w+qyrSPYeUWdVv7h9sb6zb6SH9nCrlQgoq4fPsm0njGS1GiCrk+8NI3C7BG
-	D09iKA6RWUxIFZKBMe2lDU9hs8MEtbc250S9vxylw1x0s/qTQQb0ukH0jtclMHvlmF2IE6TUg8K
-	c0PsS5zgGyxBfBPfUegMFFIwxX1pVuYOyikzO/o9/Jv5CbU6/ZxUjzMAdA4mE95ezNA==
-X-Received: by 2002:a17:903:98f:b0:2f7:20ac:dc77 with SMTP id d9443c01a7336-2f7722fee26mr222961465ad.50.1798624430702;
-        Wed, 30 Dec 2026 01:53:50 -0800 (PST)
+        bh=UFI2FCNz3/OUUYdNi78KpI03W5/ZsojwTumlWb4jMac=;
+        b=z+c+TbohOkbbZEDwGkCXzKgllMzztizziV3w3JgZyKn5lddSHnW44dSdbo0nZISIQI
+         K5EOWoNHmkR0M5YmgK7kORkJ2Na5Pzwbe+dSQs05Fpcvqi9AFj6AlgHlxe+aZ9VA9lXu
+         n5a8h83jFQSLzOdNWuqAQb7nraCwp0Td9O27/cisDgK1lw8kq7eaZhkRjTf54r3OnRTp
+         Fw8cCkwDU+BwJtt0AWJuU0gJODPEc5vg3JccSNzkuI5x48sCU9ivk9N499l7yj3inoRz
+         uTtSSZsxe+394zQzz9Wp8nTNxGac1V4IVLu5OHzmFwgFUaewNGdLossDTQYBr2L6c4q7
+         BL9g==
+X-Forwarded-Encrypted: i=1; AL+hErFCxs8SjbNM0RKJ5rEeHhPr8dKpbotd0vUW+pL6B6U93TWmCIAX1goOup358YxF9SA58c84kqHE+GNajw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGI2wy7d0OseZgZXVAN5DwwwQE6iGyjq7pXsd0A20p3uaIfPvHj
+	rorMxIfpOlnUM8a3FSKYHL83ugqVjpRPRSawzKLBWM93ltlUP2n9YFn1
+X-Gm-Gg: AZFdTZfgEao942O7nFn7Dc94DfETagJ7Db73273HsNHp1kchTepIQiN6tXUZJmGrs5D
+	zill6f7a8EEOg1EmhspgiNXzxDtYNzi2beSwS/q1tVnMbdTDeYQBNxmq2INRA0KRAUo1WceM4nQ
+	7mdFHWWBby7nF2nghxM4vJ5pLpvaf7dgwL8qZUjfNkIHV7BZ7PUjUSaJF/aRkVXNgKrt4ueC5aI
+	vgMiEV2i5c4ZfO56Usn4X6KV9wzii58pVmyQsISOaEjz8HNz/ZVNUYMIJuT+Mkiw8qbVRAQDiP7
+	NLA4K/R/+mP4zpWj7VPAdKEFQgtt9xv5Z6m0ehVGTKYkUtNqGEFIsFtgVKD8w/LxthVrwfZ+P9g
+	KsU6MpXcAttKRNAUWHZgOoyYfkZayvq7QkdAs70nvpHxigi+cm3KPkh6j6g+sI4EwPAZfO2k87C
+	vCR54EW6bdqpzauSVeVASJ6psP/VLAgsJaaBoaZNlFDNjjrkltNNd8U9lnGfTepFuDU28YaC4BM
+	+p/qkHcpZdPdSg9tatZyFpFy3uN6cD+etQd3z1M54s1Ydo+wcXSGPjb135b/1Y4oNNolb67/4h7
+	1TDg1PCt5HIOUi9JQLpdCgsd3jvkR0tRZ9aD/oz0M7HJzu3vViResJ3nQnCqNEHza08IUicyoFy
+	dVPvI4SnrI1kqpJokgpxXICl8JXUaf1mn+sgT7/AJHQJUq5/QDvA+HS2z/jMclLrw+q2dO87Oqv
+	H4ufwRe3xhocc=
+X-Received: by 2002:a05:6a00:181b:b0:8f2:50bc:d27c with SMTP id d2e1a72fcca58-8f274daf8e5mr20904612b3a.54.1798624437638;
+        Wed, 30 Dec 2026 01:53:57 -0800 (PST)
 Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b276sm24167047b3a.20.2026.12.30.01.53.46
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b276sm24167047b3a.20.2026.12.30.01.53.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:53:50 -0800 (PST)
+        Wed, 30 Dec 2026 01:53:57 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>,
@@ -104,9 +105,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-rockchip@lists.infradead.org,
 	linux-sound@vger.kernel.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 1/2] arm64: dts: rockchip: Remove fixed MCLK frequency from Sige5
-Date: Wed, 30 Dec 2026 16:53:11 +0700
-Message-ID: <20261230095312.164558-2-phucduc.bui@gmail.com>
+Subject: [PATCH 2/2] ASoC: codecs: es8328: Allow arbitrary SYSCLK in consumer mode
+Date: Wed, 30 Dec 2026 16:53:12 +0700
+Message-ID: <20261230095312.164558-3-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230095312.164558-1-phucduc.bui@gmail.com>
 References: <20261230095312.164558-1-phucduc.bui@gmail.com>
@@ -123,38 +124,37 @@ Content-Transfer-Encoding: 8bit
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-The ES8388 MCLK on the Sige5 board is connected directly to the
-SAI1_MCLK_M0 output, rather than to an external crystal or oscillator.
-Its frequency can therefore be adjusted by the SAI1 controller
-depending on the audio sample rate.
+es8328_set_sysclk() currently rejects frequencies outside the predefined
+MCLK ratio tables regardless of clock role. In consumer mode, BCLK and
+LRCLK come from the CPU DAI, so predefined SYSCLK constraints are not
+needed.
 
-Currently, the device tree specifies system-clock-frequency as
-12.288 MHz, which causes simple-card-utils to treat the clock as
-fixed. Combined with mclk-fs = <256>, this adds a PCM constraint
-that only allows a sample rate of 48 kHz.
+Allow arbitrary frequencies in consumer mode by clearing sysclk_constraints
+and mclk_ratios, while continuing to return -EINVAL in provider mode.
 
-Remove the system-clock-frequency property to avoid treating MCLK
-as fixed and allow the clock frequency to be configured according
-to the requested sample rate.
-
-Fixes: f4a9c9fbf02c ("arm64: dts: rockchip: Add analog audio on RK3576 Sige5")
+Fixes: 45749c918129 ("ASoC: es8328: Support more sample rates")
 Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts | 1 -
- 1 file changed, 1 deletion(-)
+ sound/soc/codecs/es8328.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts b/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
-index c5b2f22402f5..4308e6e712b6 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
-@@ -82,7 +82,6 @@ simple-audio-card,cpu {
+diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
+index 5a0fd72bd00a..74ae1eeb2783 100644
+--- a/sound/soc/codecs/es8328.c
++++ b/sound/soc/codecs/es8328.c
+@@ -599,7 +599,11 @@ static int es8328_set_sysclk(struct snd_soc_dai *codec_dai,
+ 		es8328->mclk_ratios = ratios_12288;
+ 		break;
+ 	default:
+-		return -EINVAL;
++		if (es8328->provider)
++			return -EINVAL;
++		es8328->sysclk_constraints = NULL;
++		es8328->mclk_ratios = NULL;
++		break;
+ 	}
  
- 		simple-audio-card,codec {
- 			sound-dai = <&es8388>;
--			system-clock-frequency = <12288000>;
- 		};
- 	};
- 
+ 	es8328->mclkdiv2 = mclkdiv2;
 -- 
 2.43.0
 
