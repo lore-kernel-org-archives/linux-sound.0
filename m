@@ -1,53 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.6.210.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798615121;
-	b=LvFrbpvkRqMyLrO7ZEyA+ugIgj91pJ6kunU7fdKKgdcZPk2IPt7re3Pa4Mi2MNvIWIXF
-	 Cp7D9ytHcnDIGNm+vxB8U4/NUoizzEkzcO6LOlrXVksBHqS/sSb2eTfeJdL89o8TO0Kf6
-	 Cpue7bAyURZYaKWsGmpKZN3iyQCduNIFvfiO5TUA3SkfK9zi/E+JCC+Ril/yA5erB9HIc
-	 wViB0PbT/Fk51UAuEaPmL+SX5OhbBFiQyeLC+FIgmwiI6QJXWaRO+BcU0Xn2dOTmMav+c
-	 6MeyYP6OGfG6e1siFNYYSVpm6QEadyl0UsQ7gecIDijU30pXqZ5B0BeJU4/Po7i4U6A==
+	t=1798615151;
+	b=xv7aF+5KX0OYBxtffhbyMzYSOSLN8HASRJ63rlABAnPKobXk9bdhi2xOEqfYuCtz//wq
+	 +uvuLuDxs9tYwuiTtGQr2M4zFnHvUPsuNrB50gy8P4EZDd2TKaEqO86spnrzuOf8vY5Im
+	 2vavzdzSoM87ON00N1yS8Z/+CgytRJEOT2Hwi49Vzo7SBBUYLsE3yPzLlFc8RrnwviIgZ
+	 /Fw9TvdQZVtDLfMHV0r5iIhktPJz3z1Lnb9DimOBb0i0oz87kiEMYE9s83VChZ1mumFHX
+	 ThvpflD+RzIdLsDmuZk1we2Yi+4EYiiETCWgIn+zyz9Q+OiQmPEELs9tgcG255U1TeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798615121;
-	h=DMARC-Filter:Received:X-Sender:X-Auth-ID:X-SMAIL-MID:X-SMAIL-UIID:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer;
-	bh=P0ALQnRqauHkCZZ3gr4jXRKWEpOQeuqPfgor1PVjsxQ=;
-	b=dmhzjQ40hOg+U7Pdr5Nb2ld9HyKsLuj4DJEoAlSDSKY4TdfqsW3N1L6e+nuB+t2GexWb
-	 VSeEKUcsaJYTSGt+obwlNm6/Tz3NPNoaB8LwveejaXyLMMWnIBz9rrrDGT8QBPOvuPkJm
-	 eMA+QIDK7+Qe9rIaVJKXfGfkiJ1zNkfRR08HNBYLFMt+F6KsO/K18cteK0CZbMVa/XyT/
-	 zz+Bde+xpc9X6fyRoTvhxHPFfDOOPBxd6BB76dUrnOQPoqzYOci43W5lB4hWvkGV82EC+
-	 STqJ6iAagZ87q9EdOIHncwwkJt/nlw6of0hEb75Sq5PIQ1U9vlWVSoAhtBaA1MGvq1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798615151;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=K47b/xomHaW+2xeyxFNHrmAS4EWRWjAFLEa1/qoGU38=;
+	b=sMOnv7Md8Df+gjeauJN36Mmj4L5BeW+rGhbszN5zdWC3qExwq7Z2UAQBXF4VR4mvUpGD
+	 HBR3Zl0tvSIQNJNJ4+Z9i51+/f2HXss1HbdMoTu7J97fgk0IhvHhyQ1cNYOJn6RQCkkpw
+	 Xg6QGsvWEZiL49Z2mDL/Kqf4ywTlxYaPPc9f8U+nKuETf38Scl8A+JHUsaOFl8HMxsqVw
+	 bHqs+6qh1imkdIh166yBDZyTuOpXq2EnPKyx8re7iKGJQ6WobSCgNBSYREUF8A+GLu6YJ
+	 BB8yhdbeikpdJBDsmGQzK/i9pXhJQAqQTJbzN8BoDn6RoPCRssVn3BlJGOhef/YWShw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=everest-semi.com;
-	spf=pass smtp.mailfrom=everest-semi.com;
-	arc=none smtp.remote-ip=183.6.210.28
-Received: from smtp-hn-210.28.sina.net (smtp-hn-210.28.sina.net [183.6.210.28])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MUaPCGK6;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1EC606A31F
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 07:18:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1EC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=everest-semi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everest-semi.com
-Received: from unknown (HELO zy-virtual-machine.localdomain)([58.38.107.94])
-	by sina.net (10.34.252.24) with ESMTP
-	id 6B34B03C000033EE; Wed, 30 Dec 2026 15:18:23 +0800 (CST)
-X-Sender: zhangyi@everest-semi.com
-X-Auth-ID: zhangyi@everest-semi.com
-Authentication-Results: sina.net;
-	 spf=none smtp.mailfrom=zhangyi@everest-semi.com;
-	 dkim=none header.i=none;
-	 dmarc=none action=none header.from=zhangyi@everest-semi.com
-X-SMAIL-MID: D6D9CC7440A74D6DB90AC806FEE73CEA
-X-SMAIL-UIID: D6D9CC7440A74D6DB90AC806FEE73CEA-20261230-151824
-From: Zhang Yi <zhangyi@everest-semi.com>
-To: linux-sound@vger.kernel.org,
-	broonie@kernel.org
-Cc: tiwai@suse.com,
-	Zhang Yi <zhangyi@everest-semi.com>
-Subject: [PATCH] ASoC: es9356: Add support for inverted jack-detect polarity
-Date: Wed, 30 Dec 2026 15:18:17 +0800
-Message-Id: <20261230071817.4069-1-zhangyi@everest-semi.com>
-X-Mailer: git-send-email 2.17.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5967B606A31F;
+	Wed, 30 Dec 2026 07:19:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5967B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MUaPCGK6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=K4
+	7b/xomHaW+2xeyxFNHrmAS4EWRWjAFLEa1/qoGU38=; b=MUaPCGK6DXQsriYztB
+	doa5L81XFB0t86dUOWPOLSgiSqCxC7NyFfEq/KlY0G6zhlTFhYsthLm2Bwxg5zkD
+	B5+9sXcH2DDdJdOqi4yGp2DUHkKY7a7O8gXOhVG1aPKvNPr/x2MTkyDrx0P8/0PH
+	UOCeNvuzlF+hHDiceAhk6WHRQ=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3NysMsDRr7HEVSQ--.4736S2;
+	Wed, 30 Dec 2026 15:17:33 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: David Rhodes <david.rhodes@cirrus.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
+	patches@opensource.cirrus.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ALSA: hda/cs35l41: Skip device link and clean up on bind error
+Date: Wed, 30 Dec 2026 15:17:32 +0800
+Message-ID: <20261230071732.2572505-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -56,75 +62,60 @@ List-Subscribe: <mailto:linux-sound+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3NysMsDRr7HEVSQ--.4736S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZrWDJF4kJF15Zry8AF4UXFb_yoW8Zw17pr
+	4rWayrGrn8tFs2yF1DAr1xWa48uryrWFs8Xw4jk3W8Cr4fKryFyw12qF13KF4UXrWvgw1a
+	qF9xXr93XFyUtr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jz4E_UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q0XZ2s0sA091AAA3b
 
-Some platforms wire the ES9356 jack-detect pin with inverted polarity,
-i.e. a headset is detected when JD is low. Add support for describing
-this with the optional "everest,jack-detect-inverted" device property.
+cs35l41_hda_bind() ignores the return value of
+cs35l41_create_controls() until the end of the function. On failure
+(-ENOMEM or duplicate control name), it still sets component callbacks
+and ACPI fields, calls device_link_add() with DL_FLAG_STATELESS, logs
+that binding succeeded, and returns the error.
 
-When the property is present, set ES9356_HP_TYPE_JD_INV while
-programming ES9356_HP_TYPE so that jack detection reports the correct
-state.
+component_bind() leaves component->bound false when ->bind() fails, so
+cs35l41_hda_unbind() never runs. The stateless device link stays
+attached until device unregistration, enforcing stale suspend/resume
+order. comp keeps playback and ACPI hooks, and cs35l41->codec keeps a
+pointer that may later be torn down.
 
-Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>
+Check cs35l41_create_controls() right away. Clear comp and
+cs35l41->codec before unlocking fw_mutex and returning the error.
+cs35l41_create_controls() already removes any controls it added.
+
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
+
+Fixes: 47ceabd99a28 ("ALSA: hda: cs35l41: Support Firmware switching and reloading")
+Fixes: 7cf5ce66dfda ("ALSA: hda: cs35l41: Add device_link between HDA and cs35l41_hda")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- sound/soc/codecs/es9356.c | 8 +++++++-
- sound/soc/codecs/es9356.h | 3 +++
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ sound/hda/codecs/side-codecs/cs35l41_hda.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/sound/soc/codecs/es9356.c b/sound/soc/codecs/es9356.c
-index b2d54ffd5e73..f93717a36d81 100644
---- a/sound/soc/codecs/es9356.c
-+++ b/sound/soc/codecs/es9356.c
-@@ -8,6 +8,7 @@
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda.c b/sound/hda/codecs/side-codecs/cs35l41_hda.c
+index 919630c11018..4fd404e7f183 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda.c
+@@ -1477,6 +1477,12 @@ static int cs35l41_hda_bind(struct device *dev, struct device *master, void *mas
+ 	}
  
- #include <linux/cleanup.h>
- #include <linux/device.h>
-+#include <linux/property.h>
- #include <linux/dmi.h>
- #include <linux/module.h>
- #include <linux/soundwire/sdw.h>
-@@ -57,6 +58,7 @@ struct  es9356_sdw_priv {
- 	bool hw_init;
- 	bool first_hw_init;
- 	int jack_type;
-+	bool jd_inverted;
- 	bool disable_irq;
+ 	ret = cs35l41_create_controls(cs35l41);
++	if (ret) {
++		memset(comp, 0, sizeof(*comp));
++		cs35l41->codec = NULL;
++		mutex_unlock(&cs35l41->fw_mutex);
++		return ret;
++	}
  
- 	struct delayed_work interrupt_handle_work;
-@@ -847,7 +849,8 @@ static int es9356_register_init(struct es9356_sdw_priv *es9356)
- 	    dmi_match(DMI_BOARD_NAME, "WUJIE Series-U4GPLNAV"))
- 		regmap_write(es9356->regmap, ES9356_HP_TYPE, 0x08 | BIT(4));
- 	else
--		regmap_write(es9356->regmap, ES9356_HP_TYPE, 0x08);
-+		regmap_write(es9356->regmap, ES9356_HP_TYPE, 0x08 |
-+		     (es9356->jd_inverted ? ES9356_HP_TYPE_JD_INV : 0));
- 	regmap_write(es9356->regmap, ES9356_DAC_AUTOMUTE, 0x31);
- 	regmap_write(es9356->regmap, ES9356_DAC_AUTOMUTE_WINSIZE, 0x3D);
- 	regmap_write(es9356->regmap, ES9356_DAC_AUTOMUTE_RESULT1, 0x80);
-@@ -880,6 +883,9 @@ static int es9356_sdca_io_init(struct device *dev, struct sdw_slave *slave)
- 	struct es9356_sdw_priv *es9356 = dev_get_drvdata(&slave->dev);
- 	int ret = 0;
- 
-+	es9356->jd_inverted = device_property_read_bool(&slave->dev,
-+							"everest,jack-detect-inverted");
-+
- 	if (es9356->hw_init)
- 		return 0;
- 
-diff --git a/sound/soc/codecs/es9356.h b/sound/soc/codecs/es9356.h
-index c147ecdd893f..12dd2d553f7b 100644
---- a/sound/soc/codecs/es9356.h
-+++ b/sound/soc/codecs/es9356.h
-@@ -173,6 +173,9 @@
- #define CH_R	0x02
- #define MBQ	0x2000
- 
-+/*ES9356 HP TYPE*/
-+#define ES9356_HP_TYPE_JD_INV                   0x10
-+
- /* ES9356 HID*/
- #define ES9356_BUF_ADDR_HID     0x44000000
- #define ES9356_HID_BYTE2        0x44000001
+ 	comp->playback_hook = cs35l41_hda_playback_hook;
+ 	comp->pre_playback_hook = cs35l41_hda_pre_playback_hook;
 -- 
-2.17.1
+2.43.0
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 
