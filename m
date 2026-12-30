@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614301;
-	b=hLHiYjx1PvkGN24wLRb/9QRFJ3JLBKA4lsAhLnDywHbMCyb1vKIilyBJMSkVyi6CMZs+
-	 xuXEtw0G6GuLkVRLz2hgC6o6fUUMeeUJYQuP7CAMDBuLXRRa4Lw9o0hwaFsLxijJPy5Ug
-	 EsW35J5nmDsJ5qX1fxzZ2ELZBwWg3U7WY+3aSxU5iDo2y4r9quhDiQaAtuaRdWBWf5odO
-	 sN6maoFR6k5KgR9yoEFzA5SaiWvk//N5qLAHBTVeDU867nqehxOYm5WQzKJ5vuWfPtocT
-	 jUKuu2hWelmWoPF+/0mccPP6FiCiU600XB+/OYUG+ik9jG0f1bxDw34hJ7jlmKvPiCw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614301;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:x-originating-ip:Content-Type:MIME-Version;
-	bh=U3OMl5jsdfq5e4NIM110PV4CSC4psWCVg9G+TU5UFJ4=;
-	b=EBCdKu9tbcLsqv+vVS3WtkhtNOQ6zQr7Y/EEC/Vhh8DpSq1su5gMPKlB3vBdzm0QBajX
-	 GCgME7DU47efZ2Q50Jsy4th7TJSU9xRk6BX3wXkUY0fm03ETWx7tIPxMgcPX2YsXaFYBJ
-	 ZuCCd46ZQ5gIETMjFwcy1wGSrBv/MlhdVlDj5YnLJCPaxCpurxP/HIz6xLqFp/g92BX91
-	 KQ8lWbmcB0EBWC8nAlPxPFy7DXYCZgoZVQEzQ81Q35j2j28wXwv7qUE7CuyMteEAbfUKx
-	 zcLAZjpcRYsBRRt1dfOIlIBJsh7SD14c0xEY/o21FvR5gRvZAlWVpQLnIHPLIl6bU3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ZVBjgEU+;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798614689;
+	b=kyfwFRPrdePzCKXfPXtlLBrTONbXjVR2YrlMyZkQmU4OL27HTQWZDgOMRGg8FGdecl8q
+	 6U2nX16yMLNon/KyM9xTsnaBLfyKFO2UMKnDNuAZ/VfVnoUg8qJ4eeA2EJyT7fQjaCzfW
+	 aXRj1umu4NSv+IPo/aalv8y6E9Pl9prAGkrfGV3NglbUxkmijQl5j3esNek0ws/QlBKaQ
+	 YApRi/guOrzy/NV4ArBTJOggodKILNZ/gVhHor5ZBF0JvIfdEXL7IdOcRsI2zNFqglQTA
+	 /m8a6SSM9SV+Sd512IuhtZPp3R51cS9NLHmyc/aitMt1ZlYRkpwXtoetFxfOg1I6WUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614689;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=z+6k/Jujyp6YUGlhrE48PGtul2psm+KWF5amzG0QdoQ=;
+	b=HtE8s0w/nv/jDjyLRs6WYKm58WQpEA2aY6xLlmsEecNBBpHaxQWNmqwplWR378IQi3Tj
+	 VgwG/iBsCmXZcmyU0895CACw5KfkYaUndD/dyFcHPEZrcyJw4ZMQ1vLTIFacrrlL04LJM
+	 MRqqTnZtGS6kOw41N+fssIG1nejgcz3cssaU2I1gi3q0Mel28ebuLjGMhjhRbiPB8zEXl
+	 n6RWAnSeVjhvSudNVhGL0/o/3q4LI7S1naseInzi667hFqqdWwSs1MzZnwy4pZfTapRZT
+	 OgHW4uPIak1IKMXdWXqES9Wz5lpbtBko+AKkbEdUvrw7kimGyrSOfXFWA6Btf2jaT8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbJ3hyAx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD3F6606A687;
+	Wed, 30 Dec 2026 07:11:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbJ3hyAx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798614689;
+	b=hUYiqp12PafkveISUmz3j0wfkOoJB0vpQvE206DiEzQMkxvoankM4k14sc9LscmforW1
+	 LlCusOUrPmGRpkS7aPNbCAlPxMv062QG4dQMT+TIXiSXpGMes42cZnXJVeRJH3BNm7CS0
+	 C6AciZRsrPHyDOw/BR4QNz0S+LaoIWDsXqbwlcV6BC5aBP+7zB2VaMXn0NUvcQ1uAESdd
+	 H+UXy800v+8W87alI7rd9mqr/LVPPUJmBdtOEgXv2vO+9m3LxRTdPmwMMC3OdqbHZNd8k
+	 9PzICldtKwi5tre7P+FOoOyyJrBUUQe4PvRY0rm+84RqZFL34jc83JDlOcfMcjiaWXw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798614689;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=z+6k/Jujyp6YUGlhrE48PGtul2psm+KWF5amzG0QdoQ=;
+	b=VhFWM4R0AClpqjFg+PGWJ8WPIVUmqt42VG1+rWIiWVXx9x8kiu3JXew239dlv7Cobd2r
+	 lbhDU3l8FY1fwGnwQdmC2/g7HrflZl2NrYashG//h6ZBWSscKLwhtCnZx5HxGFHMHj5o8
+	 D7jaZ47qz4wDBIUyur4UhCPu9yJYzxpgL3oQ6/675Y//57xPeQr4Y0x+1hTl0olyt06p6
+	 DQw2XvT10/1NnJj7lmTcX21jE5izvK0d1AZTDduy+rDXbMhj6BWxfjBCOGPbOBvIWwULV
+	 6+1nJZdXFEa0++4dDajhWkrSxQ3WNIuetlp0Jd/AX7tnqZTfdvE8VZyfHAmpmRzniww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F70606A31F;
-	Wed, 30 Dec 2026 07:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F70606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ZVBjgEU+
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BU74ZJ403941323, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798614275; bh=U3OMl5jsdfq5e4NIM110PV4CSC4psWCVg9G+TU5UFJ4=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:MIME-Version;
-	b=ZVBjgEU+kVZ6U64G2Q/FTjdARD7kGvcdPKTLE88veFSaPc2wckNUo0teK9RNRrOCy
-	 DpDzL2o3TfiTJnPnhGHYysweXq1ksayjC0WCyP7AuKXObkOKYUeg/yKBnqCYi3d4Iu
-	 +2IhB3Tgjv2PglwhZodg0nzzLtwqGf2vrMID+Z9ZOqnPjoWIeZERfbeeYmdc9wxVcw
-	 Q/0aO/44JOSVSmHnHwIBHXgUjG7+g6ARdCfQwU1nce/WVOivF4MmFQqlbcQeaBmo5P
-	 pT4/RvTS74o9+gEMpJBeukzZoXwLik7e33d1VYZlNPCuv9oTorlUuHi72y91YRutme
-	 +gy0qux6RHZag==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BU74ZJ403941323
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 30 Dec 2026 15:04:35 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 15:04:35 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 15:04:35 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Wed, 30 Dec 2026 15:04:35 +0800
-From: Kailang <kailang@realtek.com>
-To: David Diaz Fernandez <davidiazfz@gmail.com>
-CC: "tiwai@suse.com" <tiwai@suse.com>, "perex@perex.cz" <perex@perex.cz>,
-	"linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [BUG] ALSA: hda/realtek: No speaker output on HP Pavilion x360
- 14m-dh1xxx (ALC295, codec SSID 103c:866e)
-Thread-Topic: [BUG] ALSA: hda/realtek: No speaker output on HP Pavilion x360
- 14m-dh1xxx (ALC295, codec SSID 103c:866e)
-Thread-Index: AQHdl04zWVigKUrUh0uWSNjJjoMRLbdzlbgA///rFoCAAah2QA==
-Date: Wed, 30 Dec 2026 07:04:35 +0000
-Message-ID: <55f38b7e25fa44d593ffae542d8c9c80@realtek.com>
-References: <a75e47b8011a431099707a5f09f37a5a@realtek.com>
- <81C3D3F6-6EC5-4D2C-A606-01571E4A7C64@getmailspring.com>
-In-Reply-To: <81C3D3F6-6EC5-4D2C-A606-01571E4A7C64@getmailspring.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach: yes
-Content-Type: multipart/mixed;
-	boundary="_002_55f38b7e25fa44d593ffae542d8c9c80realtekcom_"
+	by smtp.kernel.org (Postfix) with ESMTPS id 04D3A1F000DA;
+	Wed, 30 Dec 2026 07:11:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798614689;
+	bh=z+6k/Jujyp6YUGlhrE48PGtul2psm+KWF5amzG0QdoQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CbJ3hyAxzqOPKS3yrJ83FWqnIV7SWQn1y/H4Cfqm+3RhbXDXrUTL3c6R0kbybrkyM
+	 XnEbNXIFWWFarn/k6U6My0qq/utuMFoSr8TD1HKKjkuUTGlw8FnUdBX3wlhThvtbGZ
+	 7RRq7u6mTJZn3f243w6n9Ieyuqp/FbOB8dlWyE90mbt3DCgAJYNp0uTpOd9zDWtDsF
+	 GNGeU+huy4wCAvP9XT6k/8gHrVoRIBjEFvC+Hnh7YXtSNeC3tSMWi81dIF0/uUMx/k
+	 TeC8WaMeFDM5iSufIMXuzGJW76oftyE16j+aDc0aNRnuC/KpW9NtX/D24Q/9HiPQKp
+	 9TbZgczggWn4g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8393D58A23;
+	Wed, 30 Dec 2026 07:11:28 +0000 (UTC)
+From: Yongzhen Ren via B4 Relay <devnull+yongzhen.ren.0423.gmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 02:11:25 -0500
+Subject: [PATCH 1/2] ALSA: usb-audio: Add CTL_MSG_DELAY_1M quirk for
+ ThinkPad TBT3 Dock Gen 2
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -89,51 +83,74 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
---_002_55f38b7e25fa44d593ffae542d8c9c80realtekcom_
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Message-Id: <20261230-lenovo-tbt3-dock-gen2-v1-1-92ace57bc860@gmail.com>
+References: <20261230-lenovo-tbt3-dock-gen2-v1-0-92ace57bc860@gmail.com>
+In-Reply-To: <20261230-lenovo-tbt3-dock-gen2-v1-0-92ace57bc860@gmail.com>
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, Yongzhen Ren <yongzhen.ren.0423@gmail.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798614688; l=1996;
+ i=yongzhen.ren.0423@gmail.com; s=20261228; h=from:subject:message-id;
+ bh=uQ6h7ivKSPpgBqvmc41fIm8TjTeewpNDNBt6CBIlPZE=;
+ b=cNeP2ltITp7BUSxeQPvfTRdkdNF8ZAcfH76vL1KQ8BBsop4noNcrzkm0Fp38cj872ahKrR4Cd
+ URhucHrN9cuChh8sorqb0cUh7HZ0VynbAjnPSqpR9bmr3CceQdtTGfR
+X-Developer-Key: i=yongzhen.ren.0423@gmail.com; a=ed25519;
+ pk=CRKAQZmSd7CkvlmfBRdisfFN44IjL3u1USea610e/V8=
+X-Endpoint-Received: by B4 Relay for yongzhen.ren.0423@gmail.com/20261228
+ with auth_id=2031
+X-Original-From: Yongzhen Ren <yongzhen.ren.0423@gmail.com>
+Reply-To: yongzhen.ren.0423@gmail.com
+Content-Transfer-Encoding: 7bit
 
-SGVyZSB1IHIuDQoNCi0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQpGcm9tOiBEYXZpZCBEaWF6
-IEZlcm5hbmRleiA8ZGF2aWRpYXpmekBnbWFpbC5jb20+IA0KU2VudDogVHVlc2RheSwgRGVjZW1i
-ZXIgMjksIDIwMjYgOTo0NSBQTQ0KVG86IEthaWxhbmcgPGthaWxhbmdAcmVhbHRlay5jb20+DQpD
-YzogdGl3YWlAc3VzZS5jb207IHBlcmV4QHBlcmV4LmN6OyBsaW51eC1zb3VuZEB2Z2VyLmtlcm5l
-bC5vcmc7IGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmcNClN1YmplY3Q6IFJlOiBbQlVHXSBB
-TFNBOiBoZGEvcmVhbHRlazogTm8gc3BlYWtlciBvdXRwdXQgb24gSFAgUGF2aWxpb24geDM2MCAx
-NG0tZGgxeHh4IChBTEMyOTUsIGNvZGVjIFNTSUQgMTAzYzo4NjZlKQ0KDQoNCkV4dGVybmFsIG1h
-aWwgOiBUaGlzIGVtYWlsIG9yaWdpbmF0ZWQgZnJvbSBvdXRzaWRlIHRoZSBvcmdhbml6YXRpb24u
-IERvIG5vdCByZXBseSwgY2xpY2sgbGlua3MsIG9yIG9wZW4gYXR0YWNobWVudHMgdW5sZXNzIHlv
-dSByZWNvZ25pemUgdGhlIHNlbmRlciBhbmQga25vdyB0aGUgY29udGVudCBpcyBzYWZlLg0KDQoN
-Cg0KSGkgS2FpbGFuZywNCg0KVGhhbmsgeW91LiAweDBkID0gMHhhMDIzIHdvcmtzIG9uIHRoaXMg
-bWFjaGluZS4NCg0KSSB0ZXN0ZWQgaXQgd2l0aCBDT0VGIDB4MDcgbGVmdCBhdCBpdHMgb3JpZ2lu
-YWwgdmFsdWUgKDB4MDIwMCk6DQoNCiAgQ09FRiAweDBkICAgU3BlYWtlcnMNCiAgMHhhMDJmICAg
-ICAgc2lsZW50ICAgICAob3JpZ2luYWwgdmFsdWUpDQogIDB4YTAyMyAgICAgIHdvcmsNCg0KVGhl
-IHNwZWFrZXJzIGFsc28gd29yayBhZnRlciByZWxvYWRpbmcgc25kX2hkYV9pbnRlbCB3aXRoIHlv
-dXIgdmVyYiBpbiB0aGUgcGF0Y2ggZmlsZS4gVGhlIGhlYWRwaG9uZXMgd29yayBhbmQgYXJlIGNs
-ZWFuLCB3aXRoIG5vIHdoaW5lLg0KDQpJIGNhbiB0ZXN0IGEga2VybmVsIHBhdGNoIGZvciBjb2Rl
-YyBTU0lEIDEwM2M6ODY2ZS4NCg0KVGhhbmtzLA0KRGF2aWQNCg0KT24gRGVjIDI5IDIwMjYsIGF0
-IDQ6MDIgYW0sIEthaWxhbmcgPGthaWxhbmdAcmVhbHRlay5jb20+IHdyb3RlOg0KDQo+IEhpIERh
-dmlkLA0KPg0KPiBDb3VsZCB5b3UgdGVzdCBhZ2FpbiB3aXRoIGJlbG93IHZlcmI/DQo+DQo+IFt2
-ZXJiXQ0KPiAgMHgyMCAweDUwMCAweDBkDQo+ICAweDIwIDB4NDAwIDB4YTAyMw0KPg0KPiAweDBk
-IDogMHgzMDAwICB0aGlzIHZhbHVlIHdhcyB3cm9uZy4NCj4NCj4gQlIsDQo+IEthaWxhbmcNCg==
+From: Yongzhen Ren <yongzhen.ren.0423@gmail.com>
 
---_002_55f38b7e25fa44d593ffae542d8c9c80realtekcom_
-Content-Type: application/octet-stream; name="0000-alc295-hp-spk.patch"
-Content-Description: 0000-alc295-hp-spk.patch
-Content-Disposition: attachment; filename="0000-alc295-hp-spk.patch";
-	size=524; creation-date="Wed, 30 Dec 2026 07:04:03 GMT";
-	modification-date="Wed, 30 Dec 2026 06:52:54 GMT"
-Content-Transfer-Encoding: base64
+Lenovo ThinkPad Thunderbolt 3 Dock Gen 2 (USB audio 17ef:30cf,
+"ThinkPad Thunderbolt 3 Dock USB Audio", bcdDevice 0.95) intermittently
+STALLs (-32 / -EPIPE) on back-to-back UAC2 class control requests,
+producing kernel warnings during probe and playback rate/format changes:
 
-ZGlmZiAtLWdpdCBhL3NvdW5kL2hkYS9jb2RlY3MvcmVhbHRlay9hbGMyNjkuYyBiL3NvdW5kL2hk
-YS9jb2RlY3MvcmVhbHRlay9hbGMyNjkuYwppbmRleCA0YzBkYTk4Y2ZlNDIuLmM3YTkzNzk5ZGM1
-OCAxMDA2NDQKLS0tIGEvc291bmQvaGRhL2NvZGVjcy9yZWFsdGVrL2FsYzI2OS5jCisrKyBiL3Nv
-dW5kL2hkYS9jb2RlY3MvcmVhbHRlay9hbGMyNjkuYwpAQCAtNjU4LDYgKzY1OCw3IEBAIHN0YXRp
-YyB2b2lkIGFsYzIyNV9pbml0KHN0cnVjdCBoZGFfY29kZWMgKmNvZGVjKQogCQlhbGNfdXBkYXRl
-X2NvZWZfaWR4KGNvZGVjLCAweDRhLCAzIDw8IDEwLCAwKTsKIAkJYWxjX3VwZGF0ZV9jb2VmZXhf
-aWR4KGNvZGVjLCAweDU3LCAweDA0LCAweDAwMDcsIDB4NCk7IC8qIEhpZ2h0IHBvd2VyICovCiAJ
-fQorCWFsY191cGRhdGVfY29lZl9pZHgoY29kZWMsIDB4MGQsIDM8PDIsIDApOyAvKiBzcGVha2Vy
-IHVubXV0ZSAqLwogfQogCiBzdGF0aWMgdm9pZCBhbGMyMjVfc2h1dHVwKHN0cnVjdCBoZGFfY29k
-ZWMgKmNvZGVjKQo=
+  usb ...: 37:0: failed to get current value for ch 0 (-32)
+  usb ...: 2:1: cannot get freq (v2/v3): err -32
+  usb ...: 2:2: cannot get freq (v2/v3): err -32
 
---_002_55f38b7e25fa44d593ffae542d8c9c80realtekcom_--
+Direct usbdevfs probing confirms the firmware implements GET_CUR on
+Clock 39/40 and Unit 37, but needs a brief delay between consecutive
+class control requests to respond cleanly.
+
+Add QUIRK_FLAG_CTL_MSG_DELAY_1M for 17ef:30cf. CTL_MSG_DELAY_5M works
+equally well; 1M is the smallest effective delay. IFACE_DELAY alone does
+not help, as the probe-time mixer reads still fail.
+
+Tested on Linux 7.0.0: without the quirk, 5 USB re-authorizations and 50
+rate/altsetting switches produced 39 "cannot get freq (-32)" and 4/5
+"37:0 (-32)" errors. With the quirk built into snd-usb-audio, 20 USB
+re-authorizations, 500 rate/altsetting switches, and a suspend/resume
+cycle (+ 25 post-resume switches and playback) all completed with 0
+errors.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Yongzhen Ren <yongzhen.ren.0423@gmail.com>
+---
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index c6dbe5457..992c62bc1 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2767,6 +2767,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_DISABLE_AUTOSUSPEND),
+ 	DEVICE_FLG(0x17ef, 0x3083, /* Lenovo TBT3 dock */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
++	DEVICE_FLG(0x17ef, 0x30cf, /* Lenovo ThinkPad TBT3 Dock Gen 2 */
++		   QUIRK_FLAG_CTL_MSG_DELAY_1M),
+ 	DEVICE_FLG(0x1852, 0x5062, /* Luxman D-08u */
+ 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY),
+ 	DEVICE_FLG(0x1852, 0x5065, /* Luxman DA-06 */
+
+-- 
+2.53.0
+
+
