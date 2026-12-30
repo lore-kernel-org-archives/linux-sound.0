@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617224;
-	b=Uk3ga5wJRCGLsR8t1iQiErANiok+0L+jnLOPaAGRj00XbkGMvz/+uMNQeWlQo24XUKDw
-	 /pUv+7e555sWGn7ghKAvg5PytqEqQulUa0TVDH4+0b/xKVPoBcadiSmu62kAvKalkmOEl
-	 TO25P8iJJ7jwngqXBbr/T0++4Lmqu/WnCWD/mho0ijT9+4XB3470rjFwUyd6kv+9wzcsK
-	 w2aDpjl9jQXPgzcb/3pyG5PwBBw7ranXO5rov0NoPVRAtOCjH+fPC1wufFhhvCDVL4fMA
-	 QcmnwFPyEdstNPvS9pJ71SglD9Vq5qvnw+Ra0Dm4zJxNp0U8Z7yBbrtLhWh3EyhTOfw==
+	t=1798618802;
+	b=teVQE5m8wLsp03d8RlZhHRNh1g76YVgbDTFc0/rb+VfwhViM0aIpHYZs4mb6tgwvG31G
+	 tE1JTIR/9rnxUinQYjmxghe+rKyQQOZ1a7zcglF9775IAkSYuGqYHkv+hOMRHvrup7D4Z
+	 ofO7/0lQs7Cno9zUGTNNQvX3/ro77qResLX+ocC07tAxURxiXn5X6sBQX+uZWzYrTImjK
+	 YjlVmNZS/CM8Dv449rAOngnyXrh9wdK2J62llMlpUKnxGxDmtIDRmnduLFso7fmI7lCiM
+	 JjGKcHtQikJmHtl8uVvRDdV7cqml5MmVDJOloCnEKLhwSYcrTSYJPmnfGgdbW/iQEKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618802;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=wM+dDGi+8PipcXnkxNjgJTlmwU0q+PORdNGcyCsrARk=;
-	b=YmGIMhYnE/nPJyoS7w8W2NaoxaI1sAsWdGPpH/3sfLw5QQ8gda2oVmHapVgRtRCftwEu
-	 EzjFD6a0rkFKyecIt84QuN4Tms3TSB1lIyNsJ3SXPjPlzD//6116gakmZSpsaKoIhxDAG
-	 IpCIyxADG/zwrW+tZuLiloSfQ3lgrwoLQ08Q2mHs6ey5oQ3va4ZiHyDApVJFXx11NMDvs
-	 1iffo0YK+msEPLz68mnInONwr1FVXT+fsreqUdowOP00qT48UJwUJVpDbDfk+DJfedStz
-	 ZAoBMldUgw9sbzxluIxezW9S8fe3SVCPgllMs+Sd5QfE9mv+wm0XefBa4/KAvZyDA8Q==
+	bh=I/UnXKgRAOw46iOZgxaf3/BoPpds+za38NvyYPVqJZ0=;
+	b=UC+Gld9NThE0j+I8wlx3J1kSwYJwwL4i89lLKtXgMhHRl6MSovRs7/JtnpbyksrhqrkK
+	 zt8flOy0lUtedpsnDhkGZOqcYGW5vZNJHbdOLlUzlrsGTDMwBWskA+EngSqXh70SLMH6y
+	 g3XYwauq9f1UJX4cE1JCFoxtzUZMoxFNdJEQcKr+V/Db8C4K7Ttdc8qlPCeRQ5KUWjRC+
+	 iOY1nLiMJlQU12D9yBiji9lceg7Z91zUM1E+03ZBc4O/8D8gc8wqhwBNePa6AhhTjGOxr
+	 kEVPWffOmwZN+/zsG1N5g5SRzXTbB9wBs9sAXv5mpMKjO1F660Vowo6G70CLHCnoz0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hfKhE7HK;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a3R4DkuH;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725B0606A31F;
-	Wed, 30 Dec 2026 07:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 725B0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB68606A31F;
+	Wed, 30 Dec 2026 08:19:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB68606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hfKhE7HK
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a3R4DkuH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=wM+dDGi+8PipcXnkxNjgJTlmwU0q+PORdNGcyCsrARk=;
-	b=hfKhE7HKTsajqRdgvA9EG9OzxRdWJuNk4n0CGkYiJEeuAmFFsP2fwfZ2xFCor8
-	Yv/kxnWaax9ymSt4I6miObleDH/mw40uzD2YEjUwPSomDgOKZoROSwM8XHsG89Ah
-	C3DLoK1J1yhVmujcMTGd3vtb15D1qUk6iHyFV+vkLzkJ0=
+	MIME-Version; bh=I/UnXKgRAOw46iOZgxaf3/BoPpds+za38NvyYPVqJZ0=;
+	b=a3R4DkuHMJFp8mjY3RqSQrnj2SAos9KtD9StdopJDsYlrQviEz4OjDl1NniXaj
+	PU8AREkNO26/ZDkGRyWKM/sXZFEFSZnTUfcENGZ7dIuFlnIK3TopLRkQBn+h/1Pq
+	LY70dnBiib34JWkJygzlqtaFfnpZjG/iFLGFEVRrE2YXI=
 Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCHZhJPuDRrTm1WSQ--.17080S2;
-	Wed, 30 Dec 2026 15:52:48 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgA3O3dmvjRrquIFNQ--.63169S4;
+	Wed, 30 Dec 2026 16:18:50 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: "Rhodes, David" <drhodes@opensource.cirrus.com>
-Cc: vkoul@kernel.org, Ricardo Rivera-Matos <rriveram@opensource.cirrus.com>,
- yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
  srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+ lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
+ i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
+ arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
  linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
  linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
-Subject:
- Re: [PATCH v2 1/4] ASoC: cs35l45: fix boot remap, SYNC and hibernate handling
-Date: Wed, 30 Dec 2026 15:52:47 +0800
-Message-ID: <179861716722.8572.11349460217121676981@163.com>
-In-Reply-To: <bc7ea74a-1a0f-4d49-b21f-bbc18ac3ba61@opensource.cirrus.com>
-References: <river-v2-03-audio-cover-20261228@163.com>
- <20261228161417.2804-1-riverzhou2000@163.com>
- <bc7ea74a-1a0f-4d49-b21f-bbc18ac3ba61@opensource.cirrus.com>
+Subject: [PATCH v3 2/2] ASoC: qcom: sm8250: cap Y700 playback to 48kHz for
+ CS35L45 protection DSP
+Date: Wed, 30 Dec 2026 16:18:50 +0800
+Message-ID: <179861873018.9388.8861697667021939487@163.com>
+In-Reply-To: <179861872626.9388.4041115127084787641@163.com>
+References: <179861872626.9388.4041115127084787641@163.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -70,55 +70,38 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wCHZhJPuDRrTm1WSQ--.17080S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7urWDKw18WrWrXrW3Jr1rtFb_yoW8uF4rpF
-	WrtFW7KF4kWF1S9a47tF4jk34rZ3s5Kay5JF95CryDXwn8KF17Kryayr40vay7Gr93Xa1I
-	qay0ywn7Ja4avrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2fO7UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xAqLms0uFAG-wAA3x
+X-CM-TRANSID:PCgvCgA3O3dmvjRrquIFNQ--.63169S4
+X-Coremail-Antispam: 1Uf129KBjvdXoWrZFW8Zr1DZw43KrW8Ar4fZrb_yoWDAwbEka
+	1Yga18uFWqvrZ8J3yDtFsIyrW5JrWIyw1qq3Z2gF47KryqyFZ5A348Xrs3urWfWrs3Zw15
+	C3WDWay8ta47tjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0La93UUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7AuxtWs0vmsw3gAA3H
 
-Hi David,
+The CS35L45 protection DSP only supports sample rates up to 48 kHz on
+this board. Cap the SM8250 playback stream to 48 kHz so userspace cannot
+select 96 kHz and trip the protection path.
 
-Thanks for the review and for looking at the series.
+Signed-off-by: River Zhou <riverzhou2000@163.com>
+---
+ sound/soc/qcom/sm8250.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-On the firmware download / boot sequence:
-The failure I'm fixing is on the Lenovo Y700 (SM8250) with two CS35L45
-amplifiers. With the current upstream sequence, the protection DSP starts
-from ROM instead of the loaded firmware. The first playback after boot fails
-with "Failed to set mailbox cmd 2 (status 1)" and
-"ASoC PRE_PMU: SPK1 DSP1 Preloader event failed: -42" (same on SPK2). The
-vendor driver does a core soft reset followed by CCM_CORE_CONTROL with
-PM_REMAP set before starting the core; the patch flushes the queued download
-work and follows that sequence.
-
-I understand this is a generic boot path change. I'll split it into its own
-patch with the before/after logs and a full commit message. I have only
-tested it on Y700, so I would appreciate your guidance: do you prefer this
-sequence to be gated by a DT property for now, or do you think it is safe
-to apply unconditionally? I don't want to regress other boards.
-
-On SYNC:
-Yes. I'll drop the "SYNC Enable Switch" control from the patch and update
-the Y700 HAL to use the existing "SYNC Switch" from cs35l45_sync_controls.
-The HAL change will stay out of the kernel series.
-
-On cirrus,firmware-uid:
-Understood. I'll drop it from my series and defer to Ricardo's patch. I'll
-rebase the Y700 DTS on that patch and won't include Y700-specific comments.
-
-On hibernate:
-The behavior I'm fixing: after the protection firmware is loaded, runtime
-autosuspend hibernates the DSP; on runtime resume the mailbox rejects
-RESUME (cmd 2, status 1), and the first playback after boot is silent. The
-current patch adds cirrus,allow-hibernate and disables hibernate by default,
-which would change the default for all boards - that is not my intention.
-I'll split the boot sequence and hibernate changes into separate patches.
-For hibernate I'll preserve the existing behavior by default and only
-disable it on Y700 via an opt-out property (e.g. cirrus,no-hibernate).
-Would that approach be acceptable?
-
-I'll resend as a split v3 series with commit messages and checkpatch results.
-
-Thanks,
-River
+diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
+index 89e5259..9be9a5a 100644
+--- a/sound/soc/qcom/sm8250.c
++++ b/sound/soc/qcom/sm8250.c
+@@ -116,6 +116,10 @@ static int sm8250_be_hw_params_fixup(struct snd_soc_pcm_=
+runtime *rtd,
+=20
+ static int sm8250_snd_startup(struct snd_pcm_substream *substream)
+ {
++	if (substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK)
++		snd_pcm_hw_constraint_minmax(substream->runtime,
++					     SNDRV_PCM_HW_PARAM_RATE, 44100, 48000);
++
+ 	unsigned int fmt =3D SND_SOC_DAIFMT_BP_FP;
+ 	unsigned int codec_dai_fmt =3D SND_SOC_DAIFMT_BC_FC;
+ 	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+--=20
+2.56.0.windows.1
 
