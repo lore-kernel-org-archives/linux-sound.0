@@ -1,55 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619740;
-	b=Tq7uP/DcOCy+BflA9gwsn9NUM0A10nE4h/IMvnSGIQQZqqr0kP8YWVatDXmsIYMmT3+s
-	 ZuWzE97+NCNagpJsgspFYtonTdPClfxLAHRivCNorR+55xRStWKEo6lbVancE2tzjYw3y
-	 eLeJCDe/sfWFF44Kl4mNndtXYWrbswRyekB9Rz03vOw0AQ4gicRFu4JEeatOoABBnYCJ0
-	 EEDnqCiXVgJwU9NI72jUOEYhJrYBAseEwj/qA/F+Ew73kdcySRrpSUZVFBsNx+FQb16px
-	 0nOMy6Z1M6GmKWYiz/LrvCyi12ClJiQGLff+iUifDZgHBEG5x7djh/KjiRn326W2Rfg==
+	t=1798620140;
+	b=JjyVEJxAdkafF+66EGNIvHpin/pG7W8NQKoRTULJqyDeLyX5zrJ+Oc3QBwtt+1ZYbpco
+	 VYfyD66TddXWe0Nh6Uych4n2JgfoZwnNjBJIZPZB9UHTtSa9UuhpCnF0tPccjmq7v8eZS
+	 8cfIzb7BDhH9gCxooM88AJgs5OCyJ3ba62wC79nrene+aX15L/1itDdogdgfFMWjg7sx2
+	 9JSa0TvaEoXgWd+uFlIQY9rwi02fqan417hBsVpj+ezzr/MKR4Bk04vfEWd8q+hF+lHts
+	 i1rREBt/qvGjqHeuE0UzmMFA+Pet6RcOdGFDl3lkJjgRahZT8jI6QEijMCzaaCTWqGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619740;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PWB+sbdx2arZYRDWNAo2p3UUGWLys/Ariql4wTP+sfU=;
-	b=EkJtpaRS4heNKJIqzqYEvz89MAx65LSZtex3J3YvD2X8RhMD6T7EWY4fA7dKMYmAHa3y
-	 ye5wIjdNNKQxN662sblwVxm5g4wzw9VJLqq3PB0/nX55iwT50YNuQrwReyVPEmZiOW37j
-	 bwFv384GNCTIdijU9Bgf0rMfCD9Wv4j7M/Nqo7UVy8985OtF5PM+e0SqKBE+rOWvaSRQy
-	 ARYm+zj5gySXjJxRg3VueoF2wgtzgipPzMQBAXWDEz7XncwX8uYyC/wLYzl03Ti8jIazu
-	 V+So60+/cYl1O5qZTKTYcNvLT9oeKnA4FvqMw82kavmcYzveDHtaee+ULejYdS9KahQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620140;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HCIr/ENGkMfg3o/KPqtY9ATwpYsrr/SfaZhINaz+WUc=;
+	b=tl6PJP61+h/NfOIGMZ35KX3o0HdatA1+XZmL30VWDU9a4RIJlhuGEQD+a9adncynex6U
+	 AaQhg/BDqErzWL5KSQU/B0LIuhCWW7rPITKdiZq7DomAADjw8I/bML1J11UIz9t8VoqmN
+	 xjCwo2uZv7M1i0Blsg6ZFMXSddrYKXAJDqupZL3kVMfqO3Gc4/6HPIONXNNzXOn/K1set
+	 BWXduQAj8mDKJIFU8HlOtnzNru0kQH8aH/eZT26FqpEOPlxUA1opHIwfmYO2/9hywC1Qa
+	 I8byr7YH5Em5IKX6bv4puGNkzC41wdKqz+VP1cR6KG+vNgXnh6+mscHCdsmxTIheIhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/XPVMft";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="nO4gMDw/";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A112606A335;
-	Wed, 30 Dec 2026 08:35:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535E3606A686;
+	Wed, 30 Dec 2026 08:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535E3606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/XPVMft
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6EF01F000D9;
-	Wed, 30 Dec 2026 08:35:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619739;
-	bh=PWB+sbdx2arZYRDWNAo2p3UUGWLys/Ariql4wTP+sfU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f/XPVMft6JSQz8KN0x1SENQhd9qFLEctqisOgCIr8wp/iHcUmxVKWEvXXhcMhYEIa
-	 SxKCXpGG6sY6uG1saCJJaJMIjJafi4EL2hAK4hRSU09veg9f76qp2XUZx3PjnuCOvk
-	 Q82tI77hOt/xbb/dcnYybfCWINRDa3lDELTtAJnvzj34BpusSQJxtxztP5yqQdR3pS
-	 fjzhARx7TtMWCw69v3LCq5XepNG/XIjejlcowIvBHc3qFSc0m5oKJ8URhD7gSDYQU2
-	 I+4hXUgeMOCAMDEAbgslvD5zfFNoOx8GXeAsvbL5BSO+Z70LxQS0HIJ+DG6WI1g0fu
-	 mqgkrq2UA7uRg==
-Message-ID: <sashiko-outbox-292492@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] ASoC: qcom: q6asm: allow 96 kHz capture
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "River Zhou" <riverzhou2000@163.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
-In-Reply-To: <179861872721.9388.5149747350842272482@163.com>
-References: <179861872626.9388.4041115127084787641@163.com>
- <179861872721.9388.5149747350842272482@163.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nO4gMDw/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=HCIr/ENGkMfg3o/KPqtY9ATwpYsrr/SfaZhINaz+WUc=;
+	b=nO4gMDw/pDWkOkl8zNUD13Q1UYEH8tvNShbuZ7TeFWD8c9PREtWAP/iwv9aO4f
+	UHPO2n5sjWBlF6Z6PatgaSxnEwUXFbGsX+XasBkWQ5xz/8u/sGo+8f/t31/wtosW
+	7X+MMrQSWHHLP3EwX02B5UsgoNmXUbLKPbvOwnc/MZ67g=
+Received: from NUCI9.lan (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgBn9JeIwzRrIyoIOw--.38538S3;
+	Wed, 30 Dec 2026 16:40:42 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+ srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+ lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
+ i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
+ arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+ linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v5 1/1] ASoC: qcom: q6asm: allow 96 kHz capture
+Date: Wed, 30 Dec 2026 16:40:41 +0800
+Message-ID: <179862004143.11796.9209166762188058381@163.com>
+In-Reply-To: <179862004045.11796.8543406607782416682@163.com>
+References: <179862004045.11796.8543406607782416682@163.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -60,89 +69,72 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:35:39 +0000
+X-CM-TRANSID:QCgvCgBn9JeIwzRrIyoIOw--.38538S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr43ur47XF48AFyUuFy7GFg_yoW8tFyxpa
+	y0kr42krZ5Jr1rXrnru3W8XF4fJ347GFnxKr42y3yIkr1rGF95XF47C3Wqgr45Kr9rGFW8
+	Xw4qv34S9rsxAw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcWrAUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7Ar6-ms0w4oYywAA3n
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ASoC: qcom: q6asm: capture rate_max left at 48 kHz and 96 kHz
-  cap overwritten
---
+The q6asm capture snd_pcm_hardware and Q6ASM_FEDAI_DRIVER capture DAI
+advertise only rates up to 48 kHz, while the lpass-tx-macro already
+supports 96 kHz and the WCD938X TX rate mask includes 96 kHz. This
+prevents PipeWire/WirePlumber from using the default 96 kHz/24-bit
+capture target.
 
-commit 2bf86c5b84ef7bddd7e1513878c29155ef8625e1
-Author: River Zhou <riverzhou2000@163.com>
+Raise the capture snd_pcm_hardware rates/rate_max and the capture DAI
+rates/rate_max to 96 kHz. Use SNDRV_PCM_RATE_8000_96000 in both places so
+snd_pcm_hw_limit_rates() keeps the 96 kHz ceiling instead of deriving
+192 kHz from the mask.
 
-ASoC: qcom: q6asm: allow 96 kHz capture
+Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
+7.3.11 and the corresponding board support: 96 kHz S32_LE capture was
+recorded to a 768044-byte WAV file. The capture rate mask change was
+compile-tested in the Y700 7.3.11 tree; runtime validation of this exact
+mask is pending a reboot.
 
-This commit raises the advertised capture sample rates in
-q6asm_dai_hardware_capture and Q6ASM_FEDAI_DRIVER so capture can run at
-up to 96 kHz.
+Signed-off-by: River Zhou <riverzhou2000@163.com>
+---
+ sound/soc/qcom/qdsp6/q6asm-dai.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-> diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6as=
-m-dai.c
-> index 57cbce2bb0cb7..fd87bf44e6f8d 100644
-> --- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-> +++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-> @@ -92,9 +92,9 @@ static const struct snd_pcm_hardware q6asm_dai_hardware=
-_capture =3D {
->  				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
->  	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
->  				SNDRV_PCM_FMTBIT_S24_3LE),
-> -	.rates =3D                SNDRV_PCM_RATE_8000_48000,
-> +	.rates =3D                SNDRV_PCM_RATE_8000_192000,
->  	.rate_min =3D             8000,
-> -	.rate_max =3D             48000,
-> +	.rate_max =3D             96000,
->  	.channels_min =3D         1,
->  	.channels_max =3D         4,
->  	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
-> @@ -152,7 +152,11 @@ static const struct snd_pcm_hardware q6asm_dai_hardw=
-are_playback =3D {
->  			.stream_name =3D "MultiMedia"#num" Capture",	\
->  			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
->  				  SNDRV_PCM_RATE_12000 |		\
-> -				  SNDRV_PCM_RATE_24000),		\
-> +				  SNDRV_PCM_RATE_24000 |		\
-> +				  SNDRV_PCM_RATE_88200 |		\
-> +				  SNDRV_PCM_RATE_96000 |		\
-> +				  SNDRV_PCM_RATE_176400 |		\
-> +				  SNDRV_PCM_RATE_192000),		\
->  			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
->  				    SNDRV_PCM_FMTBIT_S24_3LE),		\
->  			.channels_min =3D 1,				\
-
-[Severity: High]
-Does Q6ASM_FEDAI_DRIVER() still cap capture at 48 kHz because its
-.capture.rate_max was left at 48000?
-
-When a capture stream opens, dpcm_fe_dai_startup() ->
-dpcm_runtime_setup_fe() calls soc_pcm_hw_update_rate():
-
-sound/soc/soc-pcm.c:soc_pcm_hw_update_rate() {
-	...
-	hw->rates =3D snd_pcm_rate_mask_intersect(hw->rates, p->rates);
-
-	/* setup hw->rate_min/max via hw->rates first */
-	snd_pcm_hw_limit_rates(hw);
-
-	/* update hw->rate_min/max by snd_soc_pcm_stream */
-	hw->rate_min =3D max(hw->rate_min, p->rate_min);
-	hw->rate_max =3D min_not_zero(hw->rate_max, p->rate_max);
-	...
-}
-
-Because p->rate_max is still 48000, hw->rate_max is clamped back down to
-48000 and snd_pcm_hw_constraints_complete() rejects 88.2 kHz and 96 kHz
-capture on every Q6ASM capture stream.
-
-In addition, snd_pcm_hw_limit_rates() overwrites hw->rate_max from the
-highest bit set in hw->rates (192000), discarding the 96000 cap in
-q6asm_dai_hardware_capture.
-
-Raising .capture.rate_max to 96000, using SNDRV_PCM_RATE_8000_96000 in
-q6asm_dai_hardware_capture, and omitting SNDRV_PCM_RATE_176400 and
-SNDRV_PCM_RATE_192000 from .capture.rates would enable 96 kHz capture
-while keeping the 96 kHz ceiling.
-
+diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-da=
+i.c
+index 57cbce2..22418cf 100644
+--- a/sound/soc/qcom/qdsp6/q6asm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
+@@ -92,9 +92,9 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_cap=
+ture =3D {
+ 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
+ 	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
+ 				SNDRV_PCM_FMTBIT_S24_3LE),
+-	.rates =3D                SNDRV_PCM_RATE_8000_48000,
++	.rates =3D                SNDRV_PCM_RATE_8000_96000,
+ 	.rate_min =3D             8000,
+-	.rate_max =3D             48000,
++	.rate_max =3D             96000,
+ 	.channels_min =3D         1,
+ 	.channels_max =3D         4,
+ 	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
+@@ -150,15 +150,13 @@ static const struct snd_pcm_hardware q6asm_dai_hardware=
+_playback =3D {
+ 		},							\
+ 		.capture =3D {						\
+ 			.stream_name =3D "MultiMedia"#num" Capture",	\
+-			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
+-				  SNDRV_PCM_RATE_12000 |		\
+-				  SNDRV_PCM_RATE_24000),		\
++			.rates =3D SNDRV_PCM_RATE_8000_96000,		\
+ 			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
+ 				    SNDRV_PCM_FMTBIT_S24_3LE),		\
+ 			.channels_min =3D 1,				\
+ 			.channels_max =3D 4,				\
+ 			.rate_min =3D     8000,				\
+-			.rate_max =3D	48000,				\
++			.rate_max =3D	96000,				\
+ 		},							\
+ 		.name =3D "MultiMedia"#num,				\
+ 		.id =3D MSM_FRONTEND_DAI_MULTIMEDIA##num,			\
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179861872626.9388.4=
-041115127084787641@163.com?part=3D1
+2.43.0
+
