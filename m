@@ -1,94 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798624200;
-	b=E+/hSpaki9QaxUv+PUZSlH94AGVYr9NQuW7cJq8cKcm6uiN4/51AU/Gm9XBIR3PeaHba
-	 Rp6BqIoqwC8ckbQMjjVAVbWAOGN1JRsDidjPZpHcj1di+J0G5ZH9p1GDKCAFxa8DMgUMK
-	 Ja39vhmuDEceG2VIpV6YiG018+C8fMNdkizNOLld93Nq9f6BJ+h7wRZ0GUU4gZAKyk/vi
-	 Cnq+ePQdMmWYgaWtBMQXq7yPxCfSeBoe9Avlsm6wcNCAEwVmWsYLbOLqI10Og9FJGCdXt
-	 E2EBoAjtJlO+tZ904SYdbnHB0FL5q3jgles7jdCIhu44D6jtiqC3POuIscRfEkUP7SA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624200;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=oY6mSXwypmFuW9LUvs90mRtDD6ZGA/3UnR8aDY4ZaAQ=;
-	b=LN5dbKzcUHx1e2yUHUM5w7QsKKv5U2l4MFWJk6Nfc2y0bqrry6d30sNqTFGQJehorZob
-	 ro8I6GQU+EbI+o4DOuKHNMJk0EpR646tzcjb3s6OnuT7FHObTJZPW+z6LWMloHW3Pw+9o
-	 vVQR6WyqYt6yEKGoaU+fbHlckoi29ZDAnmvGxMar5dCw/Gw9mFSP1vFGTbAjGwtRMgJog
-	 UxyGMRABkA/2N1RKv2st8XN7/5KoFxU/gQDxpXAOXLSPSb0EoG4lqyLCoAodBhgtdNmbh
-	 pFCYWpvL8lUvezvoSHOfgUtnM+ou9I6G1jjKaVeS9OIua6m9qYYHJcWQ3oyGsUKX8rQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=hRvTkmWs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.22
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012022.outbound.protection.outlook.com [52.101.66.22])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798624271;
+	b=NpEdquWdyw1jONKwKuzIP+iZYXoGbrYQV4sowRi6UgTmaQ1ARhicwaNEWs0rpqUHyTNf
+	 DGK/VIKCDFfi9cwGiMdIdAyHve3OzAP6seU+f/HBpAHulRydqOHNUeX58gz5iZqdBj+uw
+	 M78hrP5oWY/JB/WZUzt98ZkwJnjyHTvEygQzH8dcx4DE/5cWLk5hjIv0hKOmVhXd4VREn
+	 +c6j2u3GaGcSCQWvUOGTtaKVk3J90X6WLct/oZP1Mu2RkOk7CxFL8qVDAXpbfIUYCbsYA
+	 6QybLnLU6oMwAwhMz1Japl6ZVA6PG7iPj1v8mCeiOFJf6S3OCnqwfH9K5h1+BdG+ozQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624271;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+zJKZ5tr5yT+pREd5mM+9DzUr09NT0G8sAtj4wANXgY=;
+	b=n3gDV0TgGh8w9xvcN/EuKQTc1PhCBGqCsYPQOojdMtNVJLadv9ODJN7Aa6486Kv/yS+3
+	 qiQSqVOpOnjKRe8ITZMMVBzZcXlns9HOcdhH281gfkcHqYqrMtQ0/MiTHcNwU4VO6O8b9
+	 uzESFym4tu/s4aYrTR4JjmIVkAbgzogQVIGneMoyLKQH9NnYRPcwMrCIMNdm3FsfM05WE
+	 uDquq+q1QIy6wGK98xVaX0g+AFeHFwnLsSyTZ/L4bz2AjRGKzh4TECOzxEsTXAu8ZiSKS
+	 5qkIfACJU3KMLMgiG9gUHmZZFYz/SV0T62jD43iJyCYOcX2462vFqrIJbIfkAaI0HGg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EslFstjF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE450606A31F
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 09:49:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE450606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCEA606A31F;
+	Wed, 30 Dec 2026 09:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=hRvTkmWs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=r8xQcIRsiSPCy5lWNWMkc9nPF5cuaZ1pr1hQLlQrdLJuftzEIacNxdTXuZlRTih806izXdBpRj9KnyIk7MzCANH+GjZLrgak20hiSviY3zU63FQxPYZ6lc6LXMY9bBQ6TQQ+wbF7dxFos1ZRwZYqcm2L3tzU4ODKHWrFPSb2w9JYU5VBjdXjxxdnr1pN6363Q8axr2ah64qyy6/Rl6qTOd2St0cxezwmH1MCDRgFkVGRJX7vWjY1kPMng7wdp8j7zCoTtqlV/hBUN2/5lk6Z6qRbkQJdTr2Ldjo+6hq3a6qkxB19Ncw8rbSb08SdjjGQqaLDRgWN/9+evDX0DOa5vQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oY6mSXwypmFuW9LUvs90mRtDD6ZGA/3UnR8aDY4ZaAQ=;
- b=yF0aomX7H7mKkdSiVXJe071k38iPNZXy/8soFVpV2P1LHeyMedFWOD5Xl8z3JgjtYrewSTapPIf6v7G3M47oZQ0o7WcLaA9jJfqOweLM4ds3RbhcSOdrKG7o0wjObI5kSqar6UQvDn1YOldck+3cikgpepg4p30hRje4Pl195n2hx7NsUQglqQjCQtCyAyW37JaV7CmbZlkspvNKFJZ/7jrjWC2OtYMZRn/bq3tUw5ScDNQUyOCpyKQrU09Aiu7nF+ogK0eSHusLAeYsyU8fWIdwhCrvQQTcwu+uRKvEPZ4pDwqkESWs5u5p3SVNuE/qpkU4s6KxEJBkaDu5sSSyUA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=oY6mSXwypmFuW9LUvs90mRtDD6ZGA/3UnR8aDY4ZaAQ=;
- b=hRvTkmWs/Sl3XCa/SAQJLLui/20FFSPEEsNYqtx0pxJTlsRjOtciF07WRBTNjcBUYUkcdAG8MPCmQS0fTiFUpswWlmgtnJQ4CDDSVKWZCpIXI8Jjj8DmHc1CRWVv+Fwq4UybGj+AElTXndkt7+y71nm+DMzL06GV0ooz7DEBhfgMOrxz2CX60LWf79AFABoc9QF4EgMw23ZPHVAG1b3rMaKCRCDW4ddA+QecpOx/aUmi6yH0eM4xMn6/v2T5ICbkAOoUdIlVOQkgDlMh7wolgDafLAbO9cn3bt7/EBAPVQ16RMY/7y0Cp1DGppzR0uyD1USd3GG0a1+6b1pw6X82BA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM9PR04MB8353.eurprd04.prod.outlook.com (2603:10a6:20b:3ef::22)
- by AS4PR04MB9650.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
- 2026 09:49:54 +0000
-Received: from AM9PR04MB8353.eurprd04.prod.outlook.com
- ([fe80::46ae:f774:f04c:a1bc]) by AM9PR04MB8353.eurprd04.prod.outlook.com
- ([fe80::46ae:f774:f04c:a1bc%6]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 09:49:54 +0000
-Message-ID: <9813d9d1-dd4f-454e-83c2-48e08c346bc9@oss.nxp.com>
-Date: Wed, 30 Dec 2026 17:49:47 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/8] ASoC: jack: Support detection on borrowed GPIO
- descriptors
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-References: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
- <20261225-for-next-v1-3-2fb051092f4e@nxp.com>
- <sashiko-outbox-288070@kernel.org>
-Content-Language: en-US
-From: Chancel Liu <chancel.liu@oss.nxp.com>
-In-Reply-To: <sashiko-outbox-288070@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SG2P153CA0016.APCP153.PROD.OUTLOOK.COM (2603:1096::26) To
- AM9PR04MB8353.eurprd04.prod.outlook.com (2603:10a6:20b:3ef::22)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EslFstjF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 550D01F000DA;
+	Wed, 30 Dec 2026 09:51:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798624270;
+	bh=+zJKZ5tr5yT+pREd5mM+9DzUr09NT0G8sAtj4wANXgY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=EslFstjFtbFRcrjWf8GmkGJTkJpVPoLo+n+NBYOfdxAR6PHZFGQ4AxEzd4Jr2fPx6
+	 7hrkUhgdqQbvVEsRacYeufxS8CrG6FtxjEAtlhzFaxgbtUirNzZkJ7lwAKRTRbzlAC
+	 GWVtZ0YMef+gl2Jv36be6bL6HDrYm1baOjkwz91503P+sFJl28685isXqbtWicXn7f
+	 BAWdqrw6VRhMcC43r774zcb+JvCyzNfhQ1ptQU48vvmKS6C6ZzlcRYVP/YLmTdSfJL
+	 43IxJCqXIRfFnzCZnEbBjCNbxgNjtBNOw+kV8XlcatbxY5rxlPIs6hKDXKSfHlM/7s
+	 6iy0Dost4Y9OQ==
+Message-ID: <243908d9-433d-495d-ac7a-d4f14f12da04@kernel.org>
+Date: Wed, 30 Dec 2026 10:51:06 +0100
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -98,134 +51,65 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: AM9PR04MB8353:EE_|AS4PR04MB9650:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 077acae1-3401-45a8-a5ed-a1da127cac95
-request-id: af12907a-8e17-4746-f31a-08df665a41a3
-X-MS-Office365-Filtering-Correlation-Id: af12907a-8e17-4746-f31a-08df665a41a3
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|366016|23010399003|376014|19092799006|1800799024|11063799006|4143699003|56012099006|6133799003|18002099003|22082099003|261022105027099003|261102123227099003|261028144727099003|261021121427099003|261026140227099003|261026121527099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Q6exmkrovajzKfyOFavA3IRGtLD/ldns6Q9sL9zDCgkH/wNRQWil3V0d6Y1a3rESWIeKYXMNliIKqBLpujCMCOL38pB942YWc/j1B+IGODcketPJNlD1xdVpNKDbP4I72eX+x30u2NZOrFLKsGOeTWhy1iIHwAZI2Ny24N9CRszbL2zD8UGUDu/xhI/o6QSR3YrYhVxK7WDIX8HO+qxFovG1rL2fhiTe+DcmycVAx2wVgHXmzHIMtRL7NdWLt3IMeUx5JPrcb58H/Ojo3WiccumDVR5WIgJHmy7hKP6wQmBvRunHYo4ApLyAG6F+xEsVQeX27PLDxf7zyzpo11yqSRJeYJroUKlMTGbSguSNz4GTqIiBWdMV5tPbWZ8mGWROhuREpX0eB/V9VTOPBIQVjBqxa1U1uSXkBX2ll5UKPdP8K6Gl9R2ukqh2NEToBp1uZJ730teXAiWZRQk+Ya2hVxfXWo84dF9oTOgZCjyOLDudhyN2e4qtGtV+gfYLNbUwZz2FswcvOukW99VKyMfOiDorJHgv4emYdDIEJLom2+qhhb72LOYKxLsN3EEypW6za4oRDTYaInQdL8/xTwP+ZDpnMIUAMqE4EbhHDfM4MVsW5cKw3KrRY3ardx26DJitrXSu2knwGenzAPrKu7oQjAn7LE9K5oUOCO0gt+vtP5E=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(23010399003)(376014)(19092799006)(1800799024)(11063799006)(4143699003)(56012099006)(6133799003)(18002099003)(22082099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dFQyQXA0NlRaMzR3bkIrSURiNW5MWFZRUUtQSUo4VUlvYm1FK29qU1FhcnR3?=
- =?utf-8?B?U0ZiSEcvd1ZMbUZrRTB3MTRydVVvQmVvcHZkSEZYTnJReEJjMmI4N3c5UUk4?=
- =?utf-8?B?dDZyU2QwaE4xQ2V3Wlk4OXE1T0R1MGltellWSjZOekpQdFZpU2Z5QUYwcy9L?=
- =?utf-8?B?WG1hU2QxZXBuMDBWaFg4eEt2Q0tscFNocVhEL0tkMVQrYWN1blh5anBJRFc0?=
- =?utf-8?B?bHhBUm1WemYyRGtkSUthaGdSa3ROQkhJY09nQWh0UEdqQWc0NHVUR0tXNUFE?=
- =?utf-8?B?cVRkWFZNWjdjYU9ud1B2T1MzajJiT0d0TG1BbWI2WEpxQ2V2M1p6Sm9QMnR0?=
- =?utf-8?B?aS90eERLQWdUREhHVmlQS0ltRGdUQXVldzk5RGgzcmhTYzlvVldUSjg2WFZn?=
- =?utf-8?B?U2h3eTlIcFdrQXR0bDJHVWJ0ME1OaHh3MDU2dzBaeEVac1J4MjNmdnVxRVlK?=
- =?utf-8?B?YnAvWUx5L0VacHp2L1lEdGZaTXk1R1pMN3QzNmZoKzVRVW5uVDFReUdSclpD?=
- =?utf-8?B?S1plN1AzU3g1bW1CMCtnV2orKzR6TWVza3pHZlk4YUNMaWlnVlp6Rk9QaDBR?=
- =?utf-8?B?b1pvc3d1MEVVRElWdG1TRXVSa096S3RNRUR3cDZxMGRaVlB5MnlvcUJHQ1Br?=
- =?utf-8?B?VTg2K2FRSjdUWUZlZXozZGJlLzI0WnpsbFUwVXBjY0RzNmg2dDdnQ3A2bnNM?=
- =?utf-8?B?dUhUbEFSeDI4eWlMR3dMWkNtL3QzcW8wcTFFNVNzbFdNU2FaODg4TWZLb2N4?=
- =?utf-8?B?d2dlWjZad253ZlNLZURrRHR5MWpxRmY5TTBIVGkwWTBOM2Z3c09PUTZ3eEVT?=
- =?utf-8?B?cEZoSytsdldJVVlubmVaM2NWMFQ1OGM1QWNRMHhKRS9qaXNvS3dBQVlRVUJM?=
- =?utf-8?B?Y01zNnJLTkVXemtMeFRLbWV0bzBoUVRCN1hHTFhTcFpJS1VPYVFZdXpNc0VU?=
- =?utf-8?B?VW8wMUp0NkpZWHlneEhSRElLcUV5d3BWWWdUVVZTa1IvNXQ2cTd5ZUVMUWxF?=
- =?utf-8?B?WHlYU1dYUFZadTlPcUhlWlAwK1RTcFN1UWFuTWswODFaSTBJOFNnVHFQZ0Jm?=
- =?utf-8?B?M0ZVbEk0SEtHa1BIYW9nZUV3L0tIdDdld0lFQldlSjMwTUdCbVdPVk5RVEhB?=
- =?utf-8?B?REZoSEk0MEtSbDZzTC91bElIdnREdGRMdU1Qc2ZWbWRmaGE5Y0U2eWpIbEI4?=
- =?utf-8?B?S2QxUmRaeHVYY3BVQXZua2ZEQkVkNGQ5bWNMRWcrR2g5N1VlREhZcFBQVjQz?=
- =?utf-8?B?eVZyamVpd0dGcC9BRmdPTm1JTC9QblZPRjFNaVRhZVpwUnA5MVhFdjg3a2pD?=
- =?utf-8?B?aTRiR1p1Q2h4V095LzNRT3RpdTJuUDQrTklnejMvUTFHUXY1MVBzU1lMNFpU?=
- =?utf-8?B?L0xCRllXRDhYcXdQZ3M1czBOamhZNUxoV0sybGg0a05mdHVzWHF4OHJLTHI4?=
- =?utf-8?B?aTVPWEJMeU5hSXMxSExoT2R2aUVQdnF6NVhKUWttZ0h1cEtDYkJSSWNaQUUz?=
- =?utf-8?B?WU5FUW5yUXZFaXZjMnJLYmcwTE85VURneU5iTi96Q2VkMERHODJYbEo1WVJv?=
- =?utf-8?B?NjF3N09uM3MvbjVYUzQ4RDh0TWU4UnpaRXJWRFRZZ3Y4aE1uQlJKd2EvMEly?=
- =?utf-8?B?c2pNbXM4SEUxaGtsQWd5d2d2VDVReFV0V3FQVmpXenlCL1RPMk5NV2pQS0sr?=
- =?utf-8?B?NlpIUFgvU2FRWDRrdlRQL2N6TGJSdElCQWZONnBkK2t2Smxrd01FVkJOT2xU?=
- =?utf-8?B?Y1prUVorVFhUeS9JMVVKQUhKNEE3UHlGK0wzZDJrQy9XMVl6dG93a2N4WFJm?=
- =?utf-8?B?bzV6VVU4aDVCOVVoN25zV29VaWlVeVk2UU1BY0FkeENJRzR0NjV6YVRGRFQ0?=
- =?utf-8?B?c2dhTU5kY25wZ1lrV0k3Mi9Qb1VhMVQ5ajU0T1B4QWdTUnlRSnJQZ2hSRGlL?=
- =?utf-8?B?SHgvNSttWC96b1hVaXh1amM0UzkzU3Y1U2pPc1VKNVAvckRKZGFMY1VIU3Rs?=
- =?utf-8?B?QXFPRGphUXlNTUp6b0RGZlc2UmNFUUp1djl1UUVQQ2dSTkxQZWg0cjd2SlBM?=
- =?utf-8?B?MVBMUWxCYTlIZjA0UCtJNGZwZTc0ajI0NjNKeThSS1ZZVWFsRSs1aWh1SGJZ?=
- =?utf-8?B?ZWsvdlQzS0dZK29BMmlJS2dhRUY4UytzSzl5MXhmYXhMb2MvekR5MTUzcVB6?=
- =?utf-8?B?M0lPc2dOSURCTlcxZWxDQldmOTFseVZlZC9BUWVtTFE5Uk0vZjlwMWdoNGsw?=
- =?utf-8?B?UnYvM1hOa1dPOFdGWDJjY2V3eHhmY2l4dGFrN0VhcUkzVUVxY0J6eE94WEs1?=
- =?utf-8?B?UVBwRHEvYkVFbzJkZlZFWFo4eUVuWkVnK01GZWZZSmozRFZ2OVZqUT09?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: af12907a-8e17-4746-f31a-08df665a41a3
-X-MS-Exchange-CrossTenant-AuthSource: AM9PR04MB8353.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:49:54.6864
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: eKXGmphef11x9cBRmpDNS7kDz3eq+XuiCQ19yvo15Vq5S+oqEHTTvxo3vlYSHiYBd3yDXVok1H5jZh5FmveRLA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9650
+Subject: Re: [PATCH v2] ALSA: hda: ensure PM runtime autosuspend is enabled on
+ rebind
+To: Joshua Crofts <crofts@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, "Rafael J. Wysocki"
+ <rafael.j.wysocki@intel.com>
+Cc: linux-pm@vger.kernel.org, linux-sound@vger.kernel.org,
+ German Pacenza <germanp1982@gmail.com>
+References: <20261230-sound-autosuspend-fix-v2-1-76dce9916fd9@kernel.org>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261230-sound-autosuspend-fix-v2-1-76dce9916fd9@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/25/2026 4:32 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] ASoC: jack: snd_soc_jack_attach_gpio() requires setting private
->   desc field
-> --
+On 30-Dec-26 10:10, Joshua Crofts wrote:
+> Since commit d1706f9da9f4 ("PM: runtime: call
+> pm_runtime_dont_use_autosuspend() on reinit()"), driver core disables
+> autosuspend on driver exit (unbind or probe failure).
 > 
-> commit 9896419ca1d124904347218eca7b431b124eddc4
-> Author: Chancel Liu <chancel.liu@nxp.com>
+> For HD-audio codecs, autosuspend is configured by the controller via
+> snd_hda_codec_set_power_save(), not in the codec driver's probe() callback.
+> When a codec driver is independently unbound and rebound (for example via
+> sysfs reconfig), snd_hda_codec_cleanup_for_unbind() calls
+> pm_runtime_disable() so pm_runtime_reinit() clears use_autosuspend, and
+> snd_hda_codec_register() later re-enables runtime PM without re-enabling
+> autosuspend.
 > 
-> ASoC: jack: Support detection on borrowed GPIO descriptors
+> As a result, pm_runtime_put_autosuspend() suspends the codec immediately
+> on every PCM close instead of waiting for the configured autosuspend
+> delay, causing repeated resume delays during PCM probing (e.g. ~10 s
+> PipeWire/WirePlumber startup delays).
 > 
-> This commit factors out snd_soc_jack_attach_gpio() and
-> snd_soc_jack_detach_gpio() so callers can enable jack detection on a
-> caller-owned GPIO descriptor, and reuses them in the existing
-> GPIO-owning helpers.
+> Track whether autosuspend was enabled via snd_hda_codec_set_power_save()
+> and restore pm_runtime_use_autosuspend() in snd_hda_codec_register().
 > 
->> diff --git a/sound/soc/soc-jack.c b/sound/soc/soc-jack.c
->> index dede41f7a1198..b307574cab6d3 100644
->> --- a/sound/soc/soc-jack.c
->> +++ b/sound/soc/soc-jack.c
+> Fixes: d1706f9da9f4 ("PM: runtime: call pm_runtime_dont_use_autosuspend() on reinit()")
+> Reported-by: German Pacenza <germanp1982@gmail.com>
+> Closes: https://lore.kernel.org/all/CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com/
+> Signed-off-by: Joshua Crofts <crofts@kernel.org>
+> ---
+> Changes in v2:
+> - Make use_autosuspend a separate bool to prevent tearing neighbouring
+>   bitfields (Sashiko)
+> - Add a mutex to protect power management operations (Sashiko) 
+> - Fix typo in commit
+> - Link to v1: https://patch.msgid.link/20261217-sound-autosuspend-fix-v1-1-b1ff6cbdc36e@kernel.org
 > 
-> [ ... ]
-> 
->> @@ -302,6 +320,70 @@ static void jack_devres_free_gpios(struct device *dev, void *res)
->>  	jack_free_gpios(tbl->jack, tbl->count, tbl->gpios);
->>  }
->>  
->> +/**
->> + * snd_soc_jack_attach_gpio - Start detection on a borrowed GPIO
->> + * @jack: ASoC jack
->> + * @gpio: GPIO with a descriptor already acquired by the caller
->> + *
->> + * The caller must zero-initialize @gpio before configuring it for the
->> + * first attachment and set gpio->desc to an already acquired descriptor.
->> + * The caller must serialize attach and detach calls for the same @gpio
->> + * and call both from sleepable context.
->> + *
->> + * After a successful attach, the caller must detach the GPIO before
->> + * tearing down the card's DAPM resources, including on bind failure.
->> + * The descriptor remains owned by the caller. The descriptor, @gpio
->> + * and @jack must remain valid until detach returns.
->> + */
->> +int snd_soc_jack_attach_gpio(struct snd_soc_jack *jack, struct snd_soc_jack_gpio *gpio)
-> 
-> [Severity: Low]
-> Should callers of snd_soc_jack_attach_gpio() be setting gpio->desc
-> directly while it is marked private?
-> 
-> In include/sound/soc-jack.h, desc is in the /* private: */ section of
-> struct snd_soc_jack_gpio and omitted from its kernel-doc comment, marking
-> it subsystem-internal and hiding it from generated documentation.
-> 
-> Moving desc out of the private section and documenting it, or passing
-> struct gpio_desc *desc as a parameter to snd_soc_jack_attach_gpio(), would
-> keep the public/private boundary consistent.
-> 
+> To: Jaroslav Kysela <perex@perex.cz>
+> To: Takashi Iwai <tiwai@suse.com>
+> To: Joshua Crofts <joshua.crofts1@gmail.com>
+> To: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> Cc: linux-sound@vger.kernel.org
+> ---
 
-I'll document @desc and move it out of private in the structure.
+German, any chance you could test the v2 as well?
 
-Regards,
-Chancel Liu
+Thanks!
+
+-- 
+Kind regards,
+Joshua Crofts
 
