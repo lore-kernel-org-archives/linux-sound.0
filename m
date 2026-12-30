@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613617;
-	b=tkrEA6dYEPACr30k6a0NB8ZgYJhOqZlu2ylvDDIbEYCZE1Y9s4wKLft5wdyzu6ofV2bO
-	 cJjTfMRR+R6eG4MiceNOl5EBS+UYPqVqGN+gxtHCLJlpuAves4Pzu1caqwjhduA8xGfsK
-	 ZgjOXhvhIKUagSFNXs7GBFgYIrbbT9m5U0rIpTNa8jlkf1yLb7dTY71fi3yjnzwW2a8jP
-	 WTgQDQJs8stPEsDSq+DwjbK7Toc4oqMPmnq+9/hearVoJaG7sHahJM1ZseWz+HbwNhuYV
-	 J6vyageuVYsna3YSy+5ngo2HKqqDl0uMbluc3hOUaS6b4/Q52ZQ/OPpT5LtlF1Xe7AA==
+	t=1798614094;
+	b=hUkaarsEuoLF7qv/oagg33iIMkuIRdyWxwGil/jx1wVCGcC6g1o9Efc+Yugww57hbq62
+	 2dRJhqZ4e5MFx7ms1ueGh8L26C/GlPKRs0tBrsBdih58hLYV66Ms78RIeZRKj1638wFf+
+	 zZAuOHfTiP9CmLI7G1vHIG5bXUiY3apiEXsPPL9AEMFEKe8tQTs7MxyaCO4bjcY0PpJlX
+	 KYRJVWgfIRrlUgo1WFEBvEPGQpKEGalw92/VE7HTnVbrTHPFQjF3c1Ab1eUTxQyfrqLV2
+	 6A9hzbPvRO0AYcJMfkb5hQzE7D1WWI+EMV+9wwAnMkK6ZEmlanC9V7evFHyTF0DTWQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613617;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=5Jn4PZkvQt3kQlRk43nnyFaJ8YBXUv9xIdEygo58AMs=;
-	b=y547czTpdXc7PQ7hZbiVPxVZ+2/kxYMlM8DCUe4PhHq5TERdswAAA6MVUE+YzrTv8tfr
-	 iXSOAkD1yAshLJCD1a4eOzDZhGp1fRnNjwB3PNYyLSA9n3XbiXNW8GUwnhMbwJ87D98RQ
-	 uwacKW835GiWvHbm3Qal2IgFGdVFdQw8IXphAAxNgQktR8Kv29Sw+O7k1OjNJmyNVJN+l
-	 VDLcDAVmcM+kJpZoEd81yUOE+r3YBlYKw2S2XzON3xSw8ViRhr+rTIviUjT8fyFTMiQuA
-	 bzI8yKqb/Q+suzupLpzFhl00aZuNoV+gvYfaMZtRhdgHRw5g45gLWpVvlNSZyRT05eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614094;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=ZWMwfZUBHxq5yzCdnvjMgJ0T3Rx7NnQbqiHw9o/9WW4=;
+	b=DjGAA0KY4Lt99qfOp+4H4CYm5aAf7Edn6MJ/G9ZG7AWArGH1xkoIw7hdJjtx3b8abUO4
+	 8zvjfG9aFcKE8kPvYZTzut5eRwSk++mphU45b/ER/w+nzhCSxm8cqysNPa0j3/WGeEKR5
+	 JkJQHV/VKE8BbDQyFchGh4koIqd1k5bNsIaURwfEQJZUP/z5umheFoRhF0rl5WDi7fTcF
+	 +TiF4zA3znKvUV7wLPYe3VHNqfXDsJQ4DWM7pD2feAt+etUbN4NaVEnwng2/A1YQ55HOU
+	 jyO/U86/7nVw1oRP9LItXj/dBQaja2+jnXngglrjUVI2K7vfc0Lj/ESSnN8SVrk+YnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHm1qHX1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G788BNO5;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8134606A31F;
-	Wed, 30 Dec 2026 06:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F2D606A31F;
+	Wed, 30 Dec 2026 07:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F2D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHm1qHX1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209801F000D9;
-	Wed, 30 Dec 2026 06:53:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798613617;
-	bh=5Jn4PZkvQt3kQlRk43nnyFaJ8YBXUv9xIdEygo58AMs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iHm1qHX1d2bfl0liLBwVM5cwZvjfzdojff/4Ssafe/3Ptojhpd8TpOJejhIS8+Xei
-	 vloj1QOvXs/vN5/h0m1XMOvdqALdko+pyWrU1FcGvF0Uezx1c38wkICD+7TnT9ip/j
-	 fUNINiSlzfpUs/b4Aa7pHH4y2q2yuRWuToXRHgMf50GgExVFlsj2b34An12WivbmoS
-	 MuqaTzXJTp7RxnxzffkQfnpZKv2cuUIIVMGJrOkG4zUxje6ronfE+1KotRWiXIbmoy
-	 VwQA+nSK8Ozq388uWnVrc22NhyjtFBIZvJmb5KUhsH3G4tQ0w1dZdV6o0+8OJl9Dm+
-	 mLWy00KzO3SsA==
-Message-ID: <sashiko-outbox-292392@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 2/2] PENDING: ASoC: qcom: sc8280xp: add support for
- Talos Lyra EVK sound card
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Karthik S" <karthik.s@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230064553.2583087-3-karthik.s@oss.qualcomm.com>
-References: <20261230064553.2583087-1-karthik.s@oss.qualcomm.com>
- <20261230064553.2583087-3-karthik.s@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G788BNO5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ZW
+	MwfZUBHxq5yzCdnvjMgJ0T3Rx7NnQbqiHw9o/9WW4=; b=G788BNO5w8S/yhejnH
+	2Mc2L4+6e1/fstQ464GwvVIAF78Oulqb/NPG/SlEIWvk7Jb854ZE+2QieUjQw8HV
+	WXmPOGlZe0hy6gcTNZ0XDLpre0G3KYAoRuCDKRen4rwtUx+RrF0P+c+TTsBB+VM3
+	bRwq3Y9tvbEKhUFSCY3OYHGU4=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDXn0olrDRrazfdOw--.56215S2;
+	Wed, 30 Dec 2026 15:00:54 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ASoC: topology: validate standard kcontrol ops against header type
+Date: Wed, 30 Dec 2026 15:00:53 +0800
+Message-ID: <20261230070053.2570788-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,61 +63,100 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 06:53:36 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgDXn0olrDRrazfdOw--.56215S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZF15Ar13JF1kZFy8Jr4fZrb_yoW5Kw4UpF
+	y0v3y3KF4UXr43ZanIkFy8uF1a9as3Cr9rGFZI93sIvFsFq348WFsrGw15KF13GryY9r97
+	XFWkXr4rGF4qy37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jTXdbUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gYcbGs0rCbZmgAA3O
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: qcom: sc8280xp: commit message contradicts diff on Headset
-  Mic34
---
+Commit 758beab02529 ("ASoC: topology: Create kcontrols based on their
+type") dispatches kcontrol allocation on hdr->type.
+soc_tplg_kcontrol_bind_io() and driver control_load callbacks still pick
+handlers from hdr->ops without checking that standard ops match
+hdr->type.
 
-commit 3c5af1d8b2eab1dcd9ae7506252a1504e0ff2360
-Author: Karthik S <karthik.s@oss.qualcomm.com>
+A malformed topology file can pair SND_SOC_TPLG_TYPE_MIXER with
+SND_SOC_TPLG_CTL_BYTES and TLV flags. soc_tplg_kcontrol_bind_io() then
+casts struct soc_mixer_control to struct soc_bytes_ext and maps hdr to
+struct snd_soc_tplg_bytes_control via container_of(). When the component
+provides matching bytes_ext_ops (as in SOF), registration corrupts
+overlapping fields and TLV ioctls crash or call an invalid pointer.
 
-PENDING: ASoC: qcom: sc8280xp: add support for Talos Lyra EVK sound card
+The reverse mismatch pairs SND_SOC_TPLG_TYPE_BYTES with mixer or enum
+ops. That binds handlers expecting a larger struct onto
+struct soc_bytes_ext. On SOF, sof_control_load() writes dobj->private
+past the end of struct soc_bytes_ext.
 
-This commit adds machine driver support, DAPM routes, and a device tree
-compatible entry for the Talos Lyra EVK sound card in the sc8280xp ASoC
-driver.
+Validate standard SND_SOC_TPLG_CTL_* and SND_SOC_TPLG_DAPM_CTL_* info,
+get, and put op IDs against hdr->type in soc_tplg_kcontrol_bind_io().
+Vendor-specific op IDs stay allowed.
 
-> Also adds Headset Mic34 control and DAPM widget to the existing
-> max98090 definitions shared with qcs615.
+Found by LLM-assisted static analysis. Tested in x86_64 QEMU (KASAN and
+lockdep) with soc-topology-test KUnit (11/11 pass). A malformed
+TYPE_BYTES/CTL_VOLSW blob was accepted before this change and rejected
+with -EINVAL after; valid mixer and TLV bytes controls still pass.
 
-[ ... ]
+Fixes: 758beab02529 ("ASoC: topology: Create kcontrols based on their type")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ sound/soc/soc-topology.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-> diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
-> index afc8d8f2c8c5d..ce04f95809d75 100644
-> --- a/sound/soc/qcom/sc8280xp.c
-> +++ b/sound/soc/qcom/sc8280xp.c
-> @@ -46,9 +46,9 @@ static struct snd_soc_dapm_widget sc8280xp_dapm_widgets=
-[] =3D {
-> =20
->  static const struct snd_kcontrol_new max98090_controls[] =3D {
->  	SOC_DAPM_PIN_SWITCH("Headset Mic12"),
-> -	SOC_DAPM_PIN_SWITCH("Headphone"),
->  	SOC_DAPM_PIN_SWITCH("Headset Mic34"),
->  	SOC_DAPM_PIN_SWITCH("Headset Mic56"),
-> +	SOC_DAPM_PIN_SWITCH("Headphone"),
->  	SOC_DAPM_PIN_SWITCH("Speaker"),
->  	SOC_DAPM_PIN_SWITCH("Receiver"),
->  	SOC_DAPM_PIN_SWITCH("Int Mic"),
+diff --git a/sound/soc/soc-topology.c b/sound/soc/soc-topology.c
+index 4024a3899e0b..377d515b5c28 100644
+--- a/sound/soc/soc-topology.c
++++ b/sound/soc/soc-topology.c
+@@ -149,6 +149,30 @@ static const struct snd_soc_tplg_kcontrol_ops io_ops[] = {
+ 		snd_soc_dapm_put_pin_switch, snd_soc_dapm_info_pin_switch},
+ };
+ 
++static bool soc_tplg_kcontrol_op_valid(u32 type, u32 op_id)
++{
++	switch (op_id) {
++	case SND_SOC_TPLG_CTL_VOLSW:
++	case SND_SOC_TPLG_CTL_VOLSW_SX:
++	case SND_SOC_TPLG_CTL_VOLSW_XR_SX:
++	case SND_SOC_TPLG_CTL_RANGE:
++	case SND_SOC_TPLG_CTL_STROBE:
++	case SND_SOC_TPLG_DAPM_CTL_VOLSW:
++	case SND_SOC_TPLG_DAPM_CTL_PIN:
++		return type == SND_SOC_TPLG_TYPE_MIXER;
++	case SND_SOC_TPLG_CTL_ENUM:
++	case SND_SOC_TPLG_CTL_ENUM_VALUE:
++	case SND_SOC_TPLG_DAPM_CTL_ENUM_DOUBLE:
++	case SND_SOC_TPLG_DAPM_CTL_ENUM_VIRT:
++	case SND_SOC_TPLG_DAPM_CTL_ENUM_VALUE:
++		return type == SND_SOC_TPLG_TYPE_ENUM;
++	case SND_SOC_TPLG_CTL_BYTES:
++		return type == SND_SOC_TPLG_TYPE_BYTES;
++	default:
++		return true;
++	}
++}
++
+ struct soc_tplg_map {
+ 	int uid;
+ 	int kid;
+@@ -466,8 +490,14 @@ static int soc_tplg_kcontrol_bind_io(struct snd_soc_tplg_ctl_hdr *hdr,
+ {
+ 	const struct snd_soc_tplg_kcontrol_ops *ops;
+ 	const struct snd_soc_tplg_bytes_ext_ops *ext_ops;
++	u32 type = le32_to_cpu(hdr->type);
+ 	int num_ops, i;
+ 
++	if (!soc_tplg_kcontrol_op_valid(type, le32_to_cpu(hdr->ops.info)) ||
++	    !soc_tplg_kcontrol_op_valid(type, le32_to_cpu(hdr->ops.get)) ||
++	    !soc_tplg_kcontrol_op_valid(type, le32_to_cpu(hdr->ops.put)))
++		return -EINVAL;
++
+ 	if (le32_to_cpu(hdr->ops.info) == SND_SOC_TPLG_CTL_BYTES
+ 		&& k->iface & SNDRV_CTL_ELEM_IFACE_MIXER
+ 		&& (k->access & SNDRV_CTL_ELEM_ACCESS_TLV_READ
 
-[Severity: Low]
-Does this patch actually add Headset Mic34 to max98090_controls[] and
-max98090_dapm_widgets[]?
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.54.0 (Apple Git-157)
 
-Both the Headset Mic34 control and DAPM widget already exist in the tree.
-The diff leaves max98090_dapm_widgets[] untouched and only moves
-Headphone below Headset Mic56 in max98090_controls[], which alters
-control registration order for other boards using that array.
-
-Also, qcs615_priv_data uses sc8280xp_dapm_widgets with no controls;
-max98090_controls[] and max98090_dapm_widgets[] are shared with
-monza_priv_data and shikra_iqs_priv_data instead.
-
-Dropping the stray reordering in max98090_controls[] and removing the
-second paragraph from the commit message would keep both accurate.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230064553.2583=
-087-1-karthik.s@oss.qualcomm.com?part=3D2
