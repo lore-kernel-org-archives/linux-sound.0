@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798610309;
-	b=JoBvnoHTXjUF5+r6YHS15S1LXtdS/YvYrBdW1OweCOOY5fhLOnqkJk+Sg0kECzwEjbZi
-	 Y7MfTXwVjZYrknOd1UMjRnsm8P5soeptLIoWAuqvNe7KKPjxxLhiUVKFc8wxtPaiF4ICY
-	 CxLYRNGufbz9Iji7CxRsW7d7L1Ys+1jaektjM4QOnkYGjxLxmmRQDV1K9mxYY+NFNpLmq
-	 2VNpQmyeXVTjfrQJcQOqmNSo+EzKgkcSCHH7m/ZR52PgkYKrZoHkpNP3/ZGLFjmoGqDF4
-	 JOq13SkIV2jMFvG9/jjmmZyM2J2/Tg4EHnLAnG+sj+gDFltQiJErka4mtevsqei8BsQ==
+	t=1798610312;
+	b=V8HbN5OWQw6+YLvdniiuWSqGgOU4rXhaZmbXfmBhBgbCwgCqUOvXrid4B7gB1kZCi2U7
+	 gXWJ9vP5vVbxfqRM+hOq7fDrWtrmbJZb0FlQfqt1Md+aHm83u9+3rYjn0nAMOhax/vPpT
+	 pbPB0WmW7IvcpzV+GXRydozWfJT/IJVIeFa8deUFKnWLlZ96OWjedUSnqwamrU2JnLH5h
+	 sT8LhM7N0TDd5UedtCM8JCgXFvJ7DFTltl2tMSRI4JnfeYo6KW846Cxcp2CYCC1/DKlrS
+	 roE/8MKp+WwxqcNnBCAKmBvQI0m+lHizMBuNm0/4pQ3R1INbqfRPhCy73QeyKdCrWpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798610309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798610312;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9mtWZ4ZONdAUswZiC1CjneoeIj4g579kSMnYGfRdEwA=;
-	b=ilyKX2wIz2xhNZPojL5oauJa2CkHUo4/ey9ldu9tQfEbWNMMUTzbP3iMAOGEQ2J2BYNW
-	 e90Tz6PZJrb++980ShxE6UH3+js0pr+hxYSXv9BFytg96thpGd/vVi5cpPT7zrLgvCOYA
-	 LyUqYGReivnrxNjhs6di3QV8JuqiPheFCMoXGEHOQJSI5NrKhltWgXeP8PHghnS7+7OlI
-	 gGnxujexQ3+PGUdMXsh1kOVKHodw+RF83JUfa4osM55GqGAdpWEbTkUQYogFO8XXoqkkz
-	 CFyDng+Z4SK/RESOlpn429CRrx+lInBpguGkyPOD60lROtyR/HX99N6zm/2USUwT4IA==
+	bh=gO3xEDPdzknsQBREWVKvfQaamwoLuPjqSmaqK989TS0=;
+	b=ojl7HM/K0e5XyBfIo9KqqxPlU7fW+cpkNe0f1b68EEvdrKGVqmUTwaWh71wO4w1stEAq
+	 DmyL+RN7raizAuiQiJ4MM8YzsitivL6p35by6RV3POZ1dl+AXgkoztdNkY3T/2z+3QN/v
+	 V9nyNu6UKzonk738lC3LL8aEAtMM9njOmDjy0MDLLXv27q1WeTIOh9lKKPKNh7kr68EMX
+	 0aGXofINQ0LAeVx3c2V1s2hTcfflCj/ZW1OX5Z2jgcuty2sD119rGktp0Gst2TLXRcZNC
+	 7h4qBRLhL2/hQj/dHPW3Grkp5nJmtwI7Bk+92G2vvRl4dKGadf1dhHUo9Qcs4qER9LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pc6k9jct;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CvHGr7uz;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F01606A31F
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 05:58:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15F01606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D790E606A335
+	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 05:58:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D790E606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pc6k9jct
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ffcf1681so9181286c88.1
-        for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 21:58:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CvHGr7uz
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38abd922fc3so10821808eec.0
+        for <linux-sound@vger.kernel.org>; Tue, 29 Dec 2026 21:58:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798610307; x=1799215107; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798610311; x=1799215111; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9mtWZ4ZONdAUswZiC1CjneoeIj4g579kSMnYGfRdEwA=;
-        b=Pc6k9jctR9FC6GPmgyHWkkYC1CRVJ+B5cl/SfShIGhAu1vZwWk4vEyDTl/TCD+FLuN
-         7MLdgPDS8pbhO6Q38d+m7DbX/wMt7nKS3OHrDyKUwJ4uxTU6PV67GxfLALveAVAKezIV
-         62yar+LxvqxC8ud50Z6SRg1D0LGnmcxFsdknjP6c64lw2J+/dEPwA6Nhh6t+BGeVYZoV
-         VkGBIjGWPIfX2lk2lPzC8Ti+A6tMp2qT0fOGzn5ycBXfpDJ9a0FfabQPZouf/ix+AzRC
-         6LYhgOQK6knG6+Hl3VO4KSWKKIiB/SOWB4GKvYA3gM5ON8nOaYUlM+oP9bEt5OsxtabB
-         TClw==
+        bh=gO3xEDPdzknsQBREWVKvfQaamwoLuPjqSmaqK989TS0=;
+        b=CvHGr7uz12snXrL8xMY0kkMirnrizN2ibfIZYV2SnaWKVgHg1HU5ss6gdR1Vb04U1A
+         13C84s0jLFFM+o3nCLKjYpzttafZ3U/JxLUCXVVyXGTpHME9XDZrlEslsNo093D0xw0K
+         2p+qOsZhJwXd6NAzFrrJXk8A3y3E6cs6QdLJke+aSxqpEXFYgcnf5Xtc64//UPsZiTSu
+         Tbm7+CHR4TMEXJ6BtWGn7cWyjub/xYzTh8xbGiBtcy4YcJY3+coKNphUDIWBuea+4LfH
+         sgjnjXbMw56JaPpV2/OXJp8MbGwnfv4FY71ZEQ14rVNv9CSIrUl4Y6DQ0emQYBDcDOVX
+         WBkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798610307; x=1799215107;
+        d=1e100.net; s=20260707; t=1798610311; x=1799215111;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9mtWZ4ZONdAUswZiC1CjneoeIj4g579kSMnYGfRdEwA=;
-        b=miEzcZ2wt5sm9WMfm3zeNU/STlim/dj1B6KZMvr0lBq2Vhdz1KLwNW7BVjGHMsiMsi
-         5OSPyVOh8fuVGNQn/oEVXw/yw5G3pMzICufCC46sLC4YgJzaR/mFAQvInCmBCfT78ffY
-         1gLKntVNogL7KJoqoQWOmrnGsUwhVoPH4/IYrDJpJ0pNyz1wtRJZ2PstZXdZH7alyA+d
-         f7i2MYFeF+ePwod6HQiXIqObtVTJfxnA5atIzWuEQEmJ9NXeoRYR9OiUrBm9inj53wuz
-         5MxUrpf8eZHyPFCVUHt5M0+yIyS1fig89wQC7Td4eYPUMfII3zbD06HNtiESMygaMFp2
-         HT4Q==
-X-Forwarded-Encrypted: i=1; AL+hErG3o6Z4fv+ps8O4HOkFZd+K0j21s7fJOjXrzcyNVEL/Gi5iHmWnRVdaqhayQFLiEBt2vmgMB01PbL8eig==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGelRvuN1LrVH5JqgGo3HzUmZt52Zp1cSVYmp+I9vY7C51hNQ4E
-	Z82BDUUTvFZd3eqSKGod/I1NyQAcsQ81kq8GRmfv+rohOfX0IY5C1olS
-X-Gm-Gg: AZFdTZfkdLPia36MGYp+4zrPMX6ZSTx7mFhad0SgeBzBePVcB/yq/Jf0c7KEERAE7ON
-	02UftRXdDUmigcRswABFCji40aEalF9n2Hooxy3Qk77lCMECeBNzDhVBIUz+norbqQWHev9LQVg
-	VBIjEQrfq4tCpKzqHohoNCjGaPT7kngnYJAqEgJm+AqwUb5xJTPMxj4dcHMJw+qQQx1LK7Wputb
-	5hA0LLeR+p2Bj5k2rdht5vDNtwepziG+qYcbYPDAe/SGaQOLnyJjiC9KJgs/VMkPkdmsUjUQhn1
-	CE3a8DATApGAK6Y3u2KNJ2aFI13M0TyqkIZ1AUDBqkVju0QDbk4ilk//3UZMAzYwPnt0tcyHChx
-	u8z9PiULL17/WfJibY6ZqLOAO1GJv2MxjfNHjYDvxYHoHLvbgGwg5Q7Gj3an8Ob2c2u8vwNL3j1
-	NUQDnLs7g2Ay5nmV/Hwxu851IErhgRzhHAjeo+2hH1IwIc00OwHtEvzkbWf2cdyDq/H/eZoSf+J
-	EXrZS/nLN10jxTpHYtQESt35LISUNN2fOi/RW2wgcfsSnpTLEdHWa0imw70vYx+qFbIeM1eth9l
-	6RLUzyOr0Ko5jx0kkhZ4deYRlQCFDPVf9F3zlhZLe5n++eS0DvtYq4ox7A6rRDNvcpmPZc/4XZr
-	jCzcpkkZgKIzRJvOd2CBDMiz4uTTPWNu76R/RFNHM7DPj6dqU2Mxm4Rrd
-X-Received: by 2002:a05:701a:694c:20b0:1b7:7b48:31b6 with SMTP id a92af1059eb24-1c9ba356197mr24278573c88.31.1798610307072;
-        Tue, 29 Dec 2026 21:58:27 -0800 (PST)
+        bh=gO3xEDPdzknsQBREWVKvfQaamwoLuPjqSmaqK989TS0=;
+        b=FX1edEbLcg/vCOtMvB3E7z1si3R32KNaVLq3897gKdJqDvdF7JAOUW8uRJ4h4ZP1bf
+         zdRc53HekwUu11O38Hk9MeD/lkArk6RGzjWqqPwWv/QdX8DjkSH/KgAVJM+Tocza4TBH
+         D/InQH4RZG6OHQQqoxv9PPknuezJOhu430t9Rg3WwRJnyRQumwHMGn70jWlkneufoF89
+         pAeGFWmskk238D5MD80zd3i/XDJHHiW4RJsK07TTq9P77tqjhuzKC5qEqbhsfqPG+YWM
+         4vnqkWr6mXtGAjZwv6plH2rXi9+cqs6GB+0tl1GF3EBo3WRNx2fFh8kXRCoPc6Km2YS9
+         LrvQ==
+X-Forwarded-Encrypted: i=1; AL+hErHGEtdUarW/F0TF2FTw0FqDcVlAvsoRmLueRPFz4hbr/WT3NZB4dIGuSH6pfmY/3bYowh9gx+b2X37n2Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uERLDZ24PhoVGODX1WiJts3q876N4UMvpL2hmLf8KOWX+FfyGxd
+	eSxU8Enu/iFzYzg5qlsox8i+Php1fnZ8ZeYhUvBMy3iqedSqSH5wsxGZ
+X-Gm-Gg: AZFdTZcULgOfo4ejc7/7GmpFSR0N3GMho2c5vQEqTqOPy7Kd/WOcQRVHxNOkTqORf7o
+	i1cse9DSW0DCLhFPPmjk2VNGCAiEcUEGUag68CcO7ZuQ70ln+dmOYzvPFfhrVtb/R+b/U7BFcMA
+	2/n+0DQNDdocjdMd5OtKyhiOC9kmSCguQOp2mp7cJFcnuYQ7uqVGtcgANa+Q4dYr9L4xnBG9mvw
+	lZFLRmO9vDbXltwUYbQKmulgwLuoT78lf5MuiZkow/iBPhotBTfXJbFvaMzxGXs0jxSSBezTR+j
+	FALTN2Si6nNDCwrBALiSPGvR/49vD8qx040LH+xVjjFGLpTtDR9FLs37J0hl7An5/7ownyjuAHw
+	2lCChc4F6v/LiFnNLzrIUdr6YeKTFF5V5x9wQ/NAGiILlZgJKxdOLYSkBTsjuPOTBB2h4zcaFSg
+	4JK/j/UvJ3zYPIW+zmSDODXuToxZ8YrpwIHK8q+ykXqSIQleSsXGTKHUe1taP62nnie7JBP4QMN
+	3QNPu0sb8VygWzdmDiLqj4pNqLM7LdaO99DEXeziXJHP+qVfYNrg/TaO3GqYBEI8eD2DVoTz9bT
+	qLLVdW7wfkND7FXvpHkUiAUfzCpM9Y+TAM1t0u6JU3kqjiqGUWQEqWx6MKWPUe2PXVuo6mkXaOL
+	bp3vJBN4R4Fi1etXjHNFeeS8SacnnJ8Xq+LY=
+X-Received: by 2002:a05:7300:6ca8:b0:386:a816:ca16 with SMTP id 5a478bee46e88-38b278840cemr34617702eec.15.1798610310753;
+        Tue, 29 Dec 2026 21:58:30 -0800 (PST)
 Received: from Gris-Laptop.cdoffice.cucloud.cn ([112.193.201.195])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm106907158c88.8.2026.12.29.21.58.23
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm106907158c88.8.2026.12.29.21.58.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 21:58:26 -0800 (PST)
+        Tue, 29 Dec 2026 21:58:30 -0800 (PST)
 From: Gris Ge <cnfourt@gmail.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Gris Ge <cnfourt@gmail.com>,
@@ -88,15 +88,16 @@ Cc: Gris Ge <cnfourt@gmail.com>,
 	Takashi Iwai <tiwai@suse.com>,
 	linux-sound@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 4/5] ASoC: rt721-sdca: clear jack on card teardown
-Date: Wed, 30 Dec 2026 13:57:57 +0800
-Message-ID: <20261230055803.9701-5-cnfourt@gmail.com>
+Subject: [PATCH v3 5/5] ASoC: rt722-sdca: clear jack on card teardown
+Date: Wed, 30 Dec 2026 13:57:58 +0800
+Message-ID: <20261230055803.9701-6-cnfourt@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230055803.9701-4-cnfourt@gmail.com>
+In-Reply-To: <20261230055803.9701-5-cnfourt@gmail.com>
 References: <20261230055803.9701-1-cnfourt@gmail.com>
  <20261230055803.9701-2-cnfourt@gmail.com>
  <20261230055803.9701-3-cnfourt@gmail.com>
  <20261230055803.9701-4-cnfourt@gmail.com>
+ <20261230055803.9701-5-cnfourt@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -108,7 +109,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The machine card owns `ctx->sdw_headset`. rt721-sdca can stay bound
+The machine card owns `ctx->sdw_headset`. rt722-sdca can stay bound
 after the card is removed, so a pending jack work item can report
 through the freed jack and fault in `snd_jack_report()`.
 
@@ -122,16 +123,16 @@ kills the worker while the work item is still marked running, and later
 suspend wait forever in `__flush_work()`.
 
 Clear the jack, cancel both delayed jack work items, disable the
-hardware jack and button interrupts, and release stale HIDTX ownership
-from the rt721-sdca `set_jack(NULL)` path, which card teardown invokes
-before disconnecting the card. Call that path from the component
-`.remove` callback as a fallback, serialize the `hs_jack` update against
-the interrupt callback, jack init and work handlers with
-disable_irq_lock, clear all software jack state including
-`last_real_JD` even if runtime PM resume fails or an interrupt I/O
-error occurs, check card instantiation in the button polling work, and
-do not re-arm jack work once the jack is gone. Release any stale HIDTX
-ownership on rebind as well.
+hardware jack and button interrupts, clear the GE trigger bit, and
+release stale HIDTX ownership from the rt722-sdca `set_jack(NULL)` path,
+which card teardown invokes before disconnecting the card. Call that
+path from the component `.remove` callback as a fallback, serialize the
+`hs_jack` update against the interrupt callback, jack init and work
+handlers with disable_irq_lock, clear software jack state even if
+runtime PM resume fails or an interrupt I/O error occurs, check card
+instantiation in the button polling work, and do not re-arm jack work
+once the jack is gone. Release any stale HIDTX ownership on rebind as
+well.
 
 Keep runtime PM enabled until after the devm component release so the
 component `.remove` path can disable the hardware interrupts even if the
@@ -142,338 +143,289 @@ Use `devm_mutex_init()` for the codec mutexes so they remain valid
 until after the component `.remove` callback runs; the SoundWire
 driver's `.remove` callback executes before the devm component release.
 
-Fixes: 86ce355c1f9a ("ASoC: rt721-sdca: Add RT721 SDCA driver")
+Fixes: 7f5d6036ca00 ("ASoC: rt722-sdca: Add RT722 SDCA driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gris Ge <cnfourt@gmail.com>
 ---
- sound/soc/codecs/rt721-sdca-sdw.c |  59 ++++++-----
- sound/soc/codecs/rt721-sdca.c     | 169 +++++++++++++++++++++++-------
- sound/soc/codecs/rt721-sdca.h     |  12 +++
- 3 files changed, 175 insertions(+), 65 deletions(-)
+ sound/soc/codecs/rt722-sdca-sdw.c |  49 ++++-----
+ sound/soc/codecs/rt722-sdca.c     | 158 +++++++++++++++++++++++-------
+ sound/soc/codecs/rt722-sdca.h     |   8 ++
+ 3 files changed, 159 insertions(+), 56 deletions(-)
 
-diff --git a/sound/soc/codecs/rt721-sdca-sdw.c b/sound/soc/codecs/rt721-sdca-sdw.c
-index ee29f57272e3..a7f125a7f227 100644
---- a/sound/soc/codecs/rt721-sdca-sdw.c
-+++ b/sound/soc/codecs/rt721-sdca-sdw.c
-@@ -245,17 +245,20 @@ static int rt721_sdca_update_status(struct sdw_slave *slave,
- 		rt721->hw_init = false;
+diff --git a/sound/soc/codecs/rt722-sdca-sdw.c b/sound/soc/codecs/rt722-sdca-sdw.c
+index 5218025fb6ea..52683896cafc 100644
+--- a/sound/soc/codecs/rt722-sdca-sdw.c
++++ b/sound/soc/codecs/rt722-sdca-sdw.c
+@@ -259,17 +259,20 @@ static int rt722_sdca_update_status(struct sdw_slave *slave,
+ 		rt722->hw_init = false;
  
  	if (status == SDW_SLAVE_ATTACHED) {
--		if (rt721->hs_jack) {
+-		if (rt722->hs_jack) {
 -		/*
 -		 * Due to the SCP_SDCA_INTMASK will be cleared by any reset, and then
 -		 * if the device attached again, we will need to set the setting back.
 -		 * It could avoid losing the jack detection interrupt.
--		 * This also could sync with the cache value as the rt721_sdca_jack_init set.
+-		 * This also could sync with the cache value as the rt722_sdca_jack_init set.
 -		 */
--			sdw_write_no_pm(rt721->slave, SDW_SCP_SDCA_INTMASK1,
+-			sdw_write_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK1,
 -				SDW_SCP_SDCA_INTMASK_SDCA_0);
--			sdw_write_no_pm(rt721->slave, SDW_SCP_SDCA_INTMASK2,
+-			sdw_write_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK2,
 -				SDW_SCP_SDCA_INTMASK_SDCA_8);
-+		scoped_guard(mutex, &rt721->disable_irq_lock) {
-+			if (READ_ONCE(rt721->hs_jack)) {
++		scoped_guard(mutex, &rt722->disable_irq_lock) {
++			if (READ_ONCE(rt722->hs_jack)) {
 +				/*
 +				 * Due to the SCP_SDCA_INTMASK will be cleared by any
 +				 * reset, and then if the device attached again, we will
 +				 * need to set the setting back. It could avoid losing the
 +				 * jack detection interrupt. This also could sync with the
-+				 * cache value as the rt721_sdca_jack_init set.
++				 * cache value as the rt722_sdca_jack_init set.
 +				 */
-+				sdw_write_no_pm(rt721->slave, SDW_SCP_SDCA_INTMASK1,
++				sdw_write_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK1,
 +					SDW_SCP_SDCA_INTMASK_SDCA_0);
-+				sdw_write_no_pm(rt721->slave, SDW_SCP_SDCA_INTMASK2,
++				sdw_write_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK2,
 +					SDW_SCP_SDCA_INTMASK_SDCA_8);
 +			}
  		}
  	}
  
-@@ -349,11 +352,6 @@ static int rt721_sdca_interrupt_callback(struct sdw_slave *slave,
- 	int count = 0, retry = 3;
- 	unsigned int sdca_cascade, scp_sdca_stat1, scp_sdca_stat2 = 0;
+@@ -438,15 +441,21 @@ static int rt722_sdca_interrupt_callback(struct sdw_slave *slave,
+ 			"%s scp_sdca_stat1=0x%x, scp_sdca_stat2=0x%x\n", __func__,
+ 			rt722->scp_sdca_stat1, rt722->scp_sdca_stat2);
  
--	if (rt721->imp_sensing_ongoing && rt721->wf_id == RT721_S)
--		dev_info(&slave->dev,
--			"%s: IRQ arrived DURING impedance sensing\n",
--			__func__);
--
- 	if (cancel_delayed_work_sync(&rt721->jack_detect_work)) {
- 		dev_warn(&slave->dev, "%s the pending delayed_work was cancelled", __func__);
- 		/* avoid the HID owner doesn't change to device */
-@@ -370,6 +368,11 @@ static int rt721_sdca_interrupt_callback(struct sdw_slave *slave,
- 	 */
- 	mutex_lock(&rt721->disable_irq_lock);
+-	if (status->sdca_cascade && !rt722->disable_irq)
++	if (status->sdca_cascade && READ_ONCE(rt722->hs_jack) &&
++	    !rt722->disable_irq)
+ 		mod_delayed_work(system_power_efficient_wq,
+ 			&rt722->jack_detect_work, msecs_to_jiffies(280));
  
-+	if (rt721->imp_sensing_ongoing && rt721->wf_id == RT721_S)
-+		dev_info(&slave->dev,
-+			"%s: IRQ arrived DURING impedance sensing\n",
-+			__func__);
++	if (!READ_ONCE(rt722->hs_jack))
++		rt722_sdca_clear_jack_state(rt722);
 +
- 	ret = sdw_read_no_pm(rt721->slave, SDW_SCP_SDCA_INT1);
- 	if (ret < 0)
- 		goto io_error;
-@@ -431,7 +434,8 @@ static int rt721_sdca_interrupt_callback(struct sdw_slave *slave,
- 	ret = sdw_read_no_pm(rt721->slave, SDW_SCP_SDCA_INT1);
- 	ret = sdw_read_no_pm(rt721->slave, SDW_SCP_SDCA_INT2);
- 
--	if (status->sdca_cascade && !rt721->disable_irq) {
-+	if (status->sdca_cascade && READ_ONCE(rt721->hs_jack) &&
-+	    !rt721->disable_irq) {
- 		unsigned int delay_ms = 280;
- 
- 		if (rt721->imp_sensing_ongoing && rt721->wf_id == RT721_S)
-@@ -441,11 +445,16 @@ static int rt721_sdca_interrupt_callback(struct sdw_slave *slave,
- 			&rt721->jack_detect_work, msecs_to_jiffies(delay_ms));
- 	}
- 
-+	if (!READ_ONCE(rt721->hs_jack))
-+		rt721_sdca_clear_jack_state(rt721);
-+
- 	mutex_unlock(&rt721->disable_irq_lock);
+ 	mutex_unlock(&rt722->disable_irq_lock);
  
  	return 0;
  
  io_error:
-+	if (!READ_ONCE(rt721->hs_jack))
-+		rt721_sdca_clear_jack_state(rt721);
- 	mutex_unlock(&rt721->disable_irq_lock);
++	if (!READ_ONCE(rt722->hs_jack))
++		rt722_sdca_clear_jack_state(rt722);
+ 	mutex_unlock(&rt722->disable_irq_lock);
  	pr_err_ratelimited("IO error in %s, ret %d\n", __func__, ret);
  	return ret;
-@@ -480,12 +489,6 @@ static void rt721_sdca_sdw_remove(struct sdw_slave *slave)
+@@ -479,12 +488,6 @@ static void rt722_sdca_sdw_remove(struct sdw_slave *slave)
  
- 	cancel_delayed_work_sync(&rt721->jack_detect_work);
- 	cancel_delayed_work_sync(&rt721->jack_btn_check_work);
+ 	cancel_delayed_work_sync(&rt722->jack_detect_work);
+ 	cancel_delayed_work_sync(&rt722->jack_btn_check_work);
 -
--	if (rt721->first_hw_init)
+-	if (rt722->first_hw_init)
 -		pm_runtime_disable(&slave->dev);
 -
--	mutex_destroy(&rt721->calibrate_mutex);
--	mutex_destroy(&rt721->disable_irq_lock);
+-	mutex_destroy(&rt722->calibrate_mutex);
+-	mutex_destroy(&rt722->disable_irq_lock);
  }
  
- static void rt721_sdca_sdw_shutdown(struct sdw_slave *slave)
-@@ -571,10 +574,12 @@ static int rt721_sdca_dev_resume(struct device *dev)
+ static const struct sdw_device_id rt722_sdca_id[] = {
+@@ -552,10 +555,12 @@ static int rt722_sdca_dev_resume(struct device *dev)
  	if (!slave->unattach_request) {
- 		scoped_guard(mutex, &rt721->disable_irq_lock) {
- 			if (rt721->disable_irq) {
+ 		scoped_guard(mutex, &rt722->disable_irq_lock) {
+ 			if (rt722->disable_irq) {
 -				sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK1,
 -						SDW_SCP_SDCA_INTMASK_SDCA_0);
 -				sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK2,
 -						SDW_SCP_SDCA_INTMASK_SDCA_8);
-+				if (READ_ONCE(rt721->hs_jack)) {
++				if (READ_ONCE(rt722->hs_jack)) {
 +					sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK1,
 +							SDW_SCP_SDCA_INTMASK_SDCA_0);
 +					sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK2,
 +							SDW_SCP_SDCA_INTMASK_SDCA_8);
 +				}
- 				rt721->disable_irq = false;
+ 				rt722->disable_irq = false;
  			}
  		}
-diff --git a/sound/soc/codecs/rt721-sdca.c b/sound/soc/codecs/rt721-sdca.c
-index 8bca6b553977..b1465180636d 100644
---- a/sound/soc/codecs/rt721-sdca.c
-+++ b/sound/soc/codecs/rt721-sdca.c
+diff --git a/sound/soc/codecs/rt722-sdca.c b/sound/soc/codecs/rt722-sdca.c
+index 40942779aadc..81931e9781e2 100644
+--- a/sound/soc/codecs/rt722-sdca.c
++++ b/sound/soc/codecs/rt722-sdca.c
 @@ -9,6 +9,7 @@
+ #include <linux/cleanup.h>
  #include <linux/bitops.h>
- #include <sound/core.h>
  #include <linux/delay.h>
 +#include <linux/device.h>
+ #include <linux/dmi.h>
+ #include <linux/firmware.h>
  #include <linux/init.h>
- #include <sound/initval.h>
- #include <sound/jack.h>
-@@ -106,12 +107,16 @@ static void rt721_sdca_jack_detect_handler(struct work_struct *work)
+@@ -255,9 +256,13 @@ static void rt722_sdca_jack_detect_handler(struct work_struct *work)
  {
- 	struct rt721_sdca_priv *rt721 =
- 		container_of(work, struct rt721_sdca_priv, jack_detect_work.work);
+ 	struct rt722_sdca_priv *rt722 =
+ 		container_of(work, struct rt722_sdca_priv, jack_detect_work.work);
 +	struct snd_soc_jack *hs_jack;
- 	unsigned int sta_mode = 0;
- 	int btn_type = 0;
- 	int retry, retry_loop = 40;
- 	int real_JD;
+ 	int btn_type = 0, ret;
  
--	if (!rt721->hs_jack)
-+	guard(mutex)(&rt721->disable_irq_lock);
+-	if (!rt722->hs_jack)
++	guard(mutex)(&rt722->disable_irq_lock);
 +
-+	hs_jack = READ_ONCE(rt721->hs_jack);
++	hs_jack = READ_ONCE(rt722->hs_jack);
 +	if (!hs_jack)
  		return;
  
- 	if (!rt721->component->card || !rt721->component->card->instantiated)
-@@ -170,10 +175,10 @@ static void rt721_sdca_jack_detect_handler(struct work_struct *work)
- 					__func__, rt721->jack_type);
- 				rt721->imp_sensing_done = true;
- 				rt721->last_real_JD = real_JD;
--				snd_soc_jack_report(rt721->hs_jack, rt721->jack_type,
--					SND_JACK_HEADSET |
--					SND_JACK_BTN_0 | SND_JACK_BTN_1 |
--					SND_JACK_BTN_2 | SND_JACK_BTN_3);
-+				snd_soc_jack_report(hs_jack, rt721->jack_type,
-+						    SND_JACK_HEADSET |
-+						    SND_JACK_BTN_0 | SND_JACK_BTN_1 |
-+						    SND_JACK_BTN_2 | SND_JACK_BTN_3);
- 				return;
- 			}
- 
-@@ -258,7 +263,7 @@ static void rt721_sdca_jack_detect_handler(struct work_struct *work)
+ 	if (!rt722->component->card || !rt722->component->card->instantiated)
+@@ -281,7 +286,7 @@ static void rt722_sdca_jack_detect_handler(struct work_struct *work)
  			mask |= SND_JACK_BTN_0 | SND_JACK_BTN_1 |
  				SND_JACK_BTN_2 | SND_JACK_BTN_3;
  
--		snd_soc_jack_report(rt721->hs_jack, rt721->jack_type, mask);
-+		snd_soc_jack_report(hs_jack, rt721->jack_type, mask);
+-		snd_soc_jack_report(rt722->hs_jack, rt722->jack_type, mask);
++		snd_soc_jack_report(hs_jack, rt722->jack_type, mask);
  		return;
  	}
  
-@@ -273,20 +278,22 @@ static void rt721_sdca_jack_detect_handler(struct work_struct *work)
+@@ -296,20 +301,22 @@ static void rt722_sdca_jack_detect_handler(struct work_struct *work)
  		"in %s, scp_sdca_stat1=0x%x, scp_sdca_stat2=0x%x\n", __func__,
- 		rt721->scp_sdca_stat1, rt721->scp_sdca_stat2);
+ 		rt722->scp_sdca_stat1, rt722->scp_sdca_stat2);
  
--	snd_soc_jack_report(rt721->hs_jack, rt721->jack_type | btn_type,
+-	snd_soc_jack_report(rt722->hs_jack, rt722->jack_type | btn_type,
 -			SND_JACK_HEADSET |
 -			SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 -			SND_JACK_BTN_2 | SND_JACK_BTN_3);
-+	snd_soc_jack_report(hs_jack, rt721->jack_type | btn_type,
++	snd_soc_jack_report(hs_jack, rt722->jack_type | btn_type,
 +			    SND_JACK_HEADSET |
 +			    SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 +			    SND_JACK_BTN_2 | SND_JACK_BTN_3);
  
  	if (btn_type) {
  		/* button released */
--		snd_soc_jack_report(rt721->hs_jack, rt721->jack_type,
+-		snd_soc_jack_report(rt722->hs_jack, rt722->jack_type,
 -			SND_JACK_HEADSET |
 -			SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 -			SND_JACK_BTN_2 | SND_JACK_BTN_3);
 -
 -		mod_delayed_work(system_power_efficient_wq,
--			&rt721->jack_btn_check_work, msecs_to_jiffies(200));
-+		snd_soc_jack_report(hs_jack, rt721->jack_type,
+-			&rt722->jack_btn_check_work, msecs_to_jiffies(200));
++		snd_soc_jack_report(hs_jack, rt722->jack_type,
 +				    SND_JACK_HEADSET |
 +				    SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 +				    SND_JACK_BTN_2 | SND_JACK_BTN_3);
 +
-+		if (READ_ONCE(rt721->hs_jack) && rt721->component->card &&
-+		    rt721->component->card->instantiated)
++		if (READ_ONCE(rt722->hs_jack) && rt722->component->card &&
++		    rt722->component->card->instantiated)
 +			mod_delayed_work(system_power_efficient_wq,
-+				&rt721->jack_btn_check_work, msecs_to_jiffies(200));
++				&rt722->jack_btn_check_work, msecs_to_jiffies(200));
  	}
  }
  
-@@ -294,10 +301,20 @@ static void rt721_sdca_btn_check_handler(struct work_struct *work)
+@@ -317,10 +324,20 @@ static void rt722_sdca_btn_check_handler(struct work_struct *work)
  {
- 	struct rt721_sdca_priv *rt721 =
- 		container_of(work, struct rt721_sdca_priv, jack_btn_check_work.work);
+ 	struct rt722_sdca_priv *rt722 =
+ 		container_of(work, struct rt722_sdca_priv, jack_btn_check_work.work);
 +	struct snd_soc_jack *hs_jack;
  	int btn_type = 0, ret, idx;
  	unsigned int det_mode, offset, val;
  	unsigned char buf[3];
  
-+	guard(mutex)(&rt721->disable_irq_lock);
++	guard(mutex)(&rt722->disable_irq_lock);
 +
-+	hs_jack = READ_ONCE(rt721->hs_jack);
++	hs_jack = READ_ONCE(rt722->hs_jack);
 +	if (!hs_jack)
 +		return;
 +
-+	if (!rt721->component->card || !rt721->component->card->instantiated)
++	if (!rt722->component->card || !rt722->component->card->instantiated)
 +		return;
 +
- 	ret = regmap_read(rt721->regmap,
- 		SDW_SDCA_CTL(FUNC_NUM_JACK_CODEC, RT721_SDCA_ENT_GE49,
- 			RT721_SDCA_CTL_DETECTED_MODE, 0), &det_mode);
-@@ -331,20 +348,22 @@ static void rt721_sdca_btn_check_handler(struct work_struct *work)
- 	}
+ 	ret = regmap_read(rt722->regmap,
+ 		SDW_SDCA_CTL(FUNC_NUM_JACK_CODEC, RT722_SDCA_ENT_GE49,
+ 			RT722_SDCA_CTL_DETECTED_MODE, 0), &det_mode);
+@@ -350,20 +367,22 @@ static void rt722_sdca_btn_check_handler(struct work_struct *work)
+ 		rt722->jack_type = 0;
  
- 	dev_dbg(&rt721->slave->dev, "%s, btn_type=0x%x\n",	__func__, btn_type);
--	snd_soc_jack_report(rt721->hs_jack, rt721->jack_type | btn_type,
+ 	dev_dbg(&rt722->slave->dev, "%s, btn_type=0x%x\n",	__func__, btn_type);
+-	snd_soc_jack_report(rt722->hs_jack, rt722->jack_type | btn_type,
 -			SND_JACK_HEADSET |
 -			SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 -			SND_JACK_BTN_2 | SND_JACK_BTN_3);
-+	snd_soc_jack_report(hs_jack, rt721->jack_type | btn_type,
++	snd_soc_jack_report(hs_jack, rt722->jack_type | btn_type,
 +			    SND_JACK_HEADSET |
 +			    SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 +			    SND_JACK_BTN_2 | SND_JACK_BTN_3);
  
  	if (btn_type) {
  		/* button released */
--		snd_soc_jack_report(rt721->hs_jack, rt721->jack_type,
+-		snd_soc_jack_report(rt722->hs_jack, rt722->jack_type,
 -			SND_JACK_HEADSET |
 -			SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 -			SND_JACK_BTN_2 | SND_JACK_BTN_3);
 -
 -		mod_delayed_work(system_power_efficient_wq,
--			&rt721->jack_btn_check_work, msecs_to_jiffies(200));
-+		snd_soc_jack_report(hs_jack, rt721->jack_type,
+-			&rt722->jack_btn_check_work, msecs_to_jiffies(200));
++		snd_soc_jack_report(hs_jack, rt722->jack_type,
 +				    SND_JACK_HEADSET |
 +				    SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 +				    SND_JACK_BTN_2 | SND_JACK_BTN_3);
 +
-+		if (READ_ONCE(rt721->hs_jack) && rt721->component->card &&
-+		    rt721->component->card->instantiated)
++		if (READ_ONCE(rt722->hs_jack) && rt722->component->card &&
++		    rt722->component->card->instantiated)
 +			mod_delayed_work(system_power_efficient_wq,
-+				&rt721->jack_btn_check_work, msecs_to_jiffies(200));
++				&rt722->jack_btn_check_work, msecs_to_jiffies(200));
  	}
  
  	return;
-@@ -750,7 +769,13 @@ static void rt721u_sdca_jack_preset(struct rt721_sdca_priv *rt721)
- static void rt721_sdca_jack_init(struct rt721_sdca_priv *rt721)
+@@ -375,7 +394,12 @@ static void rt722_sdca_btn_check_handler(struct work_struct *work)
+ static void rt722_sdca_jack_init(struct rt722_sdca_priv *rt722)
  {
- 	guard(mutex)(&rt721->calibrate_mutex);
--	if (rt721->hs_jack) {
-+	guard(mutex)(&rt721->disable_irq_lock);
+ 	guard(mutex)(&rt722->calibrate_mutex);
+-	if (rt722->hs_jack) {
++	guard(mutex)(&rt722->disable_irq_lock);
 +
-+	if (READ_ONCE(rt721->hs_jack)) {
++	if (READ_ONCE(rt722->hs_jack)) {
 +		/* Return any stale HIDTX ownership left while no card was bound. */
-+		rt_sdca_button_detect(rt721->regmap, RT721_SDCA_ENT_HID01,
-+			RT721_BUF_ADDR_HID1, RT721_SDCA_HID_ID);
++		rt722_sdca_button_detect(rt722);
 +
- 		sdw_write_no_pm(rt721->slave, SDW_SCP_SDCA_INTMASK1,
+ 		/* set SCP_SDCA_IntMask1[0]=1 */
+ 		sdw_write_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK1,
  			SDW_SCP_SDCA_INTMASK_SDCA_0);
- 		sdw_write_no_pm(rt721->slave, SDW_SCP_SDCA_INTMASK2,
-@@ -768,6 +793,23 @@ static void rt721_sdca_jack_init(struct rt721_sdca_priv *rt721)
- 			RT721_XU_REL_CTRL, 0x0000);
- 		rt_sdca_index_update_bits(rt721->mbq_regmap, RT721_HDA_SDCA_FLOAT,
- 			RT721_GE_REL_CTRL1, 0x4000, 0x4000);
+@@ -396,6 +420,21 @@ static void rt722_sdca_jack_init(struct rt722_sdca_priv *rt722)
+ 		/* trigger GE interrupt */
+ 		rt722_sdca_index_update_bits(rt722, RT722_VENDOR_HDA_CTL,
+ 			RT722_GE_RELATED_CTL2, 0x4000, 0x4000);
 +	} else {
 +		/* disable SDCA jack and button interrupts */
-+		sdw_update_no_pm(rt721->slave, SDW_SCP_SDCA_INTMASK1,
++		sdw_update_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK1,
 +			SDW_SCP_SDCA_INTMASK_SDCA_0, 0);
-+		sdw_update_no_pm(rt721->slave, SDW_SCP_SDCA_INTMASK2,
++		sdw_update_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK2,
 +			SDW_SCP_SDCA_INTMASK_SDCA_8, 0);
++		rt722_sdca_index_update_bits(rt722, RT722_VENDOR_HDA_CTL,
++			RT722_GE_RELATED_CTL2, 0x4000, 0x0000);
 +
-+		rt_sdca_index_update_bits(rt721->mbq_regmap, RT721_HDA_SDCA_FLOAT,
-+			RT721_GE_REL_CTRL1, 0x4000, 0x0000);
-+
-+		rt721_sdca_clear_jack_state(rt721);
++		rt722_sdca_clear_jack_state(rt722);
 +
 +		/* Return any pending HIDTX ownership to the device. */
-+		rt_sdca_button_detect(rt721->regmap, RT721_SDCA_ENT_HID01,
-+			RT721_BUF_ADDR_HID1, RT721_SDCA_HID_ID);
++		rt722_sdca_button_detect(rt722);
 +
-+		dev_dbg(&rt721->slave->dev, "in %s disable\n", __func__);
++		dev_dbg(&rt722->slave->dev, "in %s disable\n", __func__);
  	}
  }
  
-@@ -777,7 +819,21 @@ static int rt721_sdca_set_jack_detect(struct snd_soc_component *component,
- 	struct rt721_sdca_priv *rt721 = snd_soc_component_get_drvdata(component);
+@@ -405,7 +444,21 @@ static int rt722_sdca_set_jack_detect(struct snd_soc_component *component,
+ 	struct rt722_sdca_priv *rt722 = snd_soc_component_get_drvdata(component);
  	int ret;
  
--	rt721->hs_jack = hs_jack;
-+	scoped_guard(mutex, &rt721->disable_irq_lock) {
-+		WRITE_ONCE(rt721->hs_jack, hs_jack);
+-	rt722->hs_jack = hs_jack;
++	scoped_guard(mutex, &rt722->disable_irq_lock) {
++		WRITE_ONCE(rt722->hs_jack, hs_jack);
 +		if (!hs_jack)
-+			rt721_sdca_clear_jack_state(rt721);
++			rt722_sdca_clear_jack_state(rt722);
 +	}
 +	if (!hs_jack) {
-+		cancel_delayed_work_sync(&rt721->jack_detect_work);
-+		cancel_delayed_work_sync(&rt721->jack_btn_check_work);
-+		scoped_guard(mutex, &rt721->disable_irq_lock)
-+			rt721_sdca_clear_jack_state(rt721);
++		cancel_delayed_work_sync(&rt722->jack_detect_work);
++		cancel_delayed_work_sync(&rt722->jack_btn_check_work);
++		scoped_guard(mutex, &rt722->disable_irq_lock)
++			rt722_sdca_clear_jack_state(rt722);
 +	}
 +
-+	scoped_guard(mutex, &rt721->disable_irq_lock)
-+		if (!rt721->first_hw_init)
++	scoped_guard(mutex, &rt722->disable_irq_lock)
++		if (!rt722->first_hw_init)
 +			return 0;
  
  	ret = pm_runtime_resume_and_get(component->dev);
  	if (ret < 0) {
-@@ -797,6 +853,17 @@ static int rt721_sdca_set_jack_detect(struct snd_soc_component *component,
+@@ -425,6 +478,17 @@ static int rt722_sdca_set_jack_detect(struct snd_soc_component *component,
  	return 0;
  }
  
@@ -483,141 +435,138 @@ index 8bca6b553977..b1465180636d 100644
 + * jack pointer and drain the delayed jack work before the card, its DAPM
 + * context and the snd_jack it owns are freed.
 + */
-+static void rt721_sdca_component_remove(struct snd_soc_component *component)
++static void rt722_sdca_component_remove(struct snd_soc_component *component)
 +{
-+	rt721_sdca_set_jack_detect(component, NULL, NULL);
++	rt722_sdca_set_jack_detect(component, NULL, NULL);
 +}
 +
- /* For SDCA control DAC/ADC Gain */
- static int rt721_sdca_set_gain_put(struct snd_kcontrol *kcontrol,
- 		struct snd_ctl_elem_value *ucontrol)
-@@ -1758,6 +1825,7 @@ static int rt721_sdca_probe(struct snd_soc_component *component)
+ static int rt722_cae_load(struct rt722_sdca_priv *rt722)
+ {
+ 	struct device *dev = &rt722->slave->dev;
+@@ -1500,6 +1564,7 @@ static int rt722_sdca_probe(struct snd_soc_component *component)
  
- static const struct snd_soc_component_driver soc_sdca_dev_rt721 = {
- 	.probe = rt721_sdca_probe,
-+	.remove = rt721_sdca_component_remove,
- 	.controls = rt721_sdca_controls,
- 	.num_controls = ARRAY_SIZE(rt721_sdca_controls),
- 	.dapm_widgets = rt721_sdca_dapm_widgets,
-@@ -1766,6 +1834,7 @@ static const struct snd_soc_component_driver soc_sdca_dev_rt721 = {
- 	.num_dapm_routes = ARRAY_SIZE(rt721_sdca_audio_map),
- 	.set_jack = rt721_sdca_set_jack_detect,
+ static const struct snd_soc_component_driver soc_sdca_dev_rt722 = {
+ 	.probe = rt722_sdca_probe,
++	.remove = rt722_sdca_component_remove,
+ 	.controls = rt722_sdca_controls,
+ 	.num_controls = ARRAY_SIZE(rt722_sdca_controls),
+ 	.dapm_widgets = rt722_sdca_dapm_widgets,
+@@ -1508,6 +1573,7 @@ static const struct snd_soc_component_driver soc_sdca_dev_rt722 = {
+ 	.num_dapm_routes = ARRAY_SIZE(rt722_sdca_audio_map),
+ 	.set_jack = rt722_sdca_set_jack_detect,
  	.endianness = 1,
 +	.jack_cleanup_on_unbind = 1,
  };
  
- static int rt721_sdca_set_sdw_stream(struct snd_soc_dai *dai, void *sdw_stream,
-@@ -1976,10 +2045,19 @@ static struct snd_soc_dai_driver rt721_sdca_dai[] = {
+ static int rt722_sdca_set_sdw_stream(struct snd_soc_dai *dai, void *sdw_stream,
+@@ -1700,10 +1766,19 @@ static struct snd_soc_dai_driver rt722_sdca_dai[] = {
  	}
  };
  
-+static void rt721_sdca_disable_runtime_pm(void *data)
++static void rt722_sdca_disable_runtime_pm(void *data)
 +{
-+	struct rt721_sdca_priv *rt721 = data;
++	struct rt722_sdca_priv *rt722 = data;
 +
-+	if (rt721->pm_runtime_enabled)
-+		pm_runtime_disable(&rt721->slave->dev);
++	if (rt722->pm_runtime_enabled)
++		pm_runtime_disable(&rt722->slave->dev);
 +}
 +
- int rt721_sdca_init(struct device *dev, struct regmap *regmap,
- 			struct regmap *mbq_regmap, struct sdw_slave *slave)
+ int rt722_sdca_init(struct device *dev, struct regmap *regmap, struct sdw_slave *slave)
  {
- 	struct rt721_sdca_priv *rt721;
+ 	const struct dmi_system_id *dmi_id;
+ 	struct rt722_sdca_priv *rt722;
 +	int ret;
  
- 	rt721 = devm_kzalloc_obj(dev, *rt721);
- 	if (!rt721)
-@@ -1993,8 +2071,12 @@ int rt721_sdca_init(struct device *dev, struct regmap *regmap,
- 	regcache_cache_only(rt721->regmap, true);
- 	regcache_cache_only(rt721->mbq_regmap, true);
+ 	rt722 = devm_kzalloc_obj(dev, *rt722);
+ 	if (!rt722)
+@@ -1715,8 +1790,12 @@ int rt722_sdca_init(struct device *dev, struct regmap *regmap, struct sdw_slave
  
--	mutex_init(&rt721->calibrate_mutex);
--	mutex_init(&rt721->disable_irq_lock);
-+	ret = devm_mutex_init(dev, &rt721->calibrate_mutex);
+ 	regcache_cache_only(rt722->regmap, true);
+ 
+-	mutex_init(&rt722->calibrate_mutex);
+-	mutex_init(&rt722->disable_irq_lock);
++	ret = devm_mutex_init(dev, &rt722->calibrate_mutex);
 +	if (ret)
 +		return ret;
-+	ret = devm_mutex_init(dev, &rt721->disable_irq_lock);
++	ret = devm_mutex_init(dev, &rt722->disable_irq_lock);
 +	if (ret)
 +		return ret;
  
- 	INIT_DELAYED_WORK(&rt721->jack_detect_work, rt721_sdca_jack_detect_handler);
- 	INIT_DELAYED_WORK(&rt721->jack_btn_check_work, rt721_sdca_btn_check_handler);
-@@ -2012,6 +2094,10 @@ int rt721_sdca_init(struct device *dev, struct regmap *regmap,
- 		rt721->fu1e_mixer_mute[2] = rt721->fu1e_mixer_mute[3] = true;
- 	rt721->wf_id = -1;
+ 	INIT_DELAYED_WORK(&rt722->jack_detect_work, rt722_sdca_jack_detect_handler);
+ 	INIT_DELAYED_WORK(&rt722->jack_btn_check_work, rt722_sdca_btn_check_handler);
+@@ -1748,6 +1827,10 @@ int rt722_sdca_init(struct device *dev, struct regmap *regmap, struct sdw_slave
+ 	else
+ 		rt722->amp_pde = RT722_SDCA_ENT_PDE23;
  
-+	ret = devm_add_action_or_reset(dev, rt721_sdca_disable_runtime_pm, rt721);
++	ret = devm_add_action_or_reset(dev, rt722_sdca_disable_runtime_pm, rt722);
 +	if (ret)
 +		return ret;
 +
  	return devm_snd_soc_register_component(dev,
- 			&soc_sdca_dev_rt721, rt721_sdca_dai, ARRAY_SIZE(rt721_sdca_dai));
+ 			&soc_sdca_dev_rt722, rt722_sdca_dai, ARRAY_SIZE(rt722_sdca_dai));
  }
-@@ -2028,6 +2114,8 @@ static void rt721_sdca_reset(struct rt721_sdca_priv *rt721)
- int rt721_sdca_io_init(struct device *dev, struct sdw_slave *slave)
+@@ -1978,6 +2061,8 @@ static void rt722_sdca_reset(struct rt722_sdca_priv *rt722)
+ int rt722_sdca_io_init(struct device *dev, struct sdw_slave *slave)
  {
- 	struct rt721_sdca_priv *rt721 = dev_get_drvdata(dev);
-+	bool first_hw_init = rt721->first_hw_init;
+ 	struct rt722_sdca_priv *rt722 = dev_get_drvdata(dev);
++	bool first_hw_init = rt722->first_hw_init;
 +	bool init_jack;
- 	int val;
+ 	unsigned int val;
  
- 	rt721->disable_irq = false;
-@@ -2039,7 +2127,7 @@ int rt721_sdca_io_init(struct device *dev, struct sdw_slave *slave)
+ 	rt722->disable_irq = false;
+@@ -1986,7 +2071,7 @@ int rt722_sdca_io_init(struct device *dev, struct sdw_slave *slave)
+ 		return 0;
  
- 	regcache_cache_only(rt721->regmap, false);
- 	regcache_cache_only(rt721->mbq_regmap, false);
--	if (rt721->first_hw_init) {
+ 	regcache_cache_only(rt722->regmap, false);
+-	if (rt722->first_hw_init) {
 +	if (first_hw_init) {
- 		regcache_cache_bypass(rt721->regmap, true);
- 		regcache_cache_bypass(rt721->mbq_regmap, true);
+ 		regcache_cache_bypass(rt722->regmap, true);
  	} else {
-@@ -2058,6 +2146,7 @@ int rt721_sdca_io_init(struct device *dev, struct sdw_slave *slave)
+ 		/*
+@@ -2004,6 +2089,7 @@ int rt722_sdca_io_init(struct device *dev, struct sdw_slave *slave)
  		pm_runtime_mark_last_busy(&slave->dev);
  
  		pm_runtime_enable(&slave->dev);
-+		rt721->pm_runtime_enabled = true;
++		rt722->pm_runtime_enabled = true;
  	}
  
  	pm_runtime_get_noresume(&slave->dev);
-@@ -2070,7 +2159,7 @@ int rt721_sdca_io_init(struct device *dev, struct sdw_slave *slave)
- 		dev_dbg(&slave->dev, "wf_id = %d hw_vid = %d\n", rt721->wf_id, rt721->hw_vid);
- 	}
+@@ -2012,21 +2098,25 @@ int rt722_sdca_io_init(struct device *dev, struct sdw_slave *slave)
+ 	rt722->hw_vid = (val & 0x0f00) >> 8;
+ 	dev_dbg(&slave->dev, "%s hw_vid=0x%x\n", __func__, rt722->hw_vid);
  
--	if (!rt721->first_hw_init)
+-	if (!rt722->first_hw_init)
 +	if (!first_hw_init)
- 		rt721_sdca_reset(rt721);
+ 		rt722_sdca_reset(rt722);
  
- 	rt721_sdca_dmic_preset(rt721);
-@@ -2080,16 +2169,20 @@ int rt721_sdca_io_init(struct device *dev, struct sdw_slave *slave)
- 	else
- 		rt721u_sdca_jack_preset(rt721);
+ 	rt722_sdca_dmic_preset(rt722);
+ 	rt722_sdca_amp_preset(rt722);
+ 	rt722_sdca_jack_preset(rt722);
  
--	if (rt721->hs_jack && (!rt721->first_hw_init))
-+	scoped_guard(mutex, &rt721->disable_irq_lock) {
-+		rt721->first_hw_init = true;
-+		init_jack = READ_ONCE(rt721->hs_jack);
+-	if (rt722->hs_jack && (!rt722->first_hw_init))
++	scoped_guard(mutex, &rt722->disable_irq_lock) {
++		rt722->first_hw_init = true;
++		init_jack = READ_ONCE(rt722->hs_jack);
 +	}
 +
 +	if (init_jack)
- 		rt721_sdca_jack_init(rt721);
+ 		rt722_sdca_jack_init(rt722);
  
--	if (rt721->first_hw_init) {
+-	if (rt722->first_hw_init) {
 +	if (first_hw_init) {
- 		regcache_cache_bypass(rt721->regmap, false);
- 		regcache_mark_dirty(rt721->regmap);
- 		regcache_cache_bypass(rt721->mbq_regmap, false);
- 		regcache_mark_dirty(rt721->mbq_regmap);
+ 		regcache_cache_bypass(rt722->regmap, false);
+ 		regcache_mark_dirty(rt722->regmap);
 -	} else
--		rt721->first_hw_init = true;
+-		rt722->first_hw_init = true;
 +	}
  
  	/* Mark Slave initialization complete */
- 	rt721->hw_init = true;
-diff --git a/sound/soc/codecs/rt721-sdca.h b/sound/soc/codecs/rt721-sdca.h
-index 2ae68ce3fde2..8ccca67e3053 100644
---- a/sound/soc/codecs/rt721-sdca.h
-+++ b/sound/soc/codecs/rt721-sdca.h
-@@ -23,6 +23,7 @@ struct  rt721_sdca_priv {
+ 	rt722->hw_init = true;
+diff --git a/sound/soc/codecs/rt722-sdca.h b/sound/soc/codecs/rt722-sdca.h
+index d59bdb4e1a5e..c510e740416c 100644
+--- a/sound/soc/codecs/rt722-sdca.h
++++ b/sound/soc/codecs/rt722-sdca.h
+@@ -22,6 +22,7 @@ struct  rt722_sdca_priv {
  	struct sdw_bus_params params;
  	bool hw_init;
  	bool first_hw_init;
@@ -625,24 +574,20 @@ index 2ae68ce3fde2..8ccca67e3053 100644
  	struct mutex calibrate_mutex;
  	struct mutex disable_irq_lock;
  	bool disable_irq;
-@@ -48,6 +49,17 @@ struct  rt721_sdca_priv {
- 	int hw_vid;
+@@ -56,6 +57,13 @@ struct rt722_sdca_dmic_kctrl_priv {
+ 	unsigned int invert;
  };
  
-+static inline void rt721_sdca_clear_jack_state(struct rt721_sdca_priv *rt721)
++static inline void rt722_sdca_clear_jack_state(struct rt722_sdca_priv *rt722)
 +{
-+	rt721->jack_type = 0;
-+	rt721->scp_sdca_stat1 = 0;
-+	rt721->scp_sdca_stat2 = 0;
-+	rt721->int_cnt = 0;
-+	rt721->imp_sensing_ongoing = false;
-+	rt721->imp_sensing_done = false;
-+	rt721->last_real_JD = -1;
++	rt722->jack_type = 0;
++	rt722->scp_sdca_stat1 = 0;
++	rt722->scp_sdca_stat2 = 0;
 +}
 +
- struct rt721_sdca_dmic_kctrl_priv {
- 	unsigned int reg_base;
- 	unsigned int count;
+ /* NID */
+ #define RT722_VENDOR_REG			0x20
+ #define RT722_VENDOR_EQ_CAE			0x53
 -- 
 2.98.0
 
