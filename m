@@ -1,110 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798623994;
-	b=Vbq0d2jQECeSQ4jp0KILEDb3X6f8WqhcFpTqpSA1iWuNcMag25BkNRMFeAMgpsOyy5h5
-	 rQow8M1Mz6lIBgU107EPOTvV+HDrJhVl79DlThdemz3BUSfdb+A7s6SDbnLqtX8l/Eswl
-	 mJuZixHEtV9cVdF947aWHmZxH1UjhN/VH/BOtgrguKRrYTu0MHYg/OrAT7dMBFz5yqzSB
-	 YB60TpHZ98M8l4j6SegrtvOQ1DSDEf6znR8f5NZfHNVzoOZkGWJbIut8NB+AK7tewnRGd
-	 BH8pdEFDELbQVWyYeVyNC9+RsP8GdzwPTsqvcjyZsKFaCI1+A6ty/8J5Xc7xFmzOShA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798623994;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.22
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798624200;
+	b=E+/hSpaki9QaxUv+PUZSlH94AGVYr9NQuW7cJq8cKcm6uiN4/51AU/Gm9XBIR3PeaHba
+	 Rp6BqIoqwC8ckbQMjjVAVbWAOGN1JRsDidjPZpHcj1di+J0G5ZH9p1GDKCAFxa8DMgUMK
+	 Ja39vhmuDEceG2VIpV6YiG018+C8fMNdkizNOLld93Nq9f6BJ+h7wRZ0GUU4gZAKyk/vi
+	 Cnq+ePQdMmWYgaWtBMQXq7yPxCfSeBoe9Avlsm6wcNCAEwVmWsYLbOLqI10Og9FJGCdXt
+	 E2EBoAjtJlO+tZ904SYdbnHB0FL5q3jgles7jdCIhu44D6jtiqC3POuIscRfEkUP7SA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624200;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=gRx42xJFW3nHQXNFDxpfSTXRQ5fhVP4puiRzYFt8PM0=;
-	b=EPC6roLV6i9RMcwVih5mD+IexR1aDNCdJ646NzAa90HuqM/nW1ckKMJqQrRj+gZc3eKc
-	 9VyDtx4IK6/fYgZZYU8wSu/EA84WQ4s/QInm6p0xV3ikxLooy5TtaznO5/wWKcXcoIjUo
-	 nEuAlfyFkJi6KUZUf+HSe2BELe0DifCpqNZHkSj/E+IU844Lkcm2fDycYp4XBvDGMj0eh
-	 V53xwGBmb5uwbUb0wKhDM73FMSoaye+osAB4Hutqf/m+85n3bghOEZmoQIADh+XQf55a7
-	 sdw0JEOZX1V6PcXae0PijRtnwQVeFYkDUchQ9vYgiXFsrFwpam+CmlONBArt4ZBsuKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fq9L1Ww7;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ONjLDX2r;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=oY6mSXwypmFuW9LUvs90mRtDD6ZGA/3UnR8aDY4ZaAQ=;
+	b=LN5dbKzcUHx1e2yUHUM5w7QsKKv5U2l4MFWJk6Nfc2y0bqrry6d30sNqTFGQJehorZob
+	 ro8I6GQU+EbI+o4DOuKHNMJk0EpR646tzcjb3s6OnuT7FHObTJZPW+z6LWMloHW3Pw+9o
+	 vVQR6WyqYt6yEKGoaU+fbHlckoi29ZDAnmvGxMar5dCw/Gw9mFSP1vFGTbAjGwtRMgJog
+	 UxyGMRABkA/2N1RKv2st8XN7/5KoFxU/gQDxpXAOXLSPSb0EoG4lqyLCoAodBhgtdNmbh
+	 pFCYWpvL8lUvezvoSHOfgUtnM+ou9I6G1jjKaVeS9OIua6m9qYYHJcWQ3oyGsUKX8rQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=hRvTkmWs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.22
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012022.outbound.protection.outlook.com [52.101.66.22])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C5D606A68E
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 09:46:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C5D606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE450606A31F
+	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 09:49:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE450606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fq9L1Ww7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ONjLDX2r
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6a3QC974871
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 09:46:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	gRx42xJFW3nHQXNFDxpfSTXRQ5fhVP4puiRzYFt8PM0=; b=fq9L1Ww72rjTDXUv
-	AdbxbBy9oyzWSiEnFnmpAwDjqqlmN8N/9O2btgDrzYG2JaMIhUKAvqdM5OnR4fVC
-	dRyuU14y7WCd3QIXZnuTYy7mFVd1NsB/qNC3oMqeZpckGROk75/b3+TVjIFSJ9hc
-	4MzqbHdu1YwuhRSyygCmk/IumpfhwomvfMtUKwocHJbDR7f3b2WVXye4hRsgOdt6
-	tAlSF0tj8AroOwddwoMNeoWO9edq+6OGLbCUYIeIzPHu8S9x6VWn0xSnZ7PY0cE/
-	XeLqdIZUs3nDYO484Mz+Z9Sx2RjVLeZayaXO/VPgNKdwgXXFzXb9yY3dM4dloUB5
-	52L1Ag==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvuayrv56-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 09:46:31 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f82255c3ecso31577095ad.3
-        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 01:46:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798623991; x=1799228791; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gRx42xJFW3nHQXNFDxpfSTXRQ5fhVP4puiRzYFt8PM0=;
-        b=ONjLDX2rSdiG2zfw4HuK6V4YhwdfHaReKRrjF0gNIVzmUtwx2kEIPfTY1MLlSntrx+
-         zoVXE4FbFT00U5h/YkLGkWmFB3sygffdk82yt2AMMQkMq4Xu0yw2RoZRf68IwgATvC65
-         HtaOmKsUrGvXVHO+suMF4om6T/nhMj4/2Ci+zzcXrE63lXKIe8CTFsUD+VmTd38evGRS
-         cxdVx2/aoH+XaAq3MKJnMrr3fWd8BP8LU4h5zN8+m7T8vfO6tmM9CCfEOTjOtw2nos0W
-         8LPRLVZgbSpZpM5+BHljbyftzloDiP9244hLZR/FC1y/FHj/ioPXZ5DrsEyWEFFfF34w
-         89Ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798623991; x=1799228791;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gRx42xJFW3nHQXNFDxpfSTXRQ5fhVP4puiRzYFt8PM0=;
-        b=Q1O5GiBVp1PFO1vUmYQwCGlg+oBLg1godNbbY9o9WwjrbZseKxGy98Zt8HeouChr6H
-         llXH+F5jSdKS2/DraEN6PoEL1A8FoteEUJ9Fi+pkMz0rTgRogadYwfCZVbpPqt8Bw2ST
-         Lc6ZcJQVDnvOJVQNCxdO7kM01jzuajK4B5VxHVrLgcIH78Oxi2jqqNGn1c9UeOUPszTA
-         3HIf4jQ3ab1fwlDgbZ7eKbQJyH4u8opAOS+4VleRf4mN+x8UGr0rrIHlUkKsm99GWCd2
-         wKrFsmh1eypXLbb0Uz6ZcJ0YpnO8if/fgact26FNQiYJ6X4nmThVV0D/qFeQG91RLVtg
-         NgcQ==
-X-Gm-Message-State: AB4q+uGmoC7scOLZv7ykDXLTi56+bDZ5DsjT0jfSe5SmZua8cpqMcdMI
-	P0xvs9fpHazFuhvCOicoLqsnFW0pjAmtffuiW3AgnFCr4omC7jXl7WrD9Do9p6zZ8iqObHDj3LU
-	NUm31MPUD7mmvGRody3JjS7zPaco3OV03h+oPvBM9B/hncLTplYF2P7ssHidPO4GG7A==
-X-Gm-Gg: AZFdTZd42YsBPAtxE7yjJzg15AR3GApqudkAXKuk2nlDkwq5O8v6LjwQHIdEiEz+fds
-	2OPnXtTt3A64S9M81pgZmWcmInMXh++6r0cZGwwkhi5v3VnYJd3wSsddKQnMAUUFoQcu1I9pXet
-	qltnGVzWVTvXKABPioJGqGzA76eYW5F8xZrtpnIKpeyloXOHSjfeVa/BB/Eq72V9wP4BvfFkdTX
-	tjzoHQJX7rJqJZho2t9SfoKXI53f5ox6ueDZ9YzgZcOm5Zh3++CIPHPQpg/qc4njvWEJybqLlPI
-	EVmdf/d4hOPeK0fuYFc4SUWDtdCIay8tB9Ayn/s/5ULCiEFOytCosBNu2skhXsip1+7vq+ZDLKr
-	jAGSIwFwUFiLw8M2JGw4obJr8nFVbiphH6DLxGBOMxVb1fLTyyMtKsdY1GMmk/k1er+b6GJfiYh
-	flQG+HHuPY0as=
-X-Received: by 2002:a17:903:32cc:b0:2f7:3153:dbae with SMTP id d9443c01a7336-2f77237a469mr219963375ad.42.1798623990939;
-        Wed, 30 Dec 2026 01:46:30 -0800 (PST)
-X-Received: by 2002:a17:903:32cc:b0:2f7:3153:dbae with SMTP id d9443c01a7336-2f77237a469mr219963235ad.42.1798623990423;
-        Wed, 30 Dec 2026 01:46:30 -0800 (PST)
-Received: from [10.218.32.149] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7cd43009bsm107649365ad.9.2026.12.30.01.46.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 01:46:30 -0800 (PST)
-Message-ID: <75fcaa07-d2bd-4f98-9b5b-d0cd952355fd@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 15:16:26 +0530
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=hRvTkmWs
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r8xQcIRsiSPCy5lWNWMkc9nPF5cuaZ1pr1hQLlQrdLJuftzEIacNxdTXuZlRTih806izXdBpRj9KnyIk7MzCANH+GjZLrgak20hiSviY3zU63FQxPYZ6lc6LXMY9bBQ6TQQ+wbF7dxFos1ZRwZYqcm2L3tzU4ODKHWrFPSb2w9JYU5VBjdXjxxdnr1pN6363Q8axr2ah64qyy6/Rl6qTOd2St0cxezwmH1MCDRgFkVGRJX7vWjY1kPMng7wdp8j7zCoTtqlV/hBUN2/5lk6Z6qRbkQJdTr2Ldjo+6hq3a6qkxB19Ncw8rbSb08SdjjGQqaLDRgWN/9+evDX0DOa5vQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oY6mSXwypmFuW9LUvs90mRtDD6ZGA/3UnR8aDY4ZaAQ=;
+ b=yF0aomX7H7mKkdSiVXJe071k38iPNZXy/8soFVpV2P1LHeyMedFWOD5Xl8z3JgjtYrewSTapPIf6v7G3M47oZQ0o7WcLaA9jJfqOweLM4ds3RbhcSOdrKG7o0wjObI5kSqar6UQvDn1YOldck+3cikgpepg4p30hRje4Pl195n2hx7NsUQglqQjCQtCyAyW37JaV7CmbZlkspvNKFJZ/7jrjWC2OtYMZRn/bq3tUw5ScDNQUyOCpyKQrU09Aiu7nF+ogK0eSHusLAeYsyU8fWIdwhCrvQQTcwu+uRKvEPZ4pDwqkESWs5u5p3SVNuE/qpkU4s6KxEJBkaDu5sSSyUA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oY6mSXwypmFuW9LUvs90mRtDD6ZGA/3UnR8aDY4ZaAQ=;
+ b=hRvTkmWs/Sl3XCa/SAQJLLui/20FFSPEEsNYqtx0pxJTlsRjOtciF07WRBTNjcBUYUkcdAG8MPCmQS0fTiFUpswWlmgtnJQ4CDDSVKWZCpIXI8Jjj8DmHc1CRWVv+Fwq4UybGj+AElTXndkt7+y71nm+DMzL06GV0ooz7DEBhfgMOrxz2CX60LWf79AFABoc9QF4EgMw23ZPHVAG1b3rMaKCRCDW4ddA+QecpOx/aUmi6yH0eM4xMn6/v2T5ICbkAOoUdIlVOQkgDlMh7wolgDafLAbO9cn3bt7/EBAPVQ16RMY/7y0Cp1DGppzR0uyD1USd3GG0a1+6b1pw6X82BA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM9PR04MB8353.eurprd04.prod.outlook.com (2603:10a6:20b:3ef::22)
+ by AS4PR04MB9650.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
+ 2026 09:49:54 +0000
+Received: from AM9PR04MB8353.eurprd04.prod.outlook.com
+ ([fe80::46ae:f774:f04c:a1bc]) by AM9PR04MB8353.eurprd04.prod.outlook.com
+ ([fe80::46ae:f774:f04c:a1bc%6]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 09:49:54 +0000
+Message-ID: <9813d9d1-dd4f-454e-83c2-48e08c346bc9@oss.nxp.com>
+Date: Wed, 30 Dec 2026 17:49:47 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/8] ASoC: jack: Support detection on borrowed GPIO
+ descriptors
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+References: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
+ <20261225-for-next-v1-3-2fb051092f4e@nxp.com>
+ <sashiko-outbox-288070@kernel.org>
+Content-Language: en-US
+From: Chancel Liu <chancel.liu@oss.nxp.com>
+In-Reply-To: <sashiko-outbox-288070@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SG2P153CA0016.APCP153.PROD.OUTLOOK.COM (2603:1096::26) To
+ AM9PR04MB8353.eurprd04.prod.outlook.com (2603:10a6:20b:3ef::22)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -114,152 +98,134 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: bus: detect SDCA cascade on peripherals
- reporting class_id 0
-To: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>,
-        Vinod Koul <vkoul@kernel.org>,
-        Bard Liao <yung-chuan.liao@linux.intel.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Cc: linux-sound@vger.kernel.org, ckeepax@opensource.cirrus.com,
-        linux-kernel@vger.kernel.org
-References: <20261128-sdw-sdca-cascade-v1-1-a97540779103@oss.qualcomm.com>
-Content-Language: en-US
-From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-In-Reply-To: <20261128-sdw-sdca-cascade-v1-1-a97540779103@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAzNiBTYWx0ZWRfX/R9KaiULg9B/
- 7iJ8yCW1OX82xwsOElfKwW4ZeHq7P9sHlpD6BXo+LTAZQ5Oc7rtx+mqFiJdO7bZdkItQSlJzSb3
- rWJlVzoQUp2Niwng1gaxY/wdjby/cDU=
-X-Authority-Analysis: v=2.4 cv=cMx1IVeN c=1 sm=1 tr=0 ts=6b34d2f7 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=mrNevj55zdCXFxhKOxIA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-GUID: Gfy3RNmfmFYxrUUeZCfy6IiSSJ6Be7zC
-X-Proofpoint-ORIG-GUID: Gfy3RNmfmFYxrUUeZCfy6IiSSJ6Be7zC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAzNiBTYWx0ZWRfX45UISTke7RpS
- WheibU1hvkXV+Wb5IH2q78HVP7SfRtI2MebWXKM/yYgxoahIE+oQjH8crBI4DdM9Rjcp9F9Winb
- Kk5sAQ+aqnGTnqXdiuIOHVMhDP/+oyTIvDPAS8NAZWNupyjodUWIFiCoKR2iOyR0RHYfVnncAvP
- ckpAsmoMIB2pZZJWS4V4ykhlSC1smhCr6szRYiSPIGt9LCsuP/bd5Z5kYdfO7ERpXf4xGkweeXt
- /XP7E4FrjIRkRN7IOBUoh/igeBsNxfRVm08nmcX5rhY5cVDKoxcm7/+DfRk7oEsr/aZ0dRNv3s3
- hO0MQMpa9Qu22OffDtzkxC1GRoLSjMPYOliOl9iO5/7GJxM2PbInfLifSofhWDc+HD72hzZHW24
- GKzSnfL4ZNkBGG3lwJBwYWMYDsjsuTshg8gpSoD1cormjXtl02+159QmsIcjpswRyjHx/Q+M0ye
- BfTRmW0gasR0tCCB6IA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 clxscore=1015 adultscore=0
- malwarescore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300036
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: AM9PR04MB8353:EE_|AS4PR04MB9650:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 077acae1-3401-45a8-a5ed-a1da127cac95
+request-id: af12907a-8e17-4746-f31a-08df665a41a3
+X-MS-Office365-Filtering-Correlation-Id: af12907a-8e17-4746-f31a-08df665a41a3
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|366016|23010399003|376014|19092799006|1800799024|11063799006|4143699003|56012099006|6133799003|18002099003|22082099003|261022105027099003|261102123227099003|261028144727099003|261021121427099003|261026140227099003|261026121527099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Q6exmkrovajzKfyOFavA3IRGtLD/ldns6Q9sL9zDCgkH/wNRQWil3V0d6Y1a3rESWIeKYXMNliIKqBLpujCMCOL38pB942YWc/j1B+IGODcketPJNlD1xdVpNKDbP4I72eX+x30u2NZOrFLKsGOeTWhy1iIHwAZI2Ny24N9CRszbL2zD8UGUDu/xhI/o6QSR3YrYhVxK7WDIX8HO+qxFovG1rL2fhiTe+DcmycVAx2wVgHXmzHIMtRL7NdWLt3IMeUx5JPrcb58H/Ojo3WiccumDVR5WIgJHmy7hKP6wQmBvRunHYo4ApLyAG6F+xEsVQeX27PLDxf7zyzpo11yqSRJeYJroUKlMTGbSguSNz4GTqIiBWdMV5tPbWZ8mGWROhuREpX0eB/V9VTOPBIQVjBqxa1U1uSXkBX2ll5UKPdP8K6Gl9R2ukqh2NEToBp1uZJ730teXAiWZRQk+Ya2hVxfXWo84dF9oTOgZCjyOLDudhyN2e4qtGtV+gfYLNbUwZz2FswcvOukW99VKyMfOiDorJHgv4emYdDIEJLom2+qhhb72LOYKxLsN3EEypW6za4oRDTYaInQdL8/xTwP+ZDpnMIUAMqE4EbhHDfM4MVsW5cKw3KrRY3ardx26DJitrXSu2knwGenzAPrKu7oQjAn7LE9K5oUOCO0gt+vtP5E=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(23010399003)(376014)(19092799006)(1800799024)(11063799006)(4143699003)(56012099006)(6133799003)(18002099003)(22082099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dFQyQXA0NlRaMzR3bkIrSURiNW5MWFZRUUtQSUo4VUlvYm1FK29qU1FhcnR3?=
+ =?utf-8?B?U0ZiSEcvd1ZMbUZrRTB3MTRydVVvQmVvcHZkSEZYTnJReEJjMmI4N3c5UUk4?=
+ =?utf-8?B?dDZyU2QwaE4xQ2V3Wlk4OXE1T0R1MGltellWSjZOekpQdFZpU2Z5QUYwcy9L?=
+ =?utf-8?B?WG1hU2QxZXBuMDBWaFg4eEt2Q0tscFNocVhEL0tkMVQrYWN1blh5anBJRFc0?=
+ =?utf-8?B?bHhBUm1WemYyRGtkSUthaGdSa3ROQkhJY09nQWh0UEdqQWc0NHVUR0tXNUFE?=
+ =?utf-8?B?cVRkWFZNWjdjYU9ud1B2T1MzajJiT0d0TG1BbWI2WEpxQ2V2M1p6Sm9QMnR0?=
+ =?utf-8?B?aS90eERLQWdUREhHVmlQS0ltRGdUQXVldzk5RGgzcmhTYzlvVldUSjg2WFZn?=
+ =?utf-8?B?U2h3eTlIcFdrQXR0bDJHVWJ0ME1OaHh3MDU2dzBaeEVac1J4MjNmdnVxRVlK?=
+ =?utf-8?B?YnAvWUx5L0VacHp2L1lEdGZaTXk1R1pMN3QzNmZoKzVRVW5uVDFReUdSclpD?=
+ =?utf-8?B?S1plN1AzU3g1bW1CMCtnV2orKzR6TWVza3pHZlk4YUNMaWlnVlp6Rk9QaDBR?=
+ =?utf-8?B?b1pvc3d1MEVVRElWdG1TRXVSa096S3RNRUR3cDZxMGRaVlB5MnlvcUJHQ1Br?=
+ =?utf-8?B?VTg2K2FRSjdUWUZlZXozZGJlLzI0WnpsbFUwVXBjY0RzNmg2dDdnQ3A2bnNM?=
+ =?utf-8?B?dUhUbEFSeDI4eWlMR3dMWkNtL3QzcW8wcTFFNVNzbFdNU2FaODg4TWZLb2N4?=
+ =?utf-8?B?d2dlWjZad253ZlNLZURrRHR5MWpxRmY5TTBIVGkwWTBOM2Z3c09PUTZ3eEVT?=
+ =?utf-8?B?cEZoSytsdldJVVlubmVaM2NWMFQ1OGM1QWNRMHhKRS9qaXNvS3dBQVlRVUJM?=
+ =?utf-8?B?Y01zNnJLTkVXemtMeFRLbWV0bzBoUVRCN1hHTFhTcFpJS1VPYVFZdXpNc0VU?=
+ =?utf-8?B?VW8wMUp0NkpZWHlneEhSRElLcUV5d3BWWWdUVVZTa1IvNXQ2cTd5ZUVMUWxF?=
+ =?utf-8?B?WHlYU1dYUFZadTlPcUhlWlAwK1RTcFN1UWFuTWswODFaSTBJOFNnVHFQZ0Jm?=
+ =?utf-8?B?M0ZVbEk0SEtHa1BIYW9nZUV3L0tIdDdld0lFQldlSjMwTUdCbVdPVk5RVEhB?=
+ =?utf-8?B?REZoSEk0MEtSbDZzTC91bElIdnREdGRMdU1Qc2ZWbWRmaGE5Y0U2eWpIbEI4?=
+ =?utf-8?B?S2QxUmRaeHVYY3BVQXZua2ZEQkVkNGQ5bWNMRWcrR2g5N1VlREhZcFBQVjQz?=
+ =?utf-8?B?eVZyamVpd0dGcC9BRmdPTm1JTC9QblZPRjFNaVRhZVpwUnA5MVhFdjg3a2pD?=
+ =?utf-8?B?aTRiR1p1Q2h4V095LzNRT3RpdTJuUDQrTklnejMvUTFHUXY1MVBzU1lMNFpU?=
+ =?utf-8?B?L0xCRllXRDhYcXdQZ3M1czBOamhZNUxoV0sybGg0a05mdHVzWHF4OHJLTHI4?=
+ =?utf-8?B?aTVPWEJMeU5hSXMxSExoT2R2aUVQdnF6NVhKUWttZ0h1cEtDYkJSSWNaQUUz?=
+ =?utf-8?B?WU5FUW5yUXZFaXZjMnJLYmcwTE85VURneU5iTi96Q2VkMERHODJYbEo1WVJv?=
+ =?utf-8?B?NjF3N09uM3MvbjVYUzQ4RDh0TWU4UnpaRXJWRFRZZ3Y4aE1uQlJKd2EvMEly?=
+ =?utf-8?B?c2pNbXM4SEUxaGtsQWd5d2d2VDVReFV0V3FQVmpXenlCL1RPMk5NV2pQS0sr?=
+ =?utf-8?B?NlpIUFgvU2FRWDRrdlRQL2N6TGJSdElCQWZONnBkK2t2Smxrd01FVkJOT2xU?=
+ =?utf-8?B?Y1prUVorVFhUeS9JMVVKQUhKNEE3UHlGK0wzZDJrQy9XMVl6dG93a2N4WFJm?=
+ =?utf-8?B?bzV6VVU4aDVCOVVoN25zV29VaWlVeVk2UU1BY0FkeENJRzR0NjV6YVRGRFQ0?=
+ =?utf-8?B?c2dhTU5kY25wZ1lrV0k3Mi9Qb1VhMVQ5ajU0T1B4QWdTUnlRSnJQZ2hSRGlL?=
+ =?utf-8?B?SHgvNSttWC96b1hVaXh1amM0UzkzU3Y1U2pPc1VKNVAvckRKZGFMY1VIU3Rs?=
+ =?utf-8?B?QXFPRGphUXlNTUp6b0RGZlc2UmNFUUp1djl1UUVQQ2dSTkxQZWg0cjd2SlBM?=
+ =?utf-8?B?MVBMUWxCYTlIZjA0UCtJNGZwZTc0ajI0NjNKeThSS1ZZVWFsRSs1aWh1SGJZ?=
+ =?utf-8?B?ZWsvdlQzS0dZK29BMmlJS2dhRUY4UytzSzl5MXhmYXhMb2MvekR5MTUzcVB6?=
+ =?utf-8?B?M0lPc2dOSURCTlcxZWxDQldmOTFseVZlZC9BUWVtTFE5Uk0vZjlwMWdoNGsw?=
+ =?utf-8?B?UnYvM1hOa1dPOFdGWDJjY2V3eHhmY2l4dGFrN0VhcUkzVUVxY0J6eE94WEs1?=
+ =?utf-8?B?UVBwRHEvYkVFbzJkZlZFWFo4eUVuWkVnK01GZWZZSmozRFZ2OVZqUT09?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: af12907a-8e17-4746-f31a-08df665a41a3
+X-MS-Exchange-CrossTenant-AuthSource: AM9PR04MB8353.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:49:54.6864
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: eKXGmphef11x9cBRmpDNS7kDz3eq+XuiCQ19yvo15Vq5S+oqEHTTvxo3vlYSHiYBd3yDXVok1H5jZh5FmveRLA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9650
 
-
-
-On 11/28/2026 1:33 PM, Gopi Chandra Sekhar Reddy Kanala wrote:
-> sdw_handle_slave_alerts() only reads DP0_INT, and so can only ever see
-> SDCA_CASCADE, when the peripheral enumerates with a non-zero class_id.
-> That is what the SDCA amendment requires, and it holds for most SDCA
-> peripherals.
-> 
-> A peripheral that enumerates with DevId_5 == 0 has its SDCA interrupts
-> left invisible to the bus driver: SDCA_CASCADE is never read, so
-> slave_notify is never set from it, and if the peripheral also masks
-> SCP_INT1.IMPL_DEF there is no other path to it either. Neither
-> handle_nested_irq() nor .interrupt_callback() is ever reached and the
-> SDCA regmap-irq handlers for its Functions never run, so interrupt
-> driven features such as jack detection silently do nothing. WCD9378 is
-> one such peripheral.
-> 
-> Fall back to sdca_data.num_functions when class_id is zero. It is
-> already maintained for every SDCA peripheral: the ACPI path fills it in
-> from the DisCo tables, and a peripheral with no DisCo enumeration seeds
-> it from its own .probe, in both cases long before an SDCA interrupt can
-> be unmasked. No new property or quirk is needed, and nothing changes
-> for a peripheral that reports its class_id correctly.
-> 
-> Signed-off-by: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
-> ---
-> A follow-up ASoC series enabling jack detection on the WCD9378 SDCA
-> codec depends on this at runtime; there is no build dependency and it
-> will be posted separately once this is applied.
-> ---
->   drivers/soundwire/bus.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
-> index aeaae5a57c89..4a88b2af7447 100644
-> --- a/drivers/soundwire/bus.c
-> +++ b/drivers/soundwire/bus.c
-> @@ -1693,7 +1693,7 @@ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
->   		goto io_err;
->   	}
->   
-> -	if (slave->id.class_id) {
-> +	if (slave->id.class_id || slave->sdca_data.num_functions) {
-
-Hi Gopi,
-
-Agreed that the gate in sdw_handle_slave_alerts() is the problem, but
-this patch only covers one of the two ways the WCD9378 ships.
-
-The same silicon is fused either SDCA-compliant or not. The
-SDCA-compliant fusing - what we call compute mode - is a single
-Peripheral with an SDCA topology, and is the one your patch addresses.
-The other fusing, mobile mode, is not an SDCA class device and declares
-no SDCA Functions to the SDCA framework, but it still reports its
-interrupts through the same SCP_SDCA_Int register sets and the same DP0
-cascade.
-
-Both fusings carry the same device ID (mfg 0x0217, part 0x0110) and both
-enumerate with class ID 0, so neither passes the gate on class_id.
-
-slave->sdca_data.num_functions resolves that for the SDCA-compliant
-fusing only. On the non-SDCA one it stays 0 for the life of the device:
-
-   - sdca_lookup_functions() in sound/soc/sdca/sdca_functions.c is
-     ACPI-only: the whole body (lines 28..205) sits inside
-     #if IS_ENABLED(CONFIG_ACPI), with a no-op stub otherwise
-     (include/sound/sdca.h:99), and it early-returns without an ACPI
-     node. On DT it never populates anything.
-
-   - On DT it is non-zero only because wcd9378_sdca_probe() seeds the
-     descriptor by hand, and the non-SDCA path never calls that.
-
-So there the cascade stays invisible to the core, .interrupt_callback()
-is never called, the SCP_SDCA_Int status bits are never cleared and the
-Peripheral sits in Alert. Tested on eliza-cqs-evk, which has the WCD9378
-in the non-SDCA fusing: jack detection does not work at all until the
-gate is passed.
-
-Can we find a gate that covers both fusings before this goes further?
-
-Thanks,
-Ravi
-
->   		ret = sdw_read_no_pm(slave, SDW_DP0_INT);
->   		if (ret < 0) {
->   			dev_err(&slave->dev,
-> @@ -1833,7 +1833,7 @@ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
->   			goto io_err;
->   		}
->   
-> -		if (slave->id.class_id) {
-> +		if (slave->id.class_id || slave->sdca_data.num_functions) {
->   			ret = sdw_read_no_pm(slave, SDW_DP0_INT);
->   			if (ret < 0) {
->   				dev_err(&slave->dev,
-> 
-> ---
-> base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-> change-id: 20261128-sdw-sdca-cascade-8c6ab0089ffb
-> 
-> Best regards,
+On 12/25/2026 4:32 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] ASoC: jack: snd_soc_jack_attach_gpio() requires setting private
+>   desc field
 > --
-> Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
 > 
+> commit 9896419ca1d124904347218eca7b431b124eddc4
+> Author: Chancel Liu <chancel.liu@nxp.com>
 > 
+> ASoC: jack: Support detection on borrowed GPIO descriptors
+> 
+> This commit factors out snd_soc_jack_attach_gpio() and
+> snd_soc_jack_detach_gpio() so callers can enable jack detection on a
+> caller-owned GPIO descriptor, and reuses them in the existing
+> GPIO-owning helpers.
+> 
+>> diff --git a/sound/soc/soc-jack.c b/sound/soc/soc-jack.c
+>> index dede41f7a1198..b307574cab6d3 100644
+>> --- a/sound/soc/soc-jack.c
+>> +++ b/sound/soc/soc-jack.c
+> 
+> [ ... ]
+> 
+>> @@ -302,6 +320,70 @@ static void jack_devres_free_gpios(struct device *dev, void *res)
+>>  	jack_free_gpios(tbl->jack, tbl->count, tbl->gpios);
+>>  }
+>>  
+>> +/**
+>> + * snd_soc_jack_attach_gpio - Start detection on a borrowed GPIO
+>> + * @jack: ASoC jack
+>> + * @gpio: GPIO with a descriptor already acquired by the caller
+>> + *
+>> + * The caller must zero-initialize @gpio before configuring it for the
+>> + * first attachment and set gpio->desc to an already acquired descriptor.
+>> + * The caller must serialize attach and detach calls for the same @gpio
+>> + * and call both from sleepable context.
+>> + *
+>> + * After a successful attach, the caller must detach the GPIO before
+>> + * tearing down the card's DAPM resources, including on bind failure.
+>> + * The descriptor remains owned by the caller. The descriptor, @gpio
+>> + * and @jack must remain valid until detach returns.
+>> + */
+>> +int snd_soc_jack_attach_gpio(struct snd_soc_jack *jack, struct snd_soc_jack_gpio *gpio)
+> 
+> [Severity: Low]
+> Should callers of snd_soc_jack_attach_gpio() be setting gpio->desc
+> directly while it is marked private?
+> 
+> In include/sound/soc-jack.h, desc is in the /* private: */ section of
+> struct snd_soc_jack_gpio and omitted from its kernel-doc comment, marking
+> it subsystem-internal and hiding it from generated documentation.
+> 
+> Moving desc out of the private section and documenting it, or passing
+> struct gpio_desc *desc as a parameter to snd_soc_jack_attach_gpio(), would
+> keep the public/private boundary consistent.
+> 
+
+I'll document @desc and move it out of private in the structure.
+
+Regards,
+Chancel Liu
 
