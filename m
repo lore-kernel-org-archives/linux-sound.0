@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627047;
-	b=QW0Difutec5NIF1OXm5fRLfEZMvtQ57+RBKgvrwBFM5o+qu/LmyEX8Or5BfFFDjxjJ2b
-	 ghAfd1qfK9Ry6OarMarusV85RZx57LOYxkG20emNG0rpkg4urb82BhbjFJnODbRTa8yd6
-	 tYvRNjshJoKV+bL91bkIRca4rt/kQmEAffoS70p7hzlb/jn+TjaLsTuEr/5p0NnrJvAxh
-	 n4mEYU1WBK017KZmGjPxE1zMHotlF5q67Z55mwUzFHxAdKoStvDe1EyvwcqosJc8LF41u
-	 ymJXk9E2sitqffAEAq63WpSU3intvsdr541wKYc9wJ2W/VX/Ebg4wDsa6PXzXGDllpQ==
+	t=1798627066;
+	b=rusW0AYzZadhczxv0yuNjS+SLJ4oR3E0vsxvMIb2bW7Xa2/jNZx8O5ZQ2/ZiqwiKKAl/
+	 sNd2LUS5knbQUu/jIdKUVqZyaQSz0h5G+iZKUwnWgsCU1I2hiRrD94Fio/AWZI7VcFr3X
+	 Ki2kTNYQtm+R/SWagO3M6t7SAHO8vxWB/0SN2J1rd/dzdZiCCMElqOKmfyEReov18YSn3
+	 UQaOK/1H41ocG1mDnUuHc2fHTAgAL6fS3csnrKsyefW83uQB3Sqzacf26xeubCIUElWBK
+	 RUYJIV3XWwQiulQC3ZStoPlwGGdSjfqhf6/BXrYsccZgoHaOZkuXe4ekEv7JPNPQqNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627066;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9CgG5t6LOGIPAC5v/TIZRw08aobTcn9EaGCj63CMdaU=;
-	b=w357rcEjrv2qqt6KfvIgMnJGtB0I6SsSEC+F3g3SLin2GqNwOiZjHzrvxeP4bsy3gH6o
-	 KiTdn6Aiod722IJ4lnvCTiUMsPtfOY6uMC3fmswyys9DBKx/T955kW0+95rrooq2jxbJx
-	 8qi1t+5uOLOPS5eX1oirFOAdN6+2aDkPml1/xWnGX5C8GYnk2cZ2gQYkzPWr+jYmylyx4
-	 goLnfjsdVNH2qB5lnCBWxpURIItjQViLs+oH2NZ3TGoiaNtwBFx7RP/ZW7y6vDnf+7/7o
-	 1ZbW2V+vmPnBg5tj5OG71/21SJYFQx1WEFlBZuQcfyceD6+yBv87mJZWM120n6W/QOA==
+	bh=bOjnC9ph1oauyxQ39UnbOOsibSEAjmHBQsgZOa1iR9A=;
+	b=JAxba3+t2sVWr+oelaRkb8CW3OEFdKUG5MgHkHrAL0qJdiWz32Vo3FZLr+mBuIaapTLw
+	 RHRaqz6ilO80CYHMBTnmxyF3MOQkLXToeWtW+STINmkEK8Ups22f6mFBijhkRLuKTxqoc
+	 hrGkLIlAzr04YpAYSoV+sxiPryJO0SbCbvtGqY4eC1vgiIPzylPJ/9y7BvwIAWNFBnRFW
+	 1/ss5sK1D2ODIOyMzH6vN+YpplHD1w9nztaG3VhljPVYZ50q7D9fXH0e+VfhkhDNofcW7
+	 gD/syDNcQYRg3HbmwdO9zk4TRiABFeou9M+T+g3jW8x2OYAQCaBoFzw5+sJSs5LcGYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhETjcyd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPmOSN81;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A70606A31F;
-	Wed, 30 Dec 2026 10:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319B0606A31F;
+	Wed, 30 Dec 2026 10:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhETjcyd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 528AE1F000D9;
-	Wed, 30 Dec 2026 10:37:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPmOSN81
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3DC1F000D9;
+	Wed, 30 Dec 2026 10:37:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798627047;
-	bh=9CgG5t6LOGIPAC5v/TIZRw08aobTcn9EaGCj63CMdaU=;
+	s=k20260515; t=1798627065;
+	bh=bOjnC9ph1oauyxQ39UnbOOsibSEAjmHBQsgZOa1iR9A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AhETjcydo1VYkaWkKyaRFLgUI9+AvRlagih3Bv+OUvgs/v4kAn4PCkjHM0R7v4xr6
-	 By9tBjKpuHV1ktuN19oeGXX2wY+MmxyWNNc+Zp/wraOaW09rYR6tjsTtPmg4ymCOsq
-	 Y4Yo6hjmM3XnKvAolqcDGkfSSFBUs+F/lj/6XZPj9ajgLBNOwuHz8ro9yu1m4ZNDhW
-	 j34dPNNvTxyIMh4xaZTn35zNW6diOMgslAFOnby3QOIEnEZfi+rCTiyMy0EwfBKeal
-	 Ui4fxoWzsMB0/OeI1QzvTLzbFmooj0kzFJClrX5PupJGjShlS88IPSlKu6j5ayBzY4
-	 mr47yXfwTYH0A==
-Date: Wed, 30 Dec 2026 11:37:22 +0100
+	b=KPmOSN81xVb+3Xf13M/4YblNMI+lTu0XFFIksJkUN00twX/G95FMCrKaHIBINJwQb
+	 EArPRFSm1GhQznrz0tyGHlnggJlq3V8MSpq+kjAUhLkisEABB4vCq6LrgeFMuIyZ+v
+	 LrHDgHufjwGW6rt+vExWUONtjcdZ/1i3N7McoOZkY8Nr1rgI4H41IMY01/kSu5FVh9
+	 DHJ3WvWuv7edohWDI2Fyc3I9kEzENTN63zKSfS8RdJBmrjNDNEiuIUokcLzfsZo/T/
+	 tEu1gRJKrEliVu8yLLmEdY8C40Aqjc5pTst9uI7BIOqGPWYHQFfy4VHhFj3tGhTN6L
+	 ud+68GFY4Px+Q==
+Date: Wed, 30 Dec 2026 11:37:41 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Carlo Caione <ccaione@baylibre.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-sound@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, 
-	conor+dt@kernel.org, neil.armstrong@linaro.org, Jerome Brunet <jbrunet@baylibre.com>, 
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH 1/4] ASoC: dt-bindings: amlogic,axg-fifo: Add S7 TODDR
-Message-ID: <20261230-laughing-outgoing-trout-36cdcf@quoll>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+	Kevin Hilman <khilman@baylibre.com>, Mark Brown <broonie@kernel.org>, 
+	Jiebing Chen <jiebing.chen@amlogic.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org, Takashi Iwai <tiwai@suse.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, linux-sound@vger.kernel.org
+Subject: Re: [PATCH 3/4] ASoC: dt-bindings: amlogic,axg-spdifout: Add S7
+ SPDIF output
+Message-ID: <20261230-nocturnal-adder-of-shopping-fcd969@quoll>
 References: <20261229-upstream-s7-audio-asoc-v1-0-b92dba53f52e@baylibre.com>
- <20261229-upstream-s7-audio-asoc-v1-1-b92dba53f52e@baylibre.com>
- <sashiko-outbox-291459@kernel.org>
- <azOxKofVyLIcSo4v@macbook.tail959722.ts.net>
+ <20261229-upstream-s7-audio-asoc-v1-3-b92dba53f52e@baylibre.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -63,22 +66,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <azOxKofVyLIcSo4v@macbook.tail959722.ts.net>
+In-Reply-To: <20261229-upstream-s7-audio-asoc-v1-3-b92dba53f52e@baylibre.com>
 
-On Tue, Dec 29, 2026 at 02:31:40PM +0100, Carlo Caione wrote:
-> On Tue, Dec 29, 2026 at 11:52:41 +0100, sashiko-bot@kernel.org wrote:
-> 
-> ...
-> > [Severity: Medium]
-> > Should amlogic,s7-toddr require the amlogic,axg-toddr fallback compatible?
-> 
-> Sashiko is right in a way here because the AXG settings can't drive the
-> S7 TODDR. I added it as a fallback because the AXG sound card uses it to
-> find the capture FIFOs (as it already does for G12A and SM1 though).
 
-Yes, you should not use fallback if it is unusable for device driver
-handling this binding.
+On Tue, 29 Dec 2026 12:46:51 +0100, Carlo Caione wrote:
+> The S7 SPDIF output enables its channels in a different field than the
+> AXG one. With the AXG settings it outputs silence, so it can't use the
+> AXG compatible, not even as a fallback.
+> 
+> Add a compatible for it. Like on G12A and SM1, it takes a reset.
+> 
+> Signed-off-by: Carlo Caione <ccaione@baylibre.com>
+> ---
+>  Documentation/devicetree/bindings/sound/amlogic,axg-spdifout.yaml | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
