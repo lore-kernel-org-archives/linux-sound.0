@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624423;
-	b=4N2T7ksutt5MchrALKFbVcRct68YmDaNAfxeayaCyYrRrCWRdE2IeQakSOuBTM7hlZbj
-	 dzqB5Xn/QrYo7Mv5udpKjz4SIbxWDzRmJM9V9A8OYNqZ6SQeSCxfw+KaIhYzUJCw33Yvf
-	 1ZKGjgTLmREUalbooZw2zkdQkEIeipzdMtbQJTBBI1YwxVRFBT1fQnMkJ18mMoQdYYYMi
-	 XEqmPgvWYyB0jMWChq09qXVbsY9sGcVGAocoqhu+9X9YI2DUTGb7AO1HWHCrGZbApLcHb
-	 FCNuNBVKHm2Kd7dnuyY/0v60KsHxgG33qEgOB484pdG+7//nU0mAfKNy/1DAowGe/PA==
+	t=1798624431;
+	b=qWahYHjctaTMGCkYxh1vJaZ0A21FKJ+WHrzUzb2gi3OIdhf8M6OqSIwA9dMJFiK7niSm
+	 D4IMM3+ZxpjA8SbJl0v6z6s0tWLsUifha19DNBrMvnsjWU5Zm8HZnqhqK/wZD1azQExjd
+	 Xt33GE3K1ytbTJbozVtxOKcN78InvmDN7L5r/qDVjO9dZXPVKZOkn5uQL4ebW+I7Cr2+0
+	 z5vKskSDylmrR/C4yGC9+4VOKnP2RT7NM7pVKktMaZOhyLkXfxpOKLhQMI4Ep0OnpbjdJ
+	 VOxtOO/kCCVmgUftNSRCa8IVETUwMiLUPxZcVvzOnrFCMjk8x5hhFnFRcnjblv0YEuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624431;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=890oPvrSIEHqtOABa9mgwgb0S0Euzj8IAo6n9TA34T4=;
-	b=XRieO69YOUaPD5U8vGTyhMgHMUEeCPxOQVPZFj/pB6FD9CtSda0coZaOUztgTLZnDtPe
-	 3ITDSahHPDC6bPNgN1X1e4EqopgHsh4OSQWXpW5ZkawZGPSkO3zTsPECwvF4MQI/j65SG
-	 ZnVF0nhgyz2mBDrbREbwGh43c3CCsoStysnVTiPrBTyjIs0idXUiOHdU1rtuYl0mJbRUw
-	 KOW7BfRdFElhvOh6tcQqGsfsCzIajxjxYerOZ+OIJwfjDGUn/qe6C0TyJN0qlWyW/FToM
-	 hGFp8Wp7Zg7F7740q8ncdRh4CCW1PEB8VetSoINHe6rDMzElXx60ZTD81rhUESf6KyA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
+	b=CZj0cdGSSMAduprt5iyj8UEM+MSaa5/UZwOHHf3F4D7ugupVNHfIQkRv1rr08/KGu9Q/
+	 bI2+kBtPISuR6mH0PZLdLN2iEtDO/8Eo0gYOS7mpd1Je+LNmGEKZNoSUszw1bmWdoA1QR
+	 9Cklb4mi2+2qjqNBwYR67QNG1wDxggRZtP5XpnFWrtrLz2ICX+0Jv22kBZeT6VPWEf3bD
+	 Mf76cB2hXbzEiPy4Vr22tJv/7PBArO9MwufB3gegnHq0NMA7OJD/K0u20pbNjait20jsp
+	 pvi+jxjCL+YVKZerXHhDqST79Wxj7pFHXItFHLKpf8qB2PVgY6eM6MPRMhCBu57A6iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qDMVDOHX;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ufc2hKt9;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0E5606A335
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 09:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0E5606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77300606A684
+	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 09:53:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77300606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qDMVDOHX
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f29820c39fso2155338b3a.0
-        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 01:53:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ufc2hKt9
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f712c0186cso41154005ad.3
+        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 01:53:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798624422; x=1799229222; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=890oPvrSIEHqtOABa9mgwgb0S0Euzj8IAo6n9TA34T4=;
-        b=qDMVDOHXey7Wcv9epLr3vrDEoW/GQyFjI5F4HPULIUguaolW/kPK6E14Q4rDUEqv8H
-         HeYa0LYa+s/Q1aD1eMZOyjhKiR5b9Htmlbw7FhRf3wUmDwzk8chF6cY2N4JarvAIOqJC
-         JOOp/DTpJKJpfGgUeN0h8YVt4BZh6ysm11xx6a4afMQdPGuAF5bC5QaWU+0KbIBpqgsz
-         bf/nQKrTQr0SuhiPSj1EJW2dXsFQmt5o84N9M3WiiVjtF/9xrHY+3iBmcqfk6Mh2iD31
-         RGdbAykhcybmufAVB9rCzZlA1JNNprKeMkb05y85VDZ5ejqPzMRf1Te1v6wigv9zRK6t
-         Cz1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624422; x=1799229222;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798624431; x=1799229231; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=890oPvrSIEHqtOABa9mgwgb0S0Euzj8IAo6n9TA34T4=;
-        b=aevznZCcKPuPXDoPlmNI36ghoum84IHMqy4qmZLpzI31+O0GkNKzflkjUmnau7UaXD
-         CNBVYq7GTYnxtUslNQklDjwXdRwDETPsTGxByG7x72y+H/J78gKuFnXP4VgtYXTccAgz
-         XJLuALIKt5Dy+aQ3eg4aGRYB8z0FvwCT9EB92YPWykvPCoTx8K16mMQKsY1eLtvfYzxZ
-         C87smxbsLgAp0B7c7mTIjIqoORh4PTMIB3hKo22m1qy0TD87t08JTr8Xsf2ne9rBBiai
-         aphzMRZluygyDCJzCeB+tTTVpbMfCwvFKEb2WjhMFP+aB6/B3TiM/NQzwMtqMAgTG2Sj
-         7F6A==
-X-Forwarded-Encrypted: i=1; AL+hErE7+QOkmm86+T/bXSJkLNlzZZYyiC7cihqQ7YFwzQHsWkh0erRrHVZ484Xo8/FanXhJKDWw0zoO43hCjg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgXnh/nq9CbPha1ecaUijlBi3R1fNule3DeeuwltGTyZg88A3L
-	wQ4SDdT6nmNWegIoriU/tbfUd5aiEHbdvHqC+/8Ch0eofFLaJHgSGO20
-X-Gm-Gg: AZFdTZdLN0EBztT1XhIztKNCPIfsbsvrMExO/KI/sjhtj0LPiLC0OqlG7DJxpXhgSzu
-	zC3AEkWx/FK/Jsksjg/6YWi86wlyk7W4+5P/Ho7M+5EPPkcehK4CTvwP3fXXwKW0rUwDd3/0HUU
-	IEGa8LOcfE1OETeC2vDOCBaI6jnQNuahKE3M+IAP5wDLo7fC3IrqQGwh2uEg9Kz5TUhbonJtDaC
-	Nwk82Gj5Gycr/IjieZy5JpNP6y0PFrnk+98uF//IBkZZSSdQk6SRTdqGuaj/smSHz2aBecbFMqQ
-	s+NeKUyxUa+khG4pNH2R8QPic4cPjcFg0QPGNpvIGGJDPqF9Y0GIERrpun0wzv5PEHKNhko4lwb
-	IU6ISVBGybJZr7l+OEnijHfy+dr8JtaSKwFjtdAHeJ+9atDH6cGrW4S5U890mVSIAnAfs2evr2/
-	s3xf6G+qDPxQc9FlK0vARkBG2+el7erEiIO3FzYd4NEJVo9l59WkW4T1ZLXsnyLq0I1sKhaZbSl
-	6W/WJ4lDyp2NSlQjcT1kzj9ed9IcBVqok6Vi3uCrRqEMomBnxo2WpLUxgewwG0cxwVzNbm4Kits
-	xd9O0PC5dmc8lRy2nv2buYtIHhaxccBmqmVyfTvUHRiI12tGeHvvYloRAAN12MK3A0tWxbqbm4q
-	4JvbSx0h8U9h9rnQc5qYHisezQa1f4+58a4Fea/oUOayuXFCl/vXsFmSrrVYKZBTIgg==
-X-Received: by 2002:a05:6a00:2e19:b0:8f2:3ad8:43dc with SMTP id d2e1a72fcca58-8f274d70797mr21438629b3a.24.1798624422114;
-        Wed, 30 Dec 2026 01:53:42 -0800 (PST)
+        bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
+        b=Ufc2hKt903jgvw0QOL9/opF4l2PGY+cubRK0EfRXk7Lz6Q0DwavO+oLOOPPpRtQxv5
+         P01x9bdmXwXhAYuPslyVIAt7Kq9e3wfJFteMkiTfRN7kO6weShu2CFBcG0MAnkAlGM72
+         oKftR3tyEqNy9tOV+Z1CtaFtUyGUFsUGjnvp9ye1o9vGDV1wK8d93wV2dvwez57o2aM9
+         tm/kgxQ6evUGGb3o6Vw2L27lSpi4Y/4qKL8VzNek7UsFJZMevZCUuXhQBir9+R3BG5Y2
+         rTaaWqZ8HKOcBrycKLc2x/PwJMm+yKxci1+Q/k3xD6PtPE3fjKEUZL89luksll0g89C/
+         2kwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798624431; x=1799229231;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
+        b=BaVzf1wcuo9XLnj6f57JkqrzKTUnMrNMUjQRgSPB4tjF5bi2LaSJ2KE+t7Zk3sw+Tn
+         mgsbXpl6Dyz0YY2gXD3O86Iacz6wJjae57QtsevcieNDhOIW8MjPqDVjpWROZKJbupVK
+         K6jl4yLGS4EKDBWxnRsXikRu8mrd7k3i6xTeSfZU98br+kc2XnlDj+MkSj5ohsAD2KKv
+         Q678BA7RJGEThi2F/ib/I8gpC8YpMShb9VjR5ABs+aGXOQl0d4vmsOEuaIK13Ixfhm7R
+         GSZY88cNhPrICsS4F3vcyfgBr0aiukDMYf8RcgEEUsxbnHLyOKJNxVn0H740AEedNMck
+         uIZg==
+X-Forwarded-Encrypted: i=1; AL+hErGOqMltUJmgt32pQ1ma6O02VVRRO+qxEYtt4FfLKYj3JOcsK8V1fSoQv6+NWX2bDjgEvFxquLLjVrLdwg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4jvx7wcq4bYeKQnCPoFSoD+4URQ37TxFeJwifpw3FPNVSyPXv
+	XGQ0m8zZ/afW07LrLuKVviJucic7q/o2TL+Atx8091i8tqUFl818aExg
+X-Gm-Gg: AZFdTZe6k7K6XCV88tlfyDKbi/H3vb77YpEFJeC7nOjzz246EZp8vF5+73gyXeQ7pFN
+	/EQIE3805k80huapkgiVctdDOZgIPX6k/E+9Bn5kJR4RWd0Jam8bVDhZSin6kLJxRWQ0RzCFN3r
+	ZKkS1RF/dEZbgkt/LT0qnA4/61hbRGC10PcbI37Rq7IIAFaSbsem6yaz2Bjjriuk9twmr4Ws1Dz
+	uk3aqV8hKpV+U0dSh6A2aVASKJCHWDq7vsbmHkJQIe31O56bsCLqNFIJ3/xRG7FL06JEkvDf/7W
+	sjYhHShDfUcByDb7byVzDeXysm+1eIzWHotowQlXEvdxPr0e/FO2EXZStnFk7sxJy5JsyqzY7Az
+	F7SzKYKkj/QCGi0PEnytrbWQzcvvqZIYoEKBVFGyXlMmM1vRnC5FjYHRPiaFxJlMn/WfMN/1mko
+	l/ipsIyDFeCyx9N7GbHUtFTB65ndpYhkduqw8Yj4LgyjHuk/w6NeobkSGSSCnScWst0jiO0dZe3
+	N7fajPrm9wLFM+H5w+qyrSPYeUWdVv7h9sb6zb6SH9nCrlQgoq4fPsm0njGS1GiCrk+8NI3C7BG
+	D09iKA6RWUxIFZKBMe2lDU9hs8MEtbc250S9vxylw1x0s/qTQQb0ukH0jtclMHvlmF2IE6TUg8K
+	c0PsS5zgGyxBfBPfUegMFFIwxX1pVuYOyikzO/o9/Jv5CbU6/ZxUjzMAdA4mE95ezNA==
+X-Received: by 2002:a17:903:98f:b0:2f7:20ac:dc77 with SMTP id d9443c01a7336-2f7722fee26mr222961465ad.50.1798624430702;
+        Wed, 30 Dec 2026 01:53:50 -0800 (PST)
 Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b276sm24167047b3a.20.2026.12.30.01.53.37
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b276sm24167047b3a.20.2026.12.30.01.53.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:53:41 -0800 (PST)
+        Wed, 30 Dec 2026 01:53:50 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>,
@@ -103,10 +104,12 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-rockchip@lists.infradead.org,
 	linux-sound@vger.kernel.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 0/2] Fix audio sample rate support on ArmSoM Sige5
-Date: Wed, 30 Dec 2026 16:53:10 +0700
-Message-ID: <20261230095312.164558-1-phucduc.bui@gmail.com>
+Subject: [PATCH 1/2] arm64: dts: rockchip: Remove fixed MCLK frequency from Sige5
+Date: Wed, 30 Dec 2026 16:53:11 +0700
+Message-ID: <20261230095312.164558-2-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261230095312.164558-1-phucduc.bui@gmail.com>
+References: <20261230095312.164558-1-phucduc.bui@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -120,40 +123,38 @@ Content-Transfer-Encoding: 8bit
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-Hi all,
+The ES8388 MCLK on the Sige5 board is connected directly to the
+SAI1_MCLK_M0 output, rather than to an external crystal or oscillator.
+Its frequency can therefore be adjusted by the SAI1 controller
+depending on the audio sample rate.
 
-The ES8388 audio codec on the ArmSoM Sige5 board currently supports
-only 48 kHz for direct playback and capture through the ALSA hardware
-PCM device.
+Currently, the device tree specifies system-clock-frequency as
+12.288 MHz, which causes simple-card-utils to treat the clock as
+fixed. Combined with mclk-fs = <256>, this adds a PCM constraint
+that only allows a sample rate of 48 kHz.
 
-This happens because the device tree specifies a fixed MCLK frequency,
-which, combined with mclk-fs, adds a PCM constraint limiting the sample
-rate to 48 kHz. In addition, the ES8328 codec driver rejects SYSCLK
-frequencies outside its predefined MCLK ratio tables even in consumer
-mode.
+Remove the system-clock-frequency property to avoid treating MCLK
+as fixed and allow the clock frequency to be configured according
+to the requested sample rate.
 
-This series fixes both issues by removing the fixed MCLK frequency from
-the Sige5 device tree and allowing arbitrary SYSCLK frequencies in
-ES8328 consumer mode.
-
-Tested on the ArmSoM Sige5 board with aplay and arecord using the ALSA
-hardware PCM device (S16_LE, S24_LE, and S32_LE, 8 kHz - 192 kHz). Most
-rates matched the requested values. As expected, 24 kHz, 64 kHz, and
-176.4 kHz were configured as 22.05 kHz, 48 kHz, and 192 kHz,
-respectively, due to the intersection of the SAI and codec
-SNDRV_PCM_RATE_* masks.
-
-Best regards, 
-Phuc
-
-bui duc phuc (2):
-  arm64: dts: rockchip: Remove fixed MCLK frequency from Sige5
-  ASoC: codecs: es8328: Allow arbitrary SYSCLK in consumer mode
-
+Fixes: f4a9c9fbf02c ("arm64: dts: rockchip: Add analog audio on RK3576 Sige5")
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+---
  arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts | 1 -
- sound/soc/codecs/es8328.c                            | 6 +++++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ 1 file changed, 1 deletion(-)
 
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts b/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
+index c5b2f22402f5..4308e6e712b6 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
+@@ -82,7 +82,6 @@ simple-audio-card,cpu {
+ 
+ 		simple-audio-card,codec {
+ 			sound-dai = <&es8388>;
+-			system-clock-frequency = <12288000>;
+ 		};
+ 	};
+ 
 -- 
 2.43.0
 
