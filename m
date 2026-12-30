@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798625057;
-	b=D+2OgEwWdiG2w78gboaLiZzI2QykGRMsdhiIo9tcN6wsrpVO1gKwZxdZ+tOgsItE/E36
-	 RdQvXcfOF8VnKTAOPxjB2ZNtmIlXNnoneYGALgarCkElYZknUVgDF9PqMLfr4IfJWkxG1
-	 wr7IKY/+CqfuQIINSBEdLWdgs32ZFzzA/zg6nComgvf6UrI7QwtkJK4S9z59sgS0oHpNr
-	 uFPosN0wcrssoVNkORTXrtAZbiuRB+cbxHNogCOWlTvjP5KwlGHLvC0wnzRz0G4MH33wr
-	 sH3jQ1GOFabMMhvgHcqlqehgDH9HZF04IKn04JH9idI2W1NvppE5g5/S3a2WlOMRDjQ==
+	t=1798627016;
+	b=t6sq0EQZhEEdPSN/P3X+nXEgZx1uHGElJgzKEI+jj6n9nKHmrvL8q+b6DD3ZU0sVV/eJ
+	 rxo5cmvxskeWmaryeMbI+/oYfGpEmOHP3VVxfpQhw3SfM0nmgnnDfz5kTCR+yVt95BZc7
+	 J/xtoQfAgSagAgKS3oxq6EWn4hqnkPTBsFtY2QsdR7p+uKV7Xj9/PZObIc95hS5CWXqS2
+	 SNAbCe7K8t0KzeKr1kkv9rcUsTQpz9N2anXVTg0Q8SiPpWcwrUTRhtzuo0eNVcFbfBBpq
+	 bcBNAx6LeyAzjLTPq7qtZuE2WevgjLLZGjS76OTC7p8cbsCM5JBVLfw0ATRVaw9jUyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798625057;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eY5WbMNxVGk88RxWdBwMlRlxaEHVcfR+upBLV90WpYE=;
-	b=rkvhggNvIgZrxEqv66Mb2TxVUDKWMcy0vM+eiO4UFaUoZUsr9rxBNtcNMl6TyDfk/r97
-	 0KPJ+wDgzSIqdybNZLtwE6Gkg8z/HFEhJyZE2Vg8J+hZXVrbUM4wW4WUbYEaP0D89Nb9o
-	 e+70/h3fek7ktYc2/4iyjTsM5//uN9rDVy16DThEH7z1lII+1Iid2lEoXKiL3/D6RU8bH
-	 GaAtCX9QXgt4tze3X/l1vXebv5liIgaH7p9Z1+SrqjW6KId5PcV6OlRjfoEF/8P7S5Cv8
-	 3iHh8b0kAyeAh0JHbDU8mBQNjBeWGsapSpg8gxZpMNorDP85VAVKXgAYon3FhMHLeIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627016;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Q+PmxoZ6vltvo24mfByAl3ay784A6nhO0FHZRz9g0rs=;
+	b=uRv//GrYS72VIJegCwXdqzqUk82K8uMMz+PWS2F50ipaWQExMazukSSjrdeu7chq1DN7
+	 dnVdaUlrr7dK8IGC/tgUZZ2nDWoZnuRz1f3jJaU1jrEbrupJBekixPSZreG2oVsE4jpi2
+	 rd+U+3X0kQ4/6ksFK0AiIXo9SYorl85P6i9jNnnBWefBZiPPNd0OhKXnN+OAST8hdUApi
+	 d74z0JO85RcrE2x3rZCVd55ChzcnjeeVqDo6XlZ9DJtJJLR1dPAWrAr8lGWB1PEDfK45B
+	 fYeHMRsh7nM61llgT5NHjkXRZxZlKhX2mqlUtXe9zl6BBtSHoN/SUkG/UfexpfG+WnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHhsGWbG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvBaKEA+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4233606A31F;
-	Wed, 30 Dec 2026 10:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7ED606A31F;
+	Wed, 30 Dec 2026 10:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHhsGWbG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 691DE1F000D9;
-	Wed, 30 Dec 2026 10:04:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvBaKEA+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03CEE1F000D9;
+	Wed, 30 Dec 2026 10:36:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798625056;
-	bh=eY5WbMNxVGk88RxWdBwMlRlxaEHVcfR+upBLV90WpYE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OHhsGWbGLDHELWIf/jJyqc2WB4eb5v7lhf6X6oKragqz3yVM61a1JMeOmljqeHI7w
-	 l1hPHjPaMp78TIGcMgt3tuAq5fCj12VDKMMvbOUx/172AJcOEl2XHNyuj6yWYZkuO6
-	 JgnsQH1WHxFKDdfYZHEL8HSdmtAcvk+BwsJBs3Wi30NHolpqTtfQGOz9gFJwvlMb8p
-	 9cBQQqxEeE+bwPSYsFiKEO62IHor58ghNAHWmdp8VLL0IEefACTN9pb7vnJyuO7wQA
-	 0YANDI6GE97PMU1SQkEpzDNvIEvUG+WBNjqbZ+X2zNIHuJP/0JuvdIri6BcUMKQjyR
-	 5VXPIw48TrrUw==
-Message-ID: <sashiko-outbox-292666@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ASoC: codecs: es8328: Allow arbitrary SYSCLK in
- consumer mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: phucduc.bui@gmail.com
-Cc: devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230095312.164558-3-phucduc.bui@gmail.com>
-References: <20261230095312.164558-1-phucduc.bui@gmail.com>
- <20261230095312.164558-3-phucduc.bui@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798627016;
+	bh=Q+PmxoZ6vltvo24mfByAl3ay784A6nhO0FHZRz9g0rs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CvBaKEA+xJN+3a40DL56VWk62nb7s+W4QNldwJ8jROgebpmoFhYffNVgqkPl2Resn
+	 YtUUZ8DzAMCPJMLf3vJHZLciIN5l7SjDxnMaG0fyc8oB6bw4QxzCFSW9cmACU5BDqu
+	 eOfh3v8J1fnD13RpTWcvWmSSjQZRjx0/SQtYzrvJQRrMMmpqtDsegU0iphhOD9Bspk
+	 OvyA9/309voN/FqIVHjeue3d0c/YfDjv+GXanLkSETSNcwNxSuT1KuhClD2uMhcpOt
+	 OfM1ol/QY4Lwc6Jr9kpocdiXTidC5sfPguOeR2tg6AdoIrD6ykZ/hF5RfI+Mk02bAK
+	 wrmzpZxLKbxkQ==
+Date: Wed, 30 Dec 2026 11:36:51 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Carlo Caione <ccaione@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jiebing Chen <jiebing.chen@amlogic.com>, 
+	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH 2/4] ASoC: meson: axg-toddr: Add S7 support
+Message-ID: <20261230-prodigious-controversial-nightingale-f30c06@quoll>
+References: <20261229-upstream-s7-audio-asoc-v1-0-b92dba53f52e@baylibre.com>
+ <20261229-upstream-s7-audio-asoc-v1-2-b92dba53f52e@baylibre.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,81 +63,25 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 10:04:16 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261229-upstream-s7-audio-asoc-v1-2-b92dba53f52e@baylibre.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: es8328_set_sysclk() checks provider before
-  es8328_set_dai_fmt() sets it
-- [Low] ASoC: es8328: Fixes trailer cites 45749c918129 instead of
-  ae884ae78a23
---
+On Tue, Dec 29, 2026 at 12:46:50PM +0100, Carlo Caione wrote:
+>  static const struct of_device_id axg_toddr_of_match[] = {
+>  	{
+>  		.compatible = "amlogic,axg-toddr",
+> @@ -335,6 +388,9 @@ static const struct of_device_id axg_toddr_of_match[] = {
+>  	}, {
+>  		.compatible = "amlogic,sm1-toddr",
+>  		.data = &sm1_toddr_match_data,
+> +	}, {
+> +		.compatible = "amlogic,s7-toddr",
+> +		.data = &s7_toddr_match_data,
 
-commit b64591726440f886a95e46fc88d57d9753a41545
-Author: bui duc phuc <phucduc.bui@gmail.com>
+Entries look ordered by compatible, so don't just stuff things to the
+end.
 
-> ASoC: codecs: es8328: Allow arbitrary SYSCLK in consumer mode
->
-> es8328_set_sysclk() currently rejects frequencies outside the predefined
-> MCLK ratio tables regardless of clock role. In consumer mode, BCLK and
-> LRCLK come from the CPU DAI, so predefined SYSCLK constraints are not
-> needed.
->
-> Allow arbitrary frequencies in consumer mode by clearing sysclk_constrain=
-ts
-> and mclk_ratios, while continuing to return -EINVAL in provider mode.
->
-> Fixes: 45749c918129 ("ASoC: es8328: Support more sample rates")
-> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Best regards,
+Krzysztof
 
-[Severity: Low]
-Should the Fixes tag cite ae884ae78a23 ("ASoC: es8328: Let device auto dete=
-ct
-ratios in slave mode") instead of 45749c918129 ("ASoC: es8328: Support more
-sample rates")?
-
-At 45749c918129 the driver only supported provider mode, so rejecting
-non-table frequencies was correct.  Consumer-mode ratio auto-detection was
-added in ae884ae78a23 without relaxing es8328_set_sysclk().
-
-> diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
-> index 554e0bd94d91a..91d69750d9109 100644
-> --- a/sound/soc/codecs/es8328.c
-> +++ b/sound/soc/codecs/es8328.c
-> @@ -586,7 +586,11 @@ static int es8328_set_sysclk(struct snd_soc_dai *cod=
-ec_dai,
->  		es8328->mclk_ratios =3D ratios_12288;
->  		break;
->  	default:
-> -		return -EINVAL;
-> +		if (es8328->provider)
-> +			return -EINVAL;
-> +		es8328->sysclk_constraints =3D NULL;
-> +		es8328->mclk_ratios =3D NULL;
-> +		break;
->  	}
-> =20
->  	es8328->mclkdiv2 =3D mclkdiv2;
-
-[Severity: Medium]
-Can es8328_set_sysclk() check es8328->provider before es8328_set_dai_fmt()
-has set it?
-
-es8328->provider starts as false in es8328_probe().  During card init,
-snd_soc_card_init_pcm_runtime() runs snd_soc_link_init() before
-snd_soc_runtime_set_dai_fmt(), so simple_init_dai() calls
-es8328_set_sysclk() while es8328->provider is still false.
-
-An unsupported provider-mode sysclk then succeeds instead of returning
--EINVAL, clears sysclk_constraints, and only fails later in
-es8328_hw_params() with "No MCLK configured".  Switching from provider to
-consumer mode also fails if set_sysclk() runs before set_dai_fmt().
-
-Storing the requested frequency and validating or updating the constraints =
-in
-both es8328_set_sysclk() and es8328_set_dai_fmt() would avoid depending on
-callback order.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230095312.1645=
-58-1-phucduc.bui@gmail.com?part=3D2
