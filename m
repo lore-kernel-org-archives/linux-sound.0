@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627016;
-	b=t6sq0EQZhEEdPSN/P3X+nXEgZx1uHGElJgzKEI+jj6n9nKHmrvL8q+b6DD3ZU0sVV/eJ
-	 rxo5cmvxskeWmaryeMbI+/oYfGpEmOHP3VVxfpQhw3SfM0nmgnnDfz5kTCR+yVt95BZc7
-	 J/xtoQfAgSagAgKS3oxq6EWn4hqnkPTBsFtY2QsdR7p+uKV7Xj9/PZObIc95hS5CWXqS2
-	 SNAbCe7K8t0KzeKr1kkv9rcUsTQpz9N2anXVTg0Q8SiPpWcwrUTRhtzuo0eNVcFbfBBpq
-	 bcBNAx6LeyAzjLTPq7qtZuE2WevgjLLZGjS76OTC7p8cbsCM5JBVLfw0ATRVaw9jUyQ==
+	t=1798627047;
+	b=QW0Difutec5NIF1OXm5fRLfEZMvtQ57+RBKgvrwBFM5o+qu/LmyEX8Or5BfFFDjxjJ2b
+	 ghAfd1qfK9Ry6OarMarusV85RZx57LOYxkG20emNG0rpkg4urb82BhbjFJnODbRTa8yd6
+	 tYvRNjshJoKV+bL91bkIRca4rt/kQmEAffoS70p7hzlb/jn+TjaLsTuEr/5p0NnrJvAxh
+	 n4mEYU1WBK017KZmGjPxE1zMHotlF5q67Z55mwUzFHxAdKoStvDe1EyvwcqosJc8LF41u
+	 ymJXk9E2sitqffAEAq63WpSU3intvsdr541wKYc9wJ2W/VX/Ebg4wDsa6PXzXGDllpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627047;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Q+PmxoZ6vltvo24mfByAl3ay784A6nhO0FHZRz9g0rs=;
-	b=uRv//GrYS72VIJegCwXdqzqUk82K8uMMz+PWS2F50ipaWQExMazukSSjrdeu7chq1DN7
-	 dnVdaUlrr7dK8IGC/tgUZZ2nDWoZnuRz1f3jJaU1jrEbrupJBekixPSZreG2oVsE4jpi2
-	 rd+U+3X0kQ4/6ksFK0AiIXo9SYorl85P6i9jNnnBWefBZiPPNd0OhKXnN+OAST8hdUApi
-	 d74z0JO85RcrE2x3rZCVd55ChzcnjeeVqDo6XlZ9DJtJJLR1dPAWrAr8lGWB1PEDfK45B
-	 fYeHMRsh7nM61llgT5NHjkXRZxZlKhX2mqlUtXe9zl6BBtSHoN/SUkG/UfexpfG+WnA==
+	bh=9CgG5t6LOGIPAC5v/TIZRw08aobTcn9EaGCj63CMdaU=;
+	b=w357rcEjrv2qqt6KfvIgMnJGtB0I6SsSEC+F3g3SLin2GqNwOiZjHzrvxeP4bsy3gH6o
+	 KiTdn6Aiod722IJ4lnvCTiUMsPtfOY6uMC3fmswyys9DBKx/T955kW0+95rrooq2jxbJx
+	 8qi1t+5uOLOPS5eX1oirFOAdN6+2aDkPml1/xWnGX5C8GYnk2cZ2gQYkzPWr+jYmylyx4
+	 goLnfjsdVNH2qB5lnCBWxpURIItjQViLs+oH2NZ3TGoiaNtwBFx7RP/ZW7y6vDnf+7/7o
+	 1ZbW2V+vmPnBg5tj5OG71/21SJYFQx1WEFlBZuQcfyceD6+yBv87mJZWM120n6W/QOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvBaKEA+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhETjcyd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7ED606A31F;
-	Wed, 30 Dec 2026 10:36:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A70606A31F;
+	Wed, 30 Dec 2026 10:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvBaKEA+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03CEE1F000D9;
-	Wed, 30 Dec 2026 10:36:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhETjcyd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 528AE1F000D9;
+	Wed, 30 Dec 2026 10:37:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798627016;
-	bh=Q+PmxoZ6vltvo24mfByAl3ay784A6nhO0FHZRz9g0rs=;
+	s=k20260515; t=1798627047;
+	bh=9CgG5t6LOGIPAC5v/TIZRw08aobTcn9EaGCj63CMdaU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CvBaKEA+xJN+3a40DL56VWk62nb7s+W4QNldwJ8jROgebpmoFhYffNVgqkPl2Resn
-	 YtUUZ8DzAMCPJMLf3vJHZLciIN5l7SjDxnMaG0fyc8oB6bw4QxzCFSW9cmACU5BDqu
-	 eOfh3v8J1fnD13RpTWcvWmSSjQZRjx0/SQtYzrvJQRrMMmpqtDsegU0iphhOD9Bspk
-	 OvyA9/309voN/FqIVHjeue3d0c/YfDjv+GXanLkSETSNcwNxSuT1KuhClD2uMhcpOt
-	 OfM1ol/QY4Lwc6Jr9kpocdiXTidC5sfPguOeR2tg6AdoIrD6ykZ/hF5RfI+Mk02bAK
-	 wrmzpZxLKbxkQ==
-Date: Wed, 30 Dec 2026 11:36:51 +0100
+	b=AhETjcydo1VYkaWkKyaRFLgUI9+AvRlagih3Bv+OUvgs/v4kAn4PCkjHM0R7v4xr6
+	 By9tBjKpuHV1ktuN19oeGXX2wY+MmxyWNNc+Zp/wraOaW09rYR6tjsTtPmg4ymCOsq
+	 Y4Yo6hjmM3XnKvAolqcDGkfSSFBUs+F/lj/6XZPj9ajgLBNOwuHz8ro9yu1m4ZNDhW
+	 j34dPNNvTxyIMh4xaZTn35zNW6diOMgslAFOnby3QOIEnEZfi+rCTiyMy0EwfBKeal
+	 Ui4fxoWzsMB0/OeI1QzvTLzbFmooj0kzFJClrX5PupJGjShlS88IPSlKu6j5ayBzY4
+	 mr47yXfwTYH0A==
+Date: Wed, 30 Dec 2026 11:37:22 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Carlo Caione <ccaione@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jiebing Chen <jiebing.chen@amlogic.com>, 
-	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH 2/4] ASoC: meson: axg-toddr: Add S7 support
-Message-ID: <20261230-prodigious-controversial-nightingale-f30c06@quoll>
+Cc: sashiko-reviews@lists.linux.dev, linux-sound@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, 
+	conor+dt@kernel.org, neil.armstrong@linaro.org, Jerome Brunet <jbrunet@baylibre.com>, 
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH 1/4] ASoC: dt-bindings: amlogic,axg-fifo: Add S7 TODDR
+Message-ID: <20261230-laughing-outgoing-trout-36cdcf@quoll>
 References: <20261229-upstream-s7-audio-asoc-v1-0-b92dba53f52e@baylibre.com>
- <20261229-upstream-s7-audio-asoc-v1-2-b92dba53f52e@baylibre.com>
+ <20261229-upstream-s7-audio-asoc-v1-1-b92dba53f52e@baylibre.com>
+ <sashiko-outbox-291459@kernel.org>
+ <azOxKofVyLIcSo4v@macbook.tail959722.ts.net>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -65,22 +63,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261229-upstream-s7-audio-asoc-v1-2-b92dba53f52e@baylibre.com>
+In-Reply-To: <azOxKofVyLIcSo4v@macbook.tail959722.ts.net>
 
-On Tue, Dec 29, 2026 at 12:46:50PM +0100, Carlo Caione wrote:
->  static const struct of_device_id axg_toddr_of_match[] = {
->  	{
->  		.compatible = "amlogic,axg-toddr",
-> @@ -335,6 +388,9 @@ static const struct of_device_id axg_toddr_of_match[] = {
->  	}, {
->  		.compatible = "amlogic,sm1-toddr",
->  		.data = &sm1_toddr_match_data,
-> +	}, {
-> +		.compatible = "amlogic,s7-toddr",
-> +		.data = &s7_toddr_match_data,
+On Tue, Dec 29, 2026 at 02:31:40PM +0100, Carlo Caione wrote:
+> On Tue, Dec 29, 2026 at 11:52:41 +0100, sashiko-bot@kernel.org wrote:
+> 
+> ...
+> > [Severity: Medium]
+> > Should amlogic,s7-toddr require the amlogic,axg-toddr fallback compatible?
+> 
+> Sashiko is right in a way here because the AXG settings can't drive the
+> S7 TODDR. I added it as a fallback because the AXG sound card uses it to
+> find the capture FIFOs (as it already does for G12A and SM1 though).
 
-Entries look ordered by compatible, so don't just stuff things to the
-end.
+Yes, you should not use fallback if it is unusable for device driver
+handling this binding.
 
 Best regards,
 Krzysztof
