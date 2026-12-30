@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798620252;
-	b=u6uAI5ZJvFOPnFBiy823JIMnLzQADn2vAt7h98XomKEWSTdDv9hGqp1UiLLJDlv3a7NZ
-	 XB1/MuOt1TX6F+vgQCZdNSeuPPJsjzFJAxvziKjYUWLat31GPU5UOySH++oGXM5rlaL4c
-	 vKDowAZmbraKU+JGRmDN/qQDKKNRMFb1BmMIyzZ8WGIyHIOrRhNGTRk8nwBHl2uf33Z7q
-	 ZlC1LPRyCFR+vG61DvFjOWrfZpaB9DZyO7Njy5j7Ce4CxydmXHgRwxtjAYyHDuKRcW8FB
-	 tcmtDeUwXxrmIYTjAAoOqSAjbHiJtGuSmq3SxdO6LhhdCWqE+Se+0+jY0ayFXZ/ZhIQ==
+	b=ubhnxVA0tT47HujW4v1aI0U/jiJyrUS0WOB2K9pv1q4jpomus9y4dTXuyd1KH4dmSiRP
+	 N883rYOC9QqrsWfZDeHVduZ/rHE2QBeMP8hepNlQuUPPstCOh+52YGcdxHOH8zvbJFKFY
+	 e1z4L0pLAKHkhN/blI4t/25gOZA8rOzpej+Y+9zNJ7rVl4b8N7AQeiGV0KH8zi9UglPWm
+	 DrZLBdeuidxHAT9K3Pnobv9qCWa3kZiX+WtnlIJNAYE7kqlf1reiJedFJKqL55ITf9wyi
+	 YcT4E4beqHxsArZAv7wF3538DT23yGYYxpcUxFVo1aR7qbE5nUVPEbAjvKVcD3HSHeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798620252;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=BbsYpLn9grd+8dlomIMNcV2mam5r5BwlIeOb2eWOBQA=;
-	b=yiZiwW/VNwG8ndvN5cBFjbM6eTCW1FkuKq/QaescOtk4fBLBgxD2uJJGPajkzGNeen2a
-	 qIvth/eXeC4g1GCb1SDo4eh1NF72J+Z5toacttE1/OQCGJ2TcixvER1XgvED0ogzVu41V
-	 r2lQfAtQUuxwyuCJ+EOlf9QNEys1dpqlgpG9L9G8QYb/fOGOQz/m6JgLSKqUgkEAjufWX
-	 uKoe4bSGRmzCISFr10gVHrtnptQs+AeYJC+RofNMMQQL8PmE2hCXDgCn2m6ZOG6XCO8J1
-	 VOiugg/9Dxtsx6wVXn5U0s7IPmHxmtxQATGgVSGN9sYr+yhDXhrehNLZ1AajLVRYW1A==
+	bh=52tdLH1YpFTlo7cnHi0C0T0I14c1vmh1o3skDzkdnX8=;
+	b=T91lg158cH68d6niBhBBMxCoSB3d7LI0pt2KFQij1UFr1xM3G5T/Qmt+sJw1Mk5vwfzJ
+	 ze/WSr8f7DZwO4UeMb4mXd14vKfKuoh/lQBmoyuEJfjJKSnG2L8yeLYekmA7RQWrPSS+x
+	 acc16/A+IYJ2oIYuH9D+Da0lEb8ozXfmaOvohULFzz979qTWs35banj3Y9RwcuyEmaveG
+	 oSgslA2j9RyQRAomlHe74htDbI1UwsAzHiE9ln5RxtebZ6kTmRs1NLYu411qt46gQHw+2
+	 RLiGM/F4jaGysWVI9doLj7ZHfvz6YUmm2kZ8MWjzP3tut07tJvxMGByq4/KX2j6YbHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cqm1QO7E;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJwcLhia;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E66606A31F
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 08:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3E66606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DDC0606A686
+	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 08:44:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DDC0606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cqm1QO7E
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso60484605e9.3
-        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 00:44:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJwcLhia
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so50439855e9.2
+        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 00:44:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798620250; x=1799225050; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=BbsYpLn9grd+8dlomIMNcV2mam5r5BwlIeOb2eWOBQA=;
-        b=Cqm1QO7EWzp6VROeF8SRyGE2T/TqY5lrlj9A+Q9RraxsOuA2ObNT/AcWprZ4lTI2UI
-         DCnKSBa4NjuVioy8ydutu8h5xLDG5Kbskoqv7Q8L8hCy1cgCwbm7BThFdRrucUto3yn8
-         vu4VvIAFdUZuxS4/mpkujXjF+djSBpEBu4m1ovZ9NBQ94yf8nAvAVwfF8w5uoMX7yczr
-         CCvuCAFXWgT6qRdlBKFmY4p1DclOx+GaW0zAGVB4CVU9lNkbEIG3BL1YVNSj7/yowyV8
-         H8dW95lIvpDelh6vz8MsFqaIMJOKqiX9izvVAUOHxypkuIffNrGUZQK/eCFyAZnc+mzZ
-         CwDA==
+        d=gmail.com; s=20260707; t=1798620251; x=1799225051; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=52tdLH1YpFTlo7cnHi0C0T0I14c1vmh1o3skDzkdnX8=;
+        b=CJwcLhia17UvnZcx6aBUKv5fIYQGumEx7ix6jvr+5MV7LgPL/GRvDGf2rKW7iSVjf+
+         d3+uh24Je+rrUKscNVt1Ckisy3/uL67nIKBdyLbPW8n4XL2/CkEqlGfEIOAQ7dk7TdDX
+         7DjwsQtyHhTlkLsRXV2gx38q/k/SZzh7WOoPQJVVY/MQLeGFG2wsBqGgcROKtd+ebv5d
+         cE49z4bdXliEC1dIqs6uP3PhSxNxtByq/D5vL7MW4oYDz4IZ/vlkk8S/U3BJb9ooW5bJ
+         CFiiFZHRTTITAAI91g57NDDX25tF9+LXbiuluM602VpTQw/K3Y5yq7/fKe8ip6q7OcSZ
+         fm+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798620250; x=1799225050;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BbsYpLn9grd+8dlomIMNcV2mam5r5BwlIeOb2eWOBQA=;
-        b=ixNBfYVYga45A8gyqWyfeFmMeEdFX+vlhGizc6OijY4vRd54wQTD9JEgjbgG1FobBn
-         5uIGPuv9YsU4TZ8NJN0/X7bbqgeaQ3+usI7Tu0YqFEEN5A/qhMiXENcooiYC5F5Kenb4
-         sia88bn0M07GbefNmKjIHHuorzabLS4sY6FJuk+iG9urnqArDgrRe76QlLvanLrTpQ8a
-         R7ym6O9V/cnfBSZFbGqBEE0zc262kT/7G5x4/zheg+6Uu7zOIkgHSqjkkNOOcFYKK13P
-         yD8v4mxDuzIhlvTaeA0Qm/0WMdZ9CHpQVAvPmbR6b0J/7orD1hmgKpaQz+hbWbCb/ZHy
-         JLBQ==
-X-Gm-Message-State: AB4q+uEETFImxNWSKsKXl0JJNej6UDA2nAAHXxi8x2V4BoM+ADxDFRHa
-	a/SV8RQ3ilDirt024JNRxhdUewbfCmYXjpS4BB4qs1jbtlZnks4Lh/Xf
-X-Gm-Gg: AZFdTZdNc4LMkmBFTgfJbAv0WNJyz2i2LHFtZU6wXlFdYJOlIYxrgHzVhdL0YIGIM/u
-	aPg8t+e1el/UvFGQlkrlXoxr8FQt56MxRv30hQXCMiikYb892nye5ulmhNQC0QJb++dOfsAgA3r
-	25k9wUq3TNtfZ7hBw5258BhKfUTfOEK1yopeicQEg2i3zMbW3P0HGlynN9sVbOb8CCk8GxZMqrY
-	Ww0nLVptfFlUqqZKE2GeUcuKkSnpnrjdIfXu3Qv1rgfrkTV+uljmBXMVJr+H8cOnkhrU6481/eB
-	drbl2toFZ7Ajc9hTgwtPFa2XtWO5Gc7JT/D8KIXZSJyHAPra9HXFp52oVuCGAL7FMpBzUZGNmwH
-	Z7pPP6AiZ3l6BGpPGwotLVp+fAZNhCPAcpgJ3nW2y84CT5K78REWldBQHaokHDtu9/f9I7hE/1G
-	Z0cg2dgN534zBpZ7qE+C32TDINRGtcEFiYfcdkdd0Wf3CbV8c80CEHDtrefdfi/Kiy7f/BlK3rl
-	WEfljeDW92k+q1qtKYYCfVUdlXmOtZrlBhfAFLSqGoBjKTNorD3C2Dnbo9huWuMJjIoh8cAUU0N
-	BwEOEQBzuEpFPyyu/RlBROBbuypTOZfYbQ9BZqUSOZ19op3uqlLTqkEbMj468RkEujzTKRhGtNA
-	=
-X-Received: by 2002:a05:600c:3ba8:b0:4bd:d10f:ff01 with SMTP id 5b1f17b1804b1-4bdd110009emr417473735e9.31.1798620250125;
+        d=1e100.net; s=20260707; t=1798620251; x=1799225051;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=52tdLH1YpFTlo7cnHi0C0T0I14c1vmh1o3skDzkdnX8=;
+        b=dnJCNCnMfu2oX/gCD8/U9S8R6aKaaDjeIuv8F8Q8L5ib3G0p9XB5zZ45iH7EndVTPf
+         NovoASGGYgA0XhpD08K6SRCakmL5qvfX7bpu9B4GtS07Kduhe652r+DvMbSisdvs9sJR
+         U1BWygNZNgmNQOe/k2BuJoZ31WQc2/MO4k/8RZcfQkHU5uce4RrwoVAX4vBDHfJ0C1Ex
+         6aJ4NsoFgCnh2iHDWN1ZD90LWb7sjEFzHho7J23Oge4P9NUKLTxHOkzF8NRrK+zwM3cj
+         FyaplVF6/XfCCbOqbcZAyDc53bsOcdBLY7NXV/hJ5iEawfhi+3KMh500fyfPMWV7FJYp
+         cV5Q==
+X-Gm-Message-State: AB4q+uGqUt+Pk7XMvCU+sJOXXusMZc41NISUyql43FG61BteymLt1Mtx
+	EeXGdOGnalETVCGPwMMwLIEaPrKHHyxGjXjxDghahjgZwmyn4db8DVUu
+X-Gm-Gg: AZFdTZfeXD49ixuPa6QyjnethyeSw/+oYtC09vtwKfa8cQ9sOhZdQrWBtcDvJUqpuM9
+	+mzchRP9Xbty7SWDB9DsmpzoP7CKC5N48ziyLqsUUs05D5jntW+0urI6m/y9YwJpI9DqMJOR/BF
+	p3864Weci01jxNAzGBlG+ZPuqsQZ4xNid1y+Tr+D5GOGHRkTyFy7tjhi33xkMGOLgDhgP9amA2T
+	tPahRtPWF2Zsd5s97bX1XnGWaiiv8ZpntWCK6MHV3y7xZzQKfBPJ6InPIkPD/dvvZQG25G1Q0/w
+	KY/fzH7COQcqCg0O68uCskpDI2JcFsAqdkm45Bt4AWzz3BTGPOeZFKJLpK1RgmeI6fNd7Wr2Luz
+	RtHyA3aLQ/XujxJmqjMf8OHLK1eRTAXycNAeZLo/dV8m7kB1el4uUZ4s9bjlEtE8PTzTTlCWGza
+	NtbYZmbuZ/w5KWzr1knAQ03K4xUCyKESMz/0NiXpCSmWgYfR4VeYh3tPptube83IhrsQiQAmmda
+	NpMHeW9E9u2NL+o7HtrVazhKYD6rT/gbqz6MahRPpCSnEzlVcj0yKR4Xr4Yamv4bcTmXc85GzF8
+	3VupdBt3I+KirYd7aWyUZaMF9GBqhpbjWMCT0pXIbImeKJ9H2WLv6w==
+X-Received: by 2002:a05:600c:46cd:b0:4bd:d4b0:c688 with SMTP id 5b1f17b1804b1-4bdd4b0c6e3mr464689045e9.8.1798620250835;
         Wed, 30 Dec 2026 00:44:10 -0800 (PST)
 Received: from [127.0.1.1] ([2001:861:3201:3d10:5f3f:9d9e:f00:5c36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm693728185e9.7.2026.12.30.00.44.09
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm693728185e9.7.2026.12.30.00.44.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:44:09 -0800 (PST)
+        Wed, 30 Dec 2026 00:44:10 -0800 (PST)
 From: Gary Bisson <bisson.gary@gmail.com>
-Subject: [PATCH v2 0/3] ASoC: mediatek: Add MT8188+WM8962 support for
- Tungsten devices
-Date: Wed, 30 Dec 2026 09:44:03 +0100
-Message-Id: <20261230-mtkaudio-v2-0-ebe7539ac293@gmail.com>
+Date: Wed, 30 Dec 2026 09:44:04 +0100
+Subject: [PATCH v2 1/3] ASoC: dt-bindings: mediatek,mt8188-mt6359: add
+ WM8962 sound card
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -95,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFPENGsC/23MQQ7CIBCF4as0sxZDMdDWlfcwXSAM7UQpBirRN
- Nxd7Nrl//LybZAwEiY4NxtEzJQoLDXEoQEz62VCRrY2CC5UK8TA/HrXL0uBmdOg+t6itE5CvT8
- jOnrv1HWsPVNaQ/zscm5/6x8kt4wz3t04SqFU5/hl8poeRxM8jKWUL9IHoCWgAAAA
-X-Change-ID: 20261229-mtkaudio-c39688de5df5
+Message-Id: <20261230-mtkaudio-v2-1-ebe7539ac293@gmail.com>
+References: <20261230-mtkaudio-v2-0-ebe7539ac293@gmail.com>
+In-Reply-To: <20261230-mtkaudio-v2-0-ebe7539ac293@gmail.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
@@ -110,54 +108,39 @@ Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  devicetree@vger.kernel.org, Gary Bisson <bisson.gary@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798620249; l=1687;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798620249; l=1117;
  i=bisson.gary@gmail.com; s=20251201; h=from:subject:message-id;
- bh=uwcH6y+WQ2Z9igr29G0npveYChfSX0AjksiEa/ze5EI=;
- b=V3x6AjtriD2WLLybVrR0HZqhyGB2jSHimDKmECbrUQpcrjKlmKB0Wmrvt+RZdGl95hiz/bi3W
- uk0X761xX9aBQS8xSSj3miId3QsUVxbIqCFeZZkJOGaj181bAyLaq5Q
+ bh=KsOCGNB90cUPFZjCNjwE3Go7gSXUGjCiCDklkTgVqjE=;
+ b=aGs+wLG1P9+0vQTirJslXFrdF+tz02F8OS45Iog6+OWkySVgylr32he1ggnY2I3M8iYceMIqr
+ 0piszllzf80BAmp/J86H9cgKSpiZrSydliFOMWhHswMBIDJYPJrs/MU
 X-Developer-Key: i=bisson.gary@gmail.com; a=ed25519;
  pk=eaOrLwovHUZBMoLbrx+L1ppj+AH+TfgxkVhIEyrhkeE=
 
-This series adds support for the WM8962 (I2S) codec with the mt8188
-soundcard so that it can be used on Tungsten510/700 devices that are
-already upstream.
+Add the "mediatek,mt8188-wm8962" compatible for MT8188 family boards
+which use a Wolfson WM8962 codec over I2S, such as the Tungsten510 and
+Tungsten700 SMARC modules.
 
-The series includes 3 patches:
-1. dt-bindings addition
-2. wm8962 support to the mt8188-mt6359 soundcard
-3. tungsten dts update to enable I2S and HDMI audio support
-
-With this series I was able to verify playback & capture over I2S as
-well as playback over HDMI.
+A separate compatible is needed as the machine driver has to expose a
+different set of card controls for this codec.
 
 Signed-off-by: Gary Bisson <bisson.gary@gmail.com>
 ---
-Changes in v2:
-- remove 1st patch to fix soundcard when adsp is disabled
-- add adsp support in the dts sound node
-- add fixup_controls in soundcard driver to avoid orphaned widgets
-- add ignore_pmdown_time to ensure mclk always gets updated
-- add check in mt8188_dumb_amp_init to avoid probing issues in case of
-  dual amp configuration
-- use imply instead of select to avoid the INPUT dependency
-- Link to v1: https://lore.kernel.org/r/20261229-mtkaudio-v1-0-07b0e52667f0@gmail.com
+ Documentation/devicetree/bindings/sound/mediatek,mt8188-mt6359.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-Gary Bisson (3):
-      ASoC: dt-bindings: mediatek,mt8188-mt6359: add WM8962 sound card
-      ASoC: mediatek: mt8188-mt6359: add WM8962 support
-      arm64: dts: mediatek: tungsten-smarc: add audio support
+diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt8188-mt6359.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt8188-mt6359.yaml
+index 539de75eb20d..9e1da39dd03c 100644
+--- a/Documentation/devicetree/bindings/sound/mediatek,mt8188-mt6359.yaml
++++ b/Documentation/devicetree/bindings/sound/mediatek,mt8188-mt6359.yaml
+@@ -20,6 +20,7 @@ properties:
+           - mediatek,mt8188-mt6359-evb
+           - mediatek,mt8188-nau8825
+           - mediatek,mt8188-rt5682s
++          - mediatek,mt8188-wm8962
+       - items:
+           - const: mediatek,mt8390-mt6359-evk
+           - const: mediatek,mt8188-mt6359-evb
 
- .../bindings/sound/mediatek,mt8188-mt6359.yaml     |   1 +
- .../boot/dts/mediatek/mt8390-tungsten-smarc.dtsi   |  51 +++++++++-
- sound/soc/mediatek/Kconfig                         |   1 +
- sound/soc/mediatek/mt8188/mt8188-mt6359.c          | 108 ++++++++++++++++++++-
- 4 files changed, 159 insertions(+), 2 deletions(-)
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261229-mtkaudio-c39688de5df5
-
-Best regards,
 -- 
-Gary Bisson <bisson.gary@gmail.com>
+2.43.0
 
