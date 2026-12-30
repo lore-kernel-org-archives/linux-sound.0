@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621900;
-	b=eilM827CcH0gs0wvMSf0tN/VNVJJKyESk/SMLFkQPlOvqP2rDgV8PqXb1O1OamPunmdF
-	 RAcyJKE30CcPizgrfpyffkxbwWzeZBr5+o28gTrPcBQSrB08Qm2dy+fSOzfha3n6DQOLe
-	 dwmwwNh0Q3NGvncuK/BFoLjwhXdRIz7WGnXtCSkARwb3rfHvLn6pk0XLgkAwxrZDQHYjp
-	 bzDWXJb8nmiW6DtISRzB+8Hw22+KCT5+LAlWAYi3GXpqJQsFpDfrZQlRuRHC3yPP/De5J
-	 oY4vgk8qHSUqKVuI4GQnN2gNtnq/LKYRyEXARhKuVXQz7bjDKugJf8IqvdruYH5G5wg==
+	t=1798621964;
+	b=FEJsVVWq6zPvt4fCi2ebeA1rsTYZR+9ZWwAOkqseJaKVDPWPt2sZeynpah6nQ3Ay7a/y
+	 NLRntREBSQvzUX7zRw7EpfsyFqyqXUb5JSd4ejGgAYuOH+VrlxngOt75G1d10anpQOUU7
+	 kUjbwyQTDrqAuLtM/oqoHEnWT1RF1r5s+X640Sxjb+Mkkev5mF2T26FXy8DNVENixiGQR
+	 XnN8s04MEDFR7jZiA3+z8rkPztY/haRyZzkpbeuK+S64mooU/huVkxt67S5Qp8mDSrgPq
+	 WTlXQ0pIE6FvzcCJKwIgeO3fszabVIrdUj+KGhtCg/on1u1PnEk3Fcsyf1g4JNdY1UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621900;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iIfQEyP5YPaT3ppGbN3jiFbg18b/qB+FrvZh6Yrsy0U=;
-	b=EZSIkMfAzmEiLr749BOkjLDEHxNowSSOo3poV2UbeqQepHV14OivY+UX3Ekxbhx5+IlS
-	 fzyIWuY4kHLsEMkyVc9rf7a1m5zv1mfsyf8X6es3gHyeJUqbQkYPjfDvhJ7nfosXKm/+z
-	 jrpglX247IUES+DazXRdm9JM4ihVhbVvbX58lLcZd3bQU9sN+ilgfKNC94MJYbaprz1cw
-	 LULC8rcSkz3/4K7qAhtki9w0pFuUm3+2HyQ+PlbtyuninjU1/crDlUZWp17tHEzn/HxAq
-	 AFEr8bEpDU23eMKAv0wtmXg87WNOUarTTk9uzIvRTIkclu/bPKf3iypQVQNbT4xiQcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621964;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=LebSF/MjJmm0KJilqvs8QsvFIJfPuLd6n7NmafdGtP8=;
+	b=kv6jextjlnBFC6aVOmW4OfoyLWfmwlWOrETnwviK384eyzHQdxrWk1CR0qTPSW4PsH1p
+	 GghwddV/hoC4XoQwqTvO3WXje/OsoDAQ9SbbETBPhqZkC2GVWR1CXu+lpQJpKrrEPXTCX
+	 xMRg+N0iBnW6tmpB/TrszsvOs6duEZ1zZ6fLlQnpqK+HjcWCRKcCdTTl/IXK4b/P0o/4H
+	 hPh9T8FJbme4ctyahjGdy5B9CP+kFgqn6aZuDQhnpku4B8ottTIheVExf8TPsonWJOvld
+	 fHErfHnvDZ7SBnZEO35dJYq3zG5u9xBtsslZe3L3VIU088ZY3Inzqa0350fXTAgWt5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDahVHeN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AeSzCaCc;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 313D1606A683;
-	Wed, 30 Dec 2026 09:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C0F2606A686;
+	Wed, 30 Dec 2026 09:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C0F2606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDahVHeN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994501F000DA;
-	Wed, 30 Dec 2026 09:11:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798621899;
-	bh=iIfQEyP5YPaT3ppGbN3jiFbg18b/qB+FrvZh6Yrsy0U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oDahVHeNROPVD1RiIvZQ4Zu9v5kJRjF6nwJXV3yBFinu7gPtQ5WU/GVuiABtVDTeC
-	 qjpTOPvs220ZxRXZQ2pdKj3tQFwqFSLR431WvArNm+AYKbmFPAzQRDYmrs/iT3AyLn
-	 k2gJ9L5AIQfHc9pTnYJOv3WpeJ+RvBvsMbPWQSCDEAL/+A7tVJGBBnS6A9NYtDTN/h
-	 TXy7Ty4CUy0i21/S7Ja9e6V5lwFpv1pwCnhfDubNZJ/VMG1luJb/50RdSvSweGYU3J
-	 M4cOlA67q5CQL6Vihb9iAb9W+apaQ38XxU9B1f7nBjx6gv/pAJHg07nQeV/WTZW7+3
-	 ESJ6I5Tior6pw==
-Message-ID: <sashiko-outbox-292557@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/1] ASoC: qcom: q6asm: allow 96 kHz capture
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "River Zhou" <riverzhou2000@163.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
-In-Reply-To: <179862096610.3992.11918646143100123953@163.com>
-References: <179862096512.3992.3158524164715507640@163.com>
- <179862096610.3992.11918646143100123953@163.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AeSzCaCc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=LebSF/MjJmm0KJilqvs8QsvFIJfPuLd6n7NmafdGtP8=;
+	b=AeSzCaCcZQHnz3KAOrbJwfkX1MsmzlpJHtP8FHxeR3haO/O9aaQF4CEFrVq/Vv
+	OWbJarnbTsd5X02Tp5oBkvdZQQ0D1gA7UulrIm5fOxfM/ZICYtf1Mvod/I8Zy3ym
+	A9Zb3xV6yXEdIFDhra/fEEqO87XcIY7j3CbX49BAfsXKs=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3fx27yjRrNiuFSg--.50623S3;
+	Wed, 30 Dec 2026 17:11:25 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: broonie@kernel.org
+Cc: david.rhodes@cirrus.com, rf@opensource.cirrus.com, lgirdwood@gmail.com,
+ perex@perex.cz, tiwai@suse.com, patches@opensource.cirrus.com,
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, rriveram@opensource.cirrus.com,
+ yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+ srini@kernel.org, i@seaslug.moe, j@metarealtyinc.ca,
+ gregkh@linuxfoundation.org, arpith99@gmail.com, hverkuil+cisco@kernel.org,
+ sakari.ailus@linux.intel.com
+Subject:
+ [PATCH v4 1/1] ASoC: cs35l45: fix DSP boot sequence after firmware download
+Date: Wed, 30 Dec 2026 17:11:24 +0800
+Message-ID: <179862188434.18100.6672584968352823226@163.com>
+In-Reply-To: <179862188331.18100.14129856246413087224@163.com>
+References: <179862188331.18100.14129856246413087224@163.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
@@ -60,76 +71,127 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:11:39 +0000
+X-CM-TRANSID:_____wD3fx27yjRrNiuFSg--.50623S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrykGr45GrWrZw13tF1UWrg_yoWrtFWfpF
+	sxZayDKrn3Xw13AF1rtr4kW3WSvryIvF4rGr12yw1kJrnrtr18JF10yF1UKFn7WrW0kFya
+	9F47W3yfGryYqrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jS6wZUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7B3JzWs0yr2ByQAA3V
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: qcom: q6asm-dai: capture rates expose 12, 24, 88.2 kHz
-  undisclosed
---
+The protection DSP firmware is downloaded asynchronously by wm_adsp.
+PRE_PMU only queues the download work, and POST_PMU can run before the
+download has completed. It also starts the core without resetting it and
+without setting PM_REMAP. On the Lenovo Legion Y700 (SM8250), with two
+CS35L45 amplifiers, this leaves the DSP running from ROM: the first
+playback after boot fails with "Failed to set mailbox cmd 2 (status 1)"
+and the POST_PMU event fails with -42 (both amplifiers).
 
-commit adda9682edbd05234f41eb633a879d423b6e09db
-Author: River Zhou <riverzhou2000@163.com>
+Move the boot sequence into a wm_adsp pre_run callback. wm_adsp_run()
+already flushes the download work, and cs_dsp_run() only calls pre_run
+when cs_dsp.booted is set, under pwr_lock. The callback sets MEM_RDY,
+asserts CORE_SOFT_RESET and sets PM_REMAP in CCM_CORE_CONTROL, returning
+any regmap error before cs_dsp starts the core. The vendor driver uses
+this sequence for the same firmware.
 
-ASoC: qcom: q6asm: allow 96 kHz capture
+Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
+7.3.11 and the corresponding board support: both CS35L45 amplifiers load
+their protection firmware and playback works. Only the Y700 was tested;
+other CS35L45 boards were not available for regression testing.
 
-This commit raises the Q6ASM capture PCM hardware and frontend DAI rate
-limits from 48 kHz to 96 kHz and updates their capture rate masks.
+Fixes: 74b14e2850a3 ("ASoC: cs35l45: DSP Support")
+Signed-off-by: River Zhou <riverzhou2000@163.com>
+---
+ sound/soc/codecs/cs35l45-tables.c |  2 ++
+ sound/soc/codecs/cs35l45.c        | 23 ++++++++++++++++++++---
+ sound/soc/codecs/cs35l45.h        |  1 +
+ 3 files changed, 23 insertions(+), 3 deletions(-)
 
-> diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6as=
-m-dai.c
-> index 57cbce2bb0cb7..ff98047791924 100644
-> --- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-> +++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-> @@ -92,9 +92,13 @@ static const struct snd_pcm_hardware q6asm_dai_hardwar=
-e_capture =3D {
->  				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
->  	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
->  				SNDRV_PCM_FMTBIT_S24_3LE),
-> -	.rates =3D                SNDRV_PCM_RATE_8000_48000,
-> +	.rates =3D                (SNDRV_PCM_RATE_8000_48000 |
-> +				 SNDRV_PCM_RATE_12000 |
-> +				 SNDRV_PCM_RATE_24000 |
-> +				 SNDRV_PCM_RATE_88200 |
-> +				 SNDRV_PCM_RATE_96000),
->  	.rate_min =3D             8000,
-> -	.rate_max =3D             48000,
-> +	.rate_max =3D             96000,
->  	.channels_min =3D         1,
->  	.channels_max =3D         4,
->  	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
-> @@ -152,13 +156,15 @@ static const struct snd_pcm_hardware q6asm_dai_hard=
-ware_playback =3D {
->  			.stream_name =3D "MultiMedia"#num" Capture",	\
->  			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
->  				  SNDRV_PCM_RATE_12000 |		\
-> -				  SNDRV_PCM_RATE_24000),		\
-> +				  SNDRV_PCM_RATE_24000 |		\
-> +				  SNDRV_PCM_RATE_88200 |		\
-> +				  SNDRV_PCM_RATE_96000),		\
->  			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
->  				    SNDRV_PCM_FMTBIT_S24_3LE),		\
->  			.channels_min =3D 1,				\
->  			.channels_max =3D 4,				\
->  			.rate_min =3D     8000,				\
-> -			.rate_max =3D	48000,				\
-> +			.rate_max =3D	96000,				\
->  		},							\
->  		.name =3D "MultiMedia"#num,				\
->  		.id =3D MSM_FRONTEND_DAI_MULTIMEDIA##num,			\
-
-[Severity: Low]
-Does the commit message accurately describe the capture rates being exposed?
-
-Previously, q6asm_dai_hardware_capture.rates was SNDRV_PCM_RATE_8000_48000,
-which excludes 12 kHz and 24 kHz.  Because dpcm_runtime_setup_fe() ->
-soc_pcm_hw_update_rate() intersects the hardware and DAI rate masks via
-snd_pcm_rate_mask_intersect(), those rates were masked out before.
-
-This change newly exposes 12 kHz, 24 kHz, and 88.2 kHz capture to userspace
-alongside 96 kHz, while the commit message describes 12 kHz and 24 kHz as
-existing rates and omits 88.2 kHz.
-
+diff --git a/sound/soc/codecs/cs35l45-tables.c b/sound/soc/codecs/cs35l45-tab=
+les.c
+index 6a42b52..e8a2473 100644
+--- a/sound/soc/codecs/cs35l45-tables.c
++++ b/sound/soc/codecs/cs35l45-tables.c
+@@ -248,6 +248,7 @@ static bool cs35l45_readable_reg(struct device *dev, unsi=
+gned int reg)
+ 	case CS35L45_DSP1_SCRATCH2:
+ 	case CS35L45_DSP1_SCRATCH3:
+ 	case CS35L45_DSP1_SCRATCH4:
++	case CS35L45_DSP1_CORE_SOFT_RESET:
+ 	case CS35L45_DSP1_CCM_CORE_CONTROL:
+ 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
+ 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
+@@ -285,6 +286,7 @@ static bool cs35l45_volatile_reg(struct device *dev, unsi=
+gned int reg)
+ 	case CS35L45_DSP1_SCRATCH2:
+ 	case CS35L45_DSP1_SCRATCH3:
+ 	case CS35L45_DSP1_SCRATCH4:
++	case CS35L45_DSP1_CORE_SOFT_RESET:
+ 	case CS35L45_DSP1_CCM_CORE_CONTROL:
+ 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
+ 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
+diff --git a/sound/soc/codecs/cs35l45.c b/sound/soc/codecs/cs35l45.c
+index 95763e1..3bec69a 100644
+--- a/sound/soc/codecs/cs35l45.c
++++ b/sound/soc/codecs/cs35l45.c
+@@ -113,6 +113,25 @@ static int cs35l45_global_en_ev(struct snd_soc_dapm_widg=
+et *w,
+ 	return 0;
+ }
+=20
++static int cs35l45_dsp_pre_run(struct wm_adsp *dsp)
++{
++	struct cs35l45_private *cs35l45 =3D
++		container_of(dsp, struct cs35l45_private, dsp);
++	int ret;
++
++	ret =3D regmap_set_bits(cs35l45->regmap, CS35L45_PWRMGT_CTL,
++			      CS35L45_MEM_RDY_MASK);
++	if (ret)
++		return ret;
++
++	ret =3D regmap_write(cs35l45->regmap, CS35L45_DSP1_CORE_SOFT_RESET, 1);
++	if (ret)
++		return ret;
++
++	return regmap_write(cs35l45->regmap, CS35L45_DSP1_CCM_CORE_CONTROL,
++			    CS35L45_CCM_PM_REMAP_MASK);
++}
++
+ static int cs35l45_dsp_preload_ev(struct snd_soc_dapm_widget *w,
+ 				  struct snd_kcontrol *kcontrol, int event)
+ {
+@@ -130,9 +149,6 @@ static int cs35l45_dsp_preload_ev(struct snd_soc_dapm_wid=
+get *w,
+ 		if (cs35l45->dsp.cs_dsp.running)
+ 			return 0;
+=20
+-		regmap_set_bits(cs35l45->regmap, CS35L45_PWRMGT_CTL,
+-				   CS35L45_MEM_RDY_MASK);
+-
+ 		return wm_adsp_event(w, kcontrol, event);
+ 	case SND_SOC_DAPM_PRE_PMD:
+ 		if (cs35l45->dsp.preloaded)
+@@ -2237,6 +2253,7 @@ static int cs35l45_dsp_init(struct cs35l45_private *cs3=
+5l45)
+ 	dsp->cs_dsp.mem =3D cs35l45_dsp1_regions;
+ 	dsp->cs_dsp.num_mems =3D ARRAY_SIZE(cs35l45_dsp1_regions);
+ 	dsp->cs_dsp.lock_regions =3D 0xFFFFFFFF;
++	dsp->pre_run =3D cs35l45_dsp_pre_run;
+=20
+ 	ret =3D wm_halo_init(dsp);
+=20
+diff --git a/sound/soc/codecs/cs35l45.h b/sound/soc/codecs/cs35l45.h
+index 52e87ad..2d3c1b5 100644
+--- a/sound/soc/codecs/cs35l45.h
++++ b/sound/soc/codecs/cs35l45.h
+@@ -169,6 +169,7 @@
+ #define CS35L45_DSP1_SCRATCH2			0x02B805C8
+ #define CS35L45_DSP1_SCRATCH3			0x02B805D0
+ #define CS35L45_DSP1_SCRATCH4			0x02B805D8
++#define CS35L45_DSP1_CORE_SOFT_RESET		0x02B80010
+ #define CS35L45_DSP1_CCM_CORE_CONTROL		0x02BC1000
+ #define CS35L45_DSP1_YMEM_PACK_0		0x02C00000
+ #define CS35L45_DSP1_YMEM_PACK_1532		0x02C017F0
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179862096610.3992.1=
-1918646143100123953@163.com?part=3D1
+2.43.0
+
