@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611251;
-	b=bGbvhnOQrswHSjnZsSWPSkYOY3Xlqic7+xwD09mPsD+dbzRPx+QVFIfnk5nKsLSkMXao
-	 5pRuRKJK57Vez99cERJ1KPZXhLH3izIhYU8N5x4yDBPZ22j9wD0De6441RbaFeknWkuKq
-	 +oCYX8I5Fu3V41QoYUHWoXqUWqvX4Vbe+uDiEwSAdnV6ldVc/zxniWmjmMoLFUWAl3n/S
-	 9xvSeZ2u6d5nCzTnpDdyTwkrcLgU799nlhFDtE/V2g4EoR5An/mmKDieuaSUrD1knsETo
-	 zqZVxv5J4DBFOLT40ZeOgIrOd66WUPJ+ciN+rUr7ztr1OMv2eEWNgCdkQ0hrXNhlPkg==
+	t=1798611710;
+	b=GboRuQJDmaxaS2bjyvuXp5u/KxGGOsps6O+ki+6m1EXUMDM2T1D5J4l2tS9l7IhuEMZH
+	 0FvCcARoWt6wsKkv87K2ev5HpgGayOmdwMYlj+RuHdglsYnkETnbYgJ7rs1IuqNWvM+SE
+	 19awbCDg3aiKkS1bCe3iJSvE6ZfTVwYZY9DPa2ZIy7WXbcNVlYMLzZdKdDTS6ikeh7Wvz
+	 E5DTOfKq0SxzUnaGRv51fHJdgMQ/5muVl32kGWDyj0XylfZ9u+UThEqb2WJH2g+JmRn+Z
+	 ayv4aQtvWg5pbpebmsagND45S9lIQW6guwYxguLPvRmunP3cpf1DV4ysZg6lJlDgmFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611710;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cHOSqr60TWme/UlNpqM1TetIvhlns7EgMj59uqESbBE=;
-	b=POv0RvNCIJT/SQxcSqL1xdj99/cdgLawZfjmKV4ckJ6uAkgkb6kpoyICkcos+83wMBzE
-	 /P/Zs3hfEJR8H26mw92M0vKJgAdMIFRJgwk61HhG5ab4+PpAzBZZzqs5JwRep9ZymNKhu
-	 8aI7q2rCRcrNa3YuVPmTdky6QpptdzoKMH7/LXIHmAr/enxaRKLGPDChHRlLKnC6Z53Iz
-	 rWJR0igM2iq0nDBLEk7KB/xOGr6YHCLCKAlugtDIWReCk3zJRwramt+YPoKGtn9S29XEl
-	 HzwnB0daQLpmxXvXwhgyi8+4L1zcSLLh7p/EjVZMPlpqO27LQwt23YHIfKfsYt893IA==
+	bh=bXqxs1E087ZotFEav60wt6rgkML/z7iYVUtWMfRopKw=;
+	b=pcwP5LeTBSPQYD2vFHWe0qOK0coUu1WPCLI+tRd3Ucu1B6k19TEFGaZKR9Sk0LkNZzNF
+	 BH648baOFtsuKcl7gBHVKb7T6SZHBq3lUuDiT203VY+vcTYcoKlQpIIpFi7y7QBMTPT/l
+	 HO9usk7ppKyQu59boZwAyKTjRe117T+wjngiIqTzUKEx9zI+St3nZBzZuFUuq/bv796it
+	 8Ji93NQSD2lmPUx9A/FDAYG4cklHxT+N6nPCn6snc00UpU8QAT+Nb2QpPs9YxWMuszou5
+	 ghKMhu3xYvhkQCeUXwRS8MXaaPvMQXhsWbEoKIKEOZWQkfuV4nkWNzid4rovPE8bDZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSvcujqI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xg8VCkX7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107AE606A684
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 06:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7104E606A31F
+	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 06:21:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSvcujqI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C3021F000DA;
-	Wed, 30 Dec 2026 06:14:10 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xg8VCkX7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9E51F000D9;
+	Wed, 30 Dec 2026 06:21:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798611250;
-	bh=cHOSqr60TWme/UlNpqM1TetIvhlns7EgMj59uqESbBE=;
+	s=k20260515; t=1798611710;
+	bh=bXqxs1E087ZotFEav60wt6rgkML/z7iYVUtWMfRopKw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SSvcujqIROKyJ7DyZC9MtKeF5ib0Xga0ZIP1SQP0VqMb/bGdkvdRAGMDhUgItWqzK
-	 69G3wQK33qQVoFIARqnl3inGS0bXusZd5/zaxVAPH3vX2FHhdhPTR4bOWdx7OOZZIW
-	 s130twRCh3SLn8RdbO0Y2vw6Y25SQy71I3OCTqqpnKOdIijs7yNDwePsm6u2QRKPMc
-	 ChlTbVYTd1vdoPLFaDfy46XyQDhko/Umunc9/AiKQ+j20aR/vcKBl+sgdprsWObPnM
-	 zIMxrUyKBG59+GtsAH6dMsnBFZwuvw3ZnvXllMOczkjwyvASm5hPSAUUHFBDylI7FC
-	 RHT2DSLP6crYw==
-Message-ID: <sashiko-outbox-292338@kernel.org>
+	b=Xg8VCkX7q01P3qfJEv3rLoCgTaZt2NtefngJ73I40Q+vcXfPsTTJlM5a5N6eqZTLw
+	 JewEohVNZgAfEeUBdMBo2bGe68i5HgwW6rDpYvZr75+B8Ot3GP0BASPXryzV/J/Ofo
+	 RKTDYjKJ3dmmU3877lFmrax82ifegCk2sNHEEPqdPM/msiXYs53pevvkqdA7A2Fi3M
+	 QCzxmoIiLhFwZbWH5rP6uJcH4rhqepDXR02fl0gxe/p27PRzkWLoJyETrTDkAIlw2R
+	 BzaC1atlVPToMwtt1oMKrxy7ZvSjP/rJBPCw1nXtFnunn8MHQ8va23dsbL8IEtkCUi
+	 FEdXjglPgtH/A==
+Message-ID: <sashiko-outbox-292339@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/5] ASoC: rt712-sdca: clear jack on card teardown
+Subject: Re: [PATCH v3 5/5] ASoC: rt722-sdca: clear jack on card teardown
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Gris Ge" <cnfourt@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261230055803.9701-4-cnfourt@gmail.com>
+In-Reply-To: <20261230055803.9701-6-cnfourt@gmail.com>
 References: <20261230055803.9701-1-cnfourt@gmail.com>
  <20261230055803.9701-2-cnfourt@gmail.com>
  <20261230055803.9701-3-cnfourt@gmail.com>
  <20261230055803.9701-4-cnfourt@gmail.com>
+ <20261230055803.9701-5-cnfourt@gmail.com>
+ <20261230055803.9701-6-cnfourt@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -62,349 +64,278 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 06:14:09 +0000
+Date: Wed, 30 Dec 2026 06:21:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] ASoC: rt712-sdca: disable_irq_lock held across
+- [High] ASoC: rt722-sdca: disable_irq_lock deadlock across
   snd_soc_jack_report()
-- [Medium] ASoC: rt712-sdca: missing !first_hw_init guard in
-  rt712_sdca_io_init()
-- [Medium] ASoC: rt712-sdca: jack pointer desync on resume error in
-  set_jack_detect()
-- [Medium] ASoC: rt712-sdca: runtime PM resume during devm teardown
-  after slave unprobe
-- [Low] ASoC: rt712-sdca: stale component->jack in
-  rt712_sdca_component_remove()
-- [Low] ASoC: rt712-sdca: unlocked scp_sdca_stat2 read in
-  interrupt_callback()
-- [Low] ASoC: rt712-sdca: redundant teardown I/O when hs_jack is already
-  NULL
+- [Medium] ASoC: rt722-sdca: rt722_sdca_io_init() drops !first_hw_init
+  jack init guard
+- [Medium] ASoC: rt722-sdca: INTMASK enabled before first_hw_init races
+  with jack clear
+- [Low] ASoC: rt722-sdca: unlocked scp_sdca_stat2 read in interrupt
+  callback
 --
 
-commit 51087ef019887db5ebde7779d14c3598a9560d35
+commit 682b04381becdcfca789d4d860012ac3d5eb21e4
 Author: Gris Ge <cnfourt@gmail.com>
 
-ASoC: rt712-sdca: clear jack on card teardown
+ASoC: rt722-sdca: clear jack on card teardown
 
-This commit clears the card-owned jack pointer, cancels delayed jack work,
-and disables jack interrupts on card teardown via set_jack(NULL) and a
-component .remove fallback.  It also serializes hs_jack updates with
-disable_irq_lock and switches the codec mutexes and runtime PM enablement
-to devm helpers so they outlive component removal.
+This commit clears the card-owned jack pointer, drains the delayed jack
+work items, disables jack interrupts, and serializes jack teardown with
+disable_irq_lock when a card or component is unbound.  It also converts the
+codec mutexes and runtime PM teardown to devm-managed lifetimes.
 
-> diff --git a/sound/soc/codecs/rt712-sdca-sdw.c b/sound/soc/codecs/rt712-s=
+> diff --git a/sound/soc/codecs/rt722-sdca-sdw.c b/sound/soc/codecs/rt722-s=
 dca-sdw.c
-> index c0385644cd221..65326fc836fee 100644
-> --- a/sound/soc/codecs/rt712-sdca-sdw.c
-> +++ b/sound/soc/codecs/rt712-sdca-sdw.c
-
-[ ... ]
-
-> @@ -345,15 +348,21 @@ static int rt712_sdca_interrupt_callback(struct sdw=
-_slave *slave,
->  			"%s scp_sdca_stat1=3D0x%x, scp_sdca_stat2=3D0x%x\n", __func__,
->  			rt712->scp_sdca_stat1, rt712->scp_sdca_stat2);
+> index 5218025fb6eab..52683896cafc0 100644
+> --- a/sound/soc/codecs/rt722-sdca-sdw.c
+> +++ b/sound/soc/codecs/rt722-sdca-sdw.c
+> @@ -259,17 +259,20 @@ static int rt722_sdca_update_status(struct sdw_slav=
+e *slave,
+>  		rt722->hw_init =3D false;
 > =20
-> -	if (status->sdca_cascade && !rt712->disable_irq)
-> +	if (status->sdca_cascade && READ_ONCE(rt712->hs_jack) &&
-> +	    !rt712->disable_irq)
->  		mod_delayed_work(system_power_efficient_wq,
->  			&rt712->jack_detect_work, msecs_to_jiffies(30));
-> =20
-> +	if (!READ_ONCE(rt712->hs_jack))
-> +		rt712_sdca_clear_jack_state(rt712);
-> +
->  	mutex_unlock(&rt712->disable_irq_lock);
+>  	if (status =3D=3D SDW_SLAVE_ATTACHED) {
+> -		if (rt722->hs_jack) {
+> -		/*
+> -		 * Due to the SCP_SDCA_INTMASK will be cleared by any reset, and then
+> -		 * if the device attached again, we will need to set the setting back.
+> -		 * It could avoid losing the jack detection interrupt.
+> -		 * This also could sync with the cache value as the rt722_sdca_jack_in=
+it set.
+> -		 */
+> -			sdw_write_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK1,
+> -				SDW_SCP_SDCA_INTMASK_SDCA_0);
+> -			sdw_write_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK2,
+> -				SDW_SCP_SDCA_INTMASK_SDCA_8);
+> +		scoped_guard(mutex, &rt722->disable_irq_lock) {
+> +			if (READ_ONCE(rt722->hs_jack)) {
+> +				/*
+> +				 * Due to the SCP_SDCA_INTMASK will be cleared by any
+> +				 * reset, and then if the device attached again, we will
+> +				 * need to set the setting back. It could avoid losing the
+> +				 * jack detection interrupt. This also could sync with the
+> +				 * cache value as the rt722_sdca_jack_init set.
+> +				 */
+> +				sdw_write_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK1,
+> +					SDW_SCP_SDCA_INTMASK_SDCA_0);
+> +				sdw_write_no_pm(rt722->slave, SDW_SCP_SDCA_INTMASK2,
+> +					SDW_SCP_SDCA_INTMASK_SDCA_8);
+> +			}
+>  		}
+>  	}
 
-[Severity: Low]
-Does rt712_sdca_interrupt_callback() still read rt712->scp_sdca_stat2
-outside disable_irq_lock?
+[Severity: Medium]
+Can this leave SDW_SCP_SDCA_INTMASK1/2 unmasked after jack teardown if card
+unbind races with initial attach?
 
-Earlier in rt712_sdca_interrupt_callback(), before locking
-disable_irq_lock:
+When the card binds before initial attach, hs_jack is already set when
+rt722_sdca_update_status() runs.  It enables SDW_SCP_SDCA_INTMASK1/2 before
+calling rt722_sdca_io_init(), which then spends up to ~1 second in
+rt722_sdca_jack_preset() while first_hw_init is still false:
 
-sound/soc/codecs/rt712-sdca-sdw.c:rt712_sdca_interrupt_callback() {
-	if (cancel_delayed_work_sync(&rt712->jack_detect_work)) {
-		dev_warn(&slave->dev, "%s the pending delayed_work was cancelled", __func=
-__);
-		/* avoid the HID owner doesn't change to device */
-		if (rt712->scp_sdca_stat2)
-			scp_sdca_stat2 =3D rt712->scp_sdca_stat2;
-	}
-}
+CPU0                              CPU1
+rt722_sdca_update_status()
+  lock(&disable_irq_lock)
+  hs_jack !=3D NULL
+  write SDW_SCP_SDCA_INTMASK1/2
+  unlock(&disable_irq_lock)
+  rt722_sdca_io_init()
+    rt722_sdca_jack_preset()
+                                  rt722_sdca_set_jack_detect(NULL)
+                                    hs_jack =3D NULL
+                                    !first_hw_init -> return 0
+    lock(&disable_irq_lock)
+    first_hw_init =3D true
+    init_jack =3D hs_jack (NULL)
+    unlock(&disable_irq_lock)
+    /* jack_init() skipped; INTMASK1/2 stay enabled */
 
-Because rt712_sdca_set_jack_detect() now zeroes rt712->scp_sdca_stat2
-under disable_irq_lock without holding slave->sdw_dev_lock, this creates
-a data race and can OR stale button status from a torn-down card into a
-newly bound one if unbind and rebind happen before disable_irq_lock is
-acquired.  Saving the return value of cancel_delayed_work_sync() and
-reading rt712->scp_sdca_stat2 after locking disable_irq_lock avoids both.
+With INTMASK1/2 left enabled, later jack or button events still raise
+SoundWire alerts and wake the slave via sdw_handle_slave_alerts() even with
+no card bound.  Gating the INTMASK1/2 writes here on rt722->first_hw_init
+(or clearing them in rt722_sdca_io_init() when !init_jack) would close this
+window.
 
 [ ... ]
 
-> diff --git a/sound/soc/codecs/rt712-sdca.c b/sound/soc/codecs/rt712-sdca.c
-> index d2ca67390b040..5f980eba2e523 100644
-> --- a/sound/soc/codecs/rt712-sdca.c
-> +++ b/sound/soc/codecs/rt712-sdca.c
+> diff --git a/sound/soc/codecs/rt722-sdca.c b/sound/soc/codecs/rt722-sdca.c
+> index 40942779aadcf..81931e9781e23 100644
+> --- a/sound/soc/codecs/rt722-sdca.c
+> +++ b/sound/soc/codecs/rt722-sdca.c
 
 [ ... ]
 
-> @@ -470,9 +469,13 @@ static void rt712_sdca_jack_detect_handler(struct wo=
+> @@ -255,9 +256,13 @@ static void rt722_sdca_jack_detect_handler(struct wo=
 rk_struct *work)
 >  {
->  	struct rt712_sdca_priv *rt712 =3D
->  		container_of(work, struct rt712_sdca_priv, jack_detect_work.work);
+>  	struct rt722_sdca_priv *rt722 =3D
+>  		container_of(work, struct rt722_sdca_priv, jack_detect_work.work);
 > +	struct snd_soc_jack *hs_jack;
 >  	int btn_type =3D 0, ret;
 > =20
-> -	if (!rt712->hs_jack)
-> +	guard(mutex)(&rt712->disable_irq_lock);
+> -	if (!rt722->hs_jack)
+> +	guard(mutex)(&rt722->disable_irq_lock);
 > +
-> +	hs_jack =3D READ_ONCE(rt712->hs_jack);
+> +	hs_jack =3D READ_ONCE(rt722->hs_jack);
 > +	if (!hs_jack)
 >  		return;
 
 [ ... ]
 
-> -	snd_soc_jack_report(rt712->hs_jack, rt712->jack_type | btn_type,
+> -	snd_soc_jack_report(rt722->hs_jack, rt722->jack_type | btn_type,
 > -			SND_JACK_HEADSET |
 > -			SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 > -			SND_JACK_BTN_2 | SND_JACK_BTN_3);
-> +	snd_soc_jack_report(hs_jack, rt712->jack_type | btn_type,
+> +	snd_soc_jack_report(hs_jack, rt722->jack_type | btn_type,
 > +			    SND_JACK_HEADSET |
 > +			    SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 > +			    SND_JACK_BTN_2 | SND_JACK_BTN_3);
 
-[Severity: High]
-Can holding rt712->disable_irq_lock across snd_soc_jack_report() in
-rt712_sdca_jack_detect_handler() and rt712_sdca_btn_check_handler()
-cause an ABBA deadlock with card->dapm_mutex?
+[ ... ]
 
-snd_soc_jack_report() calls snd_soc_dapm_sync(), which acquires
-card->dapm_mutex and waits on dapm_pre_sequence_async().  Because
-soc_sdca_dev_rt712 rests at SND_SOC_BIAS_OFF, bias power-up calls
-pm_runtime_get_sync(&slave->dev) -> rt712_sdca_dev_resume(), which
-acquires rt712->disable_irq_lock (or waits in sdw_slave_wait_for_init()
-for rt712_sdca_update_status() and rt712_sdca_io_init(), both of which
-also acquire disable_irq_lock):
+> @@ -317,10 +324,20 @@ static void rt722_sdca_btn_check_handler(struct wor=
+k_struct *work)
+>  {
+>  	struct rt722_sdca_priv *rt722 =3D
+>  		container_of(work, struct rt722_sdca_priv, jack_btn_check_work.work);
+> +	struct snd_soc_jack *hs_jack;
+>  	int btn_type =3D 0, ret, idx;
+>  	unsigned int det_mode, offset, val;
+>  	unsigned char buf[3];
+> =20
+> +	guard(mutex)(&rt722->disable_irq_lock);
+> +
+> +	hs_jack =3D READ_ONCE(rt722->hs_jack);
+> +	if (!hs_jack)
+> +		return;
+
+[Severity: High]
+Does holding rt722->disable_irq_lock across snd_soc_jack_report() in
+rt722_sdca_jack_detect_handler() and rt722_sdca_btn_check_handler()
+introduce an ABBA deadlock with card->dapm_mutex?
+
+Because the SoundWire machine driver attaches Headphone and Headset Mic
+DAPM pins to the jack, snd_soc_jack_report() calls snd_soc_dapm_sync() and
+acquires card->dapm_mutex.  In the reverse direction, rt722 does not set
+idle_bias_on and autosuspends after 3 seconds; transitioning it out of
+SND_SOC_BIAS_OFF in dapm_power_widgets() waits on dapm_pre_sequence_async()
+while holding card->dapm_mutex, which resumes the slave and acquires
+rt722->disable_irq_lock:
 
 CPU0                              CPU1
 ----                              ----
-lock(&card->dapm_mutex)
-                                  lock(&rt712->disable_irq_lock)
-lock(&rt712->disable_irq_lock)
+lock(&rt722->disable_irq_lock)
                                   lock(&card->dapm_mutex)
+lock(&card->dapm_mutex)
+                                  lock(&rt722->disable_irq_lock)
 
  *** DEADLOCK ***
 
-CPU0: dapm_power_widgets() -> dapm_pre_sequence_async() ->
-      pm_runtime_get_sync() -> rt712_sdca_dev_resume()
-CPU1: rt712_sdca_jack_detect_handler() -> snd_soc_jack_report() ->
-      snd_soc_dapm_sync()
+CPU0: rt722_sdca_jack_detect_handler() -> snd_soc_jack_report()
+      -> snd_soc_dapm_sync()
+CPU1: dapm_power_widgets() -> async_synchronize_full_domain()
+      -> dapm_pre_sequence_async() -> pm_runtime_get_sync()
+      -> rt722_sdca_dev_resume()
 
-If &slave->dev is already runtime-suspended when the work item calls
-snd_soc_jack_report(), the same path self-deadlocks inside the async
-DAPM domain.  Holding disable_irq_lock across card-wide DAPM sync also
-stalls rt712_sdca_interrupt_callback() and sibling peripherals in the
-sequential sdw_handle_slave_status() loop.
-
-Since rt712_sdca_set_jack_detect(NULL) drains both work items with
-cancel_delayed_work_sync() before the jack is freed, could the handlers
-snapshot hs_jack, jack_type and btn_type under disable_irq_lock and
-release it before calling snd_soc_jack_report()?
+The same lock inversion can also self-deadlock on a single thread if the
+codec is already runtime-suspended when snd_soc_jack_report() triggers a
+BIAS_OFF transition on rt722, blocking the work item in
+async_synchronize_full_domain() while it holds disable_irq_lock.  Releasing
+disable_irq_lock before calling snd_soc_jack_report() avoids this, since
+cancel_delayed_work_sync() in rt722_sdca_set_jack_detect() already keeps
+hs_jack alive while the work runs.
 
 [ ... ]
 
-> @@ -677,10 +709,21 @@ static int rt712_sdca_set_jack_detect(struct snd_so=
-c_component *component,
->  	struct rt712_sdca_priv *rt712 =3D snd_soc_component_get_drvdata(compone=
+> @@ -405,7 +444,21 @@ static int rt722_sdca_set_jack_detect(struct snd_soc=
+_component *component,
+>  	struct rt722_sdca_priv *rt722 =3D snd_soc_component_get_drvdata(compone=
 nt);
 >  	int ret;
 > =20
-> -	rt712->hs_jack =3D hs_jack;
-> +	scoped_guard(mutex, &rt712->disable_irq_lock) {
-> +		WRITE_ONCE(rt712->hs_jack, hs_jack);
+> -	rt722->hs_jack =3D hs_jack;
+> +	scoped_guard(mutex, &rt722->disable_irq_lock) {
+> +		WRITE_ONCE(rt722->hs_jack, hs_jack);
 > +		if (!hs_jack)
-> +			rt712_sdca_clear_jack_state(rt712);
+> +			rt722_sdca_clear_jack_state(rt722);
 > +	}
-> +	if (!hs_jack) {
-> +		cancel_delayed_work_sync(&rt712->jack_detect_work);
-> +		cancel_delayed_work_sync(&rt712->jack_btn_check_work);
-> +		scoped_guard(mutex, &rt712->disable_irq_lock)
-> +			rt712_sdca_clear_jack_state(rt712);
-> +	}
-> =20
-> -	if (!rt712->first_hw_init)
-> -		return 0;
-> +	scoped_guard(mutex, &rt712->disable_irq_lock)
-> +		if (!rt712->first_hw_init)
-> +			return 0;
-> =20
->  	ret =3D pm_runtime_resume_and_get(component->dev);
-
-[Severity: Medium]
-Can a pm_runtime_resume_and_get() failure here leave rt712->hs_jack out
-of sync with component->jack?
-
-snd_soc_component_set_jack() only updates component->jack when
-driver->set_jack() returns 0.  On attach (hs_jack !=3D NULL), returning a
-negative error without rolling back rt712->hs_jack leaves the codec
-pointing at the jack while component->jack stays NULL, so
-snd_soc_card_unbind() skips set_jack(NULL) for callers that ignore the
-return value (such as simple_util_init_aux_jacks()).
-
-On detach (hs_jack =3D=3D NULL), software detachment has already completed,
-yet returning a negative resume error prevents
-snd_soc_component_set_jack() from clearing component->jack, leaving a
-dangling pointer to the freed jack.
-
-[ ... ]
-
-> @@ -701,6 +744,17 @@ static int rt712_sdca_set_jack_detect(struct snd_soc=
-_component *component,
->  	return 0;
->  }
-> =20
-> +/*
-> + * The jack belongs to the card but this component can outlive it: the c=
-ard is
-> + * torn down when any of its component drivers is unbound. Drop the card=
--owned
-> + * jack pointer and drain the delayed jack work before the card, its DAPM
-> + * context and the snd_jack it owns are freed.
-> + */
-> +static void rt712_sdca_component_remove(struct snd_soc_component *compon=
-ent)
-> +{
-> +	rt712_sdca_set_jack_detect(component, NULL, NULL);
-> +}
 
 [Severity: Low]
-Should rt712_sdca_component_remove() call
-snd_soc_component_set_jack(component, NULL, NULL) instead of calling
-rt712_sdca_set_jack_detect() directly?
+Does clearing rt722->scp_sdca_stat2 under disable_irq_lock here (and in
+rt722_sdca_jack_init()) introduce a data race with the unlocked read in
+rt722_sdca_interrupt_callback()?
 
-When snd_soc_card_bind() fails after jack setup (for example on a later
-DAI link returning -EPROBE_DEFER), snd_soc_card_cleanup_resources()
-invokes component->driver->remove() without running
-snd_soc_card_unbind(), and snd_soc_component_remove() does not clear
-component->jack.  Bypassing snd_soc_component_set_jack() leaves
-component->jack pointing at the freed card's snd_soc_jack.
+sound/soc/codecs/rt722-sdca-sdw.c:rt722_sdca_interrupt_callback() {
+    ...
+	if (cancel_delayed_work_sync(&rt722->jack_detect_work)) {
+		dev_warn(&slave->dev, "%s the pending delayed_work was cancelled", __func=
+__);
+		/* avoid the HID owner doesn't change to device */
+		if (rt722->scp_sdca_stat2)
+			scp_sdca_stat2 =3D rt722->scp_sdca_stat2;
+	}
+    ...
+	mutex_lock(&rt722->disable_irq_lock);
+    ...
+}
 
-[ ... ]
-
-> @@ -1623,6 +1677,7 @@ static int rt712_sdca_dmic_probe(struct snd_soc_com=
-ponent *component)
-> =20
->  static const struct snd_soc_component_driver soc_sdca_dev_rt712 =3D {
->  	.probe =3D rt712_sdca_probe,
-> +	.remove =3D rt712_sdca_component_remove,
->  	.controls =3D rt712_sdca_controls,
->  	.num_controls =3D ARRAY_SIZE(rt712_sdca_controls),
->  	.dapm_widgets =3D rt712_sdca_dapm_widgets,
-> @@ -1631,6 +1686,7 @@ static const struct snd_soc_component_driver soc_sd=
-ca_dev_rt712 =3D {
->  	.num_dapm_routes =3D ARRAY_SIZE(rt712_sdca_audio_map),
->  	.set_jack =3D rt712_sdca_set_jack_detect,
->  	.endianness =3D 1,
-> +	.jack_cleanup_on_unbind =3D 1,
->  };
-
-[Severity: Low]
-Does setting both .jack_cleanup_on_unbind and .remove without an early
-return in rt712_sdca_set_jack_detect() cause redundant teardown I/O?
-
-During snd_soc_card_unbind(), the core calls set_jack(NULL) and then
-immediately runs rt712_sdca_component_remove() ->
-rt712_sdca_set_jack_detect(component, NULL, NULL) a second time.
-Because rt712_sdca_set_jack_detect() does not return early when
-rt712->hs_jack is already NULL, every card unbind runs the teardown
-register writes twice, and speaker-only configurations without a jack
-unnecessarily runtime-resume the codec and sync regcache on unbind.
+Previously scp_sdca_stat2 was only written inside
+rt722_sdca_interrupt_callback().  Now rt722_sdca_set_jack_detect(NULL) can
+zero it concurrently under disable_irq_lock, and if a card teardown and
+rebind complete before the callback takes disable_irq_lock, the stale local
+scp_sdca_stat2 is ORed back into rt722->scp_sdca_stat2 for the new jack.
 
 [ ... ]
 
-> @@ -1892,6 +1955,17 @@ int rt712_sdca_init(struct device *dev, struct reg=
-map *regmap,
->  	/* JD source uses JD1 in default */
->  	rt712->jd_src =3D RT712_JD1;
-> =20
-> +	/* set autosuspend parameters */
-> +	pm_runtime_set_autosuspend_delay(dev, 3000);
-> +	pm_runtime_use_autosuspend(dev);
-> +
-> +	/* make sure the device does not suspend immediately */
-> +	pm_runtime_mark_last_busy(dev);
-> +
-> +	ret =3D devm_pm_runtime_enable(dev);
-> +	if (ret)
-> +		return ret;
-> +
->  	if (slave->id.part_id !=3D RT712_PART_ID_713)
->  		ret =3D  devm_snd_soc_register_component(dev,
->  				&soc_sdca_dev_rt712, rt712_sdca_dai, ARRAY_SIZE(rt712_sdca_dai));
-
-[Severity: Medium]
-Can keeping runtime PM enabled until after devm_component_release()
-resume the codec after sdw_bus_remove() has cleared slave->probed?
-
-On SoundWire driver unbind, __device_release_driver() can synchronously
-runtime-suspend an idle codec via pm_runtime_put_sync(), then
-sdw_bus_remove() sets slave->probed =3D false before
-device_unbind_cleanup() runs devm_component_release() ->
-snd_soc_card_unbind() -> pm_runtime_resume_and_get().
-
-When the SoundWire manager resumes and the peripheral re-attaches,
-sdw_update_slave_status() checks slave->probed and skips
-rt712_sdca_io_init(), yet sdw_handle_slave_status() still completes
-slave->initialization_complete.  rt712_sdca_dev_resume() then syncs both
-regcaches and writes jack registers onto an uninitialized codec.  If the
-peripheral cannot re-attach during teardown, sdw_slave_wait_for_init()
-stalls for 5 seconds per call (10 seconds across card unbind and
-component remove).
-
-[ ... ]
-
-> @@ -2129,22 +2196,26 @@ int rt712_sdca_io_init(struct device *dev, struct=
+> @@ -2012,21 +2098,25 @@ int rt722_sdca_io_init(struct device *dev, struct=
  sdw_slave *slave)
->  		rt712_sdca_vb_io_init(rt712);
->  	}
+>  	rt722->hw_vid =3D (val & 0x0f00) >> 8;
+>  	dev_dbg(&slave->dev, "%s hw_vid=3D0x%x\n", __func__, rt722->hw_vid);
 > =20
-> +	scoped_guard(mutex, &rt712->disable_irq_lock) {
-> +		rt712->first_hw_init =3D true;
-> +		init_jack =3D READ_ONCE(rt712->hs_jack);
+> -	if (!rt722->first_hw_init)
+> +	if (!first_hw_init)
+>  		rt722_sdca_reset(rt722);
+> =20
+>  	rt722_sdca_dmic_preset(rt722);
+>  	rt722_sdca_amp_preset(rt722);
+>  	rt722_sdca_jack_preset(rt722);
+> =20
+> -	if (rt722->hs_jack && (!rt722->first_hw_init))
+> +	scoped_guard(mutex, &rt722->disable_irq_lock) {
+> +		rt722->first_hw_init =3D true;
+> +		init_jack =3D READ_ONCE(rt722->hs_jack);
 > +	}
 > +
->  	/*
->  	 * if set_jack callback occurred early than io_init,
->  	 * we set up the jack detection function now
->  	 */
-> -	if (rt712->hs_jack && (!rt712->first_hw_init))
 > +	if (init_jack)
->  		rt712_sdca_jack_init(rt712);
+>  		rt722_sdca_jack_init(rt722);
+> =20
+> -	if (rt722->first_hw_init) {
+> +	if (first_hw_init) {
+>  		regcache_cache_bypass(rt722->regmap, false);
+>  		regcache_mark_dirty(rt722->regmap);
+> -	} else
+> -		rt722->first_hw_init =3D true;
+> +	}
 
 [Severity: Medium]
-Was the !first_hw_init guard intentionally dropped from init_jack?
+Was dropping the !first_hw_init guard when computing init_jack intentional?
 
-Commit 923ff8155ef6 ("ASoC: rt712: avoid duplicate reset in io_init")
-restricted rt712_sdca_jack_init() here to initial bring-up.  Without
-!first_hw_init, rt712_sdca_jack_init() runs on every subsequent
-re-attach or resume while regcache_cache_bypass is enabled.
+Because first_hw_init is no longer checked, rt722_sdca_jack_init() now runs
+on every SoundWire re-attach while regcache_cache_bypass() is still active.
+Calling rt722_sdca_button_detect() there and discarding its return value
+silently drops headset button presses that woke the codec from suspend.
 
-That causes rt712_sdca_button_detect() to discard any pending wake-up
-button event and hand HIDTX ownership back to the device, pulses the GE
-interrupt trigger for a spurious SoundWire alert and 30 ms
-jack_detect_work wakeup, and adds redundant uncached register I/O inside
-sdw_handle_slave_status().  On card rebind while suspended, the
-following regcache_sync() in rt712_sdca_dev_resume() also overwrites
-RT712_GE_RELATED_CTL1 back to the cached disabled value before
-set_jack() runs jack_init() again.
-
-Setting init_jack =3D !first_hw_init && READ_ONCE(rt712->hs_jack) keeps
-the race fix for initial bring-up without re-running jack_init() on
-subsequent resumes.
+It also writes cached jack registers under cache bypass right before
+regcache_mark_dirty() and regcache_sync() in rt722_sdca_dev_resume(), so a
+racing teardown can have its cleared RT722_GE_RELATED_CTL2 bit 0x4000
+overwritten by stale cache, and re-asserting bit 0x4000 triggers a spurious
+GE interrupt and 280 ms delayed jack_detect_work wakeup on every re-attach.
+Restoring init_jack =3D !first_hw_init && READ_ONCE(rt722->hs_jack) avoids
+this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230055803.9701=
--1-cnfourt@gmail.com?part=3D3
+-1-cnfourt@gmail.com?part=3D5
