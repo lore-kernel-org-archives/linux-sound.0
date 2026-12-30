@@ -1,91 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634807;
-	b=rxO1VXNLUjeq1wYhh6cwTQvUSgyuuYa5qoVhbD+WN0juuCJgkuNK9hfaIQlqLFBIfF3r
-	 HR8DGHjSfivHHt7X3OzugyKfSgl4+OvtcSQ6l7fY1+EFzNp2ENu0SiXsUDD1cfAdwNKJL
-	 Koum3bZZtXT/s3zRu+5Z25cSC2Mvj6uiXC3e0bvDl5jZcVHgKQB2/B0GfaI1JRPYUMwuu
-	 Y8TRkLmImBrZdYiV6EV9+aw8vQWQiNUQYhDaHo/ypx+wCBLOHz3uGAPGEakT6chBq5FXD
-	 3cEeexCZ9TpfAtrD8wvfFUhFyltkFsdCqv4r1vpXwSo2ves/m+a6QfveS2A72XKxSUA==
+	t=1798635010;
+	b=jMBt2ahDx0VTXdAAqJHBRNvRZEopGG7vBo2l1kspyPsy3dxBJnqtjIyrHOdgfk0WI8d9
+	 5jTxDRbxC+ZxE1RIOeBz8pMGbi2D/VM+5NJM5puK4ejC1l1M26zRnMnWBRG8soG+2qXEl
+	 duuke9SERIRVte5kxCXYSGa9XYGeE2kHG/JjysiOxY/mnBefOzSD+2FnxvSVMCueHOADK
+	 2JWt0N5qpvk1JsBtmYEGiRMLD8zQI8jDkCYkHJJtzxiGedfsK1004asiXPZYlfAWE2dNN
+	 wzYjM609V64Y/PXQmFSdQ/BGpOCDZtnjzaBevPN8T+3FZwndfKOJtFgTrBgxl+jtlxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635010;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=8vi48FlYz1sVz/JJE2JP+qCwPSogphI0Tttq9Bjomdg=;
-	b=t5vb9WCuEZQF52k4CITjZ6vLCp8GnoP8Bu7v38rTLxL8H9DDLV/pUXskwY2NUyYgLaY7
-	 vaNNvtCn4r//GVXM9QZy8sgornQXHUysbXKM+lQ17KW9egr6sqel9EoiStz4duTjeEeeo
-	 aOcpiDCR+EVM1Yd44ACpW7FsEFt3fbdJXU9HlM+41EVkchfsVx+HVh1vAsObL6w5KXijN
-	 AKfqhOrDNRs42fdazzBndpHikFaZib6Aj7fLRtgJGGQF5QlkSqQWS6MeIQwTrEfNAayXK
-	 Luaxuhr9aRRf/SonFac6biTRdtZBmn2C8UxraBOBDYMKrwvmaLz4p0bsOAqCCzYl7Qw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AKF16rzKYK3QgEMLoHtWhtZ09vp8U+XVAOZuDdC9Mkg=;
+	b=IvZLUQAQCHd/OYJkQ/rBER7O0eXtqiFeH3R+Z7x2DHacQCrerVA+JUqR4N2mP2ocEekk
+	 d7pJ/2aObsYKH5oZpVl3LYiW9oNn6u+Y+Cele0ATJ4G5PqJPzq4JHK8tcmmGGh5RKpgpS
+	 271D4craiLy8nT7AwoLcTbBXfUU0Okw/oYxymksueoBjda5FfsXfZ41Hx5gIarpZCtgTw
+	 N8SJT14NHjlowxzFQJzqyQ4lDHiYI3pruJq2XsELVa1q7v3ltxfZV4Gz5YzdAjR7NRE9Q
+	 jYZBhKcLAkiSLTH/sP0NO1psb15AGwretZ/PMiQEC/PVmMGdOtqIQYFD0/ZKfNVwyIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=U+cz74Cu;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hn4KG6YN;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718F5606A335
-	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 12:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 718F5606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D83606A31F
+	for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 12:50:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07D83606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=U+cz74Cu
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso51250205e9.3
-        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 04:46:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hn4KG6YN
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso2741781f8f.3
+        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 04:50:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1798634806; x=1799239606; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8vi48FlYz1sVz/JJE2JP+qCwPSogphI0Tttq9Bjomdg=;
-        b=U+cz74CuWDnQmm7K0wl13BxUb1IlPLZyRJCLbSEOFxvYLUytUgojv2eZq6pE7NTQ8p
-         r4UeekwjbNLY5AdumSxoonBLD68aOwutOfMKCVytYrV7zDQKrL92F+IiarhMWOyyx2NI
-         Auh3dclk8njhP1Oowr34PnVvaRm/CP2WAikre2zzkMKAsFA1duvMXFDcnkgClTfvkamC
-         U9HexOHsyHL/RpqpjzsKf9rw3FFS4X/ArHCnHbHZEQVUNBf8fvWKpKjWaUIdathLtZXW
-         chpNADCys9uufGm2JrOxAU1YQiRIm96b8YqVoH+DciueEVnN3dTvUfJ7W4tESUgJTZ/I
-         JjKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798634806; x=1799239606;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798635008; x=1799239808; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8vi48FlYz1sVz/JJE2JP+qCwPSogphI0Tttq9Bjomdg=;
-        b=ecScDCktSLks+jerIdPoZ3UNP9/gHIitqrBiwRTRY8BTRpCccwSS1A1m+FGhWuuXwy
-         Diczp3r8gk9OS+4nFRtvSknznuU+dl/84wFQhzGozhD+W3sWqDRMrvV6smxCH9M9tyst
-         hJ9DAkXtMGOciA08BgbI4dXhz+FTXsaGHkGH0tYALE+AY/tEpuEvw0cNxs6CquCFySPE
-         dCiH08psHzrkrL14d4b/W6aHtm+2hB12lUA+KDE5mmPy4T3Zm3XAo2gFrKXVdnC9a7IN
-         ZSs7Mzio4/B2BXCyjQLDwoteVO8iaCw37cpS35SqC1x+pSnSZmUNhv/EGeYcxxnz4ez+
-         IZxA==
-X-Forwarded-Encrypted: i=1; AL+hErFZ3rHkB6dic40/eRB6DFrxSn2dEqwl/A9xfqRa3fKQp+YhVEU+nHAqA5fYqjpCABjwNyNZ7ScVrUYJ+g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3usTQMweQVOeyCXglD6GgW82Zb5JYbHOB/tkG4xC2M5/yFJDi
-	UuhXJ4mb8qVbhOCWYNoCsGVDL4Ch3WeH7AKRAPFACS/SWfkMbHjS2ceRcU3T6afA37A=
-X-Gm-Gg: AZFdTZefQwgMerxK9+vZXdGeb8EMbnY/CBHlKTuHvnlMEWnxyzI327T+DMeQoilvyk+
-	Uz3oye7YMBcSDEnpgVItC4DhP2kEQIfNQbJWfZCRxpu/wU3zPrFXfF674M5c95em9eN1XvrvIPs
-	UArfj0OkPohT1V8NXTHMGuM8uKXwXFlVo4l4I39rI0qXwZuliL8EwsqCIzelCW0pMXx+HLVMocS
-	7j6Y59iHBMG7tExOIiW+h8JSEfmI/Gr4NXAOG3e3A004hUnnFZFUtuXj0zhBRexExhXHL+9rSKe
-	37ks8lcJRbc/LZ9EOrRdXbLS2OFmRcMrRwFecWVSBbSkXdCJGoojNAUDYDw610b0Xmev0wuh04k
-	bl/ZPrvMnnatxU38BNN53P7v4jqYc2NzTm8ROmYmvG8McOHSycc/juLvC8Hb4hq6xx0ZotDxyvl
-	rZsvPPXeYaoku1+ysunTn3cvAGYoooLY1xl5Xv51DLQvNvVNi//5th31HSZDKkAwSMzFRZiuZ5f
-	vXiLMjyVniMWU5dLYlpAPXEFbut+kGVXJ4MfNkSASuuA2z1PAJt23eAVdLZSY/c77EZSdT4S4vw
-	/oVfXjLETZBerPKoJK0VpMm7U4TkObqmnS7XYob1
-X-Received: by 2002:a05:600c:8b82:b0:4bd:c852:6e51 with SMTP id 5b1f17b1804b1-4bdcf8df3e5mr434385465e9.30.1798634805165;
-        Wed, 30 Dec 2026 04:46:45 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm71354206f8f.9.2026.12.30.04.46.44
+        bh=AKF16rzKYK3QgEMLoHtWhtZ09vp8U+XVAOZuDdC9Mkg=;
+        b=Hn4KG6YN9YlROEX2g0Ry/EI5NAhg8Mj8BbtXUwIqzKzmzVG2JWjIgDhJLgqZ4M+I/8
+         lSjqn7PqMzZKGX3HiN732FZPUw0urmEnt/svmyZKMl2zbKi/XduJ0aiIjB4bkyi4P0fu
+         Wm41ffgWG0JTAyK0TukiXsOB+BIewy7mn3riZG+RDcdxrZ82DYlIyqpWwMLhPzDqLH+4
+         qX/QqDpp8VP2ZrEoiuUWblHiDY/iTp/A22wY88NnhX7jZgDDIzarZRqtZAjmxKGoF95J
+         FJVvcNPs7fMn6yYYYLrJKevvPMGiOCgtWlc5wOjcrETdg5vN9L97kajXMyJbRJmchhwJ
+         VzNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798635008; x=1799239808;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AKF16rzKYK3QgEMLoHtWhtZ09vp8U+XVAOZuDdC9Mkg=;
+        b=ROktlPOCWqXkQR6MJrOo6C3r7eQlfh/deeUctM1WUnU6AMRCPwNzK5TzKROrZhfAq3
+         v3PzB53kTRe9QcfH2gghMqblF3yefiE+5VoqtdVcWrpk4bYKXM2e0CsuZ+vMpge4kCYc
+         1Ohgb+vmMuw7lJGXXWt3Pp24zst/j3Myzh51t+FeGEMVLcF1z+Hp9x3Bh73xHIdUshsR
+         63+tLTGajpma+VgSQjBhyJeNjijHug2z3t0Kz7RsElQ3SwqAft/Wf09+dlIkd4k8yLLx
+         yT4ezhJcQBh9kJJYgJMq3H74y+36GcKkJ7t7FU0o15iPTFgVBUOEB6g3hPjpMksssqD1
+         iG5g==
+X-Forwarded-Encrypted: i=1; AL+hErGStg8h+bXqpP1+i9DzwtJbuPpD84FWCNLl3gEyjiluUjYorDS7l0zlS3p5oOTOTUJzvslTLCL79oLxnQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHX5anWSpeI3kwY7+sn2vnkP6eUGCSgh/aMegRNj9O3HBxxtOsS
+	3m4bbUEnOtK54XdUiYrWXeRryVEqem2H2oOlzazWapSyk+vK2Cvm2xHT
+X-Gm-Gg: AZFdTZf+jpTQ7tRrWJzA+8RxuekdiG0hxXvNfM58ocFVN+gFqXpduo1DPbkZqsaNONb
+	9Yz/pUkkLZs8DB9c8kXo2ladeqUueK8zsF4SQ6uO90brY13wbUfDasc9uLrgAxBOsBDiWoOkOz1
+	mCTS4Pz5AkxDmdlf6h3rBRSWosOzLLk9zR/nedQqXXp683d/VhB3JVJym5pxCxGKlxDzWI5y1d7
+	AsLMteMSdXdfCOirEn+13GKWN1IbjYHj18g0nYpWuqbrWAktiSDqbfqn6G8djdyrxSyPMJZmy6h
+	5z88xa2aPtLD8Tf+nEYFUfZbGMqUkyadOAX/0HAXnNHU0kSddtyBjaAWCrZZzMkLCriziIwJBBf
+	mjx0qyrnuFPU+KN4pr4n+aFWVW1HmNdhUWuod7rRbfaQi/XmmJ+nAFC43MyeeoRwAJBS6uw2Kob
+	VMa6DiY37epU9aRkpAaHolEK/VGczp3qgVKSPq7OpGJn13WQezOocRwon4dRW/Xcm4rq7yII7OT
+	TxrKG2jhaefbAC2+La/4anyKntN2axx5urmEs1rsJjpox5ayTEkCo+z+Q+Apgv15XwwXw2+m0Al
+	7efJKxfWSTjEkD/39s9fXhI6NvvxUMFQxHi8dy4TZgj1qfVOa38zlYare4OL7zMSUwHI54KGwfU
+	F1N4tXIru7zyjzlusRqERccnrYxXbLNIvyW5mBPpq
+X-Received: by 2002:a5d:64c7:0:b0:4f1:625a:b64b with SMTP id ffacd0b85a97d-4f1625aba72mr25502480f8f.33.1798635008238;
+        Wed, 30 Dec 2026 04:50:08 -0800 (PST)
+Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm46290061f8f.39.2026.12.30.04.50.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:46:44 -0800 (PST)
-Date: Wed, 30 Dec 2026 15:46:41 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Takashi Iwai <tiwai@suse.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	=?iso-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
-	linux-sound@vger.kernel.org, Krzysztof Helt <krzysztof.h1@wp.pl>
-Subject: [PATCH] ALSA: msnd: don't call disable_irq() under a spinlock
-Message-ID: <azT9MfNz0UJvhJjT@stanley.mountain>
+        Wed, 30 Dec 2026 04:50:07 -0800 (PST)
+From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+To: sfsarfe@gmail.com
+Cc: srini@kernel.org,
+	broonie@kernel.org,
+	linux-sound@vger.kernel.org,
+	srinivas.kandagatla@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [REGRESSION] ASoC: qcom: q6asm-dai: playback stalls on MSM8974 after 222d04cf55bc
+Date: Wed, 30 Dec 2026 14:49:58 +0200
+Message-ID: <20261230124958.676-1-tvlad744@gmail.com>
+X-Mailer: git-send-email 2.45.1.windows.1
+In-Reply-To: <CANcvtg2jrFnQBCGcOohTH6XqowHmnjHwSy==qfLL=rriiDGt8A@mail.gmail.com>
+References: <CANcvtg1-60ekRS0MgeDHxR2A_WuyP+gZBuSg1f-WaMW+w_FcRA@mail.gmail.com> <20261229212501.383-1-tvlad744@gmail.com> <CANcvtg2jrFnQBCGcOohTH6XqowHmnjHwSy==qfLL=rriiDGt8A@mail.gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -95,71 +103,55 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-The disable_irq() function calls might_sleep() and synchronize_irq(), so
-it can't be called while holding a spinlock.  With
-CONFIG_DEBUG_ATOMIC_SLEEP this prints a "sleeping function called from
-invalid context" warning every time the device is closed.
+Hi,
 
-Also the interrupt handler can take the same lock: snd_msnd_interrupt()
--> snd_msnd_eval_dsp_msg() -> snd_msnd_DAPQ() -> snd_msnd_send_dsp_cmd()
-takes dev->lock.  So if the interrupt handler is running on another CPU
-then the synchronize_irq() inside disable_irq() waits for it while it
-spins on the lock we hold, and that's a deadlock.
+Thanks for the logs and for publishing the tree.
 
-Only the port writes need the lock.  Call disable_irq() after dropping
-it.
+I think the silence comes from the wcd9320 driver in your tree, which
+does not recover from an underrun. My commit makes that visible, because
+the underrun is now detected. I have only read the code and the logs, so
+this needs a test on your side.
 
-Fixes: f6c638350275 ("ALSA: Turtle Beach Multisound Classic/Pinnacle driver")
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
-Smatch and AI.  Untested.
+xrun_counter is 1 and trigger_time is 63.70s, while the last playback
+hw_params in dmesg is at 62.8s. So there was one xrun shortly after the
+start, and the stream was restarted with prepare and start only. After
+that Q6ASM looks fine: the trace has a period interrupt every 10 ms and
+no further xrun.
 
- sound/isa/msnd/msnd.c | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+On that path I see two problems in wcd9320.c:
 
-diff --git a/sound/isa/msnd/msnd.c b/sound/isa/msnd/msnd.c
-index 77367e102fda2..5c89ac2fd0918 100644
---- a/sound/isa/msnd/msnd.c
-+++ b/sound/isa/msnd/msnd.c
-@@ -152,20 +152,26 @@ static int __snd_msnd_enable_irq(struct snd_msnd *dev)
- 
- static int __snd_msnd_disable_irq(struct snd_msnd *dev)
- {
-+	int ret;
-+
- 	dev_dbg(dev->card->dev, LOGNAME ": Disabling IRQ\n");
- 
--	guard(spinlock_irqsave)(&dev->lock);
--	if (snd_msnd_wait_TXDE(dev) == 0) {
--		outb(inb(dev->io + HP_ICR) & ~HPICR_RREQ, dev->io + HP_ICR);
--		if (dev->type == msndClassic)
--			outb(HPIRQ_NONE, dev->io + HP_IRQM);
--		disable_irq(dev->irq);
--		return 0;
-+	scoped_guard(spinlock_irqsave, &dev->lock) {
-+		ret = snd_msnd_wait_TXDE(dev);
-+		if (ret == 0) {
-+			outb(inb(dev->io + HP_ICR) & ~HPICR_RREQ, dev->io + HP_ICR);
-+			if (dev->type == msndClassic)
-+				outb(HPIRQ_NONE, dev->io + HP_IRQM);
-+		}
- 	}
- 
--	dev_dbg(dev->card->dev, LOGNAME ": Disable IRQ failed\n");
-+	if (ret) {
-+		dev_dbg(dev->card->dev, LOGNAME ": Disable IRQ failed\n");
-+		return -EIO;
-+	}
- 
--	return -EIO;
-+	disable_irq(dev->irq);
-+	return 0;
- }
- 
- int snd_msnd_enable_irq(struct snd_msnd *dev)
--- 
-2.55.0
+1. wcd9320_prepare() writes 0x03 to WCD9320_CDC_CLK_RX_B1_CTL. This
+   clears bit 6, the clock of "RX7 MIX2" used by the speaker. DAPM still
+   has that widget powered up, so it does not set the bit again. The
+   earpiece uses RX1, which is bit 0 and stays set.
 
+2. wcd9320_trigger() disables the SLIMbus ports on STOP
+   (disable_ports_on_stop), but only hw_params enables them again.
+   Mainline's wcd9335 leaves them enabled.
+
+With the old pointer calculation the underrun was probably missed, so
+the stream was never stopped. aplay probably did not have an underrun.
+
+Could you test this on the same 7.3.11 tree, with q6asm unmodified?
+
+- Remove the WCD9320_CDC_CLK_RX_B1_CTL write from wcd9320_prepare().
+  DAPM already controls these bits.
+- Before starting playback, run:
+
+  echo 0 > /sys/module/snd_soc_wcd9320/parameters/disable_ports_on_stop
+
+If the speaker then keeps playing through PipeWire with xrun_counter
+at 1 or more, please repeat it with disable_ports_on_stop back at 1, to
+see if the second problem matters too. If it does, the ports could be
+disabled in hw_free instead of on STOP.
+
+If it still goes silent, please send a snd_pcm trace and dmesg that
+cover the start of playback until the sound stops. The attached trace
+starts at 108s, after the xrun.
+
+xrun_counter while the earpiece plays would be useful too.
+
+Thanks,
+Vladyslav
