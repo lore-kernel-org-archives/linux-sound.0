@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619517;
-	b=Htzp9Dl5ilj90+xp+3OFZWH+UFOj297W1XHMlpxSS6e2TsnUSpeacgAHzoCYu5B77LNg
-	 YeRxoQXXI4AZfmMshukZy+SEdeVwYVGNC6TQQDgj+6OF4iTIysOKtfSsfBGJxQdMBwRs5
-	 U9CCSkxCJUcikEVhqD3mhG64ftEyPLHwW39Jis2jJcnV8aUYeJXF3D1bUF7XTFz7Fnpw9
-	 HPFQWwv85IImfQgPfCzumsSRyjRiSlp0KWM1Elya63rto/TyIrOBGwZ7DpT3ZnZRNqIpQ
-	 UECQA8daXQvo/KagKBSIXvvgMmaR9I2ejiM7yFz7ZmGONhBzhUkopJ1khxsHs5s4cXg==
+	t=1798619678;
+	b=VHENNam7UbrXNyA8Tf0kCulj+cNQNuQIc97X23w56dIFQmndzFoZClMAhT76AcFTKhGS
+	 /TCgqDJeuVz+ohzii7iAtLg/2pFIzSN9LmfpQlo2XyfV/xADWtWvkPn/ScAbb8AAOMYjd
+	 HZGLnRVKx8NM+JEuIEeWKrGWD0u930RYNMj4dXY5iE1EDdXYfxQQMSB/C8TYbUG8VfsdL
+	 R0rWapkhpGQF7fj06WTanqbnPFn4gEF0wP5EBDrYvJbXbFSdqOq0CMGkBmw3i/V506Vb/
+	 nZYY6QlhOt5dxAgZsnxZRB5Gas+VjK4qk6GJmYc6GQbWhumv1vfbWQ9niGSTHkiiIbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619517;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BuzvgVFWltzzdWtRje9qBC0VEg+DUfTu3NWl2JjMPz8=;
-	b=OiPoX5oSpln8CB7tjS8HS1v7LY7Y6VWjb2Jotu4vSwadZBQcZGA4r0QmCT8W0WlEFI2T
-	 fCU0v6h676ouJ0syQzKaophbimuz41h0jj9lD5MKHkvocEyTnWRpBXNTJvslZA2ybSGEB
-	 uKt5Evznki/tRibnBdrTIPTqZ+ye/CZPCJt5bM3QuO5rA/PwdWRVPNTvtdqKCrrZs8dZN
-	 hNiQB0I8w1clfWZq1h55Cdy7CEkwnXA1U+3fy/lTWr4URhxcyj/5hesy16qono4315fK3
-	 NxLsLdZwO4kiuoye8xNKPgF+TLxMNBgEMPs+UO9nPf3ML+MRnpAgsohLCqkhE8pXzaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619678;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=akWWbzfeKGsns1nyZQPnxnaml9IHVrp1YKZsIY/WLtI=;
+	b=puDr/hPuaRunZ5v0SnjNQp+RX5NOrXMIGyKlVjDs67vlqI4AP+nNkSTyYP9WGwKxwjJb
+	 gZgyqzaU72qToKPon67fv9KoDkTL3nNRTNCrPUYruF4lb4BVMEYZUbOsWeCTIFqt1QJCL
+	 raZcRbAdn1wEE4kLTYbtgaua/UJfzJJdSGzJaswSjMmy86gsFd1gwzmag47cNeG7FWpfi
+	 eDRl4uxX+5b8K9SyHq7068MUMUNfadxV69awJ3bwgdMJTzy5d8CL0a/M26nZI8Asnz9kx
+	 ID6+SoRJE6Irmi6tkjL5HgiBBBbopFfNr1NJby80D+w/X7c7TKRniOaycKJy3Dk5hXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSjZ3f13;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XDh+rc8+;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738B2606A335;
-	Wed, 30 Dec 2026 08:31:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4348606A335;
+	Wed, 30 Dec 2026 08:34:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4348606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSjZ3f13
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F10151F000DB;
-	Wed, 30 Dec 2026 08:31:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619517;
-	bh=BuzvgVFWltzzdWtRje9qBC0VEg+DUfTu3NWl2JjMPz8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cSjZ3f13l56Q88hvyBUthg/w9fFv8eY64lZ8vBMvGbuH/GkY/Z2ipym6I5bP6GuV8
-	 jXPrE0Uyyqeh96Xolw/oHRFd6jnsEAnA+ow00c+y4Ymqw+OtfyxTr/II6OneYEx8r4
-	 D7JPR2NrHTGPdbv8awE5WBAz4vF0YdJ7hvLdLo2DgeiknlsnWZmMzePD0bwQ9PebiR
-	 8cbGFPnYwYenbDzjuWt0wdQUYx2fGA9dkBmti+IkdORnAb7eZ7hcbw+U8PUC5hyeYD
-	 KCVg0vjUy+1NaFL5csyctXEu95idTdF/ig07omveq9mm4btjhE2YqyKLMzmNWSVCQS
-	 qw/C7rAxbRZ4g==
-Message-ID: <sashiko-outbox-292491@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] ASoC: qcom: sm8250: cap Y700 playback to 48kHz
- for CS35L45 protection DSP
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "River Zhou" <riverzhou2000@163.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
-In-Reply-To: <179861873018.9388.8861697667021939487@163.com>
-References: <179861872626.9388.4041115127084787641@163.com>
- <179861873018.9388.8861697667021939487@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XDh+rc8+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=akWWbzfeKGsns1nyZQPnxnaml9IHVrp1YKZsIY/WLtI=;
+	b=XDh+rc8+u1+nxe5zEC43aFbmcVfVzR/rZg8EyDSLhZirpHkBx8upUBR+GGvhrX
+	Jg8kOe0mkPF3XPe3T2H9+Yf7lRogadda+/F5PaQaUEH9LWqve6tcKi9ouzOYR2pC
+	sIXa45ek0rQIHB2pbQLCMQehhm4xvxtpt0MVS8DwngglE=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wAnL5jPwTRr1oiWRQ--.45088S2;
+	Wed, 30 Dec 2026 16:33:20 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+ srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+ lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
+ i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
+ arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+ linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v4 0/1] ASoC: qcom: q6asm: allow 96 kHz capture
+Date: Wed, 30 Dec 2026 16:33:19 +0800
+Message-ID: <179861959953.8848.1038507440272515679@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,138 +66,26 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:31:56 +0000
+X-CM-TRANSID:_____wAnL5jPwTRr1oiWRQ--.45088S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Gw1kXr4fZF1Dtr1xZrykAFb_yoW3GFXEgF
+	WkAF97t3y0yFW3J3WfGrnIqFya9F10kwn8trnxGay8Z348Jr4fG3Z2yrn7Z3W8X3yvyFsr
+	KrnYq34jkanxZjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0DCztUUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xCMkGs0wdDJ-gAA3e
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] ASoC: qcom: sm8250_snd_startup() caps rate for all boards and
-  BE links
-- [Medium] ASoC: qcom: sm8250_snd_startup() adds undisclosed 44.1 kHz
-  rate floor
-- [Medium] ASoC: qcom: sm8250_snd_startup() enforces FE rate cap in DPCM
-  BE startup
-- [Medium] ASoC: qcom: sm8250: BE startup rate cap bypassed on shared
-  multi-FE playback
-- [Medium] ASoC: qcom: sm8250: runtime DAPM BE connect bypasses and
-  leaks FE rate constraint
-- [Medium] ASoC: qcom: sm8250: data race on FE hw_constraints in
-  sm8250_snd_startup()
---
+This is v4 of the qcom-only audio series. The v3 2/2 patch that capped
+SM8250 playback to 48 kHz in sm8250_snd_startup() is withdrawn: review
+found that it affects every sm8250 machine driver board and backend link,
+uses the DPCM backend startup layer incorrectly, adds an unintended
+44.1 kHz floor, and races with hw_constraints. That Y700-specific limit
+needs a board-specific or CS35L45-level design.
 
-commit cc2b1c9a63a2ff680d6ae1ed00af880ecd5e30f9
-Author: River Zhou <riverzhou2000@163.com>
+This v4 keeps only the independent q6asm 96 kHz capture patch. It applies
+to current linux-next and passes checkpatch --strict. Tested on the Lenovo
+Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux 7.3.11 and the
+corresponding board support (96 kHz S32_LE capture).
 
-ASoC: qcom: sm8250: cap Y700 playback to 48kHz for CS35L45 protection DSP
+River Zhou (1):
+  ASoC: qcom: q6asm: allow 96 kHz capture
+---
 
-This commit adds a playback sample rate constraint of 44100 to 48000 Hz
-in sm8250_snd_startup() to restrict playback rates for the CS35L45
-protection DSP.
-
-> diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
-> index 89e5259388b98..9be9a5ad53f7e 100644
-> --- a/sound/soc/qcom/sm8250.c
-> +++ b/sound/soc/qcom/sm8250.c
-> @@ -116,6 +116,10 @@ static int sm8250_be_hw_params_fixup(struct snd_soc_=
-pcm_runtime *rtd,
-> =20
->  static int sm8250_snd_startup(struct snd_pcm_substream *substream)
->  {
-> +	if (substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK)
-> +		snd_pcm_hw_constraint_minmax(substream->runtime,
-> +					     SNDRV_PCM_HW_PARAM_RATE, 44100, 48000);
-
-[Severity: High]
-Does this unconditionally restrict playback rates for every board and
-backend link handled by sm8250.c?
-
-snd_sm8250_dt_match[] serves nine unrelated board and SoC compatibles,
-and sm8250_add_be_ops() attaches sm8250_be_ops to every DPCM backend
-link regardless of endpoint type.
-
-As a result, playback rates outside 44.1 to 48 kHz regress across all
-those boards and on non-CS35L45 outputs such as DisplayPort, USB offload,
-and WCD headphones.  If this cap is specific to Y700, it should be scoped
-to that board or handled in the CS35L45 codec driver.
-
-[Severity: Medium]
-Why does this set a 44100 Hz minimum rate when the commit message only
-describes capping the maximum rate at 48 kHz?
-
-QDSP6 playback front-ends in q6asm-dai.c and q6apm-dai.c advertise rates
-down to 8000 Hz and resample them to the fixed 48 kHz backend.  Passing
-44100 as the lower bound causes SNDRV_PCM_IOCTL_HW_PARAMS to reject valid
-sub-44.1 kHz playback streams such as 8, 16, or 32 kHz voice audio.
-
-[Severity: Medium]
-Is constraining the front-end runtime from a DPCM backend .startup
-callback the right layer here?
-
-Every link using sm8250_be_ops also sets link->be_hw_params_fixup to
-sm8250_be_hw_params_fixup(), which forces the backend rate to 48000 Hz
-in dpcm_be_dai_hw_params() before configuring the backend CPU and codec
-DAIs, while QDSP6 resamples the front-end stream.
-
-If CS35L45 protection DSP firmware genuinely cannot run above 48 kHz on
-links without a 48 kHz fixup, that limit belongs in the CS35L45 codec
-driver (where CS35L45_RATES advertises 88.2 and 96 kHz) rather than
-mutating front-end hw_constraints from a generic machine driver backend.
-
-[Severity: Medium]
-Can a second playback front-end sharing an active backend bypass this
-rate constraint?
-
-When a second MultiMedia front-end opens a backend that is already in
-use, dpcm_be_dai_startup() skips __soc_pcm_open() because
-be->dpcm[stream].users is non-zero.  sm8250_snd_startup() never runs for
-that stream, leaving it free to select rates up to 192 kHz.
-
-Compressed offload front-ends opened via soc_compr_open_fe() also bypass
-this cap because they do not run snd_pcm_hw_refine() on hw_constraints.
-
-[Severity: Medium]
-What happens when a backend is dynamically connected to or disconnected
-from an open front-end via DAPM mixer controls?
-
-When dpcm_run_update_startup() connects an idle backend to a front-end
-that already negotiated 96 kHz, sm8250_snd_startup() only narrows
-hw_constraints for future ioctls and does not revalidate the active
-rate, so the 96 kHz stream proceeds into playback.
-
-Conversely, when a backend disconnects or dpcm_run_update_startup()
-unwinds on error, dpcm_be_dai_stop() only clears be_substream->runtime
-and cannot roll back hw_constraints, leaving the narrowed [44100, 48000]
-rate limit permanently stuck on the open front-end.
-
-[Severity: Medium]
-Can calling snd_pcm_hw_constraint_minmax() from sm8250_snd_startup()
-cause a data race on fe_substream->runtime->hw_constraints?
-
-ALSA PCM assumes hw_constraints is only mutated during open and never
-takes card->pcm_mutex when reading it.  When a DAPM update connects an
-idle backend to an open front-end (for example, a secondary stream that
-skipped startup on a shared backend), the two paths hold disjoint locks:
-
-CPU0 (PCM ioctl)                    CPU1 (DAPM mixer update)
-snd_pcm_hw_refine_with_lock()       snd_soc_dpcm_runtime_update()
-  snd_pcm_buffer_access_lock()        snd_soc_dpcm_mutex_lock(card)
-  snd_pcm_hw_refine()                 dpcm_run_update_startup()
-    constrain_interval_params()         dpcm_be_dai_startup()
-      snd_interval_refine()               sm8250_snd_startup()
-        reads rate interval                 snd_pcm_hw_constraint_minmax()
-                                              snd_interval_refine()
-                                                writes rate interval
-                                                  <-- data race
-
-This causes unsynchronized multi-field writes to the shared
-struct snd_interval, permitting torn reads (such as min=3D44100 with stale
-max=3D192000) and inconsistent refinement in SNDRV_PCM_IOCTL_HW_REFINE and
-SNDRV_PCM_IOCTL_HW_PARAMS.
-
-A write-write race also occurs during open after dpcm_fe_dai_open()
-activates the front-end and drops card->pcm_mutex, letting a concurrent
-snd_soc_dpcm_runtime_update() race with snd_pcm_hw_constraints_complete()
-and clobber the [44100, 48000] constraint back to [8000, 192000].
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179861872626.9388.4=
-041115127084787641@163.com?part=3D2
