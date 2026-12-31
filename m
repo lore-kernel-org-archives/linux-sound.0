@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798692548;
-	b=pxpDUs4Ap2NSIZoaYr8Hf0JPH7z7EWUQVmDPc72RVb4K4BFsFeqz1brw553kMazJqJWS
-	 Fhs3O9j90ES+2efmIgD/DS20j7T82O/5gTTGiTqByegXFPdgKcS7OE14wGB+lHxn4AwYF
-	 xJdRTdumoIz+ckVcQA6vKLEWKKmhT3SffCf30cH/2f6074BnGUgQzlxQvaCesvz2dRkIR
-	 s35NZSpPMpIB8bHkbsXLjMGqXCl+vBIOeZtuxwoG8YxIpdgTZH4bjCReNsP3nKBcby4v1
-	 6x59OCKTXlsD46ZrYuEJ5qwgDvBzhKLpLENaO4smLuWkXCTpvIMXHeHawMhJ++/PnbA==
+	t=1798696028;
+	b=0ENtW6vbEbgY+70czZYg9hMdIm6ZaU/u3SemEToEErhwkGMeoahxF/Irw4g3GNofWnHp
+	 gXxV9n4gtErjdtv0vuw/oVPXnIEhRsvixHWt910dGMx1PTqUtN0jL8uQPB7EjK0xgnJjs
+	 T4vkSpAra1MuUNN1OpNGTvgPyLV22jYCm6RIOaW+GuztE0FRXHbcIfdOi04KI12jUfQO3
+	 fENgvetWy/7TviHF01/MDhfi6Uv8sB0mP39fd4SCb9IAbA5+z3Y0ufA0JxD3bkNq0AmxQ
+	 BoGs/sb1xvtRzSmB1xxvp55kFBodK+b2kKFpvaW2sEW4AQgV6hFX1DU0LEw2TfwVR5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798692548;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PQUX2PKab5TDqNDKuTtl94Ia82/zfNqeJk7Pub8HoVw=;
-	b=NVVerFqeTQaCOIDl2aBDmAFtODHu+faooM+qTX5PcfC0erBTVd5O2B6TRjNB1V/8qgDb
-	 yeucvPOAaQdeMnsndPDkczZL4s3PT7K2OdLIArWzH+2aRuBxaSjkDnEFs0JQZ95UeAZGW
-	 bzzmPZM6G9pazQTFy9oYjn9veeMhQPomjXwcNmGdVx3Qa5AkQw9dDMyNihT5kCC08643e
-	 MBlxZ/m6fP/LQjuOCLJC0jaDfT+sLO10k2BshYeGm3fT6dVqAeGX4LhXe6OYKFDGfh1mZ
-	 K7zN87d4w12rgYsH1a9Bdewzz0xbDTiAP/4c4n/fsHBBMWNUw0GsKmEiKkcguz7D3+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696028;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GF8KDxZWTXqTUwF/K/OGmmim4oBOgk0XjsT4qzzWlc8=;
+	b=b5lvIQO/JE0cwmAA2u3j7GiOk2TAWSBZNjWFN0FGCpxxzkNCY4u8oLjsJYyFvnvOS28s
+	 KRjUcSXlsewjlU3jRqRgGIc7B8PgeTbBGWnDK/nDqDFKsgHQxIkhlZx84q6QUqAOgUg5A
+	 dRBqGrmI2ju312qlHCc8TAEZYTpFinWWJCtiBg9pvCZE6tJIwoUCz7hlCcgIzofX+H3vz
+	 SJpGdiZEmr3hqSjfpciVjVas8uwqg/RXGwv5h1jVEhgZBNuPAHMd7nNgT9NSRxVpx1WQ1
+	 ekXqNyCzreLLe7PEDfaGyBsOma4ENCOZ1F6GYpUoYan2/ilvuXHfXQ7lxc31kwDrVUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qey4aDHv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zr1cOsoP;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A8F606A31F
-	for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 04:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3B5606A68E
+	for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 05:47:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E3B5606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qey4aDHv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFFF91F000DA;
-	Thu, 31 Dec 2026 04:49:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798692547;
-	bh=PQUX2PKab5TDqNDKuTtl94Ia82/zfNqeJk7Pub8HoVw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Qey4aDHvrmHbjVJH0R8YSgvpTeDxskb1MYY2GOqOMgl1rLZTpqSp9Putkc4jppDhI
-	 w4BiaBScPCEzLI2O+zf+DA4hCFyYSfjxmqST7bJX3WJpbSLXb/w6tz5wnxf4r2Nj8L
-	 al1uXy04GnI7x28wJX5xITVG30AlDzhDdKyaxIMD5XMqBYoFZ9wFGHBrKNfG5u/loh
-	 ew1tl8iyurpgQ822rLAsC1nfa46DGgKtMFQ/a62PW763rv4bvTSLUGEXfKmLmUvnsb
-	 s9UJb/k/MfCckEz6hfW5ZjWUXEd+awOPniWLmAArT6sR8IuwR/eYxlxfBFPZn4qjDt
-	 sa1y+3gaSETAQ==
-Message-ID: <sashiko-outbox-293589@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: codecs: ES8326: Check es8325->jack again in
- detect handler
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ginger Li" <ginger.jzllee@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261231043713.741430-1-ginger.jzllee@gmail.com>
-References: <20261231043713.741430-1-ginger.jzllee@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zr1cOsoP
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3bca557f9adso1341819a91.1
+        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 21:47:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798696028; x=1799300828; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GF8KDxZWTXqTUwF/K/OGmmim4oBOgk0XjsT4qzzWlc8=;
+        b=Zr1cOsoP58AqC9X282lOm/+X0KRzkc5NrJ/oLCUhs+MLPzc4IFOQymq696aVdIE+5+
+         QB/C0v2mTbThK80F/PBnFx9OsyZfMbR8NErxLlGQABpL2d7paA7lLaAaVgNcn9w34FP1
+         yL/QLrUWNGtgh2JIiMgKeuCh+bT+zXymHJTQL5wDHM443wLRQLntPyxD7lIwjPokjJqI
+         P3oz6AUm+cGX0Vrs2zzf7XhpxCwZi42k1TNPC2rCsrunxnQJhKlOdvcdi+ueG5Y3Vc5n
+         Gx9JwAN9CyXNzc1aKuakz9qiEBHtIEQj8Gg/GtZFJdV2I87CTCrkfCmjUl9FM9E8LrG5
+         Ryaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798696028; x=1799300828;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GF8KDxZWTXqTUwF/K/OGmmim4oBOgk0XjsT4qzzWlc8=;
+        b=VFiGUSa5obMQ7IuGShgILh8sKhV2FUMcLcd8Agj+G7wiroX/M02qRS2B0NNIJ8kvgL
+         qjnKYGQxQuPDxwvakUh1cQ4Nhz6Wc9ubAtoD18Ne9Gu2qs4dwyf8zCukbJkY9lGWcGuE
+         o1ZQ5XODWeFlNt5MGnps0BAjvyLpFyTKSe23dtOSsqDgLQ4eM5Uf4nkIA346eyhUqour
+         LwQ9IXaamwNKC5gdvra2Vl52SRfT9MDtRb+e3g+raDbtjGmQ4B9i4CPK0gUVhYrR14fb
+         KEUeeCctL7PX2kOfE7E3aYw5TXCtltACVbHwI7fHsXA2yXK6LOyaW/+nUJTRz+zsNyTw
+         fNnw==
+X-Forwarded-Encrypted: i=1; AL+hErHZzNsl1I40OhUGIfs3Du4pMskshOPz3wJXa7LUAgegl3wP+4/GzHBKbX5+fUGD65SvDuHgEuClHBfHlA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWUUkEIS6MT6OnN2aRO4LRqIUGVaPbiRZIxzqE2tNqxI/QoY+V
+	74lYb7RivAHItvRX6hpY+Jlwq9cf9XOjXyizN9fnbO1Xmvt5o6qGPYL5
+X-Gm-Gg: AZFdTZfn8gmhgY0gc9Ny8NBOuuSOAgxx+amI01GA5tdJWJhzLlSqo17RQCWQvIvsi7G
+	/O9K/EXfmBm687k0ftA1JQctaV7xj2lXhZqc2sL3lNF4rRrquSYA2gis5G+lIps3zrVd8gkmdbI
+	6blcRqi0JGGto1736BcdS42MtkcyDFwejVL9lo6KYRO+YKj1TvzpFqXRpc6d2zmHjFjHiDOhTAt
+	9NPGZv2GXRxrf6D9GiylzLqBynFLGl2M6MrEQmdZPm1vniGJU0JqounpFUHaBmzmN8iwe5As1tK
+	K1/8bacZB6OetnOmsVSgcYEdErUQnPK+22Bg8B9l1jgy//pI0eemoOJloJEWqB4B9da6fZSCPfr
+	C2hvoM9RB/Xgxp3qael2ZiQtkmJMOvb7PG+LmytvNHgMkjPgcyaLjf2WRivsFYTgzOGlFf3FmZv
+	RNagSARBi+WTcqLmRRELiAxv5XQNwdP5BXncix0XmM5drFjTcEbv/zTwvqEEtR0xFeKSA7hFkp9
+	hn5FhghluOlvmbN9UfSgVf7vUFc9eirvfparRmIWorIoWaMa8e5ynXc45A7LtT9eTkJTRlW3BTh
+	fT0ml9d5GHgwE6hJQqe1Bk3phggOBYa/hq4luqKzG1aYWSCKkWhFtOKeX5XJ0RIA/VOZUcTMZO9
+	0o77FHNI1SuLbYfR2aD5oZcHWeBNY9kbSd4g6/85eXHJT3cGLG+Tdqj7bcUUhkw==
+X-Received: by 2002:a17:90b:5590:b0:3bb:7b71:4f9 with SMTP id 98e67ed59e1d1-3bbbaeb5c2fmr24047952a91.2.1798696027596;
+        Wed, 30 Dec 2026 21:47:07 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm52182739a91.4.2026.12.30.21.47.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 21:47:07 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	linux-sound@vger.kernel.org,
+	HyeongJun An <sammiee5311@gmail.com>
+Subject: ASoC: KUnit tests for DPCM without hardware
+Date: Thu, 31 Dec 2026 14:47:00 +0900
+Message-ID: <20261231054700.2689495-1-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,36 +97,34 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 04:49:07 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: es8326: commit message has es8325 typo and misnames
-  handler function
---
+Hi Mark, Morimoto-san,
 
-commit 0b9129960835f4806f4c424cfe152497cfadcec5
-Author: Ginger Li <ginger.jzllee@gmail.com>
+In the soc-pcm2.c thread, Mark said that a good testing setup for DPCM
+that needs no specific hardware would be a massive win [1]. I would like
+to add KUnit tests for the current soc-pcm.c, and I have a small
+prototype working.
 
-ASoC: codecs: ES8326: Check es8325->jack again in detect handler
+It registers a card with two fake front ends and two fake back ends,
+opens the front end PCMs from the kernel and records the DAI callbacks.
+So far it checks the trigger order, a back end shared by two front ends,
+and the unwind after a back end fails hw_params(). It also fails when I
+revert commit 7ef99fcfbbac ("ASoC: soc-link: Correct stream stop
+operations in snd_soc_link_trigger") or commit 6b382bdfe26a ("ASoC:
+soc-pcm: Apply snd_soc_dai_link_ch_map.codec_ch_mask to codec params").
 
-This commit adds a NULL check for es8326->jack after acquiring es8326->lock
-in es8326_jack_detect_handler() to avoid a NULL pointer dereference when
-racing with es8326_disable_jack_detect().
+I know about test-component.c and its card2 samples. I used KUnit
+because it needs no Device Tree and can check the callbacks
+automatically.
 
-> ASoC: codecs: ES8326: Check es8325->jack again in detect handler
->
-> es8326_disable_jack_detect() cancels the jack detection work and then
-> clears es8326->jack under the lock. The interrupt handler may queue the
-> work again in between, but when es8326_disable_jack_detect() runs, it
-> does not check the jack pointer again after it has taken the lock.
+Is a new sound/soc/soc-pcm-test.c the right place for this? And
+Morimoto-san, should I wait for your card series, so that you do not
+have one more test to convert?
 
-[Severity: Low]
-The subject has a typo in the codec name ("es8325->jack" instead of
-"es8326->jack"), and the first paragraph names es8326_disable_jack_detect()
-where it means es8326_jack_detect_handler(), which is the work handler that
-runs after taking the lock and is modified by this patch.
+I can post what I have as an RFC if that is easier to look at.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231043713.7414=
-30-1-ginger.jzllee@gmail.com?part=3D1
+[1] https://lore.kernel.org/all/aX4D1VodQ8Ksrad6@sirena.co.uk/
+
+Best regards,
+HyeongJun An
