@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798687168;
-	b=On55JtJFX4N6kjA29g9IQVfs6waYIakSZKNETYW5X5kx0OIPmoxm2tVC3dkNwoL9et/x
-	 X2ToGyAA2u/39LboodS8C/iSXBBakS1C8EYMvG8Fi6UaGHupboNygEEyi5l1giIjxCV57
-	 6kI8I3QtB15yd9xQk2M7oappiHXmoLNSLV/CTR0jrMSa2Tm83OFxYxsn0djM7i+KOWy4o
-	 yQAiyGHsSJu0kYkV8jLJjEoNzXAgm1pyzCbqDvGh2JIcdKrwydHCtBuU8i9XEl/yVw1W6
-	 sYRJd6Sakv1OHltjDs5lsDgjhfdsZxcm2oCAL9ju/kxVzzVd8n0ZoPSaloX9yQX11mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798687168;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=n3m/ZdFi/ib+swjZD1e49FRkI/sOJjszKdtQDvJOqeQ=;
-	b=cs6c1K0UTHYT1xVoDRR36zAE351OqlYqDCv0WfMOl7fKZaTusiET6dq7oW88c2McGt5F
-	 AWctyhvmMFT3KW0LbZLDG661kPJSR3jcu4mCO4NbBnMtfENiOVM8ieoWv/Y81u5vILX9C
-	 1gwCbpUOCKCq3Je8ZUFovyRtTxLVCuJb3w8jz41Whq4lwdEbuEfQxb4/dPbyHtPDT2tVZ
-	 AQ7aURkcycZTPZbgfX090z8gKQhPWPGhsAq4aj5PLhlWeYGdAhj5IZthba6U1E3wcpSKy
-	 VTAPE6w3vBK2Z3YhTD/m4AEeS60T1eIW7pDvhockDHufp4eOrXMGjJ1NX0oeaRRz0Vw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ae8hWi9M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798687541;
+	b=TeizeVrIAAW7eUURgARUX6f1ItGe9Fm9saWxCwFyzk2SrpRQ8eIhLqUgRElotdyaPrBC
+	 a6awAEmCaPglND+Fner9NjJPwfq0AAYAuoJnXp0FSEKHv2RcqSVwPyO9x1aBOCCIjFNWk
+	 aE7KhQyU5jaMgOoeNOFI5mGZBlRAMV0TmwxL+QyKi4dlqy6ou6rT87uhvIoo1Mhuik/OH
+	 Jr1H/uG5ypJrDGbXn3bP7d2OMNOH01wesVMSfmFsFlLhjjIOlWfHLdUnt6c0upj08mUHQ
+	 meTX8LiIO5ajDuKMfn186mBs9Fw488bTlAHgbON9oHNoot01K04PZiuDdqljnupx6IQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687541;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=W0dD7JQkEIzdFV16Hy9lLnPsjo+JUQ8xQbW1bNS+x1U=;
+	b=NfavPCSNQzU+aKm8CVR+mn2x9dZ1ubbogHp4maFNsx2knkTq/9drrDOFubsZwYd4qwf2
+	 pHzwckHLdgzWGkT8JJ6QT67nC2J6LWKAx2BFKM5zGCM7a6L2mCc0hbk4vAPvHCtYBbNFB
+	 v1TwJEt95ecHBr3kEIOc0UpxB+Q4vYd6t9PPEQ8ZVauak8xwJYblwbnqoSVULQ0fLsIfq
+	 A3FHlSLGGQcF5Czsb6EJk2G5HWY9bxR1hIwEkxvqVuhnKgm7xD/7guf/OxgYzBx5Gpg5a
+	 dECUwcRv4XScYsHn1hZIhE7kkgWDMybatN9nk8ujdUl7gMssaC79nPeNU421i+D6s6A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dyfP/j1T";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56468606A31F;
-	Thu, 31 Dec 2026 03:19:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76525606A31F;
+	Thu, 31 Dec 2026 03:25:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ae8hWi9M
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798687168;
-	b=ZrYkamLDgVWLf8PQ308D1SfaK5V1aRbrDrLTB2FLViS+yyUZVr0nOEsSs3nh8IoskIta
-	 wsToem1sC8SYpp46t24hYkro4dtlempzpcSpHgdIbGXdT6bSvryNyUw00rP2jgXHWkylx
-	 /vtCRh93Hx+h5Ca4h/l5N+yAV+VuUwpNWXGpR9aoJY/9h7Au6Vz5+vzzoNB8FJaq5vfkz
-	 vYpb7+2xiF8CN6XLlj05zIg3ru0vRniILL4ersQY2CZ5Q5ABvzBEdQRi+/FwdjJHYe89Y
-	 s/i0cej/xiNHZWuF2tbZW+Wv4pLoOmUbJOwGnfTJ4ZdOjBJ9cyhZ1i56DVuKc+yqihg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798687168;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=n3m/ZdFi/ib+swjZD1e49FRkI/sOJjszKdtQDvJOqeQ=;
-	b=j6I7XJ5DkrYWDBmZH6KH2/9uRWexfpGYYHQncenjXHKTpOVolQKr6rT/6uIyechrELnk
-	 GJDNW0aDrrPc3m+eEwIp3UhGIk4QqCrAw7pA32JvDu5CzJ11qFA2bn5aec1n8hXiEfu9L
-	 Zl4CgPhxLFYlegUx0hT5CHhells7XO47aXbOpZqhTtnpbYoakMTm0f4ySxCFO9mhuM/b/
-	 jBdez52LhyB+r/dY+q9lOebmPlF4bHdt+5Amfm3ENQMEcNkLmMjip5IOZA7Ne12YQiNgk
-	 zLvSmBnXMD0ygT2oZdbHL4ly83Okss+kTDgy+P+V97Zqn5fRP7b6zcv6fS+ysgmi7mA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 77D8A1F000DB;
-	Thu, 31 Dec 2026 03:19:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyfP/j1T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEFCC1F000DA;
+	Thu, 31 Dec 2026 03:25:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798687167;
-	bh=n3m/ZdFi/ib+swjZD1e49FRkI/sOJjszKdtQDvJOqeQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ae8hWi9Mze7fvsQN6PlDA+C8ghfIZzuRYbDit/zFXeiYO7MsVkM7oeXVUergeBVNV
-	 BM758EVRyi4JzzsPZ1roEb8ajraPgA9Q/jkwjzy56CtWq7aH4KqWreo98MNlt+q35G
-	 gjJydMariPE49M0J6hdbRefB17qIoE7FBlJDU+QYi/7Q2ShxW21OJkxdkAVceKDgbI
-	 Dz9KpsdhIXBua+0qijXJuLF1Ps+GKL3XP4z3KyKa6DI46lPCbT6NPYhZFIe9t6JXfR
-	 VdFyp3OA6jEFLHyf/Dk2KC8gqN1Zd6Mgm2fsxJUQYEhfg928eckKW+kWVEG4pirQgu
-	 Q8i3hRUgb3vQQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C8E2D58D2B;
-	Thu, 31 Dec 2026 03:19:26 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Wed, 30 Dec 2026 21:19:27 -0600
-Subject: [PATCH] ALSA: usx2y: Check p4out_sent from the shared memory for
- negative values
+	s=k20260515; t=1798687541;
+	bh=W0dD7JQkEIzdFV16Hy9lLnPsjo+JUQ8xQbW1bNS+x1U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dyfP/j1TT6H39j7bq3tBHFJF/E4w8EkFWZQNE7iXnMG9kr/cjdamy4SBF2ul4RXRA
+	 2Hu8xkmY7gHfv341J+cDGtALc2rdJx6IhmgFclM7Th7tOpvLsQPmRTypzqvQ6pZu4i
+	 8h8E53K29saR2QcWfQpKX+FPQHM+JQyuI6FyH2sni+NUKwRkYAW1y6OfvrigB6QsgO
+	 7tQmbH4CJicfaf504sV74pGmboGp2tJUIRifVDsSZnJ0l6sXjdbWhuU1STGGyZ4yKd
+	 m+jkjKr3r/+TX2v3cOyGU1xJn1seEmL8XvXUKq2syjv14ejq0mfFG0fzVwrCd9bcpY
+	 QuMJbGtmRhe+Q==
+Message-ID: <sashiko-outbox-293531@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] ASoC: codecs: es8328: Allow arbitrary SYSCLK in
+ consumer mode
+Reply-To: sashiko-reviews@lists.linux.dev
+To: phucduc.bui@gmail.com
+Cc: devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261231031705.261930-2-phucduc.bui@gmail.com>
+References: <20261231031705.261930-1-phucduc.bui@gmail.com>
+ <20261231031705.261930-2-phucduc.bui@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,84 +61,54 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-kbug-v161-v1-1-ebaac5f27801@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAL7JNWsC/yXM0QpAMBSA4VfRubZyRsKryMVmxxwKbUhp7264/
- Orvv8GTY/LQJDc4OtnzukRgmkA/qsWSYBMNMpMlyjwTsz6sOLFEUaDRqlZkcqwg9pujga/v1Xa
- //aEn6vd3ACE8Mf/N9G0AAAA=
-X-Change-ID: 20261230-kbug-v161-41dba9aed318
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org, 
- Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798687166; l=2093;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=zwmU8czOGR/K73JSW1Jrn1MAVxioZHQFXFKKkTvD8W0=;
- b=CHuYAjLNqmWlRxuhrH5wWNwMfGCc3hWvA01A+Micu1LgGIZUAk5EzBp0KZ45WSlYwcCflUezj
- l3ooaVaXvLDAXvEuEX5mGz1F+lfXFzQgM8r9TpQqelhA8KOqDZ7LuC7
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
+Date: Thu, 31 Dec 2026 03:25:40 +0000
 
-From: Weidong Wang <weidongw@illinois.edu>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: es8328: es8328_set_sysclk() checks provider before
+  es8328_set_dai_fmt()
+--
 
-i_usx2y_in04_int() reads the p4out ring index from p4out_sent, which
-user space maps writable, but bounds it only from above. A negative
-value indexes before the p4out array, leaking kernel memory to the
-device or oopsing.
+commit fdde98343a6669c153500b6d8611ac3b61e3214d
+Author: bui duc phuc <phucduc.bui@gmail.com>
 
-Read p4out_sent once and clamp a negative index to 0, as already done
-for ctl_snapshot_last.
+ASoC: codecs: es8328: Allow arbitrary SYSCLK in consumer mode
 
-Found by a formal verification tool (CN) and AI-assisted code review.
+This commit updates es8328_set_sysclk() to accept frequencies outside
+the predefined MCLK tables when the codec is not in provider mode,
+clearing sysclk_constraints and mclk_ratios instead of returning -EINVAL.
 
-Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The fix and the changelog were drafted with AI assistance (Claude Code),
-then reviewed by the submitter.
+> diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
+> index 554e0bd94d91a..91d69750d9109 100644
+> --- a/sound/soc/codecs/es8328.c
+> +++ b/sound/soc/codecs/es8328.c
+> @@ -586,7 +586,11 @@ static int es8328_set_sysclk(struct snd_soc_dai *cod=
+ec_dai,
+>  		es8328->mclk_ratios =3D ratios_12288;
+>  		break;
+>  	default:
+> -		return -EINVAL;
+> +		if (es8328->provider)
+> +			return -EINVAL;
+> +		es8328->sysclk_constraints =3D NULL;
+> +		es8328->mclk_ratios =3D NULL;
+> +		break;
+>  	}
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  sound/usb/usx2y/usbusx2y.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
-- Tested under KASAN in QEMU with an emulated US-428. Without the patch,
-  a negative p4out_sent written through the mmapped control page makes
-  i_usx2y_in04_int() read before the p4out array: KASAN reports an
-  out-of-bounds read, unrelated kernel memory is sent to the device, and
-  a large negative value page-faults. With the patch the index is clamped
-  to 0 and no report occurs.
----
- sound/usb/usx2y/usbusx2y.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Severity: Medium]
+Can es8328->provider still be false here when the link is actually in
+provider mode?
 
-diff --git a/sound/usb/usx2y/usbusx2y.c b/sound/usb/usx2y/usbusx2y.c
-index c33ee037557d..7f15c4954cbc 100644
---- a/sound/usb/usx2y/usbusx2y.c
-+++ b/sound/usb/usx2y/usbusx2y.c
-@@ -231,8 +231,8 @@ static void i_usx2y_in04_int(struct urb *urb)
- 		       us428ctls->p4out_last != us428ctls->p4out_sent) {
- 			for (j = 0; j < URBS_ASYNC_SEQ && !err; ++j) {
- 				if (!usx2y->as04.urb[j]->status) {
--					send = us428ctls->p4out_sent + 1;
--					if (send >= N_US428_P4OUT_BUFS)
-+					send = READ_ONCE(us428ctls->p4out_sent) + 1;
-+					if (send >= N_US428_P4OUT_BUFS || send < 0)
- 						send = 0;
- 
- 					p4out = us428ctls->p4out + send;
+During card init, snd_soc_card_init_pcm_runtime() calls
+snd_soc_link_init() before snd_soc_runtime_set_dai_fmt().  Generic card
+drivers invoke snd_soc_dai_set_sysclk() via simple_init_dai() in link
+init, so es8328_set_sysclk() sees es8328->provider as false.
 
----
-base-commit: e98de5351ed1f153c653cd434b09554201607764
-change-id: 20261230-kbug-v161-41dba9aed318
+Because es8328_set_dai_fmt() does not re-validate the clock when enabling
+provider mode, an unsupported SYSCLK is silently accepted with NULL
+constraints.  Card init then succeeds and setup fails later in
+es8328_hw_params() with a misleading "No MCLK configured" error.
 
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231031705.2619=
+30-1-phucduc.bui@gmail.com?part=3D1
