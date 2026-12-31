@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706141;
-	b=TuFs0V01wxUgJjbzTwbfipTNgJQiV0zbBn5WcthTIpn4JPS/e7rFNaYt8M1uH0wlJCm5
-	 Oy1taeKfHwUZgWk/i51DR4kGVHo6l8rcg/nB0keFnICmH6bhkIvz4AhtgOJ91EF5nmZ1B
-	 WGl34xO8KBJM27gYMvKB79uEhpgxROhur9gpZWIwSWik9iEfC4CbsPntVru1A6gKjfL9U
-	 xNNVzox0+NpCBzLQkqFMDOW5gMMyTv+o0AOVRKZLBT/XbaH4Kja/1mI6oqUS/o6nuxPkv
-	 hIpa3D7SZvkmUogJGNbrww3xWLFDLMuPfX5GtRWdX5ak93foiQwomN4OzGtD7XTZu4Q==
+	t=1798707794;
+	b=hhvnmKQxZ6Ttvx/4HS5KTh92hi6IOyqtKOSVnvCBA+KdWJn4FcC0Ksbaubo3wlXWCh+q
+	 aGdSGTsexqgoEshSXzGnYCJanuhX4JMNKtRsRhh7HI1J2uZ0+PZDzvP3lkVvbDhgvVViA
+	 U+j/U2dh+0dZT7psLUjrU6UWTUs6G2jEBH1s2ZWJ8G8W+EMleaAzHekOkkhKIgRiA8o0L
+	 Yez6GLs/Aj6q+5xt7fJ1DM3DSyhRVWQ05svSw/LnD8c35mTsIY1w4qP5HPwDNuIWS9T/C
+	 dW5NulDdo9b1AkmGmbiPj8IXHMtrD79vkrfZHfbTUOH8jZGm3wUO+OT0/8ynQ4WPhVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706141;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YPCSmBsVFgnkKZW2+C8oomS8P4c+dpNdM65WqKlRuIE=;
-	b=n9NaG8gOMcKcdC8BVta6hzF45FyMJDeVPXKrJ54WxNYcNlVeT6O/aDkReVvwKJHrRGWJ
-	 2+9Hhtv0/oB0k3PFTgYUOB+rtkg5JLeE/pja/D5NJxyQhgKzQE+5afslGgkkHA9wdg7T8
-	 hLpIzEmAXuqy7fg7VLI+72I5ES9UYhCW3a9yuKSi3K1U7+jRpnHh7+JhvDKrggTrlFD1p
-	 ucq/CEY9oa1p5CWCkDjAgu03CSwUPuKo3ZNGAXVvhQGbABN9JpfXz9Tyy1dwmVJSQ5kmq
-	 UJPy6ILdnnIlV6+k7A1yV9oBvA7+hMfp9Qxi97bYSSV84a2eJY9phAKaKXOgm9lQ4+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798707794;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=uO6yPtAk/rM5xwQPUeXcqDuNJyHF02Kj80eAEze/BKw=;
+	b=ku7FUzupJZ/6SAEDWbgoBRRrCSlZqVb3WpKEWxcnKcdNK0MCPZCQzYgkhQvWcWzV7bVS
+	 dr5nGs/0/rbesljQ1+Qq7G3hcv/UuYWWPqj5Rj2CLKmLWjhvzHUgqMtRdrKE8Nq8i9C7b
+	 9laW0rQ9f71sfDq9L/YuE0AN1jb8GfjrzmZZtRbhri/bv/293Tmw6KEYlwNtQhNK24sJB
+	 5ndqYXd8cWMXKTwTwlMURaAWaxm/BV63x3GlNMpZQgj2yoaN4gt1qRPNXjp4l524rrgD4
+	 RJzuCVekCoZRZZUC3fs6/iXQpuVfH1ud+wrnhbuMo2JQqRGo1xOYmWi0rVOo6lX0cAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWePgVmN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SbvMOX7D;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9D9606A31F;
-	Thu, 31 Dec 2026 08:35:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CE3606A31F;
+	Thu, 31 Dec 2026 09:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53CE3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWePgVmN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749201F000DC;
-	Thu, 31 Dec 2026 08:35:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798706141;
-	bh=YPCSmBsVFgnkKZW2+C8oomS8P4c+dpNdM65WqKlRuIE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gWePgVmN0h+N1RNwODMv4KLw5P5LnJNJ4hMLJFJFm4B1ulfyqclBbGq93Y9kZe9RN
-	 7ixGb4vIBgy5PgJjG0yGPv76mgO+XoZF7nIph9RjOuTsyTmOmNrVfR3VC1DJuuyeQV
-	 Wo3P8T2LEtg3rCb9OfANUG1jAxA3tj1UNtJr/8ZqWg9QyTP7O7nvfKA+u2e1ZQDFl/
-	 C70Ur8D1glqUlSILHZuDIQndIxHpyncCRz7YN8LvJc49+H4KmVIbYbrhiTQTpgNXQL
-	 gCTl/oV2MtS/zisun0lELZHwgSRT1wFkUdU9GdVknYDDB6h7Xj2cZmVXg5yw0CBRW/
-	 pzCcktKF0cHQQ==
-Date: Thu, 31 Dec 2026 09:35:37 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Karthik S <karthik.s@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-arm-msm@vger.kernel.org, 
-	linux-sound@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v1 1/2] PENDING: dt-bindings: sound: qcom,sm8250: add
- Talos Lyra EVK sound card
-Message-ID: <20261231-zealous-zippy-coucal-e4f20f@quoll>
-References: <20261230064553.2583087-1-karthik.s@oss.qualcomm.com>
- <20261230064553.2583087-2-karthik.s@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SbvMOX7D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=uO6yPtAk/rM5xwQPUeXcqDuNJyHF02Kj80eAEze/BKw=;
+	b=SbvMOX7DjNEoRFAmJbLZl5Rw+41l6C/+vGePStc8TTCIPe4DlRv1QaTqGq7tWD
+	59v6WZZUbmx+BK8fs95r5WvTzktN4bFbWOSLGxZPAPpUWqkijlWOfXTpCGHa6nj+
+	524gAhzszTmvrUd/QcURFKgYrbACdlN5WEPd933XTRULo=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wA3O5ApGjZrPNkOSg--.39760S2;
+	Thu, 31 Dec 2026 17:02:33 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: =?UTF-8?q?Amadeusz=20S=C5=82awi=C5=84ski?= <amade@asmblr.net>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ASoC: topology: validate standard kcontrol ops against header type
+Date: Thu, 31 Dec 2026 17:02:32 +0800
+Message-ID: <20261231090232.2925015-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,19 +64,119 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230064553.2583087-2-karthik.s@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wA3O5ApGjZrPNkOSg--.39760S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZF15Ar17Kr4kWryfXr1rtFb_yoWrAF1rpF
+	W0q3y3Gr4UXr43AanxtF1ruF1a9as3Cr9rGrZI93sIvF4aq348WFWDJ345KF13KryY9r97
+	XFWDXr4rGF4qy37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jTlksUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gn4SWs2GimJKgAA3b
 
-On Wed, Dec 30, 2026 at 12:15:52PM +0530, Karthik S wrote:
-> Add compatible string for the Talos Lyra EVK sound card to the
-> qcom,sm8250 sound card bindings.
+Commit 758beab02529 ("ASoC: topology: Create kcontrols based on their
+type") dispatches kcontrol allocation on hdr->type.
+soc_tplg_kcontrol_bind_io() and driver control_load callbacks still pick
+handlers from hdr->ops without checking that standard ops match
+hdr->type.
 
-v1 and pending? What's this in such case:
-https://lore.kernel.org/linux-devicetree/20261117110848.465407-1-karthik.s@oss.qualcomm.com/
-? And that one was sent two or three times already, so I am asking: how
-many times this is going to be sent?
+A malformed topology file can pair SND_SOC_TPLG_TYPE_MIXER with
+SND_SOC_TPLG_CTL_BYTES and TLV flags. soc_tplg_kcontrol_bind_io() then
+casts struct soc_mixer_control to struct soc_bytes_ext and maps hdr to
+struct snd_soc_tplg_bytes_control via container_of(). The reverse
+mismatch pairs SND_SOC_TPLG_TYPE_BYTES with mixer or enum ops, causing
+sof_control_load() to write dobj->private past struct soc_bytes_ext.
 
-Best regards,
-Krzysztof
+Validate hdr->ops.info against hdr->type before the TLV bytes path,
+which leaves hdr->ops.get and hdr->ops.put unset (0). Validate
+hdr->ops.get and hdr->ops.put before non-TLV binding. Accept
+driver-registered IDs in tplg->io_ops and reject all other unrecognized
+IDs so new standard SND_SOC_TPLG_* types must be added explicitly.
+
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64; not tested on real hardware.
+
+Fixes: 758beab02529 ("ASoC: topology: Create kcontrols based on their type")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+v1 -> v2:
+- Drop Cc: stable@vger.kernel.org as requested by Amadeusz Sławiński.
+- Return false for unrecognized op IDs in soc_tplg_kcontrol_op_valid()
+  instead of true, while explicitly allowing driver-registered
+  tplg->io_ops IDs (used by AVS, SOF, and QCOM AudioReach) and keeping
+  hdr->ops.get/put unchecked on the TLV bytes path where they are 0.
+- v1: https://lore.kernel.org/r/20261230070053.2570788-1-zihengw03@163.com
+
+ sound/soc/soc-topology.c | 39 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
+diff --git a/sound/soc/soc-topology.c b/sound/soc/soc-topology.c
+index 4024a3899e0b..34de6592de8c 100644
+--- a/sound/soc/soc-topology.c
++++ b/sound/soc/soc-topology.c
+@@ -149,6 +149,37 @@ static const struct snd_soc_tplg_kcontrol_ops io_ops[] = {
+ 		snd_soc_dapm_put_pin_switch, snd_soc_dapm_info_pin_switch},
+ };
+ 
++static bool soc_tplg_kcontrol_op_valid(const struct soc_tplg *tplg,
++				       u32 type, u32 op_id)
++{
++	int i;
++
++	switch (op_id) {
++	case SND_SOC_TPLG_CTL_VOLSW:
++	case SND_SOC_TPLG_CTL_VOLSW_SX:
++	case SND_SOC_TPLG_CTL_VOLSW_XR_SX:
++	case SND_SOC_TPLG_CTL_RANGE:
++	case SND_SOC_TPLG_CTL_STROBE:
++	case SND_SOC_TPLG_DAPM_CTL_VOLSW:
++	case SND_SOC_TPLG_DAPM_CTL_PIN:
++		return type == SND_SOC_TPLG_TYPE_MIXER;
++	case SND_SOC_TPLG_CTL_ENUM:
++	case SND_SOC_TPLG_CTL_ENUM_VALUE:
++	case SND_SOC_TPLG_DAPM_CTL_ENUM_DOUBLE:
++	case SND_SOC_TPLG_DAPM_CTL_ENUM_VIRT:
++	case SND_SOC_TPLG_DAPM_CTL_ENUM_VALUE:
++		return type == SND_SOC_TPLG_TYPE_ENUM;
++	case SND_SOC_TPLG_CTL_BYTES:
++		return type == SND_SOC_TPLG_TYPE_BYTES;
++	default:
++		for (i = 0; i < tplg->io_ops_count; i++) {
++			if (tplg->io_ops[i].id == op_id)
++				return true;
++		}
++		return false;
++	}
++}
++
+ struct soc_tplg_map {
+ 	int uid;
+ 	int kid;
+@@ -466,8 +497,12 @@ static int soc_tplg_kcontrol_bind_io(struct snd_soc_tplg_ctl_hdr *hdr,
+ {
+ 	const struct snd_soc_tplg_kcontrol_ops *ops;
+ 	const struct snd_soc_tplg_bytes_ext_ops *ext_ops;
++	u32 type = le32_to_cpu(hdr->type);
+ 	int num_ops, i;
+ 
++	if (!soc_tplg_kcontrol_op_valid(tplg, type, le32_to_cpu(hdr->ops.info)))
++		return -EINVAL;
++
+ 	if (le32_to_cpu(hdr->ops.info) == SND_SOC_TPLG_CTL_BYTES
+ 		&& k->iface & SNDRV_CTL_ELEM_IFACE_MIXER
+ 		&& (k->access & SNDRV_CTL_ELEM_ACCESS_TLV_READ
+@@ -514,6 +549,10 @@ static int soc_tplg_kcontrol_bind_io(struct snd_soc_tplg_ctl_hdr *hdr,
+ 		return 0;
+ 	}
+ 
++	if (!soc_tplg_kcontrol_op_valid(tplg, type, le32_to_cpu(hdr->ops.get)) ||
++	    !soc_tplg_kcontrol_op_valid(tplg, type, le32_to_cpu(hdr->ops.put)))
++		return -EINVAL;
++
+ 	/* try and map vendor specific kcontrol handlers first */
+ 	ops = tplg->io_ops;
+ 	num_ops = tplg->io_ops_count;
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
 
