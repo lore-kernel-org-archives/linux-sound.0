@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798690481;
-	b=Afil+3Sd9dd3agh3uwvW/MJAfWqIE7B+p/4M0b7Nn9rdy8qSKA1aDcasu+5IeO+W+0xK
-	 zNptEMEMKES6cft3iH1baYpP/Simv+ffGVZ+/7bywq9e4mfj6RVkbreMuhNAs7PgO/Uwy
-	 ynKT6CILjQn7yBGaqYKmr0v6qhi5nkEfmW3+qotkh+NPIMJLTqG05rID1ESb99avlMyRS
-	 Zx9odiOQf/ByEZ7ABTpK5aX7/RLvddRHPvv22CgUdclsPpl51TVisoUzFwRmvp7HV4lg7
-	 RerGXNFOxhEJr0YJqZ/bjYPBIMq+9AD0KUZD06ALJuNZkknuijUtiZix6N3ZXW0T46Q==
+	t=1798690486;
+	b=FPSeZx6OUgr2qOMcAWql/n8GogA9ThUy5tkgBVycewQDuJ2IlSVLKJxESevqg7NlcRFF
+	 9YGmN9AzweAiLco9juM+8Y14HaiFGzwmtEJHIeAL/5ww1PeQoPUMq7agB35BOBBj7NRWm
+	 yu3FgJkpQa+LgYQPzRCqfgbMeFlZEbzFrHD1lNAdWuJWyN2tE2xZ25Y3aVXoOWQUboU/W
+	 RJhoNvID8fJjNfeRpTXKLwYdXAon2WPqbJGiZQFxMa8RXvr45EAde1ltAUA5WRHNGcDIj
+	 4ltJjOq7nXTOJswW3pLbhbUUo9HGuV/jrMGOZYvAAYdhoHLfVsIK2epH5Tc2qP2q8UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798690481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798690486;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jvghXJAZDF4f3FBzlzPQJOHN5VOcB+GZYKctaEnc0ko=;
-	b=qrRQ2kqLSaQl1N9gl+Bf4me4H3kJD1ktC6SEKGXSqLxy58qHMykDblpTPwlyneUrXxgt
-	 DJvpNNOHY/4KIH3597n5LWPydcA5weZu8+RQc+tmHNiU2jjXfrQ1Kla+xmQBt3+EzmxVY
-	 FrhxU0yPa3Vvd6bd0jKZ+nqfwklfPqsfWhLX+7A/7qHsHdf94IOP1gMhmak0hC156vIbj
-	 b1eConGf8DG/xbFAcZ3TcS/lb5gukL6hy/XeqIpQXsAK4T8hb62IJz/fTffMu0QO6vH3B
-	 mY/ZSwTyODQse19qQ4qpuexyRz5Dgntv24dDSnL2NSYCebqejMmHzOPSynlueevSsww==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZOTwhPqdhybTDtIFbfllwk1KEmnzU5ytIGxLgYMeiGI=;
+	b=gKMtnrk4JAlA/lZv92DXO7pyIb2aTsqffaKlm0J9KUswJamOg3dYh9auWochNB2nBF+C
+	 F5Z42Cchg0guq6do0u3cFeU1n+Me6aTslDvYVGCrCfwA64fheicLoaYVA1qqmWd3Y3Crj
+	 +Ytk4fgk8ypBgvVw+MpuZvjtgFm6/zcTyhW2kjZ9bF4Q5dFxpD+H/RgBNtHjNYDcvi51h
+	 90+82htCp76ymzNAKV1Mq34qXfqL43gqgS5GnQaRKcOAdQTBUNe223sZmkL8K/skmdiF8
+	 sbQbzF6F5ljBcVmuqq2dliOIbSdGvdnjs7QlCMMi9+ecGMqUpHLpY+5Qrpyi3j3ixVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=aRpyyLsP;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CrP4frVl;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5325606A68C
-	for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 04:14:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5325606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B07606A31F
+	for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 04:14:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95B07606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=aRpyyLsP
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so3389662a12.2
-        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 20:14:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CrP4frVl
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f76bb5e893so67050285ad.2
+        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 20:14:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798690480; x=1799295280; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jvghXJAZDF4f3FBzlzPQJOHN5VOcB+GZYKctaEnc0ko=;
-        b=aRpyyLsPNCqU31X/t0r8/2ui8J9IIFWNRTaYKKvJzWFc0TxTVej8zYrbwTJ/N+2tfC
-         myx2Jb8JTLziuKCl3z9ysXlBhQ9gyac0nlGvhc25ypQfJ+oeZAGDVp7pprtloP/vNI1p
-         7AV08COyxjl8b4QQduaGeHQPSOblCPBfeCJeQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798690480; x=1799295280;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=chromium.org; s=google; t=1798690485; x=1799295285; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jvghXJAZDF4f3FBzlzPQJOHN5VOcB+GZYKctaEnc0ko=;
-        b=PDvM/1jWdmF3kl95rD8xKn6ZfzsymcS+qhtDjfdkaoTphOGe9vu/up+ElOsqAJqc+R
-         lmvv0w0wTpooZrYK4ZTFlR/6/n7PmnlDFpwg05NMI7U4hEtxedT8AK1lA5tZv6u6K5oJ
-         HcLXu7QtkFfnxYVi/9PMfIrdIlSXdvkIVJonxRj4jtbGZUHbuaI72sYlAz3Ra6iYDN0E
-         77pnUfs6aLrZf1YfWOxxPZN5pNNERKY+7z0tiC77gRd7EFNG/E99yB1WU6+as2GNAr6w
-         pr5lbDLIKCKcJNzVyyqHpkgsAl6tnNAuQ5ZheKFKs3B0bOhWe5FPdnPwK+APeL7pJdzQ
-         NQ4Q==
-X-Forwarded-Encrypted: i=1; AL+hErGk+hXRg/GItCI46jJJkyTP0StNzPRl/6Ir207jLvl2JTZ/JwwkeK1Fc1BMrIEJZSTgs6wJUuhi0e5uZA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkMGN6Y+TCPZQQVHMhhW6jwBfakZr76cuDszeCZpRGp32dOAAr
-	P+eac0O3LHrBElgvUk170EX+o+B6k6S0c+WOVeClYhFxesW56J7827HJJG6KNliiVQ==
-X-Gm-Gg: AZFdTZfmoW0tB2C43DgqHzFSkNwdCEV9B4PIIO9fJiD1zI5Xsr8YyVkL3+kkKHsQyNC
-	cbtSi4oEQZU2Ddm/3C0OtkOE5o5HnsibJaax6n9Qbv9sV0dmiPJBThCGDT/W/5Gj31gIzuXYKAA
-	zzdD0ogqMtPYaKJZsewXnOk04v1+RlxFkZV+op0gBlybe7JbyTEtEjyyk97wT4baMduP0d/J4FI
-	h7Q2NgmHy/P+Sg654V9tFqcWXhm9fZCpNKpj5sCvPvT1IBgC8RXyrgirscnfA5Ird7HpomK+k2Y
-	/h8n4x68qYEYCQWxF5X4JSSskngD9yFumKZwRlG++yCK3RbTj8n9Vw+FUoscLz/cjOBhD/C0eIc
-	NtOnEYyZlL8wZj7e8zGrZlz4yvqXhZE6UQdGXvyyH++tFpe4Slo02FXZTVw4tRQx6aZool0FA+c
-	/5bi9Bii/ZumTLwOAjmUTxmlFpmVM/Eu0fCYwIR2UbKTlTd6XeuQrQywGjT+J4n64k5nQSrJxa3
-	WIp5yB5dcusTdgjdr2IZapEskO+w5umooPUcgOfrQoCrrkDUUcbYhXGugHSo++suxtFygJ6lOXD
-	FOYUGy7fCXQSPImmFgfyrCKM3O5OmWjA4c2h9WKcnlQa0r6pf4LzuzV0qBAGD/GO9ykuytMFeJZ
-	dpRw3r8hovuO2FC3wKFvKxKNyag==
-X-Received: by 2002:a17:90b:3c83:b0:3b9:7033:7df1 with SMTP id 98e67ed59e1d1-3bbbb7d8e60mr20615816a91.57.1798690480019;
-        Wed, 30 Dec 2026 20:14:40 -0800 (PST)
+        bh=ZOTwhPqdhybTDtIFbfllwk1KEmnzU5ytIGxLgYMeiGI=;
+        b=CrP4frVlWhPnqnTj8ggV5VYcIjjMBD+3RmwqGqWEW0CrPAixCI4iu8iYx7r/0Hrbdd
+         UFtfyszfvsVL0yi3cYV+UaonDk2Y/JhpZ1/Q8KPMnmkU67vECUWb1QLCQK+mLeNPbWPh
+         FV+hbFRjV5h9nMFAe99uEuC5RcBnYffqDQAQ4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798690485; x=1799295285;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZOTwhPqdhybTDtIFbfllwk1KEmnzU5ytIGxLgYMeiGI=;
+        b=09vrTdcYgAhJ0TZvAx+1fcufTVEwreTAmPb9W8F4Svmtm5qpl7ijmlENvqkuqDp3b+
+         9b8VWD2lOrLwAqfnmFMmXiJN29u/5MiJD5tfbb188eJLkycgrnZxVE+JE8ErwhMTv8PD
+         Fa3H5s1AW9UvgvZdbUeqy/zvB2iKMegsnUega79W/QbDVCQvK0znYB/pzwFrnAuw9029
+         Y7qjtDHbi76LivGbZ6kpUB6C2XVR4UPSde4v/a5ibN6eT2QldHu4WYYwTOzhnRCnq3FU
+         jvty0dchUIcrtqrFHBBHLOhU0qsFpm2k8XE7JwcEvQ/gS6x+aGUaHx9sAOOeb9+vc/0X
+         iKUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFWJ6Gp5HuF+e3xw8mpcHM6eCl+aHPW50vrIRnnH4bdceUIpngnn1ys6yUKEUnXaEWGNhW7Rls5tjSwpw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEj7YLLoS3wT/INB7+3zUCKI7f9TB4ql3SU6uXKElnw6qT0TIo
+	AaSTD4YJqBpkuEcKFk1PTnigFB5uYoJ7K+tuH7t7NXCalvdvo5gKLtF6xjriIzuXqg==
+X-Gm-Gg: AZFdTZf5SyxWvol9Vl0i8Sh2fFmKPbF0vbD+jrCz04mHe1MD6dPZnVBWo/oZkM1wCHl
+	6R2ejOUFBxtS0VbW3b5LH3ZBPlLl2AJuctodZo98t8lFEZqkA5T3cQ595rA5bG1AGGQqI4NKSS7
+	JigG+MD8V2qs6zOeZjRe/uZDR7v5sNL87N1s3a9HtqH7FIsc/zM26iiEpyzTSkssUdx/FXB6Qdk
+	20EeaLtW22Za67/JizrNT+NR9L2k1k6IVeMLxKYw+gq4g1ljcNBAMh4+2gvHS+CM09NEXfggS2v
+	2RvfCeynuC/58Pg640YIMKUtD/MZYmp+lsAP44BLXMeNLizSVmrqgAKxEn/bD2rTM0YU53paKbG
+	e/VkleWSFTwYes6CLE0NGujCirRo3EsynbZDsK87dhVqfyj1ipLpQSSniViJ39+U657VRQCnDPd
+	MW5QItD6YlzqTUT9IllQK9AiKdKzCNlwXzMoYW76ohecynZTkHPLRc1onHVKdK/S/Zf5Qb2UMJ0
+	wLbpMx5gJom6f+ujp1M1Elr+NhIRaA//hHOku2mQS1eBsFdudNiozcLid2zas+awnKUu8mUkVpL
+	+qFFvOa7sJUjd2OC7WWdcvX7X5dHuEkfqnI6r3qfDn2Soa98E5+kn+rNKdrZIXjW/5rttqOc83q
+	PB8vA
+X-Received: by 2002:a17:90b:33c9:b0:3bb:730b:45bb with SMTP id 98e67ed59e1d1-3bbbb499e85mr21982644a91.39.1798690484910;
+        Wed, 30 Dec 2026 20:14:44 -0800 (PST)
 Received: from localhost ([2a00:79e0:203d:7:6a86:ed2b:f73c:f60])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3bbd176597dsm44744591a91.11.2026.12.30.20.14.38
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3bc659bf16fsm12248369a91.4.2026.12.30.20.14.42
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 20:14:39 -0800 (PST)
+        Wed, 30 Dec 2026 20:14:44 -0800 (PST)
 From: Chen-Yu Tsai <wenst@chromium.org>
 To: Liam Girdwood <lgirdwood@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
@@ -83,11 +84,14 @@ Cc: Chen-Yu Tsai <wenst@chromium.org>,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
 	Jerome Brunet <jbrunet@baylibre.com>,
-	Lin Tzu Yang <rongh7426@gmail.com>
-Subject: [PATCH 0/2] ASoC: hdmi-codec: Fix jack UAF on rebind and jack status race
-Date: Thu, 31 Dec 2026 12:13:17 +0800
-Message-ID: <20261231041320.615640-1-wenst@chromium.org>
+	Lin Tzu Yang <rongh7426@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] ASoC: hdmi-codec: Clear jack on component remove
+Date: Thu, 31 Dec 2026 12:13:18 +0800
+Message-ID: <20261231041320.615640-2-wenst@chromium.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261231041320.615640-1-wenst@chromium.org>
+References: <20261231041320.615640-1-wenst@chromium.org>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,44 +103,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi everyone,
+Commit 15be353d55f9 ("ASoC: hdmi-codec: register hpd callback on
+component probe") moved hook_plugged_cb() registration into the component
+probe function, which runs before machine drivers pass the jack pointer
+with snd_soc_component_set_jack() from dai_link->init(). However, the
+component remove function only unhooks plugged_cb and leaves hcp->jack
+pointing to the previous sound card's struct snd_soc_jack.
 
-This short series fixes two issues with HDMI jack handling in hdmi-codec:
+If the ASoC machine driver is unbound, and then the HDMI jack state
+changes, when the driver is rebound, hdmi_codec_jack_report() passes the
+stale jack pointer to snd_soc_jack_report() before dai_link->init() has
+had a chance to update the pointer. This causes a use-after-free kernel
+oops. Note that almost all machine drivers using hdmi-codec rely on
+component teardown rather than explicitly clearing the jack from
+dai_link->exit().
 
-- Patch 1 clears hcp->jack in hdmi_remove() after unhooking plugged_cb,
-  fixing a use-after-free kernel oops when a sound card is unbound, the
-  HDMI plug state changes, and the sound card is rebound before
-  dai_link->init() updates hcp->jack.
-- Patch 2 adds a dedicated mutex (jack_lock) to serialize hcp->jack and
-  hcp->jack_status accesses across plugged_cb(), hdmi_codec_set_jack(),
-  and hdmi_remove().
+Clear hcp->jack to NULL in hdmi_remove() after unhooking plugged_cb.
 
-Patch 1 was reproduced before the fix and verified with KASAN on an
-MT8173 Hana Chromebook (mtk-rt5650 / mtk_hdmi) across sound card
-unbind/rebind and HDMI plug/unplug cycles. Patch 2's race was found by
-code inspection and not directly reproduced, while the combined series
-was compile-tested (arm64, LLVM=1 W=1) and runtime-tested on the same
-Hana hardware with KASAN enabled.
+Reproduced the crash on an MT8173 Hana Chromebook (mtk-rt5650 / mtk_hdmi)
+by unbinding the sound card, unplugging the HDMI cable, and rebinding.
+Verified on the same hardware with KASAN enabled across unbind/rebind and
+HDMI plug/unplug cycles.
 
-Note for stable backports: Patch 2 uses guard(mutex) / scoped_guard()
-from <linux/cleanup.h>, so branches <= v6.1 will need plain
-mutex_lock() / mutex_unlock() instead.
+This issue was analyzed and the fix was drafted with an AI coding
+assistant (Antigravity).
 
-This series and cover letter were drafted with an AI coding assistant
-(Antigravity).
+Fixes: 15be353d55f9 ("ASoC: hdmi-codec: register hpd callback on component probe")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
+---
+ sound/soc/codecs/hdmi-codec.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Thanks
-ChenYu
-
-Chen-Yu Tsai (2):
-  ASoC: hdmi-codec: Clear jack on component remove
-  ASoC: hdmi-codec: Serialize jack and jack_status updates
-
- sound/soc/codecs/hdmi-codec.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+diff --git a/sound/soc/codecs/hdmi-codec.c b/sound/soc/codecs/hdmi-codec.c
+index d3bbca231729..ae897451f08b 100644
+--- a/sound/soc/codecs/hdmi-codec.c
++++ b/sound/soc/codecs/hdmi-codec.c
+@@ -1119,6 +1119,8 @@ static void hdmi_remove(struct snd_soc_component *component)
+ 	if (hcp->hcd.ops->hook_plugged_cb)
+ 		hcp->hcd.ops->hook_plugged_cb(component->dev->parent,
+ 					      hcp->hcd.data, NULL, NULL);
++
++	hcp->jack = NULL;
+ }
+ 
+ static const struct snd_soc_component_driver hdmi_driver = {
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
