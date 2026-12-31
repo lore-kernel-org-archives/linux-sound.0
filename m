@@ -1,116 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798687114;
-	b=usDoOe7tTimU7HG73YyWobkp7QlepsVRuwbMCZT1lsUcERxr6iZjgMhtuOKO1V1zRs3y
-	 pdQWYkSL7NzLp6azCpx65UVZ6Xjzxx3SU0OXKxoIa7rCcCwtINoRbckvHBRSHjnu9sMCT
-	 MmHHntgO8oe1u4i2MjjgxeW2zftWhI8mVGRL2EaBWrVYo5cisM6ZnZoZKi7qjEQS8Jfg4
-	 M2MJySnywyDtQtjYE6mApPCYCx3OqnxQBkubzGPOsPTVOQ26d35ahRInvEhpazO6q+CDb
-	 n4SVbR2HqpxwlqzEAKSo0lmPc3NDVcOrxaX6xl5u/UZB+zfgkJYTcwT6GjIKJZB46Jw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798687114;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
-	b=JSaOheST/Z5ED7Tre5mLrvzTbLsEQTR2AQ+jVBjUG9EtwE0eMLanwuO/jYv/B5GUgexq
-	 9LPY0wIXKWiAJTnk2Hx7kNRtfbWdKwSVxapgfim6ShszD+qv6p/OWCCuB50EovgiBpg2u
-	 Vqw6xxGT1eZU3jUXEirtewcqjHLxEIoxB9KW0/teZn/DzUB3x22fi03TUnSbRQTmaQSKG
-	 EzWtc1rBb02aiYJOAeKTc15Z7/xvV1iNihkzIs//nQGjoiqmPEliFECd/lSIu8k/cp+AH
-	 Z2nB1TYQeJYVcJH5tExHpXtD7nWLxMRUDNK3IH15wmCNahMzU98saVQ+/SwUl0WT7Jw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoxqdEqe;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798687168;
+	b=On55JtJFX4N6kjA29g9IQVfs6waYIakSZKNETYW5X5kx0OIPmoxm2tVC3dkNwoL9et/x
+	 X2ToGyAA2u/39LboodS8C/iSXBBakS1C8EYMvG8Fi6UaGHupboNygEEyi5l1giIjxCV57
+	 6kI8I3QtB15yd9xQk2M7oappiHXmoLNSLV/CTR0jrMSa2Tm83OFxYxsn0djM7i+KOWy4o
+	 yQAiyGHsSJu0kYkV8jLJjEoNzXAgm1pyzCbqDvGh2JIcdKrwydHCtBuU8i9XEl/yVw1W6
+	 sYRJd6Sakv1OHltjDs5lsDgjhfdsZxcm2oCAL9ju/kxVzzVd8n0ZoPSaloX9yQX11mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687168;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=n3m/ZdFi/ib+swjZD1e49FRkI/sOJjszKdtQDvJOqeQ=;
+	b=cs6c1K0UTHYT1xVoDRR36zAE351OqlYqDCv0WfMOl7fKZaTusiET6dq7oW88c2McGt5F
+	 AWctyhvmMFT3KW0LbZLDG661kPJSR3jcu4mCO4NbBnMtfENiOVM8ieoWv/Y81u5vILX9C
+	 1gwCbpUOCKCq3Je8ZUFovyRtTxLVCuJb3w8jz41Whq4lwdEbuEfQxb4/dPbyHtPDT2tVZ
+	 AQ7aURkcycZTPZbgfX090z8gKQhPWPGhsAq4aj5PLhlWeYGdAhj5IZthba6U1E3wcpSKy
+	 VTAPE6w3vBK2Z3YhTD/m4AEeS60T1eIW7pDvhockDHufp4eOrXMGjJ1NX0oeaRRz0Vw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ae8hWi9M;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56468606A31F;
+	Thu, 31 Dec 2026 03:19:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ae8hWi9M
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798687168;
+	b=ZrYkamLDgVWLf8PQ308D1SfaK5V1aRbrDrLTB2FLViS+yyUZVr0nOEsSs3nh8IoskIta
+	 wsToem1sC8SYpp46t24hYkro4dtlempzpcSpHgdIbGXdT6bSvryNyUw00rP2jgXHWkylx
+	 /vtCRh93Hx+h5Ca4h/l5N+yAV+VuUwpNWXGpR9aoJY/9h7Au6Vz5+vzzoNB8FJaq5vfkz
+	 vYpb7+2xiF8CN6XLlj05zIg3ru0vRniILL4ersQY2CZ5Q5ABvzBEdQRi+/FwdjJHYe89Y
+	 s/i0cej/xiNHZWuF2tbZW+Wv4pLoOmUbJOwGnfTJ4ZdOjBJ9cyhZ1i56DVuKc+yqihg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798687168;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=n3m/ZdFi/ib+swjZD1e49FRkI/sOJjszKdtQDvJOqeQ=;
+	b=j6I7XJ5DkrYWDBmZH6KH2/9uRWexfpGYYHQncenjXHKTpOVolQKr6rT/6uIyechrELnk
+	 GJDNW0aDrrPc3m+eEwIp3UhGIk4QqCrAw7pA32JvDu5CzJ11qFA2bn5aec1n8hXiEfu9L
+	 Zl4CgPhxLFYlegUx0hT5CHhells7XO47aXbOpZqhTtnpbYoakMTm0f4ySxCFO9mhuM/b/
+	 jBdez52LhyB+r/dY+q9lOebmPlF4bHdt+5Amfm3ENQMEcNkLmMjip5IOZA7Ne12YQiNgk
+	 zLvSmBnXMD0ygT2oZdbHL4ly83Okss+kTDgy+P+V97Zqn5fRP7b6zcv6fS+ysgmi7mA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB80606A683
-	for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 03:18:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB80606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoxqdEqe
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bcb13eb3a3so1395829a91.0
-        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 19:18:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798687113; x=1799291913; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
-        b=UoxqdEqeffW/f+wxXIE3vOf23usz6vbkvuu2/cHMDiAhVgHiK8in6Cmx5/5fjyIsci
-         ctKlzWvILZonPKrNpW4wXv+2TAPs4QsoXIvyubJZzOFD8VoyaOqs6wemcRWnUbrBMA/O
-         82tjmdxcYJhXlK5Uny/zyJbrrbwJ1gbQI8k8zZ15i3yNQUTmdSp40sYyUMeHPuHKITle
-         Rl6/jPTeAHeGFNaHsQkSpPqtakVkD4iZocTnK/E7gkazQnQRU0h4BJ4KyWhmaHtZSOWG
-         GwfYHg/jRQ4FcLNIhjMBRip8GFftAdYRB9VAYwDM38L2r5TXnYCL6l23REkydL1l6SYC
-         oOug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798687113; x=1799291913;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
-        b=TTdP4cPvLRug/g8bJFehBLCv97sJ5yQRYFgGsMzxNsmnmjFr2MpoVfZeOtE6J+ZaMA
-         mkDDDai5Y+X6Icphx+UMR6khZSWQahn2URweojqEnmiVF695b6Rt+nEm1pSSzCcp8M0+
-         o7/B+6r1lrVLSGzNV/KJ/cEjLjGeqWzL3q1Ve9+EUVuJT5mccMZmll+gFRrgJb1KnlOW
-         HwXb68erETMr7iY5kN9nwKMD0y2Y8JhXNPfhR1Cs+2CJO5gYHIqHgqb2v/ktG08jH87q
-         9jypcEptJZl0/Y6W76cEevlvV23sY4dqKbnl3aOnhtgkknIIRQZ5GxafEHXcoCu7AZU4
-         Begg==
-X-Forwarded-Encrypted: i=1; AL+hErHXu09i2EWI1n6n7LWfSVkwJ13NvlXLHu3/aus3xrGoOSkehFZkjBkwWT68BJTP9ggQK64HFlH++El7Fg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZno5knm5WA4f1sZ8j7bvb90INQfvajtmOJlNembwsKMqICxCE
-	sIbWFoFl3PngbRuLc+Pss3Qcnv+RMiFXvnLyl6OmzTQDTDywlp3RLPKH
-X-Gm-Gg: AZFdTZfC2hq9C6r4Rh7nyzrezPQzmi75+12kPGmmJfxljLHWAdFjsN4wHcqbidAEYd1
-	DJ3VK0t772zZ7MUTfpxmYZHrydy+3fom0OQ1p9aXANdOTdh+z5AtKeW0x2w0bus5+ShGZAVIBKc
-	xsBOTmvG4DagDzDTCkA5gLED8fUEumXc+nFvsyv5aoUJhWIah+QFxy47yPv3XF4NZQCZ0kZHmTU
-	LrYBRl5/S+BDdcr2rfx2gqVo+fEyZcEBlqlWxvLksYa979rFfWnf6dWR+0IMggCUdHpBgWp++53
-	yee49xig2KvFIVgrXkvP38yDF2wZheyPJZ5PfnI/7W6l0CJU/ndBFLGAtaF8xjhmdZ87kQZrXm/
-	pAPnrbFveQbmJFEF5qk4ecwt/NC/Bo13xu9tDqAxKGVSdFFT91DBb1A+0gfLd03VfoBgGlDJmOg
-	F7u7fVkomDsNYm/yiek7ZKxerJHm1wpDtI5iaBfjvjJ7+DAMmXJaiqNGhRJAXNfyoxY8rn7dhLT
-	/tnyMSHs7QIYoukH70JbusEirlXaiVRZdVKgIB6FRahuv/V9YSCv8/sDR4XDFnqHorqg1OY/+dJ
-	TnUhhEkTtk10q++1+sPI5ePE+o2jyoHqQcgRGKKiHoFLAKtc9YRmIEoexrDXWlFdVfam2RoTLAE
-	PmSHx3fMlt0PZst8h+nSqO95uAaU5dYr8gXxFeScX1x3Wsd1RPh4LmFQ+mTG3cgHDANr201C6j6
-	syfB2zmRHgjrs=
-X-Received: by 2002:a17:90b:4c10:b0:3b5:cef6:12b5 with SMTP id 98e67ed59e1d1-3bbbb8e2bf4mr21460621a91.66.1798687113014;
-        Wed, 30 Dec 2026 19:18:33 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcf781cd61sm5108586a91.16.2026.12.30.19.18.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 19:18:32 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Hsieh Hung-En <hungen3108@gmail.com>,
-	Bob Hui <bg9oxa@163.com>,
-	Binbin Zhou <zhoubinbin@loongson.cn>,
-	Chancel Liu <chancel.liu@nxp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Romain Perier <romain.perier@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	John Keeping <john@keeping.me.uk>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-sound@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v2 2/2] arm64: dts: rockchip: Remove fixed MCLK frequency from Sige5
-Date: Thu, 31 Dec 2026 10:17:05 +0700
-Message-ID: <20261231031705.261930-3-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261231031705.261930-1-phucduc.bui@gmail.com>
-References: <20261231031705.261930-1-phucduc.bui@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 77D8A1F000DB;
+	Thu, 31 Dec 2026 03:19:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798687167;
+	bh=n3m/ZdFi/ib+swjZD1e49FRkI/sOJjszKdtQDvJOqeQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ae8hWi9Mze7fvsQN6PlDA+C8ghfIZzuRYbDit/zFXeiYO7MsVkM7oeXVUergeBVNV
+	 BM758EVRyi4JzzsPZ1roEb8ajraPgA9Q/jkwjzy56CtWq7aH4KqWreo98MNlt+q35G
+	 gjJydMariPE49M0J6hdbRefB17qIoE7FBlJDU+QYi/7Q2ShxW21OJkxdkAVceKDgbI
+	 Dz9KpsdhIXBua+0qijXJuLF1Ps+GKL3XP4z3KyKa6DI46lPCbT6NPYhZFIe9t6JXfR
+	 VdFyp3OA6jEFLHyf/Dk2KC8gqN1Zd6Mgm2fsxJUQYEhfg928eckKW+kWVEG4pirQgu
+	 Q8i3hRUgb3vQQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C8E2D58D2B;
+	Thu, 31 Dec 2026 03:19:26 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Wed, 30 Dec 2026 21:19:27 -0600
+Subject: [PATCH] ALSA: usx2y: Check p4out_sent from the shared memory for
+ negative values
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -120,42 +83,84 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-kbug-v161-v1-1-ebaac5f27801@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAL7JNWsC/yXM0QpAMBSA4VfRubZyRsKryMVmxxwKbUhp7264/
+ Orvv8GTY/LQJDc4OtnzukRgmkA/qsWSYBMNMpMlyjwTsz6sOLFEUaDRqlZkcqwg9pujga/v1Xa
+ //aEn6vd3ACE8Mf/N9G0AAAA=
+X-Change-ID: 20261230-kbug-v161-41dba9aed318
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798687166; l=2093;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=zwmU8czOGR/K73JSW1Jrn1MAVxioZHQFXFKKkTvD8W0=;
+ b=CHuYAjLNqmWlRxuhrH5wWNwMfGCc3hWvA01A+Micu1LgGIZUAk5EzBp0KZ45WSlYwcCflUezj
+ l3ooaVaXvLDAXvEuEX5mGz1F+lfXFzQgM8r9TpQqelhA8KOqDZ7LuC7
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: Weidong Wang <weidongw@illinois.edu>
 
-The ES8388 MCLK on the Sige5 board is connected directly to the
-SAI1_MCLK_M0 output, rather than to an external crystal or oscillator.
-Its frequency can therefore be adjusted by the SAI1 controller
-depending on the audio sample rate.
+i_usx2y_in04_int() reads the p4out ring index from p4out_sent, which
+user space maps writable, but bounds it only from above. A negative
+value indexes before the p4out array, leaking kernel memory to the
+device or oopsing.
 
-Currently, the device tree specifies system-clock-frequency as
-12.288 MHz, which causes simple-card-utils to treat the clock as
-fixed. Combined with mclk-fs = <256>, this adds a PCM constraint
-that only allows a sample rate of 48 kHz.
+Read p4out_sent once and clamp a negative index to 0, as already done
+for ctl_snapshot_last.
 
-Remove the system-clock-frequency property to avoid treating MCLK
-as fixed and allow the clock frequency to be configured according
-to the requested sample rate.
+Found by a formal verification tool (CN) and AI-assisted code review.
 
-Fixes: f4a9c9fbf02c ("arm64: dts: rockchip: Add analog audio on RK3576 Sige5")
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
- arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts | 1 -
- 1 file changed, 1 deletion(-)
+The fix and the changelog were drafted with AI assistance (Claude Code),
+then reviewed by the submitter.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts b/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
-index c5b2f22402f5..4308e6e712b6 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
-@@ -82,7 +82,6 @@ simple-audio-card,cpu {
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  sound/usb/usx2y/usbusx2y.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+- Tested under KASAN in QEMU with an emulated US-428. Without the patch,
+  a negative p4out_sent written through the mmapped control page makes
+  i_usx2y_in04_int() read before the p4out array: KASAN reports an
+  out-of-bounds read, unrelated kernel memory is sent to the device, and
+  a large negative value page-faults. With the patch the index is clamped
+  to 0 and no report occurs.
+---
+ sound/usb/usx2y/usbusx2y.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/sound/usb/usx2y/usbusx2y.c b/sound/usb/usx2y/usbusx2y.c
+index c33ee037557d..7f15c4954cbc 100644
+--- a/sound/usb/usx2y/usbusx2y.c
++++ b/sound/usb/usx2y/usbusx2y.c
+@@ -231,8 +231,8 @@ static void i_usx2y_in04_int(struct urb *urb)
+ 		       us428ctls->p4out_last != us428ctls->p4out_sent) {
+ 			for (j = 0; j < URBS_ASYNC_SEQ && !err; ++j) {
+ 				if (!usx2y->as04.urb[j]->status) {
+-					send = us428ctls->p4out_sent + 1;
+-					if (send >= N_US428_P4OUT_BUFS)
++					send = READ_ONCE(us428ctls->p4out_sent) + 1;
++					if (send >= N_US428_P4OUT_BUFS || send < 0)
+ 						send = 0;
  
- 		simple-audio-card,codec {
- 			sound-dai = <&es8388>;
--			system-clock-frequency = <12288000>;
- 		};
- 	};
- 
--- 
-2.43.0
+ 					p4out = us428ctls->p4out + send;
+
+---
+base-commit: e98de5351ed1f153c653cd434b09554201607764
+change-id: 20261230-kbug-v161-41dba9aed318
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
