@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798760376;
-	b=qFZnh1V92+pcdfN5904UdLNfHH1issya68yq/wFP8itskMAotYGexusvmit5vYGSxfAY
-	 Ok9vr3tWWadN1maC5jK6tfMVTCYCSooMEIanh3EcUGN42ZQOe8g3ly7M9X1Wxx6747lnh
-	 TapTtjvUTTYL/dD0FoSXUqJOywaxl3Tp/rdwAzxzrrEKDy6HWscTTWfxlJb0PRb0439pn
-	 g1BfOMSJpiXvSDwn7ORNowPrx53De6WQOlei2a28AprJIoqfTCSaGeCcWSaTLyZulRJoo
-	 cgzeeIZA2rlzstX9MReksM1wvaiYsYcaXsXvh/IKKJJcEqAHUlC+uV759Tddh/Ho/kw==
+	b=IZkAWWyQWIgDff+EwzOPnY6VvFVRZIIlKHnaaUFeiyMPvFpCdZNx/2cIx5bsBMKXQU2j
+	 /jL0eUeddf0TaZGxoQL0i7kcv8mWMRpDbDWP70HKTL59KEAF+LEHtbXNM9rzROLnK72ek
+	 jVNX8mRrFHm5TbdAk++Gg8jHv1IT2kNrVPNZbrXCYbcu2RwjqGNO7PltB+qrQWRWREkcp
+	 xsOk+u4/Ntpbmd3qhET2zM5J2JZK9SbQKF0VLzVuZ4oMGNM7xQ4o0suSNwKXMnvMiGAP/
+	 B3Ls4pa3RUCBXOfhDyiuBIY5GRw9PoXSOxVfVMhpP4eDU56AwAUMb2O2Low/pBUyE7A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798760376;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9JSIxE5bd4cdnfPMWMoS1nGvaceHABaoXRll3I1X328=;
-	b=tWQJ9HiXHA9wSXLzy8qmoWphP1GNh+p9NbnJ4j9BOnW6fINjsGKJBeRiIoo0fNgXUTUq
-	 jAwRU1+gUJ8THoIbEp8Aan3a3EsuiEyLcZD78XngqlQFTKCacyf4+PhJRUrvCacXgch+u
-	 aXnjI8VHl1aA2pYTZv3ksy/V231nctovqNZltWlabkJWSJkmq7MLSIK2wNu7oU30ShDbn
-	 7e0q9wm3Jubkkw0kKUJv5UjZkr5XYGagJ9lg3vtGoVEWt6P0oEib4VPALw+b9qxhPFr2C
-	 NvzpvNfuk1SRaxE/ZdCnv98vTokNybBg+7ze1PjHGSfCbfW6P1UVzbbsPw1TYi/Jspw==
+	bh=BU1KvudY9oYFHVSxkXzFgyvSegbsRY3gxJPs7+7O1I8=;
+	b=Er107H5naMDXWdhR9kuit0E61jj4nml4WKp1ibDrRIdq/JtIkrg/8U1yVyMdo+XVIL46
+	 hbFo5nZykBQbW03Sr2W80VY9d7D7h5V/SC1VfMV63hjj7nt25Xlv5B/4cxHucnVeJ4XbI
+	 5w8wcNryMXTsluPZwxBAiJAC9Ms6MJ1go5Gadrw5KG/S2aRM3p/IBfI/U1wKGaSItTCCl
+	 yQeZwpAwh++f3+Qb3LE8FCKZVIp6NY/Y4PB/rKDx+JcLZJuk35TLr9xiRWzVMb+FDxBxa
+	 a7eVXb41uqgX9EU+AYS3wOohU8Rp/oYLT+xufxcm61KQqXAHH6/owu4gKKP7+Y8tQyg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebht1P0B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuNHSDhr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40B6C606A6A2;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8569606A683;
 	Thu, 31 Dec 2026 23:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebht1P0B
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuNHSDhr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798760376;
-	b=VJedFntc0yCazp9Zz+Xns1Qbznv5ox+WKirVX/93EJAuy1H2S3/iCNkzDdkBhIInc/lB
-	 UHSXnZ85t2+g/6+YeE1rFrjWe/LfxbnDTJh/P+O/vYdgXIrLfmB/MCARmUSyguSLoMBrg
-	 zKDRwQ+oVo4vkherx+SiNc9kpYW/umNGx/ypCA1CSK/etomOcxMbBPVyKGDeDi5k00cQt
-	 7tzJLXNjH9EUKPzIpBkn9uymRwKZI55+LqQdt2Mfy64iXCkKIzI8oyjkesGMydpbzj+fL
-	 1LI7WUa85WADz2V4YEVT5QXJghB9tJHYr+8oPfat70ZLvJ8ZpjOzYdpeHHqLayyCW8g==
+	b=HxCiKujzO0WnxDYwm/l05WlFjgzvfUJG3cuNxiKcJhW4FcmehimB3fnQHf0EvzehPt7s
+	 Uts3sMaLf2slMCIn6VhndvELahNEhjEcSZDb8wGkVKu8Qwp6kKk1MOGZjNdMa0Bhc2/5J
+	 QYsn8+lGrm5F/Qvs0p1y/30XzkKdWDhxFBFvVGYFaILVeIDbP2+a0YAv+W6ZZAYQhq9BM
+	 XqtwZW5RLYQEih2kD4nGjDRnJ5XWBEUbkKvULe/4dbOBN+tb3GikRWZN4JViahr4ARXtu
+	 sz01jITCXBoq7ml8WbCHcwF034q8a+XCS9i/5j8JNQT4bME8m/fO66fXHfeGhlfGi4w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798760376;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9JSIxE5bd4cdnfPMWMoS1nGvaceHABaoXRll3I1X328=;
-	b=g0P+biwOg3rO0iJSwMcMi+emzJHhQ45Aifz2XtoE0cEbZe3hiJo//V2TxwfgzgTIjV4m
-	 metA+IElm2rhbkewS9MEfUNNUhRw4c5oxMVbVQvuwqOPFNrLF/2rXzAfwl/prUCR8WOZq
-	 YcLvn+1g/I8TbdeGFuo1BpDNcgJUXc8Guv2DW/UOj3oauR9VLkP+nXl3dz1kcAwPG62a8
-	 QKeG5RorqGJFcyMTusKa4pxGAbpaGKfbP7CVqmWoaGtgEc2i06kZ8HT4H2BUVtKE3ae/S
-	 HcN0BRjcn3gFZ524dlWuGS0+PCk8J72VBaG9JrUQusyNH7qxgjZf5yx2aC3i7pUIuDg==
+	bh=BU1KvudY9oYFHVSxkXzFgyvSegbsRY3gxJPs7+7O1I8=;
+	b=v9occ/6kEQK9fAt35QLVIE0rROgK5ahXc/PmncAS9a4cNQlp75U7CpMfF6sEC37t1re8
+	 /FQz4uhgmyXhlKx5j7sqskF72soiCkhK5YE4knoH0TTXShU4qVMG1Kz1N+p5vGfWzpgDO
+	 rIfSN/KX6EJOKr0G52inFfR5oAc8EBgdrcHDTijRTezpC6bf9AJinDVclPyB+G/Tf4pxC
+	 9q+L6wlezj6PYq94PKPxDAaWqlnz9OUMMjd2EHDHzEz1cxlEOkKRWt0gc5ANP3yorpZfl
+	 q3kvWS11R9QnDPqSrUluaP8kEhIwP2aRRnEmI0BDfkZS9kGVPFK5IL/70Pt6fudD5pA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 33FA61F000D3;
-	Thu, 31 Dec 2026 23:39:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1DA451F000D0;
+	Thu, 31 Dec 2026 23:39:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798760376;
-	bh=9JSIxE5bd4cdnfPMWMoS1nGvaceHABaoXRll3I1X328=;
+	bh=BU1KvudY9oYFHVSxkXzFgyvSegbsRY3gxJPs7+7O1I8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ebht1P0B0HzdoCtqWZgWx390/NLjj0RHbCjezpXCvsD8szuaQfyfCxBjvHPv8HKOL
-	 Yen5ami9/eSV8MnR3xZrAc9BDZx58YnWckAJGqcNNMWxsUWXQsFGIJBCkmdNk2wPTq
-	 6A79zob4friYhVTqLPsEo7Y25AkoG/ZPPwtXB8Yzv7cog8wOjIAS6X1B0WazcEJv77
-	 gB5inSZ+qHrEME0iLaG/xEwKsG+p8PdlFhTw7Z5OHdI7aX7TlDnJk/ysSRVn7bU9wi
-	 loiYKbyYpwAYk91h4ZSs+D9es6O19U2nI2kwq6Tc/zfvAoBPYCvygZFv3fC/U5jlXD
-	 BmhiD3BdGUKbg==
+	b=kuNHSDhrV5hvEGTZ608SyOTVVUVZmKLizpFDr6GfGmkdA0lyX1MMf79BpgyPSc6Wb
+	 dwtaujZX906LkcQ6nr/CD/hK/885nKT4/LQTeTdex2XVLJmbWxPvBeqqZ3SkbQrIYk
+	 vcGV8LPNyQ3QtMNuoA6wwQT/NFclZrnLMDCmiFwaDDTmvGXrJ/P4v7bgUxzG1IIOO5
+	 mLIquAGIOwYn6L1vH8SEs+hlxlQyMUA8v7doZitDcPhTq8osKV/maKd/eiLHoPNDRQ
+	 UfvYX2hCemTwNvOGT0wqUNKcLKiWcBhWoBpcXEq+llifgZVQ1Jpmu0zAIQ77Ugt2Sz
+	 inysFrI/zRT/A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B6AB454F33;
-	Thu, 31 Dec 2026 23:39:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9F7A054F22;
+	Thu, 31 Dec 2026 23:39:33 +0000 (UTC)
 From: Aaron Kling via B4 Relay <devnull+webgeek1234.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 17:39:31 -0600
-Subject: [PATCH v2 5/6] ASoC: codecs: aw88166: remove async start
+Date: Thu, 31 Dec 2026 17:39:27 -0600
+Subject: [PATCH v2 1/6] ASoC: codecs: aw88166: support changing sample rate
+ and bit width
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-aw88166-cleanup-v2-5-b968f5d8a411@gmail.com>
+Message-Id: <20261231-aw88166-cleanup-v2-1-b968f5d8a411@gmail.com>
 References: <20261231-aw88166-cleanup-v2-0-b968f5d8a411@gmail.com>
 In-Reply-To: <20261231-aw88166-cleanup-v2-0-b968f5d8a411@gmail.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -92,11 +93,11 @@ To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Val Packett <val@packett.cool>, Aaron Kling <webgeek1234@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798760372; l=4109;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798760372; l=15016;
  i=webgeek1234@gmail.com; s=20250217; h=from:subject:message-id;
- bh=RmwSAAQ5zohyV2bv3GYbmgtkqvy+vkaXLkhBDxqK1ec=;
- b=xRo9XmOqzYmkeJ8QDry1tTdxQViirOzOzHLggzitZ1JFZRythz23odjxO5hj246p/qQzoD4U0
- A6cUX+EXEzFDbDXo0QpNnk3EMaHuCrvDfS/Ubs3wIlABYDxctBKD7EP
+ bh=htRo7LsQ+iczkqkmj2+rOXlaqQCaJa01OhxwJoFR78w=;
+ b=GFcmwC38jOOpbJD7S8dJrgus1XgL1Y+clb+fZjHvTAmMHuRGXqAb4Y4KAHrmNKX8wOoB3rhsI
+ nqKkLzc1lRWDyTRhzbBlajsHnqZCxNVYUSjtLNos1LlaX/f0Nt199vt
 X-Developer-Key: i=webgeek1234@gmail.com; a=ed25519;
  pk=TQwd6q26txw7bkK7B8qtI/kcAohZc7bHHGSD7domdrU=
 X-Endpoint-Received: by B4 Relay for webgeek1234@gmail.com/20250217 with
@@ -107,128 +108,465 @@ Content-Transfer-Encoding: 7bit
 
 From: Aaron Kling <webgeek1234@gmail.com>
 
-Codec drivers are not supposed to do anything like this. The result was
-that the first second or so of playback was essentially inaudible, and
-very short alert sounds could be missed entirely. Let's not do this.
+The aw88166 driver only worked with 32-bit 48kHz streams so far due to
+the lack of a proper PLL initialization sequence. Fix by selecting all
+the necessary PLL settings based on what was passed to us by the
+hw_params/set_fmt ops. This replaces the strange downstream routine
+that tries two divider modes in sequence.
 
-This was tested on an AYN Thor. With the async start, playing a video
-would result in the audio not starting until a couple seconds into
-playback. With this change, the audio and video start simultaneously.
-
-Based-on: https://lore.kernel.org/linux-sound/20260529200550.529719-6-val@packett.cool/
+Fixes: 94e412c28e61 ("ASoC: codecs: Add aw88166 amplifier driver")
+Based-on: https://lore.kernel.org/linux-sound/20260529200550.529719-2-val@packett.cool/
 Based-on-patch-by: Val Packett <val@packett.cool>
 Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
 ---
- sound/soc/codecs/aw88166.c | 35 ++++-------------------------------
- sound/soc/codecs/aw88166.h |  5 -----
- 2 files changed, 4 insertions(+), 36 deletions(-)
+ sound/soc/codecs/aw88166.c | 239 ++++++++++++++++++++++++++++++++++-----------
+ sound/soc/codecs/aw88166.h | 108 +++++++++++++++++++-
+ 2 files changed, 291 insertions(+), 56 deletions(-)
 
 diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
-index 60916040fa3ca..520ad4194b43e 100644
+index 22c59553c97fb..cc745007e0768 100644
 --- a/sound/soc/codecs/aw88166.c
 +++ b/sound/soc/codecs/aw88166.c
-@@ -25,7 +25,6 @@ struct aw88166 {
- 	struct aw_device *aw_pa;
- 	struct mutex lock;
- 	struct gpio_desc *reset_gpio;
--	struct delayed_work start_work;
- 	struct regmap *regmap;
- 	struct aw_container *aw_cfg;
+@@ -16,6 +16,7 @@
+ #include <linux/regmap.h>
+ #include <linux/slab.h>
+ #include <sound/soc.h>
++#include <sound/pcm_params.h>
+ #include "aw88166.h"
+ #include "aw88395/aw88395_device.h"
  
-@@ -1153,16 +1152,7 @@ static void aw88166_start_pa(struct aw88166 *aw88166)
- 		dev_err(aw88166->aw_pa->dev, "start failure (%d)\n", ret);
- }
- 
--static void aw88166_startup_work(struct work_struct *work)
--{
--	struct aw88166 *aw88166 =
--		container_of(work, struct aw88166, start_work.work);
--
--	guard(mutex)(&aw88166->lock);
--	aw88166_start_pa(aw88166);
--}
--
--static void aw88166_start(struct aw88166 *aw88166, bool sync_start)
-+static void aw88166_start(struct aw88166 *aw88166)
- {
- 	int ret;
- 
-@@ -1178,12 +1168,7 @@ static void aw88166_start(struct aw88166 *aw88166, bool sync_start)
- 		return;
- 	}
- 
--	if (sync_start == AW88166_SYNC_START)
--		aw88166_start_pa(aw88166);
--	else
--		queue_delayed_work(system_dfl_wq,
--			&aw88166->start_work,
--			AW88166_START_WORK_DELAY_MS);
-+	aw88166_start_pa(aw88166);
- }
- 
- static int aw_dev_check_sysint(struct aw_device *aw_dev)
-@@ -1555,7 +1540,7 @@ static int aw88166_profile_set(struct snd_kcontrol *kcontrol,
- 
- 	if (aw88166->aw_pa->status) {
- 		aw88166_stop(aw88166->aw_pa);
--		aw88166_start(aw88166, AW88166_SYNC_START);
-+		aw88166_start(aw88166);
- 	}
- 
- 	return 1;
-@@ -1729,7 +1714,7 @@ static int aw88166_playback_event(struct snd_soc_dapm_widget *w,
- 	guard(mutex)(&aw88166->lock);
- 	switch (event) {
- 	case SND_SOC_DAPM_PRE_PMU:
--		aw88166_start(aw88166, AW88166_ASYNC_START);
-+		aw88166_start(aw88166);
- 		break;
- 	case SND_SOC_DAPM_POST_PMD:
- 		aw88166_stop(aw88166->aw_pa);
-@@ -1763,8 +1748,6 @@ static int aw88166_codec_probe(struct snd_soc_component *component)
- 	struct aw88166 *aw88166 = snd_soc_component_get_drvdata(component);
- 	int ret;
- 
--	INIT_DELAYED_WORK(&aw88166->start_work, aw88166_startup_work);
--
- 	ret = aw88166_request_firmware_file(aw88166);
- 	if (ret) {
- 		dev_err(aw88166->aw_pa->dev, "%s failed\n", __func__);
-@@ -1775,18 +1758,8 @@ static int aw88166_codec_probe(struct snd_soc_component *component)
- 	return ret;
- }
- 
--static void aw88166_codec_remove(struct snd_soc_component *aw_codec)
--{
--	struct aw88166 *aw88166 = snd_soc_component_get_drvdata(aw_codec);
--
--	cancel_delayed_work_sync(&aw88166->start_work);
--	kfree(aw88166->aw_cfg);
--	aw88166->aw_cfg = NULL;
--}
--
- static const struct snd_soc_component_driver soc_codec_dev_aw88166 = {
- 	.probe = aw88166_codec_probe,
--	.remove = aw88166_codec_remove,
- 	.dapm_widgets = aw88166_dapm_widgets,
- 	.num_dapm_widgets = ARRAY_SIZE(aw88166_dapm_widgets),
- 	.dapm_routes = aw88166_audio_map,
-diff --git a/sound/soc/codecs/aw88166.h b/sound/soc/codecs/aw88166.h
-index 1a61e56f607c9..b8dbfe0f307c4 100644
---- a/sound/soc/codecs/aw88166.h
-+++ b/sound/soc/codecs/aw88166.h
-@@ -670,11 +670,6 @@ enum AW88166_DEV_DSP_CFG {
- 	AW88166_DEV_DSP_BYPASS = 1,
+@@ -32,6 +33,14 @@ struct aw88166 {
+ 	unsigned int vcalb_init_val;
+ 	unsigned int re_init_val;
+ 	unsigned int dither_st;
++
++	unsigned int sr_value;
++	unsigned int cco_mux_value;
++	unsigned int fs_value;
++	unsigned int bck_value;
++	unsigned int bck_inv_value;
++	unsigned int md_value;
++
+ 	bool phase_sync;
  };
  
--enum {
--	AW88166_SYNC_START = 0,
--	AW88166_ASYNC_START,
--};
+@@ -100,7 +109,7 @@ static int aw_dev_get_iis_status(struct aw_device *aw_dev)
+ 	return 0;
+ }
+ 
+-static int aw_dev_check_mode1_pll(struct aw_device *aw_dev)
++static int aw88166_dev_check_pll(struct aw_device *aw_dev)
+ {
+ 	int ret, i;
+ 
+@@ -117,71 +126,48 @@ static int aw_dev_check_mode1_pll(struct aw_device *aw_dev)
+ 	return -EPERM;
+ }
+ 
+-static int aw_dev_check_mode2_pll(struct aw_device *aw_dev)
++static int aw88166_dev_configure_syspll(struct aw88166 *aw88261)
+ {
+-	unsigned int reg_val;
+-	int ret, i;
++	struct aw_device *aw_dev = aw88166->aw_pa;
++	int ret;
+ 
+-	ret = regmap_read(aw_dev->regmap, AW88166_PLLCTRL2_REG, &reg_val);
++	/* PLL divider must be used for 8/16/32 kHz modes */
++	ret = regmap_update_bits(aw_dev->regmap, AW88166_PLLCTRL1_REG,
++			~AW88166_CCO_MUX_MASK, aw88166->cco_mux_value);
+ 	if (ret)
+ 		return ret;
+ 
+-	reg_val &= (~AW88166_CCO_MUX_MASK);
+-	if (reg_val == AW88166_CCO_MUX_DIVIDED_VALUE) {
+-		dev_dbg(aw_dev->dev, "CCO_MUX is already divider");
+-		return -EPERM;
+-	}
 -
- enum {
- 	AW88166_RECORD_SEC_DATA = 0,
- 	AW88166_RECOVERY_SEC_DATA = 1,
+-	/* change mode2 */
+-	ret = regmap_update_bits(aw_dev->regmap, AW88166_PLLCTRL2_REG,
+-			~AW88166_CCO_MUX_MASK, AW88166_CCO_MUX_DIVIDED_VALUE);
++	/* The word clock (WCK) defines the beginning of a frame */
++	ret = regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL1_REG,
++			~AW88166_I2SSR_MASK, aw88166->sr_value);
+ 	if (ret)
+ 		return ret;
+ 
+-	for (i = 0; i < AW88166_DEV_SYSST_CHECK_MAX; i++) {
+-		ret = aw_dev_get_iis_status(aw_dev);
+-		if (ret) {
+-			dev_err(aw_dev->dev, "mode2 iis signal check error");
+-			usleep_range(AW88166_2000_US, AW88166_2000_US + 10);
+-		} else {
+-			break;
+-		}
+-	}
+-
+-	/* change mode1 */
+-	regmap_update_bits(aw_dev->regmap, AW88166_PLLCTRL2_REG,
+-			~AW88166_CCO_MUX_MASK, AW88166_CCO_MUX_BYPASS_VALUE);
+-	if (ret == 0) {
+-		usleep_range(AW88166_2000_US, AW88166_2000_US + 10);
+-		for (i = 0; i < AW88166_DEV_SYSST_CHECK_MAX; i++) {
+-			ret = aw_dev_get_iis_status(aw_dev);
+-			if (ret) {
+-				dev_err(aw_dev->dev, "mode2 switch to mode1, iis signal check error");
+-				usleep_range(AW88166_2000_US, AW88166_2000_US + 10);
+-			} else {
+-				break;
+-			}
+-		}
+-	}
++	/* The bit clock (BCK) defines the length of a frame */
++	ret = regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL1_REG,
++			~AW88166_I2SBCK_MASK, aw88166->bck_value);
++	if (ret)
++		return ret;
+ 
+-	return ret;
+-}
++	/* The logical frame size is the width of data for 1 slot */
++	ret = regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL1_REG,
++			~AW88166_I2SFS_MASK, aw88166->fs_value);
++	if (ret)
++		return ret;
+ 
+-static int aw_dev_check_syspll(struct aw_device *aw_dev)
+-{
+-	int ret;
++	/* The I2S interface mode (Philips standard, LSB/MSB justified) */
++	ret = regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL1_REG,
++			~AW88166_I2SMD_MASK, aw88166->md_value);
++	if (ret)
++		return ret;
+ 
+-	ret = aw_dev_check_mode1_pll(aw_dev);
+-	if (ret) {
+-		dev_dbg(aw_dev->dev, "mode1 check iis failed try switch to mode2 check");
+-		ret = aw_dev_check_mode2_pll(aw_dev);
+-		if (ret) {
+-			dev_err(aw_dev->dev, "mode2 check iis failed");
+-			return ret;
+-		}
+-	}
++	/* The polarity of the bit clock (BCK) */
++	ret = regmap_update_bits(aw_dev->regmap, AW88166_SYSCTRL_REG,
++			~AW88166_BCKINV_MASK, aw88166->bck_inv_value);
++	if (ret)
++		return ret;
+ 
+-	return 0;
++	return aw88166_dev_check_pll(aw_dev);
+ }
+ 
+ static int aw_dev_check_sysst(struct aw_device *aw_dev)
+@@ -736,7 +722,7 @@ static int aw88166_dev_start(struct aw88166 *aw88166)
+ 	aw_dev_pwd(aw_dev, false);
+ 	usleep_range(AW88166_2000_US, AW88166_2000_US + 10);
+ 
+-	ret = aw_dev_check_syspll(aw_dev);
++	ret = aw88166_dev_configure_syspll(aw88166);
+ 	if (ret) {
+ 		dev_err(aw_dev->dev, "pll check failed cannot start\n");
+ 		goto pll_check_fail;
+@@ -1259,6 +1245,140 @@ static int aw88166_stop(struct aw_device *aw_dev)
+ 	return 0;
+ }
+ 
++static int aw88166_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
++{
++	struct snd_soc_component *component = dai->component;
++	struct aw88166 *aw88166 = snd_soc_component_get_drvdata(component);
++
++	switch (fmt & SND_SOC_DAIFMT_INV_MASK) {
++	case SND_SOC_DAIFMT_NB_NF:
++		aw88166->bck_inv_value = AW88166_BCKINV_NOT_INVERT_VALUE;
++		break;
++	case SND_SOC_DAIFMT_IB_NF:
++		aw88166->bck_inv_value = AW88166_BCKINV_INVERTED_VALUE;
++		break;
++	default:
++		dev_err(aw88166->aw_pa->dev, "unsupported invert mode 0x%x\n",
++			fmt & SND_SOC_DAIFMT_INV_MASK);
++		return -EINVAL;
++	}
++
++	switch (fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
++	case SND_SOC_DAIFMT_I2S:
++		aw88166->md_value = AW88166_I2SMD_PHILIPS_STANDARD_VALUE;
++		break;
++	case SND_SOC_DAIFMT_MSB:
++		aw88166->md_value = AW88166_I2SMD_MSB_JUSTIFIED_VALUE;
++		break;
++	case SND_SOC_DAIFMT_LSB:
++		aw88166->md_value = AW88166_I2SMD_LSB_JUSTIFIED_VALUE;
++		break;
++	default:
++		dev_err(aw88166->aw_pa->dev, "unsupported DAI format 0x%x\n",
++			fmt & SND_SOC_DAIFMT_FORMAT_MASK);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int aw88166_hw_params(struct snd_pcm_substream *substream,
++	struct snd_pcm_hw_params *params,
++	struct snd_soc_dai *dai)
++{
++	struct snd_soc_component *component = dai->component;
++	struct aw88166 *aw88166 = snd_soc_component_get_drvdata(component);
++
++	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
++		return 0;
++
++	aw88166->cco_mux_value = AW88166_CCO_MUX_BYPASS_VALUE;
++	switch (params_rate(params)) {
++	case 8000:
++		aw88166->sr_value = AW88166_I2SSR_8KHZ_VALUE;
++		aw88166->cco_mux_value = AW88166_CCO_MUX_DIVIDED_VALUE;
++		break;
++	case 11025:
++		aw88166->sr_value = AW88166_I2SSR_11P025KHZ_VALUE;
++		break;
++	case 12000:
++		aw88166->sr_value = AW88166_I2SSR_12KHZ_VALUE;
++		break;
++	case 16000:
++		aw88166->sr_value = AW88166_I2SSR_16KHZ_VALUE;
++		aw88166->cco_mux_value = AW88166_CCO_MUX_DIVIDED_VALUE;
++		break;
++	case 22050:
++		aw88166->sr_value = AW88166_I2SSR_22P05KHZ_VALUE;
++		break;
++	case 24000:
++		aw88166->sr_value = AW88166_I2SSR_24KHZ_VALUE;
++		break;
++	case 32000:
++		aw88166->sr_value = AW88166_I2SSR_32KHZ_VALUE;
++		aw88166->cco_mux_value = AW88166_CCO_MUX_DIVIDED_VALUE;
++		break;
++	case 44100:
++		aw88166->sr_value = AW88166_I2SSR_44P1KHZ_VALUE;
++		break;
++	case 48000:
++		aw88166->sr_value = AW88166_I2SSR_48KHZ_VALUE;
++		break;
++	case 96000:
++		aw88166->sr_value = AW88166_I2SSR_96KHZ_VALUE;
++		break;
++	case 192000:
++		aw88166->sr_value = AW88166_I2SSR_192KHZ_VALUE;
++		break;
++	default:
++		dev_err(aw88166->aw_pa->dev, "unsupported sample rate %d\n",
++			params_rate(params));
++		return -EINVAL;
++	}
++
++	switch (params_width(params)) {
++	case 16:
++		aw88166->fs_value = AW88166_I2SFS_16_BITS_VALUE;
++		break;
++	case 20:
++		aw88166->fs_value = AW88166_I2SFS_20_BITS_VALUE;
++		break;
++	case 24:
++		aw88166->fs_value = AW88166_I2SFS_24_BITS_VALUE;
++		break;
++	case 32:
++		aw88166->fs_value = AW88166_I2SFS_32_BITS_VALUE;
++		break;
++	default:
++		dev_err(aw88166->aw_pa->dev, "unsupported bit width %d\n",
++			params_width(params));
++		return -EINVAL;
++	}
++
++	switch (params_physical_width(params)) {
++	case 16:
++		aw88166->bck_value = AW88166_I2SBCK_32FS_VALUE;
++		break;
++	case 24:
++		aw88166->bck_value = AW88166_I2SBCK_48FS_VALUE;
++		break;
++	case 32:
++		aw88166->bck_value = AW88166_I2SBCK_64FS_VALUE;
++		break;
++	default:
++		dev_err(aw88166->aw_pa->dev, "unsupported physical bit width %d\n",
++			params_physical_width(params));
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static const struct snd_soc_dai_ops aw88166_dai_ops = {
++	.set_fmt = aw88166_set_fmt,
++	.hw_params = aw88166_hw_params,
++};
++
+ static struct snd_soc_dai_driver aw88166_dai[] = {
+ 	{
+ 		.name = "aw88166-aif",
+@@ -1277,6 +1397,7 @@ static struct snd_soc_dai_driver aw88166_dai[] = {
+ 			.rates = AW88166_RATES,
+ 			.formats = AW88166_FORMATS,
+ 		},
++		.ops = &aw88166_dai_ops,
+ 	},
+ };
+ 
+@@ -1783,6 +1904,14 @@ static int aw88166_i2c_probe(struct i2c_client *i2c)
+ 	if (!aw88166)
+ 		return -ENOMEM;
+ 
++	/* set defaults */
++	aw88166->sr_value = AW88166_I2SSR_48KHZ_VALUE;
++	aw88166->cco_mux_value = AW88166_CCO_MUX_BYPASS_VALUE;
++	aw88166->fs_value = AW88166_I2SFS_24_BITS_VALUE;
++	aw88166->bck_value = AW88166_I2SBCK_64FS_VALUE;
++	aw88166->bck_inv_value = AW88166_BCKINV_NOT_INVERT_VALUE;
++	aw88166->md_value = AW88166_I2SMD_PHILIPS_STANDARD_VALUE;
++
+ 	mutex_init(&aw88166->lock);
+ 
+ 	i2c_set_clientdata(i2c, aw88166);
+diff --git a/sound/soc/codecs/aw88166.h b/sound/soc/codecs/aw88166.h
+index 9f3f47a7003e2..0aa92b3b6c3b8 100644
+--- a/sound/soc/codecs/aw88166.h
++++ b/sound/soc/codecs/aw88166.h
+@@ -244,6 +244,19 @@
+ #define AW88166_RCV_MODE_RECEIVER_VALUE	\
+ 	(AW88166_RCV_MODE_RECEIVER << AW88166_RCV_MODE_START_BIT)
+ 
++#define AW88166_BCKINV_START_BIT	(4)
++#define AW88166_BCKINV_BITS_LEN	(1)
++#define AW88166_BCKINV_MASK	\
++	(~(((1<<AW88166_BCKINV_BITS_LEN)-1) << AW88166_BCKINV_START_BIT))
++
++#define AW88166_BCKINV_NOT_INVERT	(0)
++#define AW88166_BCKINV_NOT_INVERT_VALUE	\
++	(AW88166_BCKINV_NOT_INVERT << AW88166_BCKINV_START_BIT)
++
++#define AW88166_BCKINV_INVERTED	(1)
++#define AW88166_BCKINV_INVERTED_VALUE	\
++	(AW88166_BCKINV_INVERTED << AW88166_BCKINV_START_BIT)
++
+ #define AW88166_AMPPD_START_BIT	(1)
+ #define AW88166_AMPPD_BITS_LEN		(1)
+ #define AW88166_AMPPD_MASK		\
+@@ -372,7 +385,98 @@
+ 		AW88166_PLLS_LOCKED_VALUE | \
+ 		AW88166_SWS_SWITCHING_VALUE)
+ 
+-#define AW88166_CCO_MUX_START_BIT	(14)
++#define AW88166_I2SMD_START_BIT	(8)
++#define AW88166_I2SMD_BITS_LEN	(2)
++#define AW88166_I2SMD_MASK	\
++	(~(((1<<AW88166_I2SMD_BITS_LEN)-1) << AW88166_I2SMD_START_BIT))
++
++#define AW88166_I2SMD_PHILIPS_STANDARD	(0)
++#define AW88166_I2SMD_PHILIPS_STANDARD_VALUE	\
++	(AW88166_I2SMD_PHILIPS_STANDARD << AW88166_I2SMD_START_BIT)
++
++#define AW88166_I2SMD_MSB_JUSTIFIED	(1)
++#define AW88166_I2SMD_MSB_JUSTIFIED_VALUE	\
++	(AW88166_I2SMD_MSB_JUSTIFIED << AW88166_I2SMD_START_BIT)
++
++#define AW88166_I2SMD_LSB_JUSTIFIED	(2)
++#define AW88166_I2SMD_LSB_JUSTIFIED_VALUE	\
++	(AW88166_I2SMD_LSB_JUSTIFIED << AW88166_I2SMD_START_BIT)
++
++#define AW88166_I2SFS_START_BIT			(6)
++#define AW88166_I2SFS_BITS_LEN			(2)
++#define AW88166_I2SFS_MASK				\
++	(~(((1<<AW88166_I2SFS_BITS_LEN)-1)<<AW88166_I2SFS_START_BIT))
++
++#define AW88166_I2SFS_16_BITS			(0)
++#define AW88166_I2SFS_16_BITS_VALUE		\
++	(AW88166_I2SFS_16_BITS << AW88166_I2SFS_START_BIT)
++#define AW88166_I2SFS_20_BITS			(1)
++#define AW88166_I2SFS_20_BITS_VALUE		\
++	(AW88166_I2SFS_20_BITS << AW88166_I2SFS_START_BIT)
++#define AW88166_I2SFS_24_BITS			(2)
++#define AW88166_I2SFS_24_BITS_VALUE		\
++	(AW88166_I2SFS_24_BITS << AW88166_I2SFS_START_BIT)
++#define AW88166_I2SFS_32_BITS			(3)
++#define AW88166_I2SFS_32_BITS_VALUE		\
++	(AW88166_I2SFS_32_BITS << AW88166_I2SFS_START_BIT)
++
++#define AW88166_I2SBCK_START_BIT	(4)
++#define AW88166_I2SBCK_BITS_LEN	(2)
++#define AW88166_I2SBCK_MASK	\
++	(~(((1<<AW88166_I2SBCK_BITS_LEN)-1) << AW88166_I2SBCK_START_BIT))
++
++#define AW88166_I2SBCK_32FS	(0)
++#define AW88166_I2SBCK_32FS_VALUE	\
++	(AW88166_I2SBCK_32FS << AW88166_I2SBCK_START_BIT)
++
++#define AW88166_I2SBCK_48FS	(1)
++#define AW88166_I2SBCK_48FS_VALUE	\
++	(AW88166_I2SBCK_48FS << AW88166_I2SBCK_START_BIT)
++
++#define AW88166_I2SBCK_64FS	(2)
++#define AW88166_I2SBCK_64FS_VALUE	\
++	(AW88166_I2SBCK_64FS << AW88166_I2SBCK_START_BIT)
++
++#define AW88166_I2SSR_START_BIT			(0)
++#define AW88166_I2SSR_BITS_LEN			(4)
++#define AW88166_I2SSR_MASK				\
++	(~(((1<<AW88166_I2SSR_BITS_LEN)-1) << AW88166_I2SSR_START_BIT))
++
++#define AW88166_I2SSR_8KHZ				(0)
++#define AW88166_I2SSR_8KHZ_VALUE		\
++	(AW88166_I2SSR_8KHZ << AW88166_I2SSR_START_BIT)
++#define AW88166_I2SSR_11P025KHZ			(1)
++#define AW88166_I2SSR_11P025KHZ_VALUE	\
++	(AW88166_I2SSR_11P025KHZ << AW88166_I2SSR_START_BIT)
++#define AW88166_I2SSR_12KHZ				(2)
++#define AW88166_I2SSR_12KHZ_VALUE		\
++	(AW88166_I2SSR_12KHZ << AW88166_I2SSR_START_BIT)
++#define AW88166_I2SSR_16KHZ				(3)
++#define AW88166_I2SSR_16KHZ_VALUE		\
++	(AW88166_I2SSR_16KHZ << AW88166_I2SSR_START_BIT)
++#define AW88166_I2SSR_22P05KHZ			(4)
++#define AW88166_I2SSR_22P05KHZ_VALUE	\
++	(AW88166_I2SSR_22P05KHZ << AW88166_I2SSR_START_BIT)
++#define AW88166_I2SSR_24KHZ				(5)
++#define AW88166_I2SSR_24KHZ_VALUE		\
++	(AW88166_I2SSR_24KHZ << AW88166_I2SSR_START_BIT)
++#define AW88166_I2SSR_32KHZ				(6)
++#define AW88166_I2SSR_32KHZ_VALUE		\
++	(AW88166_I2SSR_32KHZ << AW88166_I2SSR_START_BIT)
++#define AW88166_I2SSR_44P1KHZ			(7)
++#define AW88166_I2SSR_44P1KHZ_VALUE	\
++	(AW88166_I2SSR_44P1KHZ << AW88166_I2SSR_START_BIT)
++#define AW88166_I2SSR_48KHZ				(8)
++#define AW88166_I2SSR_48KHZ_VALUE		\
++	(AW88166_I2SSR_48KHZ << AW88166_I2SSR_START_BIT)
++#define AW88166_I2SSR_96KHZ				(9)
++#define AW88166_I2SSR_96KHZ_VALUE		\
++	(AW88166_I2SSR_96KHZ << AW88166_I2SSR_START_BIT)
++#define AW88166_I2SSR_192KHZ			(10)
++#define AW88166_I2SSR_192KHZ_VALUE		\
++	(AW88166_I2SSR_192KHZ << AW88166_I2SSR_START_BIT)
++
++#define AW88166_CCO_MUX_START_BIT	(8)
+ #define AW88166_CCO_MUX_BITS_LEN	(1)
+ #define AW88166_CCO_MUX_MASK		\
+ 	(~(((1<<AW88166_CCO_MUX_BITS_LEN)-1) << AW88166_CCO_MUX_START_BIT))
+@@ -460,6 +564,8 @@
+ #define AW88166_ACF_FILE			"aw88166_acf.bin"
+ 
+ #define AW88166_RATES (SNDRV_PCM_RATE_8000_48000 | \
++			SNDRV_PCM_RATE_12000 | \
++			SNDRV_PCM_RATE_24000 | \
+ 			SNDRV_PCM_RATE_96000)
+ #define AW88166_FORMATS (SNDRV_PCM_FMTBIT_S16_LE | \
+ 			SNDRV_PCM_FMTBIT_S24_LE | \
 
 -- 
 2.56.1
