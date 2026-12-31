@@ -1,75 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798699459;
-	b=fgqUDwNrDirEwoncK6OcFGSZyV1MkKeEzN3ib7D5bpGqbYECGZnJ7tq81IX5YWlXNv4O
-	 UQ/rOF4u2g1w5ng3m0s4pqnJYq7IaxHd9kumdSOeqXPkYCdX6XmIf6AnnAUsSsyukc2CA
-	 2kJ0kR6PqU0rhhfUVwypHTU7+xERoscdE8CS5mQW3W/GYzEeundXyvp8A2iHXEChlhzwD
-	 SWU6qHnwRF65tyai4qQcJKc2T5UaCn1B8mdouClt146242kXjOclyozl89uPNNplbN+IF
-	 JG1X5B9+6AUJLiruvEmNV81JyohVUP2vRKHqO2Pj4tHXOSzrbdy/auftd8ezQ0K2O8A==
+	t=1798699488;
+	b=mt7OhC/gh0FcTbaJK7HwOX/A3/7rrAOwlNRxwPu/6ciC8zqLIBvuJCXAUJOlG5j3sez/
+	 Irm8qtgIcxjUts/NrI2AO5i4mNDrgdHnEpsvbI0wW5ImjXI298AOi7RUFkejBR2qixujZ
+	 p/oIKsc+W8G/z7UxAMYANBbVHvreux0xTdcoFSLmN1xvCPcVA6WeNr4Ie8GnqyFZl4J52
+	 tDUAhJBMADofJhS1BkiAkx+KI3ZfZoKRcaByRQxgwkEpPE00RbngJz0i08rAXUoM9+QWx
+	 Ze3BkI9wOD+IiwBVAqpDLc9yeUw1rLpybdzMxrePkIzQxXY2qecCd4pykSxAapQ/YGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699459;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:x-originating-ip:
-	 Content-Type:MIME-Version;
-	bh=QoNnG4DWR6S6MOWSx5wV+oigU25OOA9iSSwXByKablU=;
-	b=HNBN+7RLLZUwhChEIwvt32eD5Tdh3VwnJy71Ii9ZADlITebCTxD/DTu+I6t5KH6TQEdx
-	 dvC7OYdarjoLuW6hIRiksWntTAQb365ZFs+dRz34P5swwNOkm2GDqyqzryR+tXu9hESKX
-	 kPXY/SRCMwshvblJTKwX3IX7x/rffr4rEfJAO6NyIlA2gh+qqU3Lg3wjvGzeQXLPxepEC
-	 ly864FOWrHap9Q/ojr8BNwiQMEMHT7IBmp8G2SfzC9Ik2VFG0yLuRsUalMnogYVHBRIxp
-	 PwZai1t+86VpRorHb7Vg1ut3hqEruuVwKLZrYo+b73H2AJRH1N3WIJDg4i0XLNdZRfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699488;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3lCZrKso9jFbu4ZOcnn/DcHrD0PkeNiv/MdlEgTQbpo=;
+	b=EdStzkiB2UiL4y9Bm0y/JK4I2GpTa0c8sEQijWu6NzNsHyFT3zfwEwFPa6Ww+X/gX5Ii
+	 nYSLBF+y7doSYviXZkTVcataxhHwah68u8+cI4+SMGSjlSpeb3YuGx+LGLw6049txuO57
+	 CdBUOBQecuTxyY6gd77sZV/xoFYNXuUFsTedaVvmtkKNNWu+DOE4KFxDYXCAmUXvV/e+l
+	 i9Jvo62TJQnV7Sd3/2t+lr1wfnmJwBS6u5cRkbmXJb3yBJYyLfTV5M9Fir+vxVmD9tXyF
+	 rjh0DnEkikSZP/ljz4A7qbPYIhm8FZvGG5nF4SPrS9DmK+1uuiHg12GDTU5fIX9p24w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=vqWi8afP;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qfr1XrHJ;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EEC606A31F;
-	Thu, 31 Dec 2026 06:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7EEC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F4D606A31F
+	for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 06:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F4D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=vqWi8afP
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BV6hxNgB607216, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798699439; bh=QoNnG4DWR6S6MOWSx5wV+oigU25OOA9iSSwXByKablU=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type:MIME-Version;
-	b=vqWi8afPxI1Klxhl7niKzw2c6s8TH3IcpMkcmRRQDoOe3l9uj8q+RTq5UN6LLMYxh
-	 YR6BZjbo+SbZzyRGXD+4GLXlqfRCQVqEBMGwC8SqRysJa5ONIFxtRaxjC+U3UCcWyW
-	 Rc6/Ay2wA0FZMCc6x68n2AaBd2VKfKrGHi7+G14mSTFCCjxBst4Cmi7CYjouf9z6hN
-	 o7ZywkXqMZdTYzGwJ1Gni3blaKzDErku4qoL0GRFRfwwq6mFLto6AUXdCZGM8WWvH1
-	 F7nMMZ/RMeggMr2HbANjVCSY5F7ZJ3LjG0xMlAHZBr5I+BRSf7O1w7UGBhzKGKHDqX
-	 l8y/ESdbi0YHw==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BV6hxNgB607216
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 31 Dec 2026 14:43:59 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 31 Dec 2026 14:44:00 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Thu, 31 Dec 2026 14:44:00 +0800
-From: Kailang <kailang@realtek.com>
-To: "Takashi Iwai (tiwai@suse.de)" <tiwai@suse.de>
-CC: " (alsa-devel@alsa-project.org)" <alsa-devel@alsa-project.org>,
-	"linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Speaker no sound on  HP Pavilion platform
-Thread-Topic: Speaker no sound on  HP Pavilion platform
-Thread-Index: Ad2Y8fG6y4ooATeXQ5SygPoMrFowWQ==
-Date: Thu, 31 Dec 2026 06:43:59 +0000
-Message-ID: <1d649bdcca8a44d592668e49299e098b@realtek.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach: yes
-Content-Type: multipart/mixed;
-	boundary="_002_1d649bdcca8a44d592668e49299e098brealtekcom_"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qfr1XrHJ
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bbf590f4fdso2929676a91.1
+        for <linux-sound@vger.kernel.org>; Wed, 30 Dec 2026 22:44:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798699488; x=1799304288; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3lCZrKso9jFbu4ZOcnn/DcHrD0PkeNiv/MdlEgTQbpo=;
+        b=qfr1XrHJRY7FWz0pMGWs+Ms8GH0IGTBK2PMJXuZPiKp2sV6eND80ISjNS6Jjgnf4JU
+         qpENGx4sR2CNSwhOe11GXp7421EI3nYEeHbr6dsTkwQAJJkN+72IsHBR566BHriCLZjf
+         mdAHYh22ja4bcXap/hgf8YoRj8ft3XfMs+YV5whuVn1qogALkID8X++umNbJkIDkkKJE
+         cC8wCkY6/Zy8z1RyFGpnddz7i7eVJERR3sB944pljchGRsmb+hTNPjGwde4sy+rCXD7O
+         spIlkdu2Cu+Z5Xh7hGBLGTOY1EJ+ReMDtUTZiTB6IV71PGmo1sE00zt0KDVCn5Z58qsC
+         Gqcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798699488; x=1799304288;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3lCZrKso9jFbu4ZOcnn/DcHrD0PkeNiv/MdlEgTQbpo=;
+        b=vOJ5u1jlSQs0qHVjf+aBfCMog+JzbdsmAimEKe2ffLr/WJo4ebUSRrzOul5FsIKcd6
+         lNoSg4UeouHdG4RksfKzn9Y0vQyvcr51KqWEnfyWeKOawDYzHMWejfEv3hNhmYRmU6dQ
+         T/EJnLwSCh+ZydSaLi/NKMqTcAA/+UxJfK1zpCo0eoXcqT6Iv7n8A3GoL7V9gh28HBPZ
+         8b8q1ub8wSlQv6wOMpEFSSUS7VztQNnr1upnNoYvqbbH3P3rpDgd3gJ2YdTg4CMNWp5H
+         2EK3bgD4w5ActG+iL78/L07wEB2ow1BAncV2+qFBTWmUOImQ6ohCDVB0vMpXI+U7A3HO
+         jCqg==
+X-Gm-Message-State: AB4q+uFqFP/YYZTzP1FSxXTu+9WXFRpq7bwfH2XbkZG+b4f7XJsWPw38
+	2WWDF5KalsM8T5BPSGoNTYdef6021tfDD3q5uqyWu5rQtxmXSC2Us3G7Eq5nBos9bao=
+X-Gm-Gg: AZFdTZca0A5x5o8uZzADoYajB2cyNh/l+iFkVhr8Zt9j3n01/YMYDeEPEycSLw9l+cv
+	yAyqHdoaXy4pruMNHerzrg8sot54OzlBlPvSb0XcsevRjrpAWYA5LmS1X2YpMcHp7OEiz+ZGEND
+	Tm6iP9X03y26WEuPxl+dPwao/jAJy9fq6PoJyRNSmeTKOipJHexIGJIxMXCRDFle+zfgujnAtU3
+	08oP2V+fRosdKPJoy70mdWgRE5zxai7NpmBxHGEY9fojJ06xGF2MaiZJk4VZ/2hua2voMbrjSEg
+	RUsS3jIDbx+IdHXczanLZb4p3WFbZGg5lss73jTiHIDHtb6Mv2wGXgKYoUe4e3qYJ4UxJpOyspM
+	VJjiulvMv5FfWunXccUSCMfx7wuAEA+x/UWmOE14V4Ep1YWzoJ9JNRfPORQFQ2DpqE091Twe7Qo
+	v8BLDIWcLVJZ/c3ALeOwlizVRVUy5JdxEupb3nipryiuoYxasFb5H0Y3UjG/9PK+f2LKRLTKRNi
+	Ax1ttKT2JDxSImAjYMbWjC1KPY5KehJt3ZZUbJbNoxdNc29n1ofzoPjcnmEycb5NH1fgskATEfP
+	8Yul8pkuiEx3bDiLkodm6W1VuShEaUmD/rl7R8IEfQ/xIJ2gxWTWHk0=
+X-Received: by 2002:a17:90b:17c9:b0:3bb:a7c0:662 with SMTP id 98e67ed59e1d1-3bbbb7d387fmr20754389a91.38.1798699487542;
+        Wed, 30 Dec 2026 22:44:47 -0800 (PST)
+Received: from cqian-s3.. ([175.159.214.250])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm13420057a91.7.2026.12.30.22.44.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 22:44:47 -0800 (PST)
+From: Ginger Li <ginger.jzllee@gmail.com>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org
+Subject: [PATCH] ALSA: hdspm: Hold the lock for changes of the control register
+Date: Thu, 31 Dec 2026 14:44:42 +0800
+Message-Id: <20261231064442.756964-1-ginger.jzllee@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -79,52 +92,44 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---_002_1d649bdcca8a44d592668e49299e098brealtekcom_
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+hdspm->control_register is typically protected by hdspm->lock, as in
+snd_hdspm_midi_input_read() or snd_hdspm_midi_input_trigger().
+However, the switch of register bits at the end of snd_hdspm_hw_params()
+do not hold the lock:
 
-Hi Takashi,
+  CPU0 snd_hdspm_hw_params()        CPU1 a mixer control or the MIDI work
+  tmp = hdspm->control_register
+                                    spin_lock(&hdspm->lock)
+                                    hdspm->control_register |= ..
+                                    hdspm_write(..)
+                                    spin_unlock(&hdspm->lock)
+  hdspm->control_register = tmp | HDSPe_FLOAT_FORMAT
+  hdspm_write(..)                   -> the change of CPU1 is lost
 
-HP Pavilion x360 14m-dh1xxx (103c:866e) codec:ALC295
-HP Pavilion Power 15-cb0xx (103c:836b) codec:ALC295
+Take the lock when changing flags bits.
 
-Both platforms have the same issue: there is no sound from the speaker afte=
-r booting up.
-Take this patch will solve the issue.
+Found by an experimental static analyzer for concurrency bugs. The
+bug was further examined through source-code inspection.
 
-BR,
-Kailang
+Fixes: 0dca1793063c ("ALSA: hdspm - Add support for RME RayDAT and AIO")
+Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
+---
+ sound/pci/rme9652/hdspm.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-
---_002_1d649bdcca8a44d592668e49299e098brealtekcom_
-Content-Type: application/octet-stream; name="0000-alc295-hp-spk.patch"
-Content-Description: 0000-alc295-hp-spk.patch
-Content-Disposition: attachment; filename="0000-alc295-hp-spk.patch";
-	size=1145; creation-date="Thu, 31 Dec 2026 06:43:37 GMT";
-	modification-date="Thu, 31 Dec 2026 06:37:01 GMT"
-Content-Transfer-Encoding: base64
-
-RnJvbSAwM2E4YjFmMWI0NmMzOTEwZTYzMmUxNmJlZTBlZWU3MDgxZTAxYmUwIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBLYWlsYW5nIFlhbmcgPGthaWxhbmdAcmVhbHRlay5jb20+CkRh
-dGU6IFRodSwgMzEgRGVjIDIwMjYgMTQ6MTQ6MTIgKzA4MDAKU3ViamVjdDogW1BBVENIXSAgQUxT
-QTogaGRhL3JlYWx0ZWsgLSBTcGVha2VyIG5vIHNvdW5kIGZvciBIUCBQYXZpbGlvbiBwbGF0Zm9y
-bQoKSFAgUGF2aWxpb24geDM2MCAxNG0tZGgxeHh4ICgxMDNjOjg2NmUpIGNvZGVjOkFMQzI5NQpI
-UCBQYXZpbGlvbiBQb3dlciAxNS1jYjB4eCAoMTAzYzo4MzZiKSBjb2RlYzpBTEMyOTUKQm90aCBw
-bGF0Zm9ybXMgaGF2ZSB0aGUgc2FtZSBpc3N1ZTogdGhlcmUgaXMgbm8gc291bmQgZnJvbSB0aGUg
-c3BlYWtlciBhZnRlciBib290aW5nIHVwLgpUYWtlIHRoaXMgcGF0Y2ggd2lsbCBzb2x2ZSB0aGUg
-aXNzdWUuCgpUZXN0ZWQtYnk6IERhdmlkIERpYXogRmVybmFuZGV6IDxkYXZpZGlhemZ6QGdtYWls
-LmNvbT4KCQlJYnJhaGltIFZhdGFuc2V2ZXIgPGlicmFoaW12YXRhbnNldmVyQGdtYWlsLmNvbT4K
-U2lnbmVkLW9mZi1ieTogS2FpbGFuZyBZYW5nIDxrYWlsYW5nQHJlYWx0ZWsuY29tPgoKZGlmZiAt
-LWdpdCBhL3NvdW5kL2hkYS9jb2RlY3MvcmVhbHRlay9hbGMyNjkuYyBiL3NvdW5kL2hkYS9jb2Rl
-Y3MvcmVhbHRlay9hbGMyNjkuYwppbmRleCA0YzBkYTk4Y2ZlNDIuLmM3YTkzNzk5ZGM1OCAxMDA2
-NDQKLS0tIGEvc291bmQvaGRhL2NvZGVjcy9yZWFsdGVrL2FsYzI2OS5jCisrKyBiL3NvdW5kL2hk
-YS9jb2RlY3MvcmVhbHRlay9hbGMyNjkuYwpAQCAtNjU4LDYgKzY1OCw3IEBAIHN0YXRpYyB2b2lk
-IGFsYzIyNV9pbml0KHN0cnVjdCBoZGFfY29kZWMgKmNvZGVjKQogCQlhbGNfdXBkYXRlX2NvZWZf
-aWR4KGNvZGVjLCAweDRhLCAzIDw8IDEwLCAwKTsKIAkJYWxjX3VwZGF0ZV9jb2VmZXhfaWR4KGNv
-ZGVjLCAweDU3LCAweDA0LCAweDAwMDcsIDB4NCk7IC8qIEhpZ2h0IHBvd2VyICovCiAJfQorCWFs
-Y191cGRhdGVfY29lZl9pZHgoY29kZWMsIDB4MGQsIDM8PDIsIDApOyAvKiBzcGVha2VyIHVubXV0
-ZSAqLwogfQogCiBzdGF0aWMgdm9pZCBhbGMyMjVfc2h1dHVwKHN0cnVjdCBoZGFfY29kZWMgKmNv
-ZGVjKQo=
-
---_002_1d649bdcca8a44d592668e49299e098brealtekcom_--
+diff --git a/sound/pci/rme9652/hdspm.c b/sound/pci/rme9652/hdspm.c
+--- a/sound/pci/rme9652/hdspm.c
++++ b/sound/pci/rme9652/hdspm.c
+@@ -5583,6 +5586,8 @@ static int snd_hdspm_hw_params(struct snd_pcm_substream *substream,
+ 	}
+ 
+ 
++	guard(spinlock_irq)(&hdspm->lock);
++
+ 	/* Switch to native float format if requested */
+ 	if (SNDRV_PCM_FORMAT_FLOAT_LE == params_format(params)) {
+ 		if (!(hdspm->control_register & HDSPe_FLOAT_FORMAT))
+--
+2.46.0
