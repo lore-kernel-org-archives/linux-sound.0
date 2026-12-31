@@ -1,55 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743751;
-	b=IXJUNMnzvlLEkNbosNUVw8dbn9wFA/5MUAwX3uUO3CVr4Zatc+3yjGx0E+o43ZVLCvor
-	 1Xs8/EfvT+o8hmxUINU0Qok5I8QcZbTCTELzQKrIouJNTFswiRlyOR9y4kRlitmlFcOOI
-	 v5MqIVUCPeh+XXC5gZ8mG9bc5t9x/e146UBCVJn5T5oGGAZx5ZE0tG1ehn8Rfbz9PWqat
-	 Y5UON1qwJ9vY3KFxmhDa9qeRQlBbdgmIfV6ew/n6hI6fug8DmKR1rJ76Ilsi5J+1AnGHw
-	 eEaK+CKZTsQnmfVr2pZsor/k+1tzTEn2vOpgOeWPxnWytPGPFDeVmKdcQ6Uq6AepM2g==
+	t=1798743791;
+	b=pvgSUkYHMz4VbDaOn+S5u3j5C1EkKwS8fL2/z2P8G3U0mRKCyrJkBV3JpzCtQf1c3GHw
+	 5thtqNJLVHRWIW4p0NzKs/kMi3JyzkFbFkKnp0C7Y3egvBvl4KY5QtZfCLuz97uZL4Lom
+	 /NkKCMEkfjc83RmjOdKIJRupAWF+jcNn4sFE2RrqTC755nKYeHd0X6JXl6CHRhz/KF1Dk
+	 BwPZ78AceVydxlGDCKQGCOGfeSeOWp/tmFTjo05OgY1KvuQxXDhD3JrLKQAKuYnoq+WS+
+	 fqWCTxAeHy+MnqN2O6HgYIBi5bJGyfuBjn8MXFe9VtJ0haGgJI1AaQlGtO9tuch3evA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743751;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7x7wu8FoKi+O39DzXNIld/qcpRdKaT5MU2Wxdx3g49s=;
-	b=PRjVOHJaeX1ub8ZjUkUYMwuXyU6Ovl9eqdEVjYhsAUXzrIxIsduVHZ6+075Q4IuKIFTX
-	 dMshxVbx4S/MoyJ2HanCkosgbmRZCixY2948xBMIafLHY7lhS65f+P080cN8jsJenXp5I
-	 jx+nEsl/yNubw8dQ5oUFkdEEk21HXPJZX1spWABbrJ5U95diGjUUIHass/f1zyEldlhqp
-	 RZdUXf8FnAGeUC71s0jFuZYn6woyLFjxD2j8NYJzd/PnzN0HQvG+7AqIXxjutedOULLqK
-	 pB4U3cDakFyk3NJ1QXfAvjJ7kntdqRUoWo6BjYVJnTlF1A5RAdSSpy6cNi2zCtlJbpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743791;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KjHdYL1JUMDmGbuZFzJkH9N8uIRp6nHSmnL+S81NTdU=;
+	b=2VwJ+Vy3XDEk1PhB/A8hEWZutonzgaOcT/irSWwtREcd3AGH1uu2B7H8GUp8frgEPBMm
+	 ZyPiAKKHRNwsSkVj5HDCIxuWup5bGwINCXBgok/DmAWgRdFvRInktVb35d0vZoHmQQd1o
+	 43DXxIlG10WhgaI8VHrcTvQai+XrpskZPUS7v68sSaJVoAyS4KC1FgIa95ENHZ8E1NL+F
+	 J52cWD+Q5Fn94on+hfUm4FkSbG7cg2E9gEYnSNHek+0IIalHLWKiBOs0q2S+GzzK4rtRu
+	 zWzRyqgp9dujzO4VNLIwviIVZrizdPgH4bH4DRU2SlSOj53cf3056bWMD9n/IrIN5aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+Dh1zj8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VjR/fyMW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FFC606A31F;
-	Thu, 31 Dec 2026 19:02:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A8B606A31F;
+	Thu, 31 Dec 2026 19:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+Dh1zj8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5BD81F000CA;
-	Thu, 31 Dec 2026 19:02:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjR/fyMW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4A91F000CA;
+	Thu, 31 Dec 2026 19:02:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743751;
-	bh=7x7wu8FoKi+O39DzXNIld/qcpRdKaT5MU2Wxdx3g49s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k+Dh1zj8gLVrIzEj9QDHzGyC6z2U0pE+7glD4rgajanlObnCQ9BbfiEnU4AxBLIIk
-	 qDqLihf8T1mJyMa3Nbdg07qsp1FW633yt/slr/tT+m9oxmGSojmANjwQNvSbIw/YxN
-	 l3Z+TZmj0nc4Vk+By1bsJXi0oW/vlLH0fK0jIloXOukFOX8mSz3Oy5jR4XAX5eZDTL
-	 qB7rhDMIr9py1lFMm4c1I4TdY7reWzAH2dg+qrimHtfXtwIa1SM61NVfbQbvHCqj/8
-	 8qYttfKHDgP3pA0x+Q5r2tuQcIhv6QBAo/Q/UbRyVaSAfEKm0Z0PkeqLCUcsO/ZZet
-	 AU3HvuvKT/sig==
-Message-ID: <sashiko-outbox-294163@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ASoC: codecs: lpass-va-macro: add SM8750 compatible
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yongyin Meng" <mengslwyts@gmail.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <CAGutVTOvK3yiq8vqosqqeqV=8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com>
-References: <CAGutVTOvK3yiq8vqosqqeqV=8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798743790;
+	bh=KjHdYL1JUMDmGbuZFzJkH9N8uIRp6nHSmnL+S81NTdU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=VjR/fyMWfMb1VibFKffZqSe4S4JcZJSWu6qI6hrnFh9nLcBoUjWxyE/IMaL7ddVYr
+	 QyBxR/p+aukhsg2JIyJVu43T12NJiTcLt++O030lz5lvn51p/uC3fQikNDkJlUTp6E
+	 VMBF/KsQs71av91ufyf8gVI4AACAT1kpYRUSmhDGNsKkYco1GTR3AbkQ5cnBoacs6u
+	 y8hHtT+rCg6lo2WbBoWGTHvDlhANxeasnBbWG3MpJKeQzr2N5BHHvmHb5+Jt8xNUQA
+	 V990AtaW0bnKTZOBGWfreLNu6OeFncxc9uo7AXsFYy+ezVO9cdOVEXDCPcS+NQKI5r
+	 UTS/bkhr2h+TA==
+Date: Thu, 31 Dec 2026 19:02:54 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
+ Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
+ Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v3 03/12] iio: adc: stm32-mdf: provide cck clocks
+Message-ID: <20261231190254.2d2ed62c@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -59,77 +75,235 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 19:02:30 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ASoC: lpass-va-macro: Author and Signed-off-by name mismatch
-- [Low] ASoC: lpass-va-macro: redundant SM8750 compatible and wrong
-  modalias claim
---
+On Tue, 15 Dec 2026 18:38:08 +0100
+Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-commit be267f89462c379482ad88eed3a9ff0d34b910ca
-Author: Yongyin Meng <mengslwyts@gmail.com>
+> MDF clock outputs can supply the serial interfaces and their external
+> converters. Register CCK0 and CCK1 with the common clock framework so that
+> consumers can configure and gate these outputs through the clock API.
+> 
+> Implement rate selection using the processing and CCK dividers, checking
+> the hardware limits and clock accuracy.
+> 
+> Expose helpers for child drivers to retrieve the CCK rate and restore its
+> configuration.
+> 
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+> ---
+>  drivers/iio/adc/stm32-mdf-core.c | 334 ++++++++++++++++++++++++++++++++++++++-
+>  drivers/iio/adc/stm32-mdf.h      |   5 +
+>  2 files changed, 336 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf-core.c
+> index 3a66a86f0aef..766ed5780c40 100644
+> --- a/drivers/iio/adc/stm32-mdf-core.c
+> +++ b/drivers/iio/adc/stm32-mdf-core.c
+> @@ -9,18 +9,25 @@
+>  #include <linux/bitfield.h>
+>  #include <linux/cleanup.h>
+>  #include <linux/clk.h>
+> +#include <linux/clk-provider.h>
+>  #include <linux/container_of.h>
+>  #include <linux/delay.h>
+>  #include <linux/device.h>
+> +#include <linux/device-id/of.h>
 
-> ASoC: codecs: lpass-va-macro: add SM8750 compatible
->
-> SM8750 describes the VA macro with:
->
->   compatible =3D "qcom,sm8750-lpass-va-macro",
->                "qcom,sm8550-lpass-va-macro";
->
-> When snd-soc-lpass-va-macro is built as a module, udev matches only the
-> first compatible in the modalias string, so the driver is never autoloaded
-> and the sound card remains deferred with "VA Capture: codec dai not found=
-".
->
-> Add the SM8750 compatible entry pointing to sm8550_va_data so modalias
-> autoloading binds the driver automatically on SM8750 platforms.
->
-> Tested on Xiaomi Pad 8 Pro (SM8750 / piano) with Linux 7.3.11 and
-> PipeWire/WirePlumber.
->
-> Signed-off-by: slwyts <mengslwyts@gmail.com>
+Shouldn't need this as bus header should be enough.
 
-[Severity: High]
-Should the Signed-off-by name match the Author header?  The Author is
-"Yongyin Meng <mengslwyts@gmail.com>", while the trailer uses the handle
-"slwyts" for the same email address, which triggers FROM_SIGN_OFF_MISMATCH
-in checkpatch and violates the DCO guidelines in submitting-patches.rst.
+>  #include <linux/err.h>
+>  #include <linux/errno.h>
+>  #include <linux/export.h>
+> +#include <linux/gfp_types.h>
+>  #include <linux/io.h>
+>  #include <linux/list.h>
+> -#include <linux/mod_devicetable.h>
 
-> diff --git a/sound/soc/codecs/lpass-va-macro.c b/sound/soc/codecs/lpass-v=
-a-macro.c
-> index ee279a21afe17..c6b4716d06b8c 100644
-> --- a/sound/soc/codecs/lpass-va-macro.c
-> +++ b/sound/soc/codecs/lpass-va-macro.c
-> @@ -2247,6 +2247,7 @@ static const struct of_device_id va_macro_dt_match[=
-] =3D {
->  	{ .compatible =3D "qcom,sm8250-lpass-va-macro", .data =3D &sm8250_va_da=
-ta },
->  	{ .compatible =3D "qcom,sm8450-lpass-va-macro", .data =3D &sm8450_va_da=
-ta },
->  	{ .compatible =3D "qcom,sm8550-lpass-va-macro", .data =3D &sm8550_va_da=
-ta },
-> +	{ .compatible =3D "qcom,sm8750-lpass-va-macro", .data =3D &sm8550_va_da=
-ta },
->  	{ .compatible =3D "qcom,hawi-lpass-va-macro", .data =3D &sm8550_va_data=
- },
->  	{ .compatible =3D "qcom,sc8280xp-lpass-va-macro", .data =3D &sm8450_va_=
-data },
->  	{ .compatible =3D "qcom,shikra-lpass-va-macro", .data =3D &shikra_va_da=
-ta },
+How to get Uwe to be really grumpy with you ;)
 
-[Severity: Low]
-Is this SM8750 entry needed when qcom,sm8550-lpass-va-macro already carries
-the same sm8550_va_data?  Both sm8750.dtsi and qcom,lpass-va-macro.yaml
-already list qcom,sm8550-lpass-va-macro as the fallback compatible for
-SM8750.
+> +#include <linux/math.h>
+> +#include <linux/math64.h>
+> +#include <linux/minmax.h>
+>  #include <linux/module.h>
+>  #include <linux/mutex.h>
 
-The commit message says udev only matches the first compatible, but
-of_modalias() includes every compatible with a C prefix and do_of_entry()
-emits of:N*T*Cqcom,sm8550-lpass-va-macro.  The T* wildcard already matches
-preceding compatibles, so autoloading works via the existing SM8550 entry.
+>  /**
+>   * stm32_mdf_core_stop_mdf() - Stop an MDF channel
+>   * @mdf: MDF instance
+> @@ -261,6 +323,265 @@ int stm32_mdf_core_stop_mdf(struct stm32_mdf *mdf)
+>  }
+>  EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_stop_mdf, "stm32-mdf-adc");
+>  
+> +static int stm32_mdf_core_cck_dividers(struct device *dev, unsigned long rate,
+> +				       unsigned long parent_rate, unsigned long *procdiv,
+> +				       unsigned int *cckdiv)
+> +{
+> +	unsigned long ratio, delta, delta_ppm;
+> +
+> +	if (!rate || rate > STM32_MDF_MAX_CCK_RATE || !parent_rate)
+> +		return -EINVAL;
+> +
+> +	ratio = DIV_ROUND_CLOSEST(parent_rate, rate);
+> +	if (!ratio) {
+> +		dev_err(dev, "CCK frequency above kernel frequency\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	delta = abs(parent_rate - (ratio * rate));
+> +
+> +	delta_ppm = div64_ul(1000000ULL * delta, parent_rate);
+> +	if (delta_ppm > 1000) {
+> +		/* If frequency deviation is higher than 1000 ppm return error */
+> +		dev_dbg(dev, "CCK clock deviation [%lu] ppm too large: [%lu] vs [%lu] Hz\n",
+> +			delta_ppm, DIV_ROUND_CLOSEST(parent_rate, ratio), rate);
+> +		return -EINVAL;
+> +	} else if (delta_ppm) {
+	if (delta_ppm)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/CAGutVTOvK3yiq8vqos=
-qqeqV=3D8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com?part=3D1
+given returned.
+
+> +		dev_dbg(dev, "CCK clock frequency not accurate: [%lu] ppm deviation\n", delta_ppm);
+> +	}
+> +
+> +	/*
+> +	 * The total divider ratio must be split between proc divider and cck divider. Try to
+> +	 * maximize cck divider first, to help fulfilling frequency ratio requirements between fproc
+> +	 * and fcck.
+> +	 */
+> +	*cckdiv = min_t(unsigned long, ratio, MDF_CKG_CCKDIV_MAX);
+
+min() doesn't work? 
+
+> +	while (ratio % *cckdiv)
+> +		(*cckdiv)--;
+> +	*procdiv = ratio / *cckdiv;
+> +
+> +	if (*procdiv > MDF_PROCDIV_MAX) {
+> +		dev_err(dev, "Proc divider out of range: %lu > %lu\n", *procdiv, MDF_PROCDIV_MAX);
+> +		return -EINVAL;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +struct clk_cckx_gate {
+> +	struct clk_hw hw;
+> +	struct regmap	*map;
+> +	u32		map_offset;
+> +	u8		bit_idx;
+> +	u8		flags;
+> +};
+> +
+> +#define to_clk_cckx_gate(_hw) container_of(_hw, struct clk_cckx_gate, hw)
+
+> +
+> +static struct clk_cckx_gate clk_cck0 = {
+> +	.map_offset = MDF_CKGCR_REG,
+> +	.bit_idx = 1,
+> +};
+> +
+> +static struct clk_cckx_gate clk_cck1 = {
+> +	.map_offset = MDF_CKGCR_REG,
+> +	.bit_idx = 2,
+> +};
+
+This is the non const static data I'm moaning about below
+
+> +
+> +static int stm32_mdf_core_register_clock_provider(struct platform_device *pdev,
+> +						  struct stm32_mdf_priv *priv)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct device_node *node = dev_of_node(dev);
+> +	struct clk_hw_onecell_data *clk_data;
+> +	struct property *prop;
+> +	const char *clk_name;
+> +	u32 ckgcr = 0;
+> +	int index = 0, ret, clk_id;
+> +	struct clk_hw *mdf_hw[] = { &clk_cck0.hw, &clk_cck1.hw };
+> +	struct clk_cckx_gate *gate;
+> +
+> +	clk_cck.hw.init = CLK_HW_INIT_PARENTS_DATA("clk_cck", clk_cck_parent_data, &clk_cck_ops, 0);
+> +	clk_cck0.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK0, &clk_cck.hw, &clk_cckx_gate_ops,
+> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
+> +	clk_cck1.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK1, &clk_cck.hw, &clk_cckx_gate_ops,
+> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
+
+I'd rather we avoided the static data. Sure we may be guaranteed there is only one
+instance of this today, but maybe that'll change in future? It's too hard to reason
+about whether we are safe it that happens so best to avoid it.
+
+> +
+> +	clk_cck.priv = priv;
+> +
+> +	ret = devm_clk_hw_register(dev, &clk_cck.hw);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to register clk_cck");
+> +
+> +	clk_data = devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX_CCK), GFP_KERNEL);
+
+devm_kzalloc_flex() IIRC.
+
+> +	if (!clk_data)
+> +		return -ENOMEM;
+> +
+> +	/*
+> +	 * Set num to max number of clock. This allows any clocks indice below maximum in
+> +	 * of_clk_hw_onecell_get, whatever the actual number of providers.
+> +	 */
+> +	clk_data->num = STM32_MDF_MAX_CCK;
+> +
+> +	of_property_for_each_string(node, "clock-output-names", prop, clk_name) {
+> +		if (index >= STM32_MDF_MAX_CCK) {
+> +			dev_err(dev, "Too many cck providers defined\n");
+> +			return -EINVAL;
+
+I'd use dev_err_probe() even for fixed return values just because
+it saves needing {}
+
+
+> +		}
+> +
+> +		if (!strncmp(clk_name, "cck0", 4)) {
+> +			clk_id = 0;
+> +		} else if (!strncmp(clk_name, "cck1", 4)) {
+> +			clk_id = 1;
+> +		} else {
+> +			dev_err(dev, "Unexpected cck clock provider name [%s]\n", clk_name);
+> +			return -EINVAL;
+> +		}
+> +
+> +		gate = to_clk_cckx_gate(mdf_hw[clk_id]);
+> +		gate->map = priv->regmap;
+> +
+> +		ret = devm_clk_hw_register(dev, mdf_hw[clk_id]);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret, "Failed to register %s clock provider",
+> +					     clk_name);
+> +
+> +		clk_data->hws[clk_id] = mdf_hw[clk_id];
+> +
+> +		/* Configure the CCKx clock as output */
+> +		ckgcr |= clk_id ? MDF_CKG_CCK1DIR : MDF_CKG_CCK0DIR;
+> +
+> +		index++;
+> +	}
+> +
+> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_data);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to add %s clock provider: %d\n",
+> +			clk_name ? clk_name : "", ret);
+> +		return ret;
+> +	}
+> +
+> +	/* Configure CKGCR register */
+
+Seems like an overly obvious comment. I'd drop it.
+
+> +	return regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
+> +				  MDF_CKG_CCK1DIR | MDF_CKG_CCK0DIR, ckgcr);
+> +}
+
+
