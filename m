@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.238.178.97
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741387;
-	b=DgAG3M3xXsPW4+K+H/mcf+cVFXSf5BoZ5vMhij3q9T5b9hbAUzRlZYQhF6G4PgVx25Dw
-	 6tKgb9OGSwKTuFAjhkKN9m6bFZMv4dgTibQFpIlb0k4h3wKAA3uyncwVht+XdZa+g/c9j
-	 VQ8hIqDEbQdELqcP+qRKvljt8I2vs/ZBgJZimKqF7vdytiYut8nlH2pgYkmpmTazKLNbx
-	 ZibBSmARaP/ZD7zCX6Z6T05jbh0wMz4zf5aDl/v4yZ5joIqZ/KU4eyMIJQQ0/Ozb4XTXU
-	 B5MoseOWGAmBTjZjvZ/Ivw38AzG2+DfBFtV58p/9oRiqZIcUrR6jdVmsvqtjCGjaQaw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741387;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:References;
-	bh=WmEzI8DRFTMUknPkqo9WGGF3pCgG/SWgeqF4thQUt1I=;
-	b=bc+l234uoP/qtOBegGi0Rgw1zJoh/2aySw1XF2SfLByyI139tjSqQyjXVwF6Au3ENf5P
-	 pKqQqkQe32m0hovCymavHKLSWJcDt3i7MWrigRPoanu1cw0JuSnA9dQgmMkpc2vTBZiGZ
-	 nrfaHasODyKOL6aSWpYm9/AFWoxaPtffi9AVUAw8JIyNoDsBBLbX/Ejov8P2qwuQ8GO16
-	 D1XgY7xrhuZv1/LkuNH3fRRF8/W3MGWYKc2eyppgXqkapcmMqIP/hFQl3YyykZjDPTJ8T
-	 yM4yesXJwMNSbpGXYVgQwT/6GRQ67P3kGSy+VW33xjIB8eCXOEMQfohb8AsQ15yNcfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.co.uk;
-	spf=pass smtp.mailfrom=yahoo.co.uk;
-	dkim=pass header.d=yahoo.co.uk header.i=@yahoo.co.uk header.a=rsa-sha256 header.s=s2048 header.b=pPBAsIiL;
-	arc=none smtp.remote-ip=77.238.178.97
-Received: from sonic312-26.consmr.mail.ir2.yahoo.com (sonic312-26.consmr.mail.ir2.yahoo.com [77.238.178.97])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798743054;
+	b=TUoF6+wkMhdlfpQYdgNFuI5LETVEqsvsrD4biMNNjrkY6ornkfPNwpkPYvyA0HCCRYka
+	 4okGi8YWkrquaeLNqx7JUlMDcVGcX1zAzayYO4DIIOedf9jlA5529bEVc5qFd6y1Hijy5
+	 Aev3hv0bF4SF3TR1Y8zYUcz0a4nexkWXEmgD3m1yv5cMjSHmDte5u76uJaha7kh9KTyZJ
+	 nmX0uAbFHbpZzswA6Pd1cKRVm+3PVtoE7WIMU3OxT/6fnFNdcd0e+uQqTNPqCF/O2/Unw
+	 BuLDDVO81yQ2w5BDvTNQHeHLjNl29lWZ2irvfm48wcVqQLD5FllTyLogWy/Yakoymcw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743054;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=I4ZzW3ejmCn++BYq64w9yY2/5pkgX3T4Pw0sZ+K2zgk=;
+	b=gTMFZt7WoWp44b1mz0VRb/HEq8wFKJodoLKHIIW+3toZXfp/+lmLliNGjJELlcHiCPfR
+	 8nEZKlEuZNLV/0ox9CyRSvf92RgLvxtHEwfsyknxzXJn/SfUtJi1K2X8g6eW8Zlf+kQLy
+	 1Rna8s/FSh1gWXNYyPNs5O96Dd4wtTT+LJz4S2ohxr/zW5dN8o7HobQ3X42eETARyvf/N
+	 xqM0mNvHxoCkTNvJbmMCkAJJkEhERQVCJHFupUbbbzN7pGHz1CnSDMRiqSK21sTITQ/Of
+	 fAIHh6b+ZF4akMeZvNGr3Y086oQ0Z0oqQG6ir0p0VxpvTtOIcG/BRMyLq+0dE53ockQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vqeaLdbh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31C2606A684
-	for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 18:23:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C31C2606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745CD606A31F
+	for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 18:50:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 745CD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yahoo.co.uk header.i=@yahoo.co.uk header.a=rsa-sha256 header.s=s2048 header.b=pPBAsIiL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.co.uk; s=s2048;
- t=1798741384; bh=WmEzI8DRFTMUknPkqo9WGGF3pCgG/SWgeqF4thQUt1I=;
- h=From:To:Cc:Subject:Date:References:From:Subject:Reply-To:Content-Type; b=pP
- BAsIiL0aGol/y/z+vjG0yt+KsCz/Ec1D2Iok47d09xg3JX7wa35xO5L9zkxnlqDGuYBOVx56ofC7x
- haj/LnCTm+4AEVDxEJa3lvF3e/QrXsYJE9UH4cR44tpJyz0IE2ypqQnQnIGdM+g31xXnzaGp+YjgL
- 0C9+t5x0QLKmPK4iMAJE3R9KTP5LUE6WyE7UyywkcW84M9krRqTVUvhFFgFmvKYPvPu5VBKJGBhnI
- 5UJ8pXC4v2eukpauUXUL0t90/rvwRzmXgYnqBawIxu+LJ3gc/OrJ95+3MRhF04i8I6WZbs5+92Iur
- OGMYMVN9uhXhDXFKn+V7T1jOQfzmrB9Q==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798741384; bh=LkaMAfcjcEhG4fjgrrCIgmEfVfj4upv+6VbYDZAAbgq=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=hORVzhNcKyw3PDzi21arn13916l
- ffMYny6Vsb5r461Zv3IP7BdSVp1qNjtz5zAIbVs7rUW1JUr0loXmpzVf8wgxTgCD9EinBBXJTcCdc
- MxgcOdD1BPY6PbQgyUMhi/ivgGntDzS93mEMBrSIrIQvzDCWwRxiZK7OuZ3J7PwFagPfTISKolMix
- U/ltTyNeurz/kMlc/VgGmg3tx5w//hza+VFK4h7wCi1KqnaYmcboe2BIEuHbQTTMsQkVHGSxTjifI
- +8Q4kDiu3lzNwLLUBaOB1HajcOSWt0hkCb1v0RwvsD/UJXV+HqKXyFlRNjYlj+Np7WgTwsPupxLPQ
- RpH5nww==
-X-YMail-OSG: 4dz0PTwVM1k0ugRArxAb68GYG7pTykMToz_bzRfQcolSrQ.hCK94acjqS3xKLll
- W3PLLjjG2KE92JQ78VOvgkebSQzW7.8rPQJycWRX4d1jFWDG3AU4QUqYpmKehbM7u7qtp3p.xXHK
- LlRTx5wIHQnnf8C03BxzJGbykVE4eAxij8ZVGKa9TKJa90OwKNX_M2Di0h.BryC3YUJrJA4v21HK
- sJoy5jvejriZ39vXMJbOVblgowzyB9Y8IS_qa9D8ykKcU_3ModY0v3FnYjvsKGxc_lYbA.5g6N5W
- kyvxyIzadKCcVBt9q6XrIbrAhT7OLgHSsca6jjfRKOTTTM72p7H.nffPeNwypqCTiDDySZ8qL1hk
- 4DNvHoh2M.bE1JeDHLKCcBrYDrJjZs0.CU8csJlbfqn_4TtlgwEov4YL8A8UlwcNBnR8zGVHH5TC
- 2ll4f141NFidO3Xfs9NqgZBRj9__RFvL0sJwts43n0alEt7oFjjiOgHaZKc.zoOkallm5TjpMelt
- wHpppM27wX48Kc7HJPor63iRkp0R3RyI2G2v_iUpjukte3lrvff6rPJLS8UvX5CudbFeDkBD1NeV
- Kqk1l3HEJJQwePBybzMmIuSBfwN7TeAJ3s3SPAigk3L4Flb5vdB.k61pGGwYMSSGgDw_7je8OJwD
- sMNUFyLeB8i7IGeEDJ0mTHqfPHQkfV9smYMPZLKvfKG8IiVFmBkD_nIvVsstgZBYkIEXY161BV9a
- NNNQcDnKD6gGtfDiehXfdJpG_2a.X.KULrGMEdRT3uiJ.cP.E5MVYmKZ4EZs0OiMTlJysbQbgD5I
- .Pm11a6XWqfWT_8WLy0YH2kBs4hRkInYvMaRXSZrAMK2y90nG_3Y1Ry5tGEDwZ_90ZLmxHuTDL2c
- pGRgWqaj4jn8yQg5kc_AsNrAzA1M5G79W3BLOB2akRS1tg.V2G0tYGw5m8f6so4gDFv28EymJ4eT
- OpXKgfPSt.A6HNHK9oa.um2Ta6LnQBd_Lekm_8AIWjR8VgNLYwff8ndlTVepXAJDiEs29IwccDjj
- BOuxVwTsnMumlSGBip57DfcPjuWvDHbhOs1mmL4oBlWmK7501E4pz6uYFF7f0mlQozNbPqUOR43a
- mLWTu9Yopj5lxO58DY6tiXyOsdZotbCy8ee50Xr_oIDHIZ0rKrFks23TXDgBw8QWZa_dgnt_5BGo
- n49aogrPJ92Vfk4Pbpph7zDaD1I5syUx.4R6rOgUmQXjZ29ey5qzYsHvAikv.nOgUfs2HDdJxb_L
- 069xRys1rBbp7Dq_144khtMJLnRuEkn9nXAglMCvgMk_5i0ka_HCAQKWHsQugqtybfh6gfV_n_L8
- xdljwbGZgktxUtQmWIFpgTd92nshtHh3q4eQF5wNs4VNCSTdfzKIzOFztwyPVHfIEAckPEY2wCTl
- mwA5SDeF.CnVdTSaHB84BcYUXdgJ4B3fsTzeZMugtvcjlOezPQxbCCm8jltIf3.iT6o_0TKEjfdf
- UoBMcbepYTCr7lJNs2nKDpVDmVZVgbnYDc0Wkt.dg4mbzCdDw2CiU35isf7le1K2Pdmg1AISHhD2
- s3k60FFtaBnlLsuo.D2xs6dtBr5JnhSf0REEDK1ganrfcv4ZuuRAr5EpWkX7TSlMftBy6Gn8W2M9
- 6vk4MxqdfInGJijlU9vxy9BaMdULSu85YyIxS_WQ8wWk_fknX4AUPW0Ny8AeRA48KipKuKuAvNBC
- YD6l3LdYsjU1JHQBPPZpY_a6EjbNg11pqipx0..2w_Qv8iorBXBwrwp0lXLuKIO1FdT0c6CIQB1i
- 1yrREN7n0k_2HR54IeKJ3cLiXSxPDbWtR5F4ICfBK9cNvSm8Lgosmp2U8QTvmOWBnF1HanRplw5f
- g2ZHv.K.tpA1FtubCAK7FUbZaNPNhvt5PylCxYmCTzLRKxcoDnspa3kJR.HLTtWQT4gwaP7ZtsWi
- 5szQ1tU481_6bKvlZq0crDsvZ97j38vr8FzrX0IjbZ.y9Y2Yh8uKC49aTPZOW1lZw5kQIRoQhQrL
- Aa_mZ0gN5WyZaeus2NB2lfhVgyXCaqOZdpC0Hr3MV.6pSgPxFPbEzPhveVfwhBkUhH0lURbCQYQn
- adw5zwf87bfrbHL602JIP0BFTt1u2Uc68s4nqp8hQ3hf6m4IkX0iqFGyJNqJQCiEXi2QrFFv.zmZ
- te9.THkC1EA5mbnGeanYtdjp9jnEkgTW.7zniLeLOCQYraIpB718JSRcULvNtfhqcgZQZMnYLnoT
- ULfC5vOQs65VPBqtXKNMZbMZYC400yyvb6_dR_LC7Kfao4tlMn1FxHP2fhqTG66l_Yt20Sq0V.yY
- miykGcVuzqh7F7c9D2p2305XAtvnmpe84J6prPtyCRZYR32I-
-X-Sonic-MF: <robbie_cox@yahoo.co.uk>
-X-Sonic-ID: 54810060-8716-48d5-8ec0-da7e6444bb28
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.ir2.yahoo.com with HTTP; Thu, 31 Dec 2026 18:23:04 +0000
-Received: by hermes--production-ir2-7c4859dc89-jz229 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID b5816951b4515badbb5e72e01af38b52;
-          Thu, 31 Dec 2026 18:23:04 +0000 (UTC)
-From: Rob Cox <robbie_cox@yahoo.co.uk>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org,
-	Rob Cox <robbie_cox@yahoo.co.uk>
-Subject: [PATCH] ALSA: hda: intel: Make the error for a missing codec driver clearer
-Date: Thu, 31 Dec 2026 18:23:01 +0000
-Message-ID: <20261231182301.60282-1-robbie_cox@yahoo.co.uk>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vqeaLdbh
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-6821040f40bso5744700d50.3
+        for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 10:50:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798743053; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lUgnP3xuMPQq0qbJwyQeI29ubCWM96Z26cbiW7Og6L82CFpnD8VKdrF7i2RRgoWbaL
+         5DFGsMxKA3MBV2hAEqTIo6mDBF0q33y/8M8EcUEq21/PLMIoBXV2BVI1qYjmFI0+2c6D
+         FeYzF1vFeiscgruShYAoxegN+cLG3y6UvVz88Wul+jwf7DTv/ycp5Kp74rggdITc/urA
+         1jSAyQySFThAbjJ1v5hPb2yr9xzYWyA9gAWnweEhGKhfrYN0abCQv+NkpSbUzDkhZW0W
+         MSQHdzmH2TYVOZex5uKxjpJ/5k5ojnQDGadxpbvnf6jPXBaqbZ1xBB8spGBdSMkbQX11
+         cyRA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=I4ZzW3ejmCn++BYq64w9yY2/5pkgX3T4Pw0sZ+K2zgk=;
+        fh=u8e7/+bvqpogc61+SOW6v10G0oSoXfeKGxLeisl5Gks=;
+        b=OeyXy9G1ZV+zIK0pugMWbQ+LrYtVGv8L0kWLNsKljAQqJyGB5mqHLirOJiczMeaHD3
+         eW/Dgx8ffLD8g72giAKQwxMmfS+HfVd612hcYgzHmRLCFjDnamZ7OPxFBVOw6MGlwsuJ
+         zFeFPHVQe4E0hr72PX37WrvUOIZO6t5nXoBXi1dbenLrcTarVuFWLv8dMX8FKCI86C3l
+         C7+V/4xSLB7xyW0YFejyJkT011v6H0lui8ZkDChSW3ENgg3UQ2qWT+dO54rAMiAhoVMk
+         sBXLz/d8UTXrNL/BsVCjB1t/KLCAiHoT7TTaHSnF3BHDcs2AcoStZNg3/adHSCYQfd2y
+         yo3g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798743053; x=1799347853; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I4ZzW3ejmCn++BYq64w9yY2/5pkgX3T4Pw0sZ+K2zgk=;
+        b=vqeaLdbh2qAixIlrsJiZ9Yey57KoPviSEvCuoqnjhGGRaKBY8dWBCcDeoHvLGWtx5B
+         KIVeHd7WzbicszQ1k27qhMPWFrlxaRgjn+XoREvlO7+KtxZn3RAfYi1TAlv9+5+1O6kh
+         08o2JJ3aD8uKpKq0WVpGb151amNzNgzFODZxNvMDyJU3R7Ko47PGlCSqPGRWCD4sXWEx
+         yAh+mB0bPpaag9/w5mxAwPwviV0YQhETOrFSzgt91iY6TBVqH1c3gpTCRrMfLVypPnnK
+         HpVFXUWHHEVpbCPzO7LAcyYaxnxQGUvLlpi2KbTxa4r/SJ6ON6dVrIDv4R4pbjhBeCC6
+         yVQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798743053; x=1799347853;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=I4ZzW3ejmCn++BYq64w9yY2/5pkgX3T4Pw0sZ+K2zgk=;
+        b=Eck4p2zn2qa6NvC7ERRa7gpQyfuLTSzfwewpAyGH9LabDmDKfvRGe5eVEvz82MUsds
+         JUouRl/Ch68gVD7MhIKuFinCBhQ8VVhvirNxGB9bUWugwBgNbd3fY40PFApDMmqSZ31R
+         fOQXxNdp2/SP+S34HkoQXdnGCdhNLeaWBys54CB2+Au61D1+CSYAjAvW2VvH6+/mYG65
+         k7l92tazZbpvf9hxcstiHt86ardaEGlZc70agrNtAXP0FAyouhcPPzoHDDIjNqB9ZkCy
+         PM57cgrCg5iP4BJ4D4nrVTxvlv1QGSOyycw9W+Ec8puSo+z7OfrMJEA2AW3teLvHfZVX
+         402g==
+X-Gm-Message-State: AB4q+uHpLDZ3b/FLmqt6kXHKzpw+ly/aCtR1SiJ0h+FFR3OK2KUnDjkC
+	F/UjQ/iWlHkODwJ8QaJZqmkjcEa6kzAi2xpzePwYRRqTdeJz0BIea+bByNrgeMwEz9+s5o9Ijvs
+	VhkK9bQ171TuYbYvB3ie6DWgQUDSBOQM=
+X-Gm-Gg: AZFdTZf8CVJpP+BDK3XOR96ROscZYHyM7NNqYiP8vqxs5jX214rcWdrF5DbiYn5lDMl
+	E9r4V/qLjuPr7nrbScBxGEZ/XIRulCVWneKdakRc48W69KVfOHUVO9cu8WrkRlCVGjG4tFihC8R
+	8z9zVDaOPLdZpEwsnTudauDVQp2eVzxdXny2Iq2MbWdSJwdrbj+dFzf0gBAPv7/fr/oIIRQ90C2
+	XKd3luvWPsHyykQHQy8IzSWp/xWHjBuwhzn3SpUXSnDy7KCRQxTisBGbWkuC5BhfCBnzbArhtCd
+	ai7S3DfryRqLI3h7hkhix0IIVAPXXW9O9Xf9jx7vCZ41Wbd9Gf/on4LtXqFd/YFajgqA61SKC38
+	DtOnR7lch8bdhK60WrS0FXvZX4ut5AZPTH1IljutmIWiZiNc+k+DYsLZkDw==
+X-Received: by 2002:a05:690e:484b:b0:682:88f:132a with SMTP id
+ 956f58d0204a3-6820e9c50ebmr4036209d50.17.1798743053389; Thu, 31 Dec 2026
+ 10:50:53 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 31 Dec 2026 10:50:53 -0800
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -104,56 +101,51 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-References: <20261231182301.60282-1-robbie_cox.ref@yahoo.co.uk>
+From: Yongyin Meng <mengslwyts@gmail.com>
+Date: Thu, 31 Dec 2026 10:50:53 -0800
+X-Gm-Features: Aa3M54rBFU2ohji8Tmmomm1rGTwhVsq_btN_WXYR_Yc0EPD-MCqLGksZy_VLQbc
+Message-ID: <CAGutVTOvK3yiq8vqosqqeqV=8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com>
+Subject: [PATCH v2] ASoC: codecs: lpass-va-macro: add SM8750 compatible
+To: srini@kernel.org, lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, 
+	tiwai@suse.com
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-When no codec driver is enabled for the hardware, the probe ends with:
+SM8750 describes the VA macro with:
 
-  snd_hda_intel 0000:00:1b.0: Cannot probe codecs, giving up
+  compatible = "qcom,sm8750-lpass-va-macro",
+               "qcom,sm8550-lpass-va-macro";
 
-That reads like a hardware fault, but the codecs have already been found
-by this point. What failed is binding a driver to them. The message that
-said so, "Unable to bind the codec", has been debug-only since commit
-c0f1886de7e1 ("ALSA: hda: intel: Allow repeatedly probing on codec
-configuration errors").
+When snd-soc-lpass-va-macro is built as a module, udev matches only the
+first compatible in the modalias string, so the driver is never autoloaded
+and the sound card remains deferred with "VA Capture: codec dai not found".
 
-It's easy to hit, as x86_64_defconfig enables SND_HDA_INTEL but none of
-the codec drivers.
+Add the SM8750 compatible entry pointing to sm8550_va_data so modalias
+autoloading binds the driver automatically on SM8750 platforms.
 
-Say in the final error that no codec driver was bound, and point to the
-config options to check.
+Tested on Xiaomi Pad 8 Pro (SM8750 / piano) with Linux 7.3.11 and
+PipeWire/WirePlumber.
 
-Tested with 7.4 on an Asus P7P55D (VIA VT1828S) with a GeForce GT 1030.
-With no codec drivers enabled, both devices now print the new message.
-With the VIA and HDMI drivers enabled, both sound cards are found.
-
-An AI assistant (Claude) found the cause and wrote the change and this
-text. I ran the tests on my own hardware.
-
-Signed-off-by: Rob Cox <robbie_cox@yahoo.co.uk>
+Signed-off-by: slwyts <mengslwyts@gmail.com>
 ---
-The test kernels also had my pending RTL8211B network fix, which this
-machine needs to get online. It doesn't touch any sound code.
+Changes in v2:
+- Resend without the >78-char "diff --git" header line so Gmail's
+  automatic text wrapper does not break the diff header. No code change.
+- Link to v1: https://lore.kernel.org/all/
+  CAGutVTOu+eLrzYbnUBkqb05-C5YL-QV75OOy27p42k91YrKSPg@mail.gmail.com/
 
- sound/hda/controllers/intel.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/soc/codecs/lpass-va-macro.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
-index 1f754f04e..adc70e069 100644
---- a/sound/hda/controllers/intel.c
-+++ b/sound/hda/controllers/intel.c
-@@ -2429,7 +2429,8 @@ static int azx_probe_continue(struct azx *chip, bool free_on_error)
- 						      msecs_to_jiffies(1000));
- 				return 0; /* keep things up */
- 			}
--			dev_err(chip->card->dev, "Cannot probe codecs, giving up\n");
-+			dev_err(chip->card->dev,
-+				"No codec driver bound, giving up (check CONFIG_SND_HDA_CODEC_*)\n");
- 			goto out_free;
- 		}
- 	}
-
-base-commit: e98de5351ed1f153c653cd434b09554201607764
+--- a/sound/soc/codecs/lpass-va-macro.c
++++ b/sound/soc/codecs/lpass-va-macro.c
+@@ -2247,6 +2247,7 @@ static const struct of_device_id va_macro_dt_match[]
+ 	{ .compatible = "qcom,sm8250-lpass-va-macro", .data = &sm8250_va_data },
+ 	{ .compatible = "qcom,sm8450-lpass-va-macro", .data = &sm8450_va_data },
+ 	{ .compatible = "qcom,sm8550-lpass-va-macro", .data = &sm8550_va_data },
++	{ .compatible = "qcom,sm8750-lpass-va-macro", .data = &sm8550_va_data },
+ 	{ .compatible = "qcom,hawi-lpass-va-macro", .data = &sm8550_va_data },
+ 	{ .compatible = "qcom,sc8280xp-lpass-va-macro", .data = &sm8450_va_data },
+ 	{ .compatible = "qcom,shikra-lpass-va-macro", .data = &shikra_va_data },
 -- 
-2.43.0
-
+2.53.0
