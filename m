@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798830283;
-	b=YuREOqsjBgcdLJh4wUHxNc5oLMdAF99pXyL66hd19efm6+fHE5UUOsnm7XGMtE82psPA
-	 f2srE7fds2BWPQvdetITzjKu16Iq3iCnygmdYeuES1iNG6kl4stx7mjZOO+MI6VwabGjK
-	 btCuOy1sUKZqkIHduQZJrdCbD9H2y6q/wz2qSkybaTJE732eIJIGeXFfpCrH7CGhp/VrH
-	 d8EEtG8hHYjMy/SV0qPxKi5ApQJqMfuYhFObfIDYNuJcxmdk7apYxgrJI7YMmFJuee4wM
-	 VuIAa0v5GcYGPB+4xSbVywmTvYBuxYz2hNFjz4oZJjcT8LEAYcMHzonB0612jMLWbng==
+	t=1798830655;
+	b=dq9QY2njB3OeFJ4M77NuVuHlNc8CBS0Lh9i79YBd8colz+kCYYzzc/giWr2byo6uZsdx
+	 hPz2I2I/HVUlMSeYFeHpXnvJSFBE6ybO91jvmjG6HqDPC2pn7wkymvIbZLcrVwVh44Xl1
+	 TstIHuM1dYp9/tbpjtAtx7lC+hcGp2jPxem7XfugeFUR8XQbVbnA0geK/zghUautPtP8h
+	 SPPQVmG7aaAVYPyzkHjK0J29+mkXFJ2Bw3aXCi5VCu67y1RXJCbUvC+pFIQjqHY+rn744
+	 Lo9M+l8HCpXEVfMyiW34mMN/evPECvKKSGtHH0ZtkVb2+hsFVc2KfyhOqLL61GoOZtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798830283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798830655;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0LqXnV1fkYUIhT/rkQv/pe8P8jbB5pILcs5uH5JY4kA=;
-	b=IKbjTdd8/ryM/0Zu94AtwA9QJybgUUO0OLa0SN9zvg95ZAjIWhe5NXpNAXR+NspveMtC
-	 yW7e7IXow8MECKxFlzwPebRYHcn1Dr2T4aSYSthYN22I6f091DKVIOsKa83s5S328NoH9
-	 FLg66KTg6h0Xyo95l1ojVqDXI4YdumqIvKNj6RIcDPqt86YQfupvMVjGvEKT/cRfCvlAw
-	 AmmHbsW7KIHHfNQpeiojvDk01xm/XrvYRAgTwrc9j6laqCUc3q20flXOz8qll+aiehEMv
-	 vNh4pa9B+R7eyVlslSAPlXgwsQj0gtbBRKiw8+m3nNNOlVxgqWZ4eHRWrpg8F73VFtw==
+	bh=YM4fdqZ5IYzM+R/9T+9rZuUNqhGeXAGihwbOeHUh6Cg=;
+	b=XOhrSmx7RICzkhfLa+JUzOFIC3qwtS+aeHLsUG4lYcwF3dL5eko+0pM5O0KyMp1C9Ztw
+	 /kFcE4u0uDcajAyvaP+JK7CHuYIC4HzhF+joYme3sotkunGqXW8HTDPBV66M1ZsFqsQYk
+	 XnIFOzfizGUUh8l7OpVK9fz9qcXjrlZs32JpWCSSpHTqRW6ucnn6xF+uO0LV9lne6vWm8
+	 Z7dLKsEKX0zLjs4gwjagCvI/0n229rBWaUAlaV+ZOehfmKgT38VaVu5Wonv3nyG8WqgOC
+	 HhHIbBIa3GY1Vuw6eOUCkD5vZ7QW7HWY3uzpJu3uKgTVH8CFjq1pzfPhqtLorPaPozA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3ELWD3E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ai1CYSoS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34EA606A683
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 19:04:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BAA606A31F;
+	Fri,  1 Jan 2027 19:10:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3ELWD3E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8660F1F000C4;
-	Fri,  1 Jan 2027 19:04:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ai1CYSoS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD60A1F000C4;
+	Fri,  1 Jan 2027 19:10:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798830282;
-	bh=0LqXnV1fkYUIhT/rkQv/pe8P8jbB5pILcs5uH5JY4kA=;
+	s=k20260515; t=1798830655;
+	bh=YM4fdqZ5IYzM+R/9T+9rZuUNqhGeXAGihwbOeHUh6Cg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y3ELWD3Em4738HR0xnWCaY0jvsbLkZ3QppQsp6SYXCDdibXclR62MZ5kz1JbB8pB/
-	 QMKmZ+fcb+NtqSWR2rGN18zVVWvYeaJkvYsidZuqh4a7d3a/w7zotJBA/VRY4LKBO5
-	 zX0Xc7pW9SQUpt0OaNXQ4Mcw5KwDscDpFK2I28Gxo3aO0Vuws/ju/NJ5TODMTwsLTA
-	 34ppqgy5BkzWKCK6lFNdhR7tBMk/Ph2EZHaxt7I4IqqPNoPUNdfI5gLohlayecaEbf
-	 wZeORiya2UE/o3wMgzkx+Guxdm5/07N6CtRFRQC9/7hcTfy60z50lBdb+uPcS8jotc
-	 OrwolmvJiCsIw==
-Message-ID: <sashiko-outbox-294953@kernel.org>
+	b=ai1CYSoSaO0gQ+nhO6dI8GVpAG5huZj5oEJJX49NTrmm/a6u1zHHIASp3vjqWtGS9
+	 XYNYC8L5SfsVNIz/YiHqDmi7+PujN+SEQXLQylPP5oFHZjlMEEFt/SKqCGtOXF4RkT
+	 fb21cjZWI3Lw1gB2n79I9zZW/KJXm+iMey9MTEL1xfaogJgQasvsvMIS83kmkb8WwM
+	 cCKx704nNbtRUd1+/gzYYg7+G3cnm3TcsbzajJm26HT4TYqMXpQDapHGmvZj0NK5tK
+	 8GFNAgxZ1XoKbgsdAIhBcwV6xfwtdTAqA3TW6rhoDSZiBgkSTmCmPbDqZfG9S+AWHo
+	 i9BDSPxLvSakA==
+Message-ID: <sashiko-outbox-294960@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6] ALSA: hda/conexant: Fix speaker and headphone
- routing on Huawei MateBook 16s
+Subject: Re: [PATCH 2/2] soundwire: qcom: defer slave status handling to a
+ workqueue
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xie Youtian" <xiedada@xiedada.net>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20270102024734.56934-1-xiedada@xiedada.net>
-References: <20270102024734.56934-1-xiedada@xiedada.net>
+To: "Nicola Nicodemo" <nicola084@gmail.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20270101184239.41819-3-nicola084@gmail.com>
+References: <20270101184239.41819-1-nicola084@gmail.com>
+ <20270101184239.41819-3-nicola084@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,199 +61,255 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 19:04:42 +0000
+Date: Fri, 01 Jan 2027 19:10:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] ALSA: hda/conexant: follow_jack overrides switches in
-  cxt_mb16s_hp_automute()
-- [Medium] ALSA: hda/conexant: snd_hda_power_up_pm() in
-  cxt_mb16s_update_output() PM race
-- [Low] ALSA: hda/conexant: TOCTOU race on automute flags in
-  cxt_mb16s_hp_automute()
-- [Low] ALSA: hda/conexant: cxt_mb16s_select_output() switches DAC
-  before GPIO1 mute
+- [High] soundwire: qcom: qcom_swrm_status_work() drops attach/detach
+  transitions
+- [High] soundwire: qcom: qcom_swrm_update_intr_mask() writes CPU_EN
+  without mmio
+- [Medium] soundwire: qcom: qcom_swrm_read_slave_status() uses
+  uninitialized val
+- [Medium] soundwire: qcom: qcom_swrm_status_work() error leaves
+  SLAVE_PEND_IRQ masked
+- [Medium] soundwire: qcom: qcom_swrm_status_work() late IRQ clear can
+  drop alerts
+- [Medium] soundwire: qcom: qcom_swrm_irq_handler() stale intr_sts can
+  drop alerts
+- [Low] soundwire: qcom: qcom_swrm_status_work() races with
+  SLAVE_PEND_IRQ mask
 --
 
-commit 42e51ecdc4abaac339f3d7c21a671301ef596a0a
-Author: Xie Youtian <xiedada@xiedada.net>
+commit 5158c08f7111bcf63bc02b7fd8275c7340f61757
+Author: Nicola Nicodemo <nicola084@gmail.com>
 
-ALSA: hda/conexant: Fix speaker and headphone routing on Huawei MateBook 16s
+soundwire: qcom: defer slave status handling to a workqueue
 
-This commit adds a quirk for Huawei MateBook 16s laptops with the SN6140
-codec to configure the headphone and speaker pins and route the shared anal=
-og
-output using DAC selection, GPIO1, and EAPD gating.  It also wraps the
-Headphone and Speaker Playback Switch controls so routing follows the active
-DAC mute state when Auto-Mute Mode is disabled.
+This commit moves sdw_handle_slave_status() out of qcom_swrm_irq_handler()
+and swrm_runtime_resume() into a dedicated status_work work item to avoid
+runtime-PM deadlocks when handling slave alerts.  It also masks
+SLAVE_PEND_IRQ in the IRQ handler until status_work handles and clears the
+alert, and disables the work item in probe error and remove paths.
 
-Link: https://github.com/geniusinsanity/huawei-matebook16s-speaker-fix
-Link: https://lore.kernel.org/linux-sound/20261228104533.54009-0-xiedada@xi=
-edada.net/
-
-> diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
-> index 5b5250043a502..487556b2be75e 100644
-> --- a/sound/hda/codecs/conexant.c
-> +++ b/sound/hda/codecs/conexant.c
+> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+> index 4ff7004048ed7..c7045650e5692 100644
+> --- a/drivers/soundwire/qcom.c
+> +++ b/drivers/soundwire/qcom.c
 
 [ ... ]
 
-> @@ -888,6 +894,133 @@ static void cxt_fixup_matebook14_sn6140(struct hda_=
-codec *codec,
->  	cxt_mb14_route_unmute(codec);
+> @@ -834,6 +836,66 @@ static void qcom_swrm_complete_broadcast(struct qcom=
+_swrm_ctrl *ctrl)
+>  	}
 >  }
 > =20
-> +/* Huawei MateBook 16s (SN6140): pin 0x17 ignores its own connection sel=
-ect
-> + * and follows pin 0x16, so both outputs share one DAC at a time.  The
-> + * headphone tap is enabled only while GPIO1 is low.
-> + */
-> +static void cxt_mb16s_select_output(struct hda_codec *codec, bool hp)
+> +static void qcom_swrm_update_intr_mask(struct qcom_swrm_ctrl *ctrl,
+> +				       u32 clear, u32 set)
 > +{
-> +	/* The pin control doesn't silence the speaker, only the EAPD does */
-> +	if (hp)
-> +		snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x00);
+> +	guard(mutex)(&ctrl->intr_lock);
 > +
-> +	/* DAC 0x10 for the headphone, DAC 0x11 for the speaker */
-> +	snd_hda_codec_write_cache(codec, 0x16, 0, AC_VERB_SET_CONNECT_SEL,
-> +				  hp ? 0 : 1);
-> +	snd_hda_codec_set_gpio(codec, 0x02, 0x02, hp ? 0 : 0x02, 0);
+> +	ctrl->intr_mask =3D (ctrl->intr_mask & ~clear) | set;
+> +	if (ctrl->version < SWRM_VERSION_2_0_0)
+> +		ctrl->reg_write(ctrl,
+> +				ctrl->reg_layout[SWRM_REG_INTERRUPT_MASK_ADDR],
+> +				ctrl->intr_mask);
+> +	ctrl->reg_write(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_CPU_EN],
+> +			ctrl->intr_mask);
+> +}
 
-[Severity: Low]
-When switching from headphones to the speaker while headphones stay plugged
-in, doesn't this briefly drive the headphones from speaker DAC 0x11?
+[Severity: High]
+Should the write to SWRM_REG_INTERRUPT_CPU_EN be guarded by ctrl->mmio?
 
-In the !hp path, pin 0x16 CONNECT_SEL switches to DAC 0x11 while GPIO1 is
-still low.  snd_hda_codec_set_gpio() then sends three synchronous verbs
-before GPIO1 goes high to disconnect the headphone tap, risking a brief pop
-or audio bleed.
+On SLIMbus-attached controllers (such as WCD9340/WCD9341 with WSA8815),
+ctrl->mmio is NULL and writing SWRM_REG_INTERRUPT_CPU_EN over the AHB
+bridge breaks slave enumeration, runtime resume, and playback.  Commit
+ae0f780d10e3 ("soundwire: qcom: enable CPU interrupts only for MMIO
+controllers") restored the ctrl->mmio guard in qcom_swrm_init(), and
+calling qcom_swrm_update_intr_mask() from qcom_swrm_status_work()
+unconditionally reintroduces that regression.
 
-Driving GPIO1 high before AC_VERB_SET_CONNECT_SEL when !hp (and low after
-when hp) would disable the inactive output first in both directions.
-
-[ ... ]
-
-> +/* Select the output that is switched on, or let the jack decide */
-> +static void cxt_mb16s_update_output(struct hda_codec *codec, bool follow=
-_jack)
+> +
+> +static void qcom_swrm_read_slave_status(struct qcom_swrm_ctrl *ctrl,
+> +					enum sdw_slave_status status[])
 > +{
-> +	struct conexant_spec *spec =3D codec->spec;
-> +	bool hp_muted, spk_muted;
+> +	u32 val;
+> +	int i;
 > +
-> +	/*
-> +	 * This is called from the jack work and from the controls.  Power up
-> +	 * before taking the mutex, because resuming the codec ends up here
-> +	 * again, see coef_mutex_lock() of the Realtek codecs.
-> +	 */
-> +	snd_hda_power_up_pm(codec);
-> +	mutex_lock(&spec->output_mutex);
-
-[Severity: Medium]
-Can snd_hda_power_up_pm() let control writes and jack unsol events race with
-runtime suspend or resume?
-
-snd_hdac_power_up_pm() skips pm_runtime_get_sync() whenever codec->core.in_=
-pm
-is non-zero, so non-PM callers such as cxt_mb16s_switch_put() and
-snd_hda_jack_unsol_event() do not wait for an active PM transition:
-
-CPU0 (runtime suspend)              CPU1 (kctl put / unsol_work)
-hda_codec_runtime_suspend()
-  hda_call_codec_suspend()
-    snd_hdac_enter_pm() (in_pm=3D1)
-    cx_suspend()
-                                    cxt_mb16s_update_output()
-                                      snd_hda_power_up_pm() (in_pm=3D2)
-                                      mutex_lock(&spec->output_mutex)
-    hda_set_power_state(D3)
-    snd_hdac_leave_pm() (in_pm=3D1)
-  snd_hdac_codec_link_down()
-                                      cxt_mb16s_select_output()
-                                        <-- verbs after D3 / link down
-
-Because in_pm stays non-zero after CPU0 leaves PM, nested PM guards also sk=
-ip
-pm_runtime_get_sync().  This can leave speaker or headphone EAPD enabled in
-D3, or issue raw EAPD and GPIO verbs over a downed link.
-
-The same bypass occurs during post-S3 asynchronous runtime resume while
-cx_set_power_state() sleeps for SN6140_S3_AFG_D0_DELAY_MS before powering
-widgets to D0.  Non-PM callers should synchronize with snd_hda_power_up()
-instead of snd_hda_power_up_pm().
-
+> +	ctrl->reg_read(ctrl, SWRM_MCP_SLV_STATUS, &val);
+> +	status[0] =3D SDW_SLAVE_UNATTACHED;
 > +
-> +	hp_muted =3D cxt_mb16s_dac_muted(codec, 0x10);
-> +	spk_muted =3D cxt_mb16s_dac_muted(codec, 0x11);
-> +
-> +	if (follow_jack || hp_muted =3D=3D spk_muted ||
-> +	    (spec->gen.automute_speaker && spec->gen.hp_jack_present))
-> +		cxt_mb16s_select_output(codec, spec->gen.hp_jack_present);
-> +	else
-> +		cxt_mb16s_select_output(codec, spk_muted);
-
-[ ... ]
-
-> +static void cxt_mb16s_hp_automute(struct hda_codec *codec,
-> +				  struct hda_jack_callback *jack)
-> +{
-> +	struct conexant_spec *spec =3D codec->spec;
-> +
-> +	snd_hda_gen_hp_automute(codec, jack);
-> +	/*
-> +	 * With Auto-Mute Mode enabled the helper above already ran
-> +	 * call_update_outputs() and selected the output; don't repeat the
-> +	 * same verb sequence.
-> +	 */
-> +	if (!spec->gen.automute_speaker && !spec->gen.automute_lo)
-> +		cxt_mb16s_update_output(codec, !!jack);
+> +	for (i =3D 1; i <=3D SDW_MAX_DEVICES; i++)
+> +		status[i] =3D (val >> (i * SWRM_MCP_SLV_STATUS_SZ)) &
+> +			    SWRM_MCP_SLV_STATUS_MASK;
 > +}
 
 [Severity: Medium]
-Can passing !!jack as follow_jack silence both outputs and desynchronize
-hardware routing from the mixer switches?
+Can this unpack uninitialized stack data into status[] if ctrl->reg_read()
+fails?
 
-With Auto-Mute Mode disabled (the ALSA UCM default),
-snd_hda_jack_unsol_event() invokes the jack callback with a non-NULL pointer
-on every unsolicited event for pin 0x16, even when pin_sense did not change.
-follow_jack then bypasses the DAC mute check in cxt_mb16s_update_output().
+On SLIMbus-attached controllers, qcom_swrm_ahb_reg_read() returns
+SDW_CMD_FAIL without writing *val when regmap_bulk_write() or
+regmap_bulk_read() fails.  Passing uninitialized status[] entries to
+sdw_handle_slave_status() triggers undefined behavior and spurious slave
+state transitions.  Checking ctrl->reg_read() and aborting status handling
+on failure avoids this.
 
-If the speaker is selected while headphones are plugged in (DAC 0x10 muted,
-DAC 0x11 unmuted), a spurious unsol event routes pin 0x16 to muted DAC 0x10
-and disables speaker EAPD 0x17, silencing both outputs.  Re-writing Speaker
-Playback Switch on returns 0, leaving routing stuck until toggled off and o=
-n.
+> +
+> +static void qcom_swrm_status_work(struct work_struct *work)
+> +{
+> +	struct qcom_swrm_ctrl *ctrl =3D
+> +		container_of(work, struct qcom_swrm_ctrl, status_work);
+> +	enum sdw_slave_status status[SDW_MAX_DEVICES + 1];
+> +	int ret;
+> +
+> +	ret =3D pm_runtime_get_sync(ctrl->dev);
+> +	if (ret < 0 && (ret !=3D -EACCES || pm_runtime_status_suspended(ctrl->d=
+ev))) {
+> +		if (ret !=3D -EACCES)
+> +			dev_err_ratelimited(ctrl->dev,
+> +					    "pm_runtime_get_sync failed in %s, ret %d\n",
+> +					    __func__, ret);
+> +		pm_runtime_put_noidle(ctrl->dev);
+> +		return;
+> +	}
 
-Dropping follow_jack would still follow hp_jack_present when both switches
-have the same state or Auto-Mute Mode is enabled, while keeping the active
-playback switch when Auto-Mute Mode is disabled.
+[Severity: Medium]
+Does returning early here leave SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ
+permanently masked?
+
+qcom_swrm_irq_handler() clears SLAVE_PEND_IRQ in ctrl->intr_mask and
+hardware and relies on status_work to re-enable it.  If status_work takes
+this early return (for instance when swrm_runtime_resume() fails, or when
+system suspend disables runtime PM while the controller is RPM_SUSPENDED),
+SLAVE_PEND_IRQ is never restored.  On clock-stop-capable controllers,
+swrm_runtime_resume() only restores MASTER_CLASH_DET, leaving all future
+slave alerts silenced.
+
+> +
+> +	qcom_swrm_read_slave_status(ctrl, status);
+> +	sdw_handle_slave_status(&ctrl->bus, status);
+> +
+> +	/*
+> +	 * Clear any slave alert latched while status handling ran, then
+> +	 * unmask SLAVE_PEND_IRQ so subsequent alerts are delivered.
+> +	 */
+> +	ctrl->reg_write(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_CLEAR],
+> +			SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ);
+
+[Severity: Medium]
+Can clearing SLAVE_PEND_IRQ after sdw_handle_slave_status() drop a
+concurrent slave alert?
+
+While sdw_handle_slave_status() services one slave from the initial
+snapshot, another slave on the bus can raise an alert and latch
+SLAVE_PEND_IRQ while CPU delivery is masked.  Because the controller uses
+pulse interrupts (SWRM_COMP_CFG_IRQ_LEVEL_OR_PULSE_MSK), clearing
+SLAVE_PEND_IRQ here without re-checking SWRM_MCP_SLV_STATUS discards that
+alert.  Clearing SLAVE_PEND_IRQ before reading SWRM_MCP_SLV_STATUS (or
+re-checking after) avoids losing it.
+
+> +	qcom_swrm_update_intr_mask(ctrl, 0, SWRM_INTERRUPT_STATUS_SLAVE_PEND_IR=
+Q);
 
 [Severity: Low]
-Can re-checking spec->gen.automute_speaker and spec->gen.automute_lo after
-snd_hda_gen_hp_automute() race with automute_mode_put()?
+Can this unmask SLAVE_PEND_IRQ prematurely while a newly queued alert is
+still pending?
 
-cxt_mb16s_hp_automute() runs in unsol_work without card->controls_rwsem or
-spec->output_mutex, while automute_mode_put() updates those flags under
-card->controls_rwsem:
+qcom_swrm_irq_handler() (on enumeration) and swrm_runtime_resume() schedule
+status_work without masking SLAVE_PEND_IRQ, which allows the following
+interleaving:
 
-CPU0 (unsol_work)                   CPU1 (automute_mode_put)
-cxt_mb16s_hp_automute()
-  snd_hda_gen_hp_automute()
-    hp_jack_present =3D 0
-    sees automute_speaker =3D=3D 0
-    returns without update
-                                    automute_speaker =3D 1
-                                    cxt_mb16s_automute()
-                                      cxt_mb16s_update_output(false)
-                                        <-- keeps unplugged HP if spk muted
-  checks !automute_speaker
-  sees automute_speaker =3D=3D 1
-  skips cxt_mb16s_update_output()   <-- follow_jack update lost
+CPU0 (irq)                        CPU1 (kworker)
+                                  qcom_swrm_status_work()
+                                    qcom_swrm_read_slave_status()
+                                    sdw_handle_slave_status()
+qcom_swrm_irq_handler()
+  SLAVE_PEND_IRQ:
+  qcom_swrm_update_intr_mask()
+    (masks SLAVE_PEND_IRQ)
+  schedule_work(&status_work)
+                                    qcom_swrm_update_intr_mask()
+                                      <-- unmasks SLAVE_PEND_IRQ early
 
-In the reverse Enabled-to-Disabled transition, CPU0 runs
-call_update_outputs() inside snd_hda_gen_hp_automute(), then sees both flags
-cleared and calls cxt_mb16s_update_output(codec, !!jack) a second time,
-repeating the verb sequence and overriding the playback switches.
+Because ctrl->intr_lock only protects each individual mask write, CPU1
+unmasks SLAVE_PEND_IRQ before the re-queued status_work run services the
+new alert, allowing spurious IRQ re-entry in the meantime.
+
+[ ... ]
+
+> @@ -864,7 +926,9 @@ static irqreturn_t qcom_swrm_irq_handler(int irq, voi=
+d *dev_id)
+>  					dev_err_ratelimited(ctrl->dev,
+>  					    "no slave alert found.spurious interrupt\n");
+>  				} else {
+> -					sdw_handle_slave_status(&ctrl->bus, ctrl->status);
+> +					qcom_swrm_update_intr_mask(ctrl,
+> +						SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ, 0);
+> +					schedule_work(&ctrl->status_work);
+>  				}
+> =20
+>  				break;
+
+[Severity: Medium]
+Should SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ be cleared from the local
+intr_sts variable here, as is done for SPECIAL_CMD_ID_FINISHED?
+
+CPU0 (irq)                        CPU1 (kworker)
+qcom_swrm_irq_handler()
+  SLAVE_PEND_IRQ:
+  qcom_swrm_update_intr_mask()
+  schedule_work(&status_work)
+  ... (handles other IRQ bits)    qcom_swrm_status_work()
+                                    sdw_handle_slave_status()
+                                    clear & unmask SLAVE_PEND_IRQ
+                                  <new alert latches SLAVE_PEND_IRQ>
+  reg_write(INTERRUPT_CLEAR,
+            intr_sts)  <-- clears fresh SLAVE_PEND_IRQ
+
+Because SLAVE_PEND_IRQ remains set in intr_sts, the trailing
+SWRM_REG_INTERRUPT_CLEAR write at the end of the loop can clear a fresh
+alert that latched after status_work already finished and unmasked the
+interrupt, dropping that alert.
+
+> @@ -878,7 +942,7 @@ static irqreturn_t qcom_swrm_irq_handler(int irq, voi=
+d *dev_id)
+>  				} else {
+>  					qcom_swrm_get_device_status(ctrl);
+>  					qcom_swrm_enumerate(&ctrl->bus);
+> -					sdw_handle_slave_status(&ctrl->bus, ctrl->status);
+> +					schedule_work(&ctrl->status_work);
+>  				}
+>  				break;
+
+[Severity: High]
+Can deferring to qcom_swrm_status_work() drop attach and detach
+transitions?
+
+qcom_swrm_enumerate() assigns dev_num while leaving slave->status at
+SDW_SLAVE_UNATTACHED, and the snapshot in ctrl->status is discarded.  When
+status_work later reads the live 2-bit SWRM_MCP_SLV_STATUS register, a
+newly attached slave that raises an alert (such as an initial parity or
+pending codec alert) has already overwritten SDW_SLAVE_ATTACHED with
+SDW_SLAVE_ALERT:
+
+drivers/soundwire/bus.c:sdw_handle_slave_status() {
+	...
+		case SDW_SLAVE_ALERT:
+			if (slave->status !=3D SDW_SLAVE_ATTACHED &&
+			    slave->status !=3D SDW_SLAVE_ALERT)
+				continue;
+
+			ret =3D sdw_handle_slave_alerts(slave);
+	...
+}
+
+Because slave->status is still SDW_SLAVE_UNATTACHED,
+sdw_handle_slave_status() skips both initialization and alert clearing,
+leaving the peripheral permanently uninitialized and causing
+initialization_complete waiters to time out.  A detach/re-attach bounce
+before status_work runs is likewise missed.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102024734.5693=
-4-1-xiedada@xiedada.net?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101184239.4181=
+9-1-nicola084@gmail.com?part=3D2
