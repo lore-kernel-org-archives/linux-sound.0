@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798788025;
-	b=hQMX9CHk++iupYIDzty0S2NQUVKzCwZEQy7yU9jsBBsKo97QMdTYbPzkci1iWLZRsUW3
-	 P+4vGCGXD2ZKdi1TUEdWVGiwqNqBPkMNJ5h7UxrKmYVSaJCcdqAH5bPlWzCJdsf6nl8Rt
-	 50NO/GO8fKjkB7BntJS4PBZzdnHLosxJu2rfxVLOI3eQB8zc0WcaTJgCNqx1dI8K9Jz3+
-	 0stOvug9vh04WiIh1ihLc8uKY0gnKGnnUvg2ULglJdF2z+EVPRGufHwSWIxLOgzz6r87t
-	 H+leqyTgVWE1zL+hmCWHZ0v62j0q8t8Y9S2AdGrAMO3MExfETYmDRu981LpP/wgvNsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798788025;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s13mP+zjZdF6Ugw1esXyClxsLpr9pD7rmZSqrhRscoQ=;
-	b=JWkErsnkaEzSMUYxh/+f1Qa6jG201+PJ/76QdRRs2ZNK8Jyi3u2mD9RL/cq82n9DpW15
-	 9XckJEhF6pPwKwsBCLFpfvE6w6xJhbFUcGzFoao7T3PkbroyOT9S810OQy9NTwFO8UUVC
-	 3UPiBVk73r8g5BvIs+Qe+d/t6BMVQ1/Oasd9Kfn9/xQuRsdXA4lKl5SJgjtnGaVmMKFzT
-	 q1u06+ENf4dHF+6xNjz7jsydt4CHyCoV8TNP27u7DzbA+lrP1TpRCI1mwLBBEBcYCHWVB
-	 RBCuQVtBsxBIbmsmBr6Qk/wTpO97mDuvE4FmLODoQC6PrZEEh8OZBzcYEzLKrNF8oSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2GbYzqE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798789213;
+	b=q1O9pmRunQCLHK525aWB92eqy0C2i8FliCGTBX2l9Cfjh0qFkFTahUetqtl+hH5Fcs1U
+	 nx6XgWg+GwL+7hJni/UuznM0hv2jf226Cd/H0/ASAGoe7uNBUacFOT+tX/Lae4kr85FvZ
+	 1ZYh67sSshcT3/k42ftTA8+6ZWGLj/hnaIl4SAiMZydN5Vdl22pk4rvDEFb7Zk1NNrkTz
+	 fTCdqdtpDPlT4e6Ex1vUQCqd0/F5BeM3ntyDkE117xTnQ4k+2YyR2U/dib++L2exG+/Nh
+	 tCE8XOJ125B5zYYoO+S0ktfO37U8QP8ItSdTyfuyREXBUB4oC3r1NUr5Twva6F2BP+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798789213;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OuKvD9r73qSH20cO8S/m1Wk30xEgJ335k536B3QYcWM=;
+	b=FqxDXDe9wB7hRLlfy4k1KF8dPYFmu1P5Yof7KFxtTGaXT4uYQ7TCLHOeiD968mVgP1zR
+	 /25xmydYPuPTDjS2KITNm7BwRgavN1H/EkvYv4Z/bN9drJb9UpnmQglW6pkXojGzfBy2M
+	 YReQzG2EVFQbRVlitYDKjqFOLQpLTs350KIrj2hrrCtekO7nz8NYrOzbPSHefJDZ2oPBX
+	 X5oZ2ammYDD13q5AxpBHBbre+ku0zbnQcfnP0cVwAs8WEABg6F974NMnDKhBz4+SPtHuJ
+	 Yn9p6EW/Cg4vWcOP2qsU5KLxXBEMJ4pryCmawrlwsiBB1ULTK6BD5N5pYZcQzjw3u5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nYB/iCAH";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C34EE606A688;
-	Fri,  1 Jan 2027 07:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2559C606A31F
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 07:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2GbYzqE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798788025;
-	b=3Pw6uME//vFChsQCB2BvqzWgOUoV3/Fm3HloUB54F49uCD7PnEKhQnDCRzUmc7cznr0A
-	 OYXwJHCQKJOmQNWCm+lsnPsoNKIrq3c5Np5dLNej5f8H/wI2RpegUu112b9i6D3sBTKUs
-	 NOuzpLGS4dNlwORnCLkXCYNBBHcjuviEcu1dYUC2gvm6NFnTgN+nVjzgfolnSK4+l48Ls
-	 4KwESR09q2f7ihVtJgOcUTDw27QPJwDlvTVrvvoGqNu+N1LTrjBaLaQAc5QFXLLgB6aZX
-	 fxquBDcPy7L4qc2Fcq4L1j5W/SbgjwJDt1eEnfz8D+zIAl3DUEEKDgGEZkM/RfWrPng==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798788025;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s13mP+zjZdF6Ugw1esXyClxsLpr9pD7rmZSqrhRscoQ=;
-	b=Bw7/OAND4QEntuzMvTR+pVHUj+Zd2o/c2HF0ZqccsX5cnU+K/EGjfXWnH+hsIWQgP4aH
-	 Fe115StR2kL26XE/kQJuTNxQ9nRDZui+YsbTfc7zzNxrJ0Wn86r3I44KdzwHMB52rcxkp
-	 jErj3H8u8+Lh+rOYjWpoVSzJwzCSE0VvLIUOapkYqiPDcaStP04j2tIbqM7svQXIwhMc+
-	 GOyQMfV7Z6H6ejJoq8aMQL8kwKEDtidVqCjbUPug0XqzDZQOkozsL6m2YtH2VpTwxJAFT
-	 sxjI8XXO5lX1j0lvjNedMdmkHlucAKoHN+KfQu8ZkL2ZzfHed8vP7uDHHvwoP0II/og==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 335B61F000D0;
-	Fri,  1 Jan 2027 07:20:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYB/iCAH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EB2D1F000C4;
+	Fri,  1 Jan 2027 07:40:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798788025;
-	bh=s13mP+zjZdF6Ugw1esXyClxsLpr9pD7rmZSqrhRscoQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Y2GbYzqEEq/gKPd77aEm2Xh+JinfmzNz7SXhYF4tEEnRd8tndKuTEvSgNPkvDA6m8
-	 qpyXbVNYAikQSQMKmUOnH0f1nKPsehJb989ow6Bj2h7hV3F3qAjYs26fB1lZh4IFE8
-	 fgzHOkbfdV00pLoPYhmgKRTVcFK/ZwwLabrFVWOrPzgzgAmPEVnkYtVBM3PXT40ePE
-	 5cp5TJxI1aZBLO5pl9SDHl9L3/KqWzJzHw3yVvg/vN5/blA+6l49b5149eil3qKvcl
-	 LphzsAxT2tdpTDMRZyRa95NBY7snUsfbbhysxjJC/btGx4JIUK/LQ5jZtnE4b8raba
-	 dBjuP0WsYWqQw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B24B75501B;
-	Fri,  1 Jan 2027 07:20:24 +0000 (UTC)
-From: Lewis Lakerink via B4 Relay <devnull+lewis.retsim.com@kernel.org>
-Date: Fri, 01 Jan 2027 18:20:20 +1100
-Subject: [PATCH 2/2] ASoC: mediatek: mt8196: Turn off the AFE in system
+	s=k20260515; t=1798789212;
+	bh=OuKvD9r73qSH20cO8S/m1Wk30xEgJ335k536B3QYcWM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nYB/iCAHPdsZM4LWkVA3EwSYv2bF5LtWCWKnBE/VkhWihjjHvaQzfxXLWcwUS7Avh
+	 TME5Sp9OdlL51SYD8eaCNsYjj5+jUyf8d+X6+AsQ74+kmZrf5GVt47/ZWQavnQx4+H
+	 GxVQKndSWfB6wG+id2vmggx6pSpN3wSH6c3LKSOJ+OeBeVH6f0yT4o6kt5tOIscwsw
+	 7n6vxW02cE7mfu/XwdB3iax2OVnOuPjPFjRXgcxD9S/YZlQnZvIDvMnFIeiVMTGG5f
+	 amMoho90aimxn3IvEs7+Uevmerb47tQCh8MXoKQ0jLlm1oPtD0V7GGXT1Mzp44iXJM
+	 fDkYUT3qo8cQw==
+Message-ID: <sashiko-outbox-294548@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] ASoC: mediatek: mt8196: Turn off the AFE in system
  sleep
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lewis Lakerink" <lewis@retsim.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20270101-upstream-mt8196-afe-v1-2-77616eb9d3d5@retsim.com>
+References: <20270101-upstream-mt8196-afe-v1-0-77616eb9d3d5@retsim.com>
+ <20270101-upstream-mt8196-afe-v1-2-77616eb9d3d5@retsim.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -83,68 +61,121 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-upstream-mt8196-afe-v1-2-77616eb9d3d5@retsim.com>
-References: <20270101-upstream-mt8196-afe-v1-0-77616eb9d3d5@retsim.com>
-In-Reply-To: <20270101-upstream-mt8196-afe-v1-0-77616eb9d3d5@retsim.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Darren Ye <darren.ye@mediatek.com>, Cyril Chao <Cyril.Chao@mediatek.com>, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
- Lewis Lakerink <lewis@retsim.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798788023; l=1503;
- i=lewis@retsim.com; s=default; h=from:subject:message-id;
- bh=5ML8w6mzsCLxxmWcAhxaFBvXptfWi2v9tiXzWr6W8tE=;
- b=frLy+g+T9JKnD0TLNRePh9reNDvdB2kEUHnjNeDQmxnSifCK/TKrDI/95aY3ziWT455LRA0+r
- +SfOzBaREZ+Bi3+6/K68xMYhX9Z34TaB81uF9kReZZ/+KhbD8EZqRdj
-X-Developer-Key: i=lewis@retsim.com; a=ed25519;
- pk=CexlkDNYh7/WrDMRbcGAlwteGmxj/CqQNuMsW1iGNOs=
-X-Endpoint-Received: by B4 Relay for lewis@retsim.com/default with
- auth_id=2048
-X-Original-From: Lewis Lakerink <lewis@retsim.com>
-Reply-To: lewis@retsim.com
-Content-Transfer-Encoding: 7bit
+Date: Fri, 01 Jan 2027 07:40:12 +0000
 
-From: Lewis Lakerink <lewis@retsim.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ASoC: mediatek: mt8196: mtk_afe_suspend()/resume() race with
+  runtime PM
+- [Medium] ASoC: mediatek: mt8196: unbalanced APLL clock disable on
+  resume failure
+- [Medium] ASoC: mediatek: mt8196: genpd power domain leak on resume
+  failure
+--
 
-An open stream holds a runtime PM reference on the AFE, and the PM core
-skips the AFE in system sleep because it's a syscore device. So if a
-stream is open when the system suspends, the AFE stays on and keeps
-requesting the 26 MHz clock. The SoC then can't turn that clock off in
-s2idle.
+commit ab745b60d496b21d9481938b001fa7080b2b0438
+Author: Lewis Lakerink <lewis@retsim.com>
 
-Use mtk_afe_suspend() and mtk_afe_resume(), like mt8173 and mt2701 do.
-On MT8196 they leave the AFE's power domain on, which matters because
-some of the registers that hold a stream's settings are volatile, like
-AFE_DL_24CH_CON0. Turning the domain off loses those settings, and
-nothing restores them after the sleep.
+ASoC: mediatek: mt8196: Turn off the AFE in system sleep
 
-Fixes: 57513aabfe5b ("ASoC: mediatek: mt8196: add platform driver")
-Signed-off-by: Lewis Lakerink <lewis@retsim.com>
----
- sound/soc/mediatek/mt8196/mt8196-afe-pcm.c | 2 ++
- 1 file changed, 2 insertions(+)
+This commit wires mtk_afe_suspend() and mtk_afe_resume() into
+mt8196_afe_component so the AFE turns off during system sleep even when a
+PCM stream is open.
 
-diff --git a/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c b/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
-index 1194f0557e..e29aa46f2d 100644
---- a/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
-@@ -2283,6 +2283,8 @@ static void mt8196_afe_pcm_free(struct snd_soc_component *component, struct snd_
- static const struct snd_soc_component_driver mt8196_afe_component = {
- 	.name = AFE_PCM_NAME,
- 	.probe = mt8196_afe_component_probe,
-+	.suspend = mtk_afe_suspend,
-+	.resume = mtk_afe_resume,
- 	.pcm_new = mtk_afe_pcm_new,
- 	.pcm_free = mt8196_afe_pcm_free,
- 	.open = mt8196_afe_pcm_open,
+> diff --git a/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c b/sound/soc/media=
+tek/mt8196/mt8196-afe-pcm.c
+> index 1194f0557eb84..e29aa46f2dfd9 100644
+> --- a/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
+> +++ b/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
+> @@ -2283,6 +2283,8 @@ static void mt8196_afe_pcm_free(struct snd_soc_comp=
+onent *component, struct snd_
+>  static const struct snd_soc_component_driver mt8196_afe_component =3D {
+>  	.name =3D AFE_PCM_NAME,
+>  	.probe =3D mt8196_afe_component_probe,
+> +	.suspend =3D mtk_afe_suspend,
+> +	.resume =3D mtk_afe_resume,
+>  	.pcm_new =3D mtk_afe_pcm_new,
+>  	.pcm_free =3D mt8196_afe_pcm_free,
+>  	.open =3D mt8196_afe_pcm_open,
 
--- 
-2.53.0.697.g625c4fb2daa
+[Severity: High]
+Can mtk_afe_suspend() and mtk_afe_resume() race with runtime PM here?
 
+Both helpers call afe->runtime_suspend() and afe->runtime_resume() directly
+without runtime PM serialization, checking only pm_runtime_status_suspended=
+()
+and afe->suspended.  Even for a syscore device, device_prepare() takes a
+runtime PM reference and device_complete() drops it.
 
+If playback stopped within pmdown_time, snd_soc_suspend() drops DAPM's
+reference, leaving afe->dev RPM_ACTIVE with usage_count =3D=3D 1 when
+mtk_afe_suspend() calls mt8196_afe_runtime_suspend() directly.
+
+On resume, snd_soc_resume() queues deferred_resume_work and returns, so
+device_complete() can drop usage_count to 0 and schedule rpm_suspend() on
+pm_wq concurrently with mtk_afe_resume():
+
+pm_wq                             system_wq
+device_complete(afe->dev)
+  pm_runtime_put(afe->dev)
+    rpm_suspend()
+      status =3D RPM_SUSPENDING
+      mt8196_afe_runtime_suspend()
+                                  snd_soc_card_resume_deferred()
+                                    mtk_afe_resume()
+                                      pm_runtime_status_suspended() -> false
+                                      mt8196_afe_runtime_resume()  <-- race
+
+When both callbacks overlap, regcache_sync() MMIO writes race against
+mt8196_afe_disable_reg_rw_clk().
+
+If pm_wq finishes first, mt8196_afe_runtime_suspend() runs twice in a row,
+underflowing the reg_rw clocks (including shared MT8196_CLK_TOP_ADSP_SEL).
+mtk_afe_resume() then sees RPM_SUSPENDED and returns without clearing
+afe->suspended, stranding it true across later suspend/resume cycles.
+
+A similar race can happen on suspend if an async rpm_suspend() is already in
+RPM_SUSPENDING when snd_soc_suspend() calls mtk_afe_suspend() before
+device_suspend(afe->dev) runs pm_runtime_barrier().
+
+[Severity: Medium]
+Does a failed mtk_afe_resume() cause an unbalanced clk_disable_unprepare() =
+on
+the APLL clocks?
+
+If mt8196_afe_runtime_resume() fails during resume of an active I2S or TDM
+stream (in mtk_afe_resume() and in dapm_pre_sequence_async()'s unchecked
+pm_runtime_get_sync()), afe->regmap stays in cache_only mode.
+
+snd_soc_card_resume_deferred() still runs SND_SOC_DAPM_STREAM_RESUME, where
+dapm_seq_run_coalesced() sets w->power =3D 1 and ignores PRE_PMU errors.
+mt8196_apll{1,2}_enable() enables AUD_ENG{1,2} and AUDIO_H, fails with -EBU=
+SY
+writing volatile AUDIO_TOP_CON4, and rolls those clocks back.
+
+Because w->power stays 1, the later POST_PMD calls mt8196_apll{1,2}_disable=
+()
+and disables those clocks a second time, underflowing CCF counts and risking
+gating shared MT8196_CLK_VLP_MUX_AUDIO_H out from under other consumers.
+
+Open PCM streams also continue running against a cache_only regmap and
+disabled AFE clocks until closed.
+
+[Severity: Medium]
+Could a failed mtk_afe_resume() leak MT8196_POWER_DOMAIN_AUDIO in the
+powered-on state?
+
+mtk_afe_suspend() leaves afe->dev RPM_ACTIVE with its genpd on.  If
+afe->runtime_resume() fails in mtk_afe_resume(), it calls
+pm_runtime_set_suspended(), which marks the device RPM_SUSPENDED in software
+without calling genpd_runtime_suspend() or genpd_drop_performance_state().
+
+When the open stream closes, pm_runtime_put_autosuspend() sees RPM_SUSPENDED
+and skips genpd_runtime_suspend().  Because dev_pm_syscore_device(dev, true)
+also skips genpd_suspend_noirq() on subsequent system sleeps, the audio pow=
+er
+domain stays on until a later successful runtime resume and suspend cycle.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-upstream-m=
+t8196-afe-v1-0-77616eb9d3d5@retsim.com?part=3D2
