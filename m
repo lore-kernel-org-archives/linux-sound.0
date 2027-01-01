@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798777983;
-	b=CtQ0uhDovKOsmDSs9lBmQ5PoKHi7yauER7IT+D1yD1Ku6I9xT1m3LUFRTbZ7V8Wkk4VZ
-	 8rEkUOnGUu5el5I2ULGGOe8n/ifrCGKnx7Cu5Gm+brouqcvgTNfU4VTjFbkfcROvn48d+
-	 PXG681oRvMtxB1uA7bQdafjzw6HBM6haulzAfmHFOLzHgjye0J7Q+tK9ll4P0g84ZXDaT
-	 v+DpnGgVwVF0K7JIWNq6z4ZhpIPwqLAircEuNIbrv+G1o/kQUQCCfvxQmLYOMDUPZLCqm
-	 RJGo643k6bCWXgKx1o75/MnWRJ/yGuOwK5gF7/5V5MA03iBcoO8eq47L0e62/fBRyhQ==
+	t=1798778081;
+	b=Hpd9Vm2PWEZh2pJuwwmHCaPA4nVAtp6otWEkthy2E81Xwea3Ch2YG+pFsEjMGuUZCC5y
+	 hw9m5zkf+DBG9nLyPhzvLcPhEzQhQjjsqa7ecVErMgCNw0X24P4mPA8oCvvlmuOST4aI2
+	 zKYzuk2flfRBph6oMY0/8jWsDfJkB8HFsSC6u14dhQjxdInsnSqnSWQS0Zol5qOp7CC7a
+	 To6dh1IVuOFnzc2zY9lo6FlRj4MHCcus2vaLrp9yuBi2aDIqhvG8RQQre7GB75yOmUcfj
+	 cTOBQLr8VfL1rpi+5lLXiJy8ekcwL6XW2k4ph0ktPKKV+aybNCM6dKjjWYX50CEnzmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798777983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798778081;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pkX52wePnaEkB0KpGYeKYdYzYzeD8YlixszUJrodXBM=;
-	b=umj59x+r6lbLfpQDUS6wTO0HmZ9DS7D8zviSGvj9ozt4/ayABD0FuBp5qV1UBwYNimRi
-	 SRQanyM4hPXStDJ5IfGd4zAtcDLR5Ji4Mo1CtbfivflAbgPah6IT3pIoMdrkUEQFJEQgO
-	 xiyKNCJtU0++5eWx1rU/jbU3PE89oquPdRw2Aok6pj0KXwanZm+MdaH4lgHFzQMJ6Ef/s
-	 q9poLgol6a0iRoJUR3oiCGtq+D1jMm2wyl/A4d58muKIpmt/qgIAjCGHyOhDmLIA8e88P
-	 4YP3QVwp9qi8z3sh5PrZNxRa3dYUrjwQBnN3hP6Us0e4i2nIIa1G3R8EpPHAlbuGw6A==
+	bh=ltHXNR/NLCIl5ijMjKZ+1Wt7ijnnykjS3AiGn2wUtQw=;
+	b=J/C7DHEblmrTjETbHYMclcAv8avDOlup2+oN0FuI02/v5Ixl1nHW75lciqJLqSm3355o
+	 Z1Byqeqd3FwZIznkvdtNMEeeQIRRR/SxCQknTqBxKhd4UdBmmAkXX6LAdwLIOwMXh3DHl
+	 6EoWxeRHbV/3Ep2cskiKrrumRypchxM+Pa5e5Z60fq5BtXfczk/5PncBV44P+qNoscOtI
+	 S+tBwOl28Ni7qwJxnjoKdXi+l7/f8SwNSyicXm1+HWrxGbVzDoappQSd1i1+htygw0njj
+	 LssbiamVElnGhPwm0EuBTs866qY+Rfosivd+Vr/R8a2NSZKp765fQ2pQyaopBrTfM2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/m2Ob0A";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMorOY7q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987B7606A31F
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 04:33:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DF5606A31F
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 04:34:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/m2Ob0A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF1991F000C4;
-	Fri,  1 Jan 2027 04:33:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMorOY7q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DA891F000C4;
+	Fri,  1 Jan 2027 04:34:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798777983;
-	bh=pkX52wePnaEkB0KpGYeKYdYzYzeD8YlixszUJrodXBM=;
+	s=k20260515; t=1798778081;
+	bh=ltHXNR/NLCIl5ijMjKZ+1Wt7ijnnykjS3AiGn2wUtQw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S/m2Ob0AdvuTQ0Y7uqGgR6xgGJIW+L22L3JADIm6lBJ6UDTNR2UvD3HGQG55E+pD3
-	 aiVgAf9L4nE1x0YBjOYzO7SVqlycb7hbJOg7ONqASHDeTC5gRxAaeoyl1G2HiTJGYH
-	 qVOunDGa0iQ+t8Ol8Qj6j2q3DW407TCoXQIr7Kzva6eJqxwNJ2OpfEIDGhK1Z5V82c
-	 1on51dFvIqNid6V6V3MNQmHi0cSdOivsxt2Eq/jxN4USWCVVGe4D/hUDx1o9cs4zBp
-	 a/6ofVTe6XWJDyhn1ABEA3kSl/5qYbHrfjQ5T4RzyXWdhnCDk+UQcvTdbC0YNDilO+
-	 VxBnye9dYxTZA==
-Message-ID: <sashiko-outbox-294499@kernel.org>
+	b=SMorOY7qgbDaRDlEDhjru8mDm8UiAwA22nQlvA+n1Vao3KHIMb63W6+ywsVvwjPKY
+	 YLSmrHoc/ncfYjOQWAzHvDtuaVGXKsmLnrT/HP/7Py7WQPJ3gCWPCvUAiXIJGzqR4l
+	 Mh8WgihfIzr6mvCMb0IA88V6VrIMQY8guSr3+laxw9jurE39PntULOzqCrDRl/UHkx
+	 VTTpnfir+EiT9IzdBoHWQJMcRHG56Ylx+NMXOCbUajtqat4sDWMeWx4xsrdfVRNaaN
+	 5RtyvPyICNssfPinLZElkIrdALjAcBgJRh2ryiLmNkrajTDzcQuzUysZIosu9ZEnuy
+	 93bct5ixSRVxA==
+Message-ID: <sashiko-outbox-294501@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] ASoC: codecs: rt5682s: Don't reset the codec when
- the card goes away
+Subject: Re: [PATCH 1/3] ASoC: codecs: rt5682s: Register the DAI clocks in
+ the i2c probe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lewis Lakerink" <lewis@retsim.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20270101-upstream-rt5682s-card-rebind-v1-2-795f0f015a4a@retsim.com>
+In-Reply-To: <20270101-upstream-rt5682s-card-rebind-v1-1-795f0f015a4a@retsim.com>
 References: <20270101-upstream-rt5682s-card-rebind-v1-0-795f0f015a4a@retsim.com>
- <20270101-upstream-rt5682s-card-rebind-v1-2-795f0f015a4a@retsim.com>
+ <20270101-upstream-rt5682s-card-rebind-v1-1-795f0f015a4a@retsim.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,130 +61,104 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 04:33:02 +0000
+Date: Fri, 01 Jan 2027 04:34:41 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ASoC: rt5682s: unsynchronized IRQ in rt5682s_remove()
-  re-queues work
-- [Medium] ASoC: rt5682s: stale regcache writeback in rt5682s_remove()
-  after reset
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] ASoC: rt5682s: delayed work revival race in rt5682s_suspend()
-  [1]
+- [Medium] ASoC: rt5682s: UAF of component in DAI clk_ops during devres
+  teardown
+- [Medium] ASoC: rt5682s: racy rt5682s->component load before
+  rt5682s_clk_check()
 --
 
-commit 209f986221d4a6a0303af3355e935728313b3f42
+commit a51132e7f06ab053d2b1eafa1634f3c7d629b4d9
 Author: Lewis Lakerink <lewis@retsim.com>
 
-ASoC: codecs: rt5682s: Don't reset the codec when the card goes away
+ASoC: codecs: rt5682s: Register the DAI clocks in the i2c probe
 
-This commit removes the codec reset from rt5682s_remove() and instead
-disables jack detection and cancels the jack detection delayed works.
+This commit moves DAI clock registration from rt5682s_probe() into
+rt5682s_i2c_probe() so the devm-managed clocks are only registered once
+per i2c device.  It also updates rt5682s_bclk_recalc_rate() and
+rt5682s_clk_check() to use rt5682s->regmap instead of rt5682s->component.
 
 > diff --git a/sound/soc/codecs/rt5682s.c b/sound/soc/codecs/rt5682s.c
-> index bace0ad463014..ace7451030653 100644
+> index 136a0bffc7477..bace0ad463014 100644
 > --- a/sound/soc/codecs/rt5682s.c
 > +++ b/sound/soc/codecs/rt5682s.c
-> @@ -2874,7 +2874,17 @@ static void rt5682s_remove(struct snd_soc_componen=
-t *component)
->  {
->  	struct rt5682s_priv *rt5682s =3D snd_soc_component_get_drvdata(componen=
-t);
+
+[ ... ]
+
+> @@ -3306,6 +3304,10 @@ static int rt5682s_i2c_probe(struct i2c_client *i2=
+c)
+>  		break;
+>  	}
 > =20
-> -	rt5682s_reset(rt5682s);
-> +	/*
-> +	 * Don't reset the codec here. It's set up in the i2c probe, and that
-> +	 * doesn't run again for the next card.
-> +	 */
-> +	rt5682s_set_jack_detect(component, NULL, NULL);
-> +	cancel_delayed_work_sync(&rt5682s->jd_check_work);
-> +	if (rt5682s->jack_type)
-> +		rt5682s->jack_type =3D rt5682s_headset_detect(component, 0);
-
-[Severity: Medium]
-Can these regmap_update_bits() calls undo the hardware reset performed in
-rt5682s_i2c_remove()?
-
-When the I2C device is unbound while the sound card is still bound,
-__device_release_driver() runs rt5682s_i2c_remove() ->
-rt5682s_i2c_shutdown() before devres_release_all() triggers
-devm_component_release() -> rt5682s_remove().  rt5682s_i2c_shutdown()
-calls rt5682s_reset() without resetting or invalidating the regcache,
-leaving pre-reset active values cached.
-
-rt5682s_set_jack_detect() and rt5682s_headset_detect() then call
-regmap_update_bits() on non-volatile registers such as
-RT5682S_RC_CLK_CTRL and RT5682S_PWR_ANLG_1, writing stale power, IRQ, and
-SAR bits back to the reset codec over I2C.  On boards with shared or
-always-on supplies, this leaves those blocks enabled after I2C removal.
-
+> +	ret =3D rt5682s_dai_probe_clks(rt5682s, &i2c->dev);
+> +	if (ret)
+> +		return ret;
 > +
-> +	/* jd_check_work or the IRQ may have queued this again */
-> +	cancel_delayed_work_sync(&rt5682s->jack_detect_work);
->  }
+>  	INIT_DELAYED_WORK(&rt5682s->jack_detect_work, rt5682s_jack_detect_handl=
+er);
+>  	INIT_DELAYED_WORK(&rt5682s->jd_check_work, rt5682s_jd_check_handler);
 
 [Severity: Medium]
-Can an in-flight rt5682s_irq() thread still re-queue jack_detect_work
-after this cancel_delayed_work_sync() returns?
+Can registering the DAI clocks before devm_snd_soc_register_component()
+cause a use-after-free of rt5682s->component during device removal?
 
-rt5682s_irq() is a both-edge threaded IRQ that stays active across card
-unbind, and disabling JD1 or push-button interrupts (which remain enabled
-until rt5682s_headset_detect()) does not synchronize with a running IRQ
-thread.  If rt5682s_irq() re-queues jack_detect_work after
-rt5682s_remove() finishes, it can race with card teardown:
+Because devres unwinds in reverse order on i2c unbind or module unload,
+struct snd_soc_component is unregistered and freed before the DAI clocks
+are unregistered, with free_irq() running in between.  Neither
+rt5682s_i2c_remove() nor rt5682s_remove() clears component or master[].
 
 CPU0                                CPU1
-snd_soc_component_remove()
-  rt5682s_remove()
-    cancel_delayed_work_sync(...)
-                                    rt5682s_irq()
-                                      mod_delayed_work(...,
-                                          &rt5682s->jack_detect_work, ...)
-                                    rt5682s_jack_detect_handler()
-                                      card =3D component->card
-  component->card =3D NULL
 devres_release_all()
-  kfree(card)
-                                      snd_soc_card_is_instantiated(card)
-                                        card->instantiated
-                                          <-- use-after-free
+  devm_component_release()
+    rt5682s_remove()
+  devm frees component
+  free_irq()
+                                    rt5682s_wclk_prepare()
+                                      rt5682s_clk_check() -> true
+                                      snd_soc_component_update_bits(...)
+                                        <-- use-after-free
+  clk_hw_unregister()
 
-On machine drivers that allocate struct snd_soc_card with
-devm_kzalloc_obj() (such as acp_sof_probe()), this can read freed memory.
-Even without hitting that window, once component->card is NULL,
-rt5682s_jack_detect_handler() re-arms itself every 15 ms indefinitely
-while no card is bound.
+If AIF1 was configured in provider mode (SND_SOC_DAIFMT_CBP_CFP), a
+concurrent clock consumer or clk_summary read landing in that window
+passes rt5682s_clk_check() and dereferences the freed component (for
+example via snd_soc_component_update_bits() or component->dai_list_head).
 
-Calling synchronize_irq(rt5682s->irq) (when rt5682s->irq is non-zero)
-after disabling JD1 and push-button interrupts and before the final
-cancel_delayed_work_sync() would close this race.
+Using rt5682s->regmap and the i2c device in the remaining clk_ops
+callbacks, or registering the clocks after the component, would avoid a
+dangling component pointer during teardown.
 
-[Severity: High]
-This problem wasn't introduced by this patch, but rt5682s_suspend() just
-below cancels these two works in the opposite order [1], allowing
-jack_detect_work to be revived during suspend.
+[Severity: Medium]
+Does exposing the DAI clocks before rt5682s_probe() also allow a NULL
+pointer dereference in the remaining component-using clk_ops callbacks?
+
+All six callbacks (such as rt5682s_wclk_recalc_rate() and
+rt5682s_wclk_prepare()) load rt5682s->component into a local variable
+before calling rt5682s_clk_check(), with no lock or memory ordering
+shared with rt5682s_probe() or rt5682s_set_dai_fmt().
 
 CPU0                                CPU1
-rt5682s_suspend()
-  cancel_delayed_work_sync(
-      &rt5682s->jack_detect_work)
-                                    rt5682s_jd_check_handler()
-                                      schedule_delayed_work(
-                                          &rt5682s->jack_detect_work, 0)
-  cancel_delayed_work_sync(
-      &rt5682s->jd_check_work)
-  regcache_cache_only(..., true)
-                                    rt5682s_jack_detect_handler()
-                                      <-- I/O on cache-only regmap
+rt5682s_wclk_recalc_rate()
+  component =3D rt5682s->component
+    /* NULL */
+                                    rt5682s_probe()
+                                      rt5682s->component =3D component
+                                    rt5682s_set_dai_fmt()
+                                      rt5682s->master[RT5682S_AIF1] =3D 1
+                                    rt5682s_hw_params()
+                                      /* rate !=3D 44.1/48 kHz */
+  rt5682s_clk_check() -> true
+  dev_warn(component->dev, ...)
+    <-- NULL pointer dereference
 
-Once rt5682s_suspend() puts the regmap into cache-only mode, the revived
-jack_detect_work runs against the suspended regmap and its register
-accesses fail.
-
-[1] https://sashiko.dev/#/bug/linux-11bd40b7-02d6-4f14-9fd7-0319109df895
+Because CLK_GET_RATE_NOCACHE is set, a debugfs clk_summary read can enter
+rt5682s_wclk_recalc_rate() immediately after registration, cache a NULL
+component, and dereference component->dev once the card binds.  The same
+race affects the other five callbacks if a consumer calls them early.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-upstream-r=
-t5682s-card-rebind-v1-0-795f0f015a4a@retsim.com?part=3D2
+t5682s-card-rebind-v1-0-795f0f015a4a@retsim.com?part=3D1
