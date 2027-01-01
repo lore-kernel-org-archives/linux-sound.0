@@ -1,87 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762601;
-	b=1vNhkooXHyKSkVewuqR1sfBKOgwK93rBZOPPW9dHEJE+/ACCw38gz1soLsNLyS+aX2ec
-	 s8AclpZc/lTgSRghnvDKj5MQtG7dDCQzzrMiQRFAM0xDHxAUvzENsCprmL6ad+UMlkGii
-	 dwS3lqNXlbGhRH+9BOJR2BSE5KEXoqb3cXC/Mzs/vH6BHMK3GpWzauMzg4uYfBNcfoxxD
-	 5cllvgdClC6tn9RoI/UUYGcKN6tFJ9s468K7YwDZkwmphOtoFjLf/npmv16L1i54EoyTs
-	 uWNtQOR117q2wUQallWGlo1mRkgYSZpqe8wnQJl5dE9GLDQya2R2my9thFlZkKmvW8w==
+	t=1798762714;
+	b=5XhkO+IpSh8NnMQ1kgYmJQiAfm7S9JhSt6cnoHSbWuyuixUKFjLE1d/fTpo89+HP4wvV
+	 90mh15Ox3jA3qicot1CtGTje0vZ7+4A/k1rjvMcO5+p4xzs++Nu+yYgIjMGxHrgjEiEuH
+	 b9u4aKg8arUlpd6rsxW2XCgjG6gilk/XApO5bCxgEM3sD7V8hYmCOwz2pXxIAvcU/M1WN
+	 egpGiVLV99cuV7xQUX/T6ZJg8O97/+PHrXt3AYi8PqfAJgMACKO2mURz9CoKSUVRu6mS3
+	 +UKEty6iOlnRzsPgDtehwbDhuZ1t/vTRAqt8cpOXsCBxWcBUXdHmg/qVxLR+5jevpCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762601;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=5aaxXqYp9TpJLOZNxcIJcuqYr3tYTsEbhUXvfxawOZw=;
-	b=W0ICds6nQXFduvj0tSDZLO+4a0Lmvj6843QlLw+pzIHyznLrOdXhmq0ZZAd4dnNcNTL2
-	 bJ87fFwjPh/dgQIxD5OeVE7N0q4JN3N9rMlattLBReIMROA9uUlBifHQUEMCNqmZ2HGCr
-	 PAlxUoOddIHC5xFLtOeyYxz0XzgTfcxDjRlY4vKkWttb1GxYYZ2/tmXkt6oP8KhpzSeVZ
-	 gVasdsGCdPmFKbtMLUtqmiya34XYQ/z4oSy+Pz1Gg8CRh/GQdQYilPSOwaSLt2+f3z11g
-	 /5wWdZJ5rfrwOktY/4VJwdJNzAYAzBKhluN4wyYcpZWDLqayBRDahXErSWRBo6bh3XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762714;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6ZG5gEHppg3HSL4LBK+PzqnX4PAw/tqeHHDH30X0fWw=;
+	b=ntt7tmrrTpM0Mi0D7m4JNx6QFOTAiNoOUgBXTh2/Bud+LGFPT/COeRJsHRGChghxknKh
+	 oia+bSFtU1ZmVU464uMehd4SXELMSOc8GEvMNeg+rHAqLGllg7YAZsVl3ZMCX+yIchG/+
+	 g8P3Ll2uBTv7YqbNwGDJT/8pDVLaMgMPsjSXZ3CSzf6iGtz7Hbdbw2Rgdc4g6lMiDjJA5
+	 Ajwan+qS0yFocvls3aBWkBI2Mk2lBr7bLAqLeb2zmiJc7kOu/u60P0mjy4YGWjMbVQgrV
+	 Unxhsiq9yne165pJ19+T9z5z0Riatsu3kV7WsEDMt3vmsAKMp+8i6qQrX1qVuua4kjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDkX9DLQ;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lzt22jZ6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED64D606A31F
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 00:16:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED64D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E19606A31F
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 00:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDkX9DLQ
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bf4883872eso5785345e9.1
-        for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 16:16:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762599; x=1799367399; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5aaxXqYp9TpJLOZNxcIJcuqYr3tYTsEbhUXvfxawOZw=;
-        b=fDkX9DLQTLWnPOq6zolUMJW+flREi7m6+hVSVNId7IaT1SE9svT9/Hv+6K8tTpWZxX
-         arg8ZZh8Ywk0D82hV5FIa3YGRvjUka/h0e5srMwET9rEGkztosIqgTO9co728cw3+0Np
-         /9Zbrc67OD7pihTxSGtyVsvN4h+UEaFbrn9eRKrskpiXHAYSY1lAwR97oMmdkXCYyxmJ
-         nePR12z6Ile9BXxXxOC4A55I1/7PgSH+XWu1Y9hoFxVQJPBcTe54Ppi9/PhbxyjvDb77
-         ZmnH0ERVMUkovrTi2B1uvYdTCGKyGko8hTWpsYtwg76WkrQu7+tBB49L4ugPIV+3VLiM
-         NvZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762599; x=1799367399;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=5aaxXqYp9TpJLOZNxcIJcuqYr3tYTsEbhUXvfxawOZw=;
-        b=WTywG130JjlNIBc/7VHta3236CYMj7o5K1b6NAZN3OxtCY+lzC55AEG2r91wtCb0D9
-         gSDQmXwo1rpuFDuPVQYJf/xv0Vx1h+WzXRWHXTyom34LOyJp7PdegvHtGNfemRtCKvGu
-         shxb45DIK8m+NXU24jm+A6RL/FHlfRuIwPTQn7K+MHijlZqRasoOO2tnOXmKdkAJyWen
-         QJ/Zqr6mAcDBgfb2A2uwrfbiOK0OLc8xAambwvE0Wfp34H4zZyrhcPU+fx3STFDaomCE
-         7+daRCvy0fC3+wfHlPc5PraqdiYZH2rG9HmbtKLT3idrix4nWXE6tH3N0jepgvuXbn03
-         rgfw==
-X-Forwarded-Encrypted: i=1; AL+hErGfOnGbE0eUB6sxlRnTVAZkT7IF2P1B6sd/jXyeD/meFOsQC0YVjpAjk911eNzv6bMCXNlWfjojb9LFLw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJoluzit+QTQOjNBC+c36eEUE9DLBaecKIBPEateqKcyhA3Eqi
-	dUDwa4ilJTo9jQxVbKrj/NObHFyYGgZPsgjG2i8ukB07KuQJwq3JTTGy
-X-Gm-Gg: AZFdTZcUTOmf3j9uXNH5v5fvCNecBB572VEapmlQ4J+jIyiaKiPwbE+fTtMymSrEXwY
-	F/4OM9RgOHx36FaVA3u7wCgT8Jp+rAd/y7QxGkcdHuD8y9e2H9/CDqp47ttIOhi0g/3jJOXcmcF
-	tRV2VI9JeiDdCPXyI2RKiB8DJtvWRcsD4I92FnmK1afHwC3KjJ+O0IAK2AqwttvOfwh6j3DlfUe
-	GfNYj8d/JQXjdlHJRJrZvHdI0o788sVM2TuSEJKkwGtk59hisoOA+9snIpI9owKwF6v6kX/RS8l
-	t4XPr7sGDhmXDUNzSgSvcjO8VidqeLXCrS7MHXPKlSqa1U4SWYdsEYl2inVzODZ6Sv1IYYXHvLU
-	hfuOyyj0RFz0G63h1Ujdbmq9a0LHHBNnp+V2aNVZ7X/4jDB0UsZscOUzlHxo0+f8RZtY0GFuOuV
-	CLCZqesxEi4mNDlCpR1wOTR2MVD34zLn4ahujmP+K2FES3bqug55vjMMMU5fbMv13/yrokM4Lvt
-	yd71AkkXen4BH5UM6zggHhSuqGMCTZ4xagHlq29NOnHvVlIu0WbCvKJ4XHNsyFySjmEgnyWB4mT
-	GGrhw1ORHEhmFqxIRz5EStBzzu+spUgEI7HkGL1T0FLO/rcawb23g6HiGg==
-X-Received: by 2002:a05:600c:6287:b0:4bb:e7b4:31e8 with SMTP id 5b1f17b1804b1-4bdcf80a2f5mr504589195e9.0.1798762599259;
-        Thu, 31 Dec 2026 16:16:39 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm937980445e9.15.2026.12.31.16.16.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:16:38 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:16:33 +0300
-Subject: [PATCH] ALSA: usx2y: Check p4out_sent from the shared memory
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lzt22jZ6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BFD21F000CA;
+	Fri,  1 Jan 2027 00:18:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798762714;
+	bh=6ZG5gEHppg3HSL4LBK+PzqnX4PAw/tqeHHDH30X0fWw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Lzt22jZ6yqE2siL+Fcja+DLtOAObgTjtxbf8LBUJHy48Si0J0/1mwsX6SmnY2pTy5
+	 6Q3S4NM2vgK9vN7JJTEAv++pg3Ex9FNvW021YKjrRz2IcE92tApG5reBs+3NwtmCO+
+	 Amts/zA5rzzC/tG9ZKNXG8xDZ/GQbsvW5QcbmCf/gDTCS7DOE4kKv6IX+vub254cfb
+	 h+QAlV/SLw6AWMR7SslYn7WbRt5L7YLggjVS5aVBw2FD0aa4j+IL4NSEvdkpRC6k3o
+	 FabLAFm3WmI+TTBrFR2gxbGnTR7Iac3WITxuIjdfKXiMLr3nDFjOOpAObgYpODXMlg
+	 EJhGsbESeSCdA==
+Message-ID: <sashiko-outbox-294355@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/6] ASoC: codecs: aw88166: reduce log spam
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aaron Kling" <webgeek1234@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20261231-aw88166-cleanup-v2-3-b968f5d8a411@gmail.com>
+References: <20261231-aw88166-cleanup-v2-0-b968f5d8a411@gmail.com>
+ <20261231-aw88166-cleanup-v2-3-b968f5d8a411@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -91,75 +60,111 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-usx2y-shm-index-v1-1-a0b2b3c39bcd@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqEMAyF4atI1gZsZ3DhVcRFbaNGsEqjUinef
- ToKb/Mt3p9AKDAJNEWCQCcLrz5DlQXYyfiRkF026ErXSn8qPCTqC2VakL2jiL0y37zB1cZCfm2
- BBo5Pse1ey9HPZPd/Bu77B2LffI5zAAAA
-X-Change-ID: 20261230-usx2y-shm-index-b1a41a4fd6ac
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Maoyi Xie <maoyixie.tju@gmail.com>, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762598; l=2053;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=xH+XbFphUCw3yJ+5qRrW/ZUh6wP++bhDha+CAX3pzGA=;
- b=4QtBFruGmlX7MpaAqFBfRpc/hBZUJrU2h85k+gODGWtO2K5QzGYFiBTlQusxWwtX2igFth+RX
- SfYA8MvlJTYANH4XukltED6z8bByKKk5QgsCabq91NBda9+JPQENtXS
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+Date: Fri, 01 Jan 2027 00:18:33 +0000
 
-i_usx2y_in04_int() picks the next US-428 output buffer from p4out_sent
-in the us428ctls shared memory, which user space maps writable. It
-checks p4out_last against both bounds but p4out_sent only against the
-upper one, and N_US428_P4OUT_BUFS is a plain int, so a negative value
-passes. The interrupt handler then copies from before the p4out array
-and sends those bytes to the device.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: aw88166: overwritten ret suppresses start failure
+  dev_err()
+- [Medium] ASoC: aw88166: unlocked DAI ops race with
+  aw88166_dev_configure_syspll()
+--
 
-Read p4out_sent once and also reject negative values, as is already
-done for ctl_snapshot_last in the same function.
+commit d5c030560c5b41eb1114732b573ed26b1a00ba58
+Author: Aaron Kling <webgeek1234@gmail.com>
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
----
-Follows commit 686cb1ecf76b, which checked the playback head read from
-the hwdep PCM mapping. The capture head in the same file looks similar
-but is safe, because the comparison with ARRAY_SIZE() is unsigned.
-p4out_sent in the us428ctls mapping is compared with a plain int and
-needs the lower bound.
+ASoC: codecs: aw88166: reduce log spam
 
-Based on current mainline (f69035c81d). No reproducer was run and I
-have no US-428 hardware. Build-tested with LLVM=1 W=1 and
-SND_USB_USX2Y=m.
----
- sound/usb/usx2y/usbusx2y.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This commit downgrades intermediate startup dev_err() calls in the aw88166
+driver to dev_dbg() and adds a single dev_err() when aw88166_start_pa()
+exhausts its retries.
 
-diff --git a/sound/usb/usx2y/usbusx2y.c b/sound/usb/usx2y/usbusx2y.c
-index c33ee03755..a44023ffca 100644
---- a/sound/usb/usx2y/usbusx2y.c
-+++ b/sound/usb/usx2y/usbusx2y.c
-@@ -231,8 +231,8 @@ static void i_usx2y_in04_int(struct urb *urb)
- 		       us428ctls->p4out_last != us428ctls->p4out_sent) {
- 			for (j = 0; j < URBS_ASYNC_SEQ && !err; ++j) {
- 				if (!usx2y->as04.urb[j]->status) {
--					send = us428ctls->p4out_sent + 1;
--					if (send >= N_US428_P4OUT_BUFS)
-+					send = READ_ONCE(us428ctls->p4out_sent) + 1;
-+					if (send < 0 || send >= N_US428_P4OUT_BUFS)
- 						send = 0;
- 
- 					p4out = us428ctls->p4out + send;
+> diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
+> index 2747f69cdcd79..de80083990911 100644
+> --- a/sound/soc/codecs/aw88166.c
+> +++ b/sound/soc/codecs/aw88166.c
 
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261230-usx2y-shm-index-b1a41a4fd6ac
+[ ... ]
 
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
+> @@ -757,7 +757,7 @@ static int aw88166_dev_start(struct aw88166 *aw88166)
+> =20
+>  	ret =3D aw88166_dev_configure_syspll(aw88166);
+>  	if (ret) {
+> -		dev_err(aw_dev->dev, "pll check failed cannot start\n");
+> +		dev_dbg(aw_dev->dev, "pll check failed\n");
+>  		goto pll_check_fail;
+>  	}
 
+[Severity: Medium]
+Can aw88166_dev_configure_syspll() race with aw88166_hw_params() on the
+DAI and PLL configuration fields in struct aw88166?
+
+aw88166_dev_configure_syspll() reads cco_mux_value, sr_value, fs_value,
+and bck_value under aw88166->lock, whereas aw88166_hw_params() updates
+them without holding aw88166->lock.  When aw_pa->status is active, writing
+the profile kcontrol runs under card->controls_rwsem while PCM hw_params
+runs under card->pcm_mutex:
+
+CPU0                                   CPU1
+soc_pcm_hw_params()                    snd_ctl_elem_write()
+  snd_soc_dpcm_mutex_lock()              down_write(&card->controls_rwsem)
+  aw88166_hw_params()                    aw88166_profile_set()
+    aw88166->cco_mux_value =3D ...           guard(mutex)(&aw88166->lock)
+                                           aw88166_start() -> ...
+                                             aw88166_dev_configure_syspll()
+                                               reads cco_mux_value  <-- race
+    aw88166->sr_value =3D ...
+    aw88166->cco_mux_value =3D ...
+
+Because aw88166_hw_params() resets cco_mux_value to bypass before setting
+sr_value and the divided PLL mode for 8/16/32 kHz rates, a concurrent
+aw88166_dev_configure_syspll() can program mismatched PLL divider and
+sample-rate registers, leading to PLL lock failure or corrupted audio.
+aw88166_set_fmt() and aw88166_set_tdm_slot() also update their fields
+without aw88166->lock; guarding these DAI ops with aw88166->lock would
+serialize them with aw88166_dev_configure_syspll().
+
+[ ... ]
+
+> @@ -1180,10 +1180,11 @@ static void aw88166_start_pa(struct aw88166 *aw88=
+166)
+>  	for (i =3D 0; i < AW88166_START_RETRIES; i++) {
+>  		ret =3D aw88166_dev_start(aw88166);
+>  		if (ret) {
+> -			dev_err(aw88166->aw_pa->dev, "aw88166 device start failed. retry =3D =
+%d", i);
+> +			dev_dbg(aw88166->aw_pa->dev,
+> +				"aw88166 device start failed. cnt:%d, ret:%d", i, ret);
+>  			ret =3D aw88166_dev_fw_update(aw88166, AW88166_DSP_FW_UPDATE_ON, true=
+);
+>  			if (ret) {
+> -				dev_err(aw88166->aw_pa->dev, "fw update failed");
+> +				dev_dbg(aw88166->aw_pa->dev, "fw update failed");
+>  				continue;
+>  			}
+>  		} else {
+> @@ -1191,6 +1192,8 @@ static void aw88166_start_pa(struct aw88166 *aw8816=
+6)
+>  			break;
+>  		}
+>  	}
+> +	if (ret !=3D 0)
+> +		dev_err(aw88166->aw_pa->dev, "start failure (%d)\n", ret);
+>  }
+
+[Severity: Medium]
+Does overwriting ret with the return value of aw88166_dev_fw_update()
+suppress the final "start failure" error log?
+
+When aw88166_dev_start() fails (for example due to missing I2S clocks or
+PLL lock failure), aw88166_dev_fw_update() still succeeds over I2C using
+the internal oscillator and returns 0.  On the last retry iteration, that
+resets ret to 0 before the loop exits, so the post-loop check is skipped
+and permanent startup failures produce no dev_err() output at all.
+
+Storing the firmware update status in a separate variable would preserve
+the start error for the final check.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-aw88166-cl=
+eanup-v2-0-b968f5d8a411@gmail.com?part=3D3
