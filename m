@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798829947;
-	b=a7ya7tj9OzsduFtEG4YNW0CqwGmApv8HsXkRD1NceLVn3rUm901NgbOdWfOJRuHKqyLh
-	 L4oPu4uKOoMlPJE4fZNqq7OlRfOqQ5nsMV35CIQiw6NvrOM3YE7gLviiojndQHYnbq6oS
-	 2Qo+84O2MCREfENHI8k8rHd/t2mpp5DvwVKCFXNoyNVVwRFMBa/3ehQmtEMUKPoQh1sEc
-	 p5iGmTcDeRKMu5LCWs0pf7QBH6TqSOje2oMXDfBDVPkYdL9vjjFxtmY6zoOhet42hCkLN
-	 kvcPlW4xn99QUIV3haYWKt3rlO+CM4+mB851Q0iFt1qihwUOpTUt0lR4cNYNj3kFkNg==
+	t=1798830170;
+	b=B+tCAHGqAfszGgh8CkNZhXjLVi7g7jiIBqDL8HeTWghOv/PQfsve82GTSvBYx+DEevBS
+	 WadYOG84tpiYs+Av4teNQgIG9uY+foNy0Mm0rTC7+Obe4eD7MwCvBZfeQ1xUeDxMPNErt
+	 +q1sEw22oJtWeOA27o89mbhRg2HyEoIA3TSNsgjN5wY4RQVfIaIf9av6w3ZVX5CBAdZTa
+	 7p6+RdZEs36ZebAvcuQZ++rvn76ZiReQmeSWh0/QBV62YwsOxMxPGhaFT+PhfOnnOnkj3
+	 PbIno0qmOuJINKpURVZ9UJwh8jcIBL6lIyLMm3srZCNbdFuMFPK5hkmbh8tm7GrXPRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798829947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798830170;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=oQE4/F0oCJ/zGHwsNo7hXI2OBp44QI+DXtsO1AoMz68=;
-	b=5tR6ofw0T91OHANH8HsbRud8uxP3dSmhvVYYDMZ0S52/UaP4n1lyZvNQWLW4J8BwPMdT
-	 jUDIxh9+bBIdKuEyWJ9Epdwv42aRSx9jdADMC6iYR6lToif5M8o33TqqjqXT0vFNG7sTK
-	 WowtiFeO92nYf/Ao+7HOxqpJ500gfV04BEkRdtXU3MwpJ9kvRUyqhaSyGnG+ditXPf+SK
-	 Ze0Cvp4NbSKIOuldHRBzquSauhjThEIMbav6bT+F1eeFbeNGG5MX5LC7aECYyn8hTAnDN
-	 s6CedVqnr3Dws3rKHJq2/aGlbyCpXO5fQ2ydwWhNEtRVLlqc/RMsgimdvx+GD0nGTLw==
+	bh=tjtsc1o6TToscO8hCOD8xec5NY2f9bie7MbxDNTKIeo=;
+	b=OEMJ9agYFiKmyhstva640Y6gVDYKfH8wMWlNBib0bm0wJLlOh/bmZHouODoJFX3ipV6W
+	 QF0zXmmjlM5yfhFsaq3bWcXHJu7DTbPcWu7aOVUMvijqhC2K7wtjDANnVUwINpF8mxQ3w
+	 taWdrWx+x7See9NViSuPW4/JknkQOZfg9zfaJt8ZNde2W6OrU0kS0m/qBCRayNxV1y0Br
+	 D1vNvQoBQRLaLu7Gh8jFoxWFV8EQb2R+5yPCKS1PUgj8eigJpVyR9m1Z58iq37XT7n7Ws
+	 fWmlGOu9/3Odl/R6auUUlJNtZQMH4z2VQiGFkmwallSykREdIBXWJrsRamaMQPDGH2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j7BO/k6C";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZVqRM+22;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1051E606A31F;
-	Fri,  1 Jan 2027 18:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A47606A31F
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 19:02:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7BO/k6C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1001F000C4;
-	Fri,  1 Jan 2027 18:59:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZVqRM+22
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911611F000C4;
+	Fri,  1 Jan 2027 19:02:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798829946;
-	bh=oQE4/F0oCJ/zGHwsNo7hXI2OBp44QI+DXtsO1AoMz68=;
+	s=k20260515; t=1798830169;
+	bh=tjtsc1o6TToscO8hCOD8xec5NY2f9bie7MbxDNTKIeo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j7BO/k6CNE+4s6RaJWm4YDBjM1cVIly2VWBymJyxb06q2JiOu4svR6Vnvue0IY0Rg
-	 R13jICQgTWiw0uLROZ/lwdnvtMiUBd21Lqg9PZdMeA644SAZFm/XFojgF/+Hy35SRc
-	 6qZjHQCuJ4yYGOrnNWto3cAp9JXtUuptmIkbxqm4Z+2hQUdnuyEuX/zuKrxRc6XkL/
-	 OTafjbtQw7XhyXzjX6PikiO4BacWs5PFxjyG97kFiU/4a/9HgvSjqnUMMGCYMgiM5p
-	 /WCIQbXSbJAWhN5QS2PEZzZAcURlf4FbTSexhNjUC7toMdrtBaqfotIgGVR/wTGAZl
-	 ld+gMRafEMNZQ==
-Message-ID: <sashiko-outbox-294944@kernel.org>
+	b=ZVqRM+22dDx7tUdYR/mZcfZgF63EFXHx31x9kW+3xVZ4BnbmyXwxhpxDumoy2vn/F
+	 CjHZSedwTqsK6nYBoyO6maflK2Blo+UAtMT3yBPrsdScOQfQFjR8vuBOG3CRgZLGuu
+	 nys3FaOidupD2XoArgkCd8V7MhXzUmJtmdNC1LAU0+/zyhdqiQ7V9dTNK1ftTkhPrO
+	 7b9MnT2jodzAYSMofDA3SXfSjNRnpdcdMO7oI0YvhdT/QXeNj8NQW5GwxbRo1kvDQ6
+	 EzHhvGhfa+Syux5zoRPsrdfdw65DvSq21c2k+Pw8jXfgx0KsWMjtN9BfC1Cw2AnTcS
+	 LyNmS/rKXn1yw==
+Message-ID: <sashiko-outbox-294947@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] soundwire: qcom: quiesce controller IRQs before bus
- deletion
+Subject: Re: [PATCH v2 2/3] ALSA: usb-audio: check the feedback range before
+ snap_fb_quirk
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nicola Nicodemo" <nicola084@gmail.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20270101184239.41819-2-nicola084@gmail.com>
-References: <20270101184239.41819-1-nicola084@gmail.com>
- <20270101184239.41819-2-nicola084@gmail.com>
+To: "Vitaly Babiy" <vbabiy86@gmail.com>
+Cc: linux-sound@vger.kernel.org
+In-Reply-To: <20270101-d90-feedback-v2-2-72a424a36c8a@gmail.com>
+References: <20270101-d90-feedback-v2-0-72a424a36c8a@gmail.com>
+ <20270101-d90-feedback-v2-2-72a424a36c8a@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,104 +61,77 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 18:59:06 +0000
+Date: Fri, 01 Jan 2027 19:02:49 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] soundwire: qcom: irqd_irq_disabled() guard skips wake_irq
-  sync on teardown
-- [Medium] soundwire: qcom: disabling ctrl IRQ early starves broadcast
-  completions
+- [Medium] ALSA: usb-audio: range check before snap_fb_quirk resets
+  valid freqshift
+- [Low] ALSA: usb-audio: commit message contradicts parent snap_fb_quirk
+  behavior
 --
 
-commit 5e81b9d3b411b9180e724bf34ae3fe46e2ff01c9
-Author: Nicola Nicodemo <nicola084@gmail.com>
+commit 2c9e370104f5e19fd84a6e7794d5035578957228
+Author: Vitaly Babiy <vbabiy86@gmail.com>
 
-soundwire: qcom: quiesce controller IRQs before bus deletion
+ALSA: usb-audio: check the feedback range before snap_fb_quirk
 
-This commit disables ctrl->irq and ctrl->wake_irq before calling
-sdw_bus_master_delete() in qcom_swrm_remove() and in the err_master_add
-error path of qcom_swrm_probe().
+This commit moves the feedback range check and ep->freqshift reset ahead
+of the snap_fb_quirk check in snd_usb_handle_sync_urb().
 
-> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-> index e48baf0883f12..4ff7004048ed7 100644
-> --- a/drivers/soundwire/qcom.c
-> +++ b/drivers/soundwire/qcom.c
-> @@ -2130,6 +2130,11 @@ static int qcom_swrm_probe(struct platform_device =
-*pdev)
->  	return 0;
+> With snap_fb_quirk that check is never reached for a wrong shift: valid
+> values shifted the wrong way are far from nominal, so the quirk catches
+> them first and replaces them with an in-range rate.
+
+[Severity: Low]
+Is this description still accurate after commit "ALSA: usb-audio: keep the
+last accepted rate on implausible feedback"?
+
+That commit changed the snap_fb_quirk branch to return early without
+modifying ep->freqm rather than replacing f with an in-range rate.  If it
+still replaced f with ep->freqn, a bogus initial rate would not persist
+until stream restart as the next sentence describes.
+
+> diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
+> index db052dcf5927f..5c57b0a75ec2b 100644
+> --- a/sound/usb/endpoint.c
+> +++ b/sound/usb/endpoint.c
+> @@ -1911,6 +1911,15 @@ static void snd_usb_handle_sync_urb(struct snd_usb=
+_endpoint *ep,
+>  	else
+>  		f >>=3D -ep->freqshift;
 > =20
->  err_master_add:
-> +	if (!irqd_irq_disabled(irq_get_irq_data(ctrl->irq)))
-> +		disable_irq(ctrl->irq);
-> +	if (ctrl->wake_irq > 0 &&
-> +	    !irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
-> +		disable_irq(ctrl->wake_irq);
->  	sdw_bus_master_delete(&ctrl->bus);
->  err_clk:
->  	/* tear down cross-link + mask peer IRQs before devres frees us */
+> +	if (unlikely(f < ep->freqn - ep->freqn / 8 || f > ep->freqmax)) {
+> +		/*
+> +		 * Out of range; maybe the shift value is wrong.
+> +		 * Reset it so that we autodetect again the next time.
+> +		 */
+> +		ep->freqshift =3D INT_MIN;
+> +		return;
+> +	}
 
 [Severity: Medium]
-Can the !irqd_irq_disabled() guard skip synchronizing an in-flight
-qcom_swrm_wake_irq_handler() thread during teardown?
+Can running the range check before snap_fb_quirk wipe a valid ep->freqshift
+during a mid-stream burst of bogus feedback and corrupt ep->freqm?
 
-Both qcom_swrm_wake_irq_handler() and swrm_runtime_resume() call
-disable_irq_nosync(ctrl->wake_irq), setting IRQD_IRQ_DISABLED without
-waiting for the handler thread to exit.  The new guard in err_master_add
-and qcom_swrm_remove() then skips disable_irq() and synchronize_irq():
+On a running 48 kHz stream (ep->freqn =3D 0x6.0000, ep->freqshift =3D 0), a
+first bogus packet such as 0x0.d15b falls below ep->freqn - ep->freqn / 8
+and resets ep->freqshift to INT_MIN before snap_fb_quirk can ignore it.
 
-CPU0                              CPU1
-----                              ----
-                                  qcom_swrm_wake_irq_handler()
-                                    disable_irq_nosync(wake_irq)
-qcom_swrm_remove()
-  pm_runtime_get_sync()
-  !irqd_irq_disabled(wake_irq)
-    /* false: skips disable_irq */
-  sdw_bus_master_delete()
-  pm_runtime_disable()            pm_runtime_mark_last_busy()  <-- race
-                                  pm_runtime_put_autosuspend()
+A subsequent bogus packet like 0x0.c100 then enters format autodetection,
+shifts to 0x6.0800 (within 1/128 of nominal), stores the bogus
+ep->freqshift =3D 3, and overwrites ep->freqm with a rate off by up to 0.78=
+%.
 
-This leaves qcom_swrm_wake_irq_handler() running runtime PM operations on
-ctrl->dev while teardown disables runtime PM and clocks.  Reading
-irqd_irq_disabled(irq_get_irq_data(...)) also inspects internal IRQ state
-without desc->lock.
+The first valid packet after the burst is then consumed just to reset
+ep->freqshift again, leaving ep->freqm corrupted until two consecutive
+valid packets arrive.
 
-Calling devm_free_irq() or running disable_irq() and synchronize_irq()
-unconditionally via a helper would quiesce both IRQs regardless of prior
-disable_irq_nosync() calls.
-
-> @@ -2160,6 +2165,11 @@ static void qcom_swrm_remove(struct platform_devic=
-e *pdev)
->  	}
-> =20
->  	pm_runtime_get_sync(&pdev->dev);
-> +	if (!irqd_irq_disabled(irq_get_irq_data(ctrl->irq)))
-> +		disable_irq(ctrl->irq);
-> +	if (ctrl->wake_irq > 0 &&
-> +	    !irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
-> +		disable_irq(ctrl->wake_irq);
->  	/* delete bus before dropping peer_ctrl; in-flight ops deref it */
->  	sdw_bus_master_delete(&ctrl->bus);
-
-[Severity: Medium]
-Does disabling ctrl->irq before sdw_bus_master_delete() starve
-ctrl->broadcast completions when a PCM stream is open?
-
-ASoC binds the card to qcom_swrm_dai_component via a stateless device
-link, so the card is still bound when qcom_swrm_remove() runs.
-Unregistering codec slaves inside sdw_bus_master_delete() triggers
-snd_card_disconnect_sync(), whose PCM release runs qcom_snd_sdw_hw_free()
--> sdw_disable_stream() and sdw_deprepare_stream().
-
-On non-QCOM_SWRM_MM_PRIMARY controllers, those SDW_BROADCAST_DEV_NUM
-bank-switch writes wait on ctrl->broadcast in qcom_swrm_cmd_fifo_wr_cmd().
-Because qcom_swrm_irq_handler() is the only producer of ctrl->broadcast,
-each write times out for 100 ms and returns SDW_CMD_IGNORED (-ENODATA).
-
-Unregistering the ASoC component before disabling ctrl->irq and deleting
-the bus would avoid this starvation.
+Separately, when data_ep_set_params() clamps ep->freqmax to ep->maxpacksize
+below stuck nominal+1 feedback, every stuck packet hits this check instead
+of snap_fb_quirk, suppressing dev_warn_ratelimited() and repeatedly
+resetting ep->freqshift to INT_MIN (hiding Feedback Format in procfs).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101184239.4181=
-9-1-nicola084@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-d90-feedba=
+ck-v2-0-72a424a36c8a@gmail.com?part=3D2
