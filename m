@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798776913;
-	b=ZTwQnNLp7N22e8mRjfZjTW+/d2VvapvsukPriGIyl9o70V14By8TiPh0M1aWL5HRXP/X
-	 Xjc1PbNMW6qhQdSEf8IjrpQpQ7siONn9QXkA4khs0BtApm+uK/Yp5e3nclRr+MVNccTWX
-	 PRTPItxrXeY9KAiVfvguqO+EnU/JTTMdfrQFizHi955nqkD+J9iE3h4QP/hbEbqac8kPf
-	 TA3QRZcY2tYNW/fQs/9ATohZ4e16jcb52p/apvSg6/NCzt6zeVnZ4Dy0xNcQjS0QRvSX/
-	 5JPErcIqMpES3l7mDiR1dk1m5IP9PGi4Zb7PZj+XBhk9j02y2zPi0Vo+SUpsZhES8sw==
+	b=FL3FApe2Rt2ak7ZhRD6W03xL2J+rKqv1EyCALrO39Nu7QTroD9pnRtyNKeGqoL/QyYE7
+	 ORLf4l0lxPYXzAvVcW7sNB/oPlxFvHZmRe9qVKKnF79bsufEajC5bgH/Hy21yfusBvoZp
+	 ODUIMP1lXB1SUUqUP9WzYS3pGyRRW2BDwVn3UYfOm0fHi+s5VXeannJGJw5i4Bnz9Bkbj
+	 E0Xzi/OG4mckDckC77IaoQCZBXrCNertyJdLLjMfkzPn0IYnyFGnqQsTRj7VPj/MANDos
+	 m8AIX6a+9jv/Il9q2FifiRgX6oZNIPXQ7ZOU/6NNoAOrbLHaJAbi7t3ncRVag9UGg6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798776913;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JrFFjR2kTqr9Xi9Ab4muxeKH1nIAVv3XW3erlNS1v+k=;
-	b=FQDYd2VsCqb12qatoYwnMFY/F4LSKe6hydD076fq61kVPSRniKQ5qZ58RqNyod6HY87g
-	 MWs9IbJZelNJTg/esTZWbeS/tBux+cPLKLG8zydShIXUuSMxGQM00mrDp1kHgLlJVQ6yG
-	 lWG6Blj8sYSI5yO6EPRIHcyaeJ7MgDUJ5duCPP21xZBT0BlX8t9tK62X7oIFZfR1NPxf6
-	 kJCKjKLOpMiot3/YiqYwuYLEV0gqZYk/+UI4pYWUP9ef6QnbKfhJk1VPsiWV1F4caixHW
-	 jCZaokvMuxCIRRSNlkcGxhY7NVk0VhBiMTLGDeT9KwwsL2ssy6P/WThE8HT5kCAkfDA==
+	bh=WBz50Yg20zQbo4Bgc9VZcpM0gwOXnYeIiCvaaHgAYos=;
+	b=TMzz0hkMHggVaFWHtJqp6aW1SKwfQ1my/NhjGV1/K+bQHQ2PJEAG8vBUIE3jwpZpY5z7
+	 No19lwGERqaX0a6OoaqXCjY08DFxdE5jRkYESmebYuqJVnjvrGaNhSOSCDGAKdJw9lr7f
+	 i2eWkq6qnxv/h8P25oqd70ilBTQjCgrKrbCDJqEIIss4oHND1mlMw232yDynXTKwm6zah
+	 KLcYeXR6555qITb3ucdLS6xb2Ury3l39OFsi7Z54PgnE2QR+PTMiMM/sf/+6/qpBeDG1b
+	 556i416UOmqaw6rxYA2zA1Whl+LbT+08vl0Bw8e6jRKfIXzr49YgqlsLpQY2RgPaCiw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ4aJVuT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qetn2XaP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3026606A692;
-	Fri,  1 Jan 2027 04:15:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE95606A688;
+	Fri,  1 Jan 2027 04:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ4aJVuT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qetn2XaP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798776912;
-	b=aUaY4h7UUgVKD8x3T/XmEXex5FuOpmHwbSt5upN5eskkPEwXhX4sdwvIjpWNg4Nl6Q1a
-	 3bJf8ntBafPCEwBx0gxwesRqkUbcAqyeKLmHGp+CQLdbQcg7HGsB3z5TMhlgXENF8OuHm
-	 c8r+WDMewZt7hGnqUzvPptuUoHlQpNb3HdT+PK4Yq7S5bywCjJTSd0JF/1VSq8VZ+TkEf
-	 yACKOa3j9Zn0Xomd5PgBr1I3EhPWtizxI06XmjZm9iYdUY8W/jdi7fh93TenEIj9szMGR
-	 4keImhJrQxHXOjw6esaE6Ogt3lvolpxyvduhmWzdGzpMV8RGkYG277D5z64KmagNojg==
+	t=1798776913;
+	b=uvdN3yKJqWAFX+Km5bRqZG7v5jgAlWQPMGuhXLVim+I2qIi4GhkHwMhewfk2O3qeHQgq
+	 n2rn1BxBL7/3Zk/buIC11wukrM4ehOrBkTqR3ZFPGRmO4zPb2Xt+CpB2XgEp1yAOcX/kw
+	 34RuA7n7h7Miew92B9XfHuHRyZNVW7T0CpWyKTYLxj1AMMp3b2nVwKlBL9IzisFh7DchM
+	 mQ/mN4UDwjBdnXcEI9iIjS4FwXpwKangXRBxzafjcLjxE6ND39QKpjG//dX16IekF0i0G
+	 hCKRIhdzHsUaNfQJ6tmEIi5cJijEK/ULsMNrQLjj92WmMrYgbih3SZ5bCe+9VxwS3ZA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798776912;
+	c=relaxed/relaxed; t=1798776913;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JrFFjR2kTqr9Xi9Ab4muxeKH1nIAVv3XW3erlNS1v+k=;
-	b=cKgvKy9Tog07AHUBtVuohF25meqHVWKsV88uo4haS+VwzPgpcXZHQ0T2FVKyOqaxmAzO
-	 tVErWPiPIyTaLvcwr3HM/oS/9Vr5wGZprg7ny1UyHpHEI9wWzMwQklnqPmlLe6VV/I7hl
-	 H83vI5eAFcrqGRK4A5kOJYMWrwhEIcgqdwu3X2vHHF2D3zow2TsThZZGSuSSDtX+MEsuJ
-	 TP35ARtJqY7aX/NWvutnTM1NRaOn0D57WC8/M1LxkUabWDcR50J2n/VJjcYTHhe8qF9I+
-	 etsGlcCzboYjg0URbYYU148owDQ2RZgZK9snf7YcvQqinIM05RzwFFZ/IdSvcwgfgLQ==
+	bh=WBz50Yg20zQbo4Bgc9VZcpM0gwOXnYeIiCvaaHgAYos=;
+	b=OfadOIshRcMqwvIjAuHXvKpZPbO6bR72kephjj1iOo3tr4bvJMr8YRqILOVrqEsqLHDs
+	 YvHuji0M/wN/2Wxe+z+uQqsRk+adSFg9G2yixyfrUj/kLwFkdMUp0N2xG/blzcMjLrvzy
+	 4KjBKQKfaaG/eCk+hWnz2GSlKFFgFit48r8hwxB4Y3sVHOKoFxXpBlmpRAKfbVUWbb+ct
+	 53hBW201gqufd7M/456ApovcZnXXWGikPzCwL0vgjbFJgIfulRjT3t72l3V1IQleeRWK3
+	 HU1QaDMDfFcWy54P8J+xfDJr8YSndHqNLW0tZAYblJbETF4/7glSI8rR2T73jLZnoPw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 414DA1F000E0;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D6D21F000D2;
 	Fri,  1 Jan 2027 04:15:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798776912;
-	bh=JrFFjR2kTqr9Xi9Ab4muxeKH1nIAVv3XW3erlNS1v+k=;
+	bh=WBz50Yg20zQbo4Bgc9VZcpM0gwOXnYeIiCvaaHgAYos=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nZ4aJVuTa9dv62eaG/Z+UCuoUy9NWZak92X6SSSd/R89uPcdVXaYXg/2vqwPr9EEG
-	 +dJ/7xLMIQp578+gbhFrNjfDYJr61os2cX2fwwVo9ezMXhbC1lowh5gVohx5FAuAxu
-	 O17xtIGhObt/pAmX3F8rTj/hXaz3mOSQwoeXWasJ6w6V37L44alt2C6glUMLi6AARa
-	 qXtxATwnSIZrktNRqGfpYKO5rmjEiyRml8VFLTzr3f18xjHb0heSaL6GBM9HABQ6El
-	 JUBqitX4Sx+ueb8DWOfCND4jjk0hzVcZkUo0PCRoppid8Cu8bRLeJXi5xh2VwW/IE8
-	 E3Vq73hS1vkWA==
+	b=Qetn2XaPmxQXvMVdyVq9gmaAqEpcmI8VBc30EOhhbgEy7WO1B+6BuoURDo6H6PIHo
+	 XT6/P2S5l6fkV3AvBz2X4zctxIM0UIi3Duw+Z2avcRLSvioIfBjDT3coyqogm2ZXPq
+	 P4mz9G+2yi0YBKA/73JudLyhhzOjyWgTJ5tWZpjJKtMI8HPPC7KfwbwY7kQUdxxRPb
+	 9YzOmje/GjEbgP2Gmc8HQL8EFNI8Bqtbxf0LzhIiZA6ZSLG3WsNIWr183FIIgGP6pA
+	 Z2gxImCsb8VWCgBDIJiOSVc0f2p2J3uk9mGVRqedyNplqJ6tFZdrI5ejGCbrIpRlpp
+	 CaDTbYAai539g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C010454FB9;
-	Fri,  1 Jan 2027 04:15:11 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0906354FBD;
+	Fri,  1 Jan 2027 04:15:12 +0000 (UTC)
 From: Lewis Lakerink via B4 Relay <devnull+lewis.retsim.com@kernel.org>
-Date: Fri, 01 Jan 2027 15:14:57 +1100
-Subject: [PATCH 2/3] ASoC: codecs: rt5682s: Don't reset the codec when the
- card goes away
+Date: Fri, 01 Jan 2027 15:14:58 +1100
+Subject: [PATCH 3/3] ASoC: codecs: rt5682s: Fix a NULL dereference if
+ calibration fails
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,21 +84,20 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-upstream-rt5682s-card-rebind-v1-2-795f0f015a4a@retsim.com>
+Message-Id: <20270101-upstream-rt5682s-card-rebind-v1-3-795f0f015a4a@retsim.com>
 References: <20270101-upstream-rt5682s-card-rebind-v1-0-795f0f015a4a@retsim.com>
 In-Reply-To: <20270101-upstream-rt5682s-card-rebind-v1-0-795f0f015a4a@retsim.com>
 To: Oder Chiou <oder_chiou@realtek.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
 Cc: Derek Fang <derek.fang@realtek.com>, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Lewis Lakerink <lewis@retsim.com>, 
- stable@vger.kernel.org
+ linux-kernel@vger.kernel.org, Lewis Lakerink <lewis@retsim.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798776907; l=2082;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798776907; l=1329;
  i=lewis@retsim.com; s=default; h=from:subject:message-id;
- bh=Vo7QhxOytlryS2tE9FqRghwT/OjKK4PgZ821Z1knE6g=;
- b=c2kKfI/F2HaVRwmFoLyjWturPSW4j57Pu3Ma9c7w7AkhKg349fb2GvAxSZqifqdgH4w7rZ6Hn
- J+m+n2+VgkBDA3z/iKEYe36PSrL/x1ksFh+K9mzIuFwJU3ajgiKJWba
+ bh=YBBGeHoEpG+OSCQsUJSiPRzc5d2phQBxENydM4U/dzU=;
+ b=2mYKqTEzrX05nNqzhWlgq3GuEln7JNS9Vik+mr3op8Ymp65RO1UHRiaQC+sSDg/DNKCO5BO90
+ 5gKWk8XpXHVDIcTHp0iyguipCDWaGm4ho6e+WQx1DTWrohYXALQK3v+
 X-Developer-Key: i=lewis@retsim.com; a=ed25519;
  pk=CexlkDNYh7/WrDMRbcGAlwteGmxj/CqQNuMsW1iGNOs=
 X-Endpoint-Received: by B4 Relay for lewis@retsim.com/default with
@@ -109,55 +108,38 @@ Content-Transfer-Encoding: 7bit
 
 From: Lewis Lakerink <lewis@retsim.com>
 
-rt5682s_remove() resets the codec, but the codec is only set up in the
-i2c probe, and that doesn't run again when the next card binds. The
-reset doesn't update the register cache either, so regmap_update_bits()
-skips writes that match the cached value.
+rt5682s_calibrate() runs in the i2c probe, before there's a component,
+but it uses rt5682s->component->dev to print the error if the
+calibration times out. Use the regmap's device instead.
 
-With the previous patch applied, 40 of the codec's 366 registers changed
-after unbinding and binding the card on an MT8196 Chromebook with
-nothing plugged in, and the headphone jack was reported as plugged in.
-With this patch none of them changed, and the jack was reported
-correctly.
+I haven't seen the calibration fail by itself. To test this I used a
+kretprobe to make HP_CALIB_ST_1 always read as busy. Without this patch
+the probe crashes:
 
-Syncing the cache when a card binds fixes the jack detection, but
-doesn't restore all of the registers. SAR_IL_CMD_2 and SAR_IL_CMD_3 are
-in the patch list, which is only written in the i2c probe, but they're
-volatile so they aren't in the cache.
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010
+  pc : rt5682s_i2c_probe+0x474/0x91c [snd_soc_rt5682s]
 
-The i2c remove and shutdown callbacks already reset the codec, so don't
-do it here. Turn off the headset detection instead, like suspend does.
+With it the error is printed, and the card still binds.
 
 Fixes: bdd229ab26be ("ASoC: rt5682s: Add driver for ALC5682I-VS codec")
-Cc: stable@vger.kernel.org
 Signed-off-by: Lewis Lakerink <lewis@retsim.com>
 ---
- sound/soc/codecs/rt5682s.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ sound/soc/codecs/rt5682s.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/sound/soc/codecs/rt5682s.c b/sound/soc/codecs/rt5682s.c
-index bace0ad463..ace7451030 100644
+index ace7451030..7d668b370c 100644
 --- a/sound/soc/codecs/rt5682s.c
 +++ b/sound/soc/codecs/rt5682s.c
-@@ -2874,7 +2874,17 @@ static void rt5682s_remove(struct snd_soc_component *component)
- {
- 	struct rt5682s_priv *rt5682s = snd_soc_component_get_drvdata(component);
+@@ -3054,7 +3054,7 @@ static void rt5682s_calibrate(struct rt5682s_priv *rt5682s)
+ 	}
  
--	rt5682s_reset(rt5682s);
-+	/*
-+	 * Don't reset the codec here. It's set up in the i2c probe, and that
-+	 * doesn't run again for the next card.
-+	 */
-+	rt5682s_set_jack_detect(component, NULL, NULL);
-+	cancel_delayed_work_sync(&rt5682s->jd_check_work);
-+	if (rt5682s->jack_type)
-+		rt5682s->jack_type = rt5682s_headset_detect(component, 0);
-+
-+	/* jd_check_work or the IRQ may have queued this again */
-+	cancel_delayed_work_sync(&rt5682s->jack_detect_work);
- }
+ 	if (count >= 60)
+-		dev_err(rt5682s->component->dev, "HP Calibration Failure\n");
++		dev_err(regmap_get_device(rt5682s->regmap), "HP Calibration Failure\n");
  
- #ifdef CONFIG_PM
+ 	/* restore settings */
+ 	regmap_write(rt5682s->regmap, RT5682S_MICBIAS_2, 0x0180);
 
 -- 
 2.53.0.697.g625c4fb2daa
