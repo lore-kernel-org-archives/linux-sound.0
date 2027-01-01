@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763073;
-	b=GXwoa1XXd0/eH4+Sn2WHwVRYjhTJdwgK6UkSM9Ze/ZqObwUh0kt3HtD6e5vfZpIyXAsl
-	 meJuXM2F+Q607ZSYMdJ6ijAT4KbQTKn8fEagKV5QgvXlqULLjO2HIIfuO90yJIrZdpLOR
-	 97GI2kOJ+QHmzZOqjbEFSvv5v0wJivKGoLGMDWJOFtgGFJggyEuu8w4gihcHmYVm5hpPn
-	 Z19PQH5IhTQge+h69itHdw0ljUHniAjMNw6YZtgjcH9stUcr7mNd6rwMv72iRxzgqa72z
-	 NkBdn2bTXm0RksFj+PsiL7q16UcYjqmm79GrdWWbMYCReSWtqLWGF97tzh0YC7S9mEw==
+	t=1798763131;
+	b=e8TN/Imi/0Ij4toJdGzxdsT4MRpGmm2GjdulIRbWY9JKIrNxkXIP4oqM8LqwyQqaCZfx
+	 QW1sGI+sGdYbbd2F980yRsmRE/VXxwuXyEU51lt7ecAiMrJCU2gS/MptMTf6LSOpuMZb/
+	 /edgOcKjtVOP6w0KiMTA6Y9lAZbpVFrmJ73lM7NdLcypOvSVb+dryZMa48k0mYRAQyHhN
+	 XyIP6YXttv52E1AA9ysIfPAQ0UmYzDscVNGdE0IAgxpku6ugiEY3KLMMII93KkbhskdM/
+	 SRYeQ5MbrJOZmu0UlHn0FlaxJW+OijqZ4sGfl+bGAOjgnsuDPY/XZdVx21U+alY7MHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763131;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ijvjkn22dQCP8FKZT0XSkEVExjPkjFOc5Xli+UtTxMo=;
-	b=KrsWmuJRp4z6uAIBlPjldrqzy0vlOvdrowkk4Wc6Dc1P1zbc6PD4tdyWyGEDn7+hb7iA
-	 dJ+XIVrObWv4eLJMvHtFamKzI8aueat8Nskg7D0WXvWueFsrn3wmECXQbtVwN+XB6QBlk
-	 eJiWeI8/SRTC3dATAusKXiK6xlmCbqnVTGavmbCUvkLROVVw6ZNbF33lCGGcK0LamxkX3
-	 f/rjcQ1yE9itUPP3mN1tdWBCt1gGrf6DXhj4VtVfvxZzKwOb3wdeP4r6szKC3TfDbWP0r
-	 QSMfwky4Nk/WSm/6zC+JeWGAYTmY2SEacK+2IvHHM7eJNY585r31eduXoNyOHarDK2w==
+	bh=jRkE7kXN25a5C8AR1t5WtCfNiITenA7fyhIKFckOj1g=;
+	b=uZ1kT1ywWr8oNVR+qNvPmmf0rsbIHE/MDPQgpk/zn76b0UddNW/qZRL7ezo1vyiEesd6
+	 C33EiDWzUFtxeyRuW6qiKXsCCpFrGdvvFMSw5f0YOx0Kf/BH5Se1B0WoaMjpRXlhoqR0W
+	 fS8FHTE3UAoNqaYNUPCTwlox84cJih0wsrpdDMz9Zlsp+gUtKvJ85JV7uYS/FJsjLMYxz
+	 UAFjUT1FjlX82gSBiKhz8EqdbRQxWu2fGib2y66uJ9L3ozVeQdJK5NbqtGpmUMYJKHlym
+	 uZm9vlRVoKuhSv9lEjAtuFIXXe+5q61g224JpVGZUs57WZNgocbh/nFaXkIMglrAb2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYdTkZ9K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR2GbGz9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B4FA606A31F
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 00:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB5A606A31F
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 00:25:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYdTkZ9K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 043751F000C4;
-	Fri,  1 Jan 2027 00:24:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR2GbGz9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9641B1F000CA;
+	Fri,  1 Jan 2027 00:25:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798763073;
-	bh=Ijvjkn22dQCP8FKZT0XSkEVExjPkjFOc5Xli+UtTxMo=;
+	s=k20260515; t=1798763130;
+	bh=jRkE7kXN25a5C8AR1t5WtCfNiITenA7fyhIKFckOj1g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OYdTkZ9KYz7WS7XrEm1GzayQHrYoRq1rn3Tg+LDZ7cYAssDt1guNv4PHwXRb7mzl6
-	 5scRcxlJx8s6YtoLKYdV3ZDu3M32Rc6lRlWl4k4ykfFHQOsFA32eaFoddsQq52v+uq
-	 KKK4314ZBv/bMW/zkFqHtgCFed6aqHYdjqDNjD7XoRLHQbdHyIQanaJDGtCUiyGLPs
-	 ov+P3kvC4Oso/LKJc13foNR8LmzQK5Mp3Ln+mCtlngxKmK7spvmlKePOxgdFkkD/i9
-	 0fM5q+gqqTaF2XrbjP3Ia59rxwT8aSS2ZzsjhPLIQTPP2KVuuJhumX+mBxilHaBQsl
-	 3He/Ti2qcZtEQ==
-Message-ID: <sashiko-outbox-294374@kernel.org>
+	b=WR2GbGz96OVVwpVZnXzOPMTZtyvSvpRKWdymonlLYoyrNfxnq3hrUDQSQBHnio/XM
+	 sBrGG1sj3aRZSk2JKPLRU6NgU7wxoWipCTkgcDU/wQGA4y1LTKx5FXtdwhvnCshD7n
+	 RAjTmAOTXVlDsZSgxLa1w/L1q82zlE3hQew2QkhPliixhXmckk1gWsz+P1S9QiAsin
+	 4QrFHVLwFmed1QI/uI0tmPPjQNlgUsGJmbGERvMoyVlS/2tfc2s2887WaTgweKTGEv
+	 SwhR7IidaorR2OZEHKT2oPevP6uKq1qToY+AJ7cEAOooeDgx56FxofxaU8XaM98MQx
+	 /gxCaDW3LxrTg==
+Message-ID: <sashiko-outbox-294376@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/6] ASoC: codecs: aw88166: add TDM support
+Subject: Re: [PATCH v2 6/6] ASoC: codecs: aw88166: make volume control
+ usable
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Aaron Kling" <webgeek1234@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261231-aw88166-cleanup-v2-2-b968f5d8a411@gmail.com>
+In-Reply-To: <20261231-aw88166-cleanup-v2-6-b968f5d8a411@gmail.com>
 References: <20261231-aw88166-cleanup-v2-0-b968f5d8a411@gmail.com>
- <20261231-aw88166-cleanup-v2-2-b968f5d8a411@gmail.com>
+ <20261231-aw88166-cleanup-v2-6-b968f5d8a411@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -60,280 +61,212 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:24:32 +0000
+Date: Fri, 01 Jan 2027 00:25:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] ASoC: aw88166: silent parent compile fix breaks series
-  bisectability
-- [Medium] ASoC: aw88166: aw88166_dev_configure_syspll() clobbers ACF
-  I2SCTRL2 settings
-- [Medium] ASoC: aw88166: off-by-one slot index check in
-  aw88166_set_tdm_slot()
-- [Medium] ASoC: aw88166: partial state update on error in
-  aw88166_set_tdm_slot()
-- [Medium] ASoC: aw88166: stale slotvld masks in aw88166_set_tdm_slot()
-- [Medium] ASoC: aw88166: 20-bit slot_width mapped to 48FS in
-  aw88166_set_tdm_slot()
-- [Medium] ASoC: aw88166: missing lock in aw88166_set_tdm_slot() races
-  with start
-- [Medium] ASoC: aw88166: missing lock in aw88166_set_fmt() and
-  aw88166_hw_params()
-- [Low] ASoC: aw88166: misplaced rx_mask closing brace in
-  aw88166_set_tdm_slot()
+- [High] ASoC: aw88166: profile switch resets ctl_volume to 0 (0 dB max
+  volume)
+- [High] ASoC: aw88166: broken volume_tlv dB scale and no-op
+  DB_TO_REG_VAL()
+- [Medium] ASoC: aw88166: odd MUTE_VOL breaks 0 dB reachability and
+  default volume
+- [Medium] ASoC: aw88166: leak aw88166->aw_cfg on component remove and
+  re-probe
+- [Medium] ASoC: aw88166: wrong unit for default ctl_volume in
+  aw88166_init()
 --
 
-commit 7d55e62cbb2226cbc9a4060731e7a58b708ad837
+commit 8d5f42e98e4736885bdea3f75035cebe036b5070
 Author: Aaron Kling <webgeek1234@gmail.com>
 
-ASoC: codecs: aw88166: add TDM support
+ASoC: codecs: aw88166: make volume control usable
 
-This commit adds TDM mode support to the aw88166 codec driver by
-implementing the set_tdm_slot DAI callback and programming the TDM slot
-and bit clock settings in aw88166_dev_configure_syspll().
+This commit inverts the aw88166 playback volume control, adds TLV dB
+metadata, renames the control to Digital Playback Volume, and simplifies
+aw_dev_set_volume() to use regmap_update_bits() without adding the
+profile's initial volume.
 
 > diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
-> index cc745007e0768..2747f69cdcd79 100644
+> index 520ad4194b43e..13f2bdbf79ee7 100644
 > --- a/sound/soc/codecs/aw88166.c
 > +++ b/sound/soc/codecs/aw88166.c
 
 [ ... ]
 
-> @@ -126,11 +133,35 @@ static int aw88166_dev_check_pll(struct aw_device *=
-aw_dev)
->  	return -EPERM;
+> @@ -648,26 +649,12 @@ static int aw_dev_dsp_check(struct aw_device *aw_de=
+v)
+>  	return ret;
 >  }
 > =20
-> -static int aw88166_dev_configure_syspll(struct aw88166 *aw88261)
-> +static int aw88166_dev_configure_syspll(struct aw88166 *aw88166)
+> -static int aw_dev_set_volume(struct aw_device *aw_dev, unsigned int valu=
+e)
+> +static void aw_dev_set_volume(struct aw_device *aw_dev, unsigned int val=
+ue)
 >  {
->  	struct aw_device *aw_dev =3D aw88166->aw_pa;
->  	int ret;
-
-[Severity: Medium]
-Should this parameter rename be folded into commit "ASoC: codecs: aw88166:
-support changing sample rate and bit width"?
-
-That earlier patch in this series names the parameter aw88261 while its body
-dereferences aw88166, so it fails to build on its own and breaks git bisect
-across the series.
-
-> +	/* Configure TDM slots (I2S is represented as no slots) */
-> +	ret =3D regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL2_REG,
-> +			~AW88166_SLOT_NUM_MASK, aw88166->slot_num_value);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL2_REG,
-> +			~AW88166_I2S_TX_SLOTVLD_MASK,
-> +			aw88166->tx_slotvld_mask);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL2_REG,
-> +			~AW88166_I2S_RXL_SLOTVLD_MASK,
-> +			aw88166->rxl_slotvld_mask);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL2_REG,
-> +			~AW88166_I2S_RXR_SLOTVLD_MASK,
-> +			aw88166->rxr_slotvld_mask);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Will these unconditional writes to AW88166_I2SCTRL2_REG overwrite slot
-assignments loaded from the ACF firmware when set_tdm_slot() is never
-called?
-
-aw_dev_update_reg_container() writes per-channel firmware register tables
-right before aw88166_dev_start(), while aw88166_i2c_probe() initializes
-identical slot-0 defaults for every amplifier instance.  On multi-amp I2S
-boards without DT TDM properties (such as qcs8550-ayntec-common.dtsi), both
-amplifiers are forced onto TX slot 0 instead of keeping their ACF firmware
-configuration.
-
-[ ... ]
-
-> @@ -1265,9 +1298,11 @@ static int aw88166_set_fmt(struct snd_soc_dai *dai=
-, unsigned int fmt)
+> -	struct aw_volume_desc *vol_desc =3D &aw_dev->volume_desc;
+> -	unsigned int reg_value;
+> -	u16 real_value;
+> -	int ret;
+> -
+> -	real_value =3D min((value + vol_desc->init_volume), (unsigned int)AW881=
+66_MUTE_VOL);
+> -
+> -	ret =3D regmap_read(aw_dev->regmap, AW88166_SYSCTRL2_REG, &reg_value);
+> -	if (ret)
+> -		return ret;
+> -
+> -	dev_dbg(aw_dev->dev, "value 0x%x , reg:0x%x", value, real_value);
+> +	unsigned int volume =3D min(value, (unsigned int)AW88166_MUTE_VOL);
 > =20
->  	switch (fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
->  	case SND_SOC_DAIFMT_I2S:
-> +	case SND_SOC_DAIFMT_DSP_A:
->  		aw88166->md_value =3D AW88166_I2SMD_PHILIPS_STANDARD_VALUE;
->  		break;
->  	case SND_SOC_DAIFMT_MSB:
-> +	case SND_SOC_DAIFMT_DSP_B:
->  		aw88166->md_value =3D AW88166_I2SMD_MSB_JUSTIFIED_VALUE;
->  		break;
->  	case SND_SOC_DAIFMT_LSB:
+> -	real_value =3D (real_value << AW88166_VOL_START_BIT) | (reg_value & AW8=
+8166_VOL_MASK);
+> -
+> -	ret =3D regmap_write(aw_dev->regmap, AW88166_SYSCTRL2_REG, real_value);
+> -
+> -	return ret;
+> +	regmap_update_bits(aw_dev->regmap, AW88166_SYSCTRL2_REG,
+> +		~AW88166_VOL_MASK, DB_TO_REG_VAL(volume));
+>  }
 
-[Severity: Medium]
-Is there a data race between aw88166_set_fmt() / aw88166_hw_params() and
-aw88166_dev_configure_syspll()?
+[Severity: High]
+Does switching profiles still reset vol_desc->ctl_volume to 0, now blasting
+full 0 dB output?
 
-Neither DAI callback acquires aw88166->lock, while aw88166_profile_set()
-restarts the amplifier under aw88166->lock without card->pcm_mutex:
+The commit message says not to reset the volume while switching profiles,
+but aw_dev_update_reg_container() was not updated:
 
-CPU0                              CPU1
-soc_pcm_hw_params()
-  aw88166_hw_params()
-    aw88166->cco_mux_value =3D BYPASS
-                                  aw88166_profile_set()
-                                    guard(mutex)(&aw88166->lock)
-                                    aw88166_start()
-                                      aw88166_dev_configure_syspll()
-                                        read cco_mux_value  <-- data race
-    /* 8/16/32 kHz */
-    aw88166->cco_mux_value =3D DIVIDED
+sound/soc/codecs/aw88166.c:aw_dev_update_reg_container() {
+	...
+	if (aw_dev->prof_cur !=3D aw_dev->prof_index)
+		vol_desc->ctl_volume =3D 0;
+	else
+		aw_dev_set_volume(aw_dev, vol_desc->ctl_volume);
+	...
+}
 
-Because HW_PARAMS is allowed in SNDRV_PCM_STATE_PREPARED while the
-amplifier is already powered on, concurrent profile switches can program
-torn clock or format values (or a transiently bypassed CCO mux for
-8/16/32 kHz streams) and fail PLL lock.  Acquiring aw88166->lock in
-aw88166_set_fmt() and aw88166_hw_params() would serialize these updates.
+Previously, aw_dev_set_volume() added vol_desc->init_volume, so 0 restored
+the profile default.  With init_volume removed, switching profiles via
+aw88166_profile_set() resets ctl_volume to 0 and the subsequent unmute in
+aw88166_dev_mute() writes 0 dB attenuation directly to the amplifier.
+
+aw_dev_update_reg_container() also still parses AW88166_SYSCTRL2_REG into
+vol_desc.init_volume even though nothing reads it anymore.
 
 [ ... ]
 
-> +static int aw88166_set_tdm_slot(struct snd_soc_dai *dai,
-> +	unsigned int tx_mask, unsigned int rx_mask, int slots, int slot_width)
-> +{
-> +	struct snd_soc_component *component =3D dai->component;
-> +	struct aw88166 *aw88166 =3D snd_soc_component_get_drvdata(component);
-> +	int chan;
+> @@ -1553,7 +1540,8 @@ static int aw88166_volume_get(struct snd_kcontrol *=
+kcontrol,
+>  	struct aw88166 *aw88166 =3D snd_soc_component_get_drvdata(codec);
+>  	struct aw_volume_desc *vol_desc =3D &aw88166->aw_pa->volume_desc;
+> =20
+> -	ucontrol->value.integer.value[0] =3D vol_desc->ctl_volume;
+> +	ucontrol->value.integer.value[0] =3D
+> +		(AW88166_MUTE_VOL - vol_desc->ctl_volume) / 2;
+> =20
+>  	return 0;
+>  }
+> @@ -1566,12 +1554,13 @@ static int aw88166_volume_set(struct snd_kcontrol=
+ *kcontrol,
+>  	struct aw_volume_desc *vol_desc =3D &aw88166->aw_pa->volume_desc;
+>  	struct soc_mixer_control *mc =3D
+>  		(struct soc_mixer_control *)kcontrol->private_value;
+> -	int value;
+> +	int value =3D ucontrol->value.integer.value[0];
+> =20
+> -	value =3D ucontrol->value.integer.value[0];
+>  	if (value < mc->min || value > mc->max)
+>  		return -EINVAL;
+> =20
+> +	value =3D AW88166_MUTE_VOL - (value * 2);
 > +
-> +	switch (slots) {
-> +	case 0:
-> +		/* Just reset everything TDM related to I2S values */
-> +		aw88166->slot_num_value =3D AW88166_SLOT_NUM_I2S_MODE_VALUE;
-> +		aw88166->tdm_bck_value =3D AW88166_TDM_BCK_UNSET;
+>  	if (vol_desc->ctl_volume !=3D value) {
+>  		vol_desc->ctl_volume =3D value;
+>  		aw_dev_set_volume(aw88166->aw_pa, vol_desc->ctl_volume);
 
 [Severity: Medium]
-Does aw88166_set_tdm_slot() also need aw88166->lock to prevent a data race
-with aw88166_dev_configure_syspll()?
+Can userspace ever reach 0 dB (ctl_volume =3D=3D 0) when AW88166_MUTE_VOL is
+odd?
 
-Callers such as simple_set_tdm_slot() invoke set_tdm_slot() from hw_params
-without aw88166->lock, which can race with aw88166_profile_set() restarting
-the amplifier:
+AW88166_MUTE_VOL is 1023, so AW88166_CTL_MAX_VOL (AW88166_MUTE_VOL / 2)
+truncates to 511.  At mc->max =3D=3D 511, aw88166_volume_set() computes
+1023 - (511 * 2) =3D 1 instead of 0, so ctl_volume =3D=3D 0 is unreachable.
 
-CPU0                              CPU1
-soc_pcm_hw_params()
-  ...
-    aw88166_set_tdm_slot(..., 0, 0)
-                                  aw88166_profile_set()
-                                    guard(mutex)(&aw88166->lock)
-                                    aw88166_dev_configure_syspll()
-                                      if (tdm_bck_value !=3D UNSET)
-      tdm_bck_value =3D UINT_MAX
-                                        write tdm_bck_value  <-- writes 0x3
-
-Because aw88166_dev_configure_syspll() reads tdm_bck_value twice, a
-concurrent slots =3D=3D 0 reset can write the reserved value 0x3 into the 2=
--bit
-I2SBCK field or leave AW88166_I2SCTRL2_REG and AW88166_I2SCTRL1_REG with a
-torn mix of TDM settings.
+If ctl_volume is 0, aw88166_volume_get() returns (1023 - 0) / 2 =3D 511, and
+writing 511 back mutates ctl_volume to 1 and reports a spurious change.
 
 [ ... ]
 
-> +	case 1:
-> +		aw88166->slot_num_value =3D AW88166_SLOT_NUM_TDM1S_VALUE;
-> +		break;
+> @@ -1695,10 +1684,18 @@ static int aw88166_request_firmware_file(struct a=
+w88166 *aw88166)
+>  	return ret;
+>  }
 
 [Severity: Medium]
-Can aw88166_set_tdm_slot() leave struct aw88166 partially overwritten when
-it returns -EINVAL?
+Is aw88166->aw_cfg leaked on component removal or re-probe?
 
-slot_num_value, tdm_bck_value, tx_slotvld_mask, and rxl_slotvld_mask are
-each written in place before subsequent slot_width or mask checks run.  If a
-later check fails, the next aw88166_dev_configure_syspll() programs a mix of
-old and rejected TDM settings; computing the values in local variables and
-committing them at the end would avoid partial updates.
+aw88166_request_firmware_file() allocates aw88166->aw_cfg with non-devm
+kzalloc_flex(), and aw88166_codec_probe() only frees it on error.  Commit
+"ASoC: codecs: aw88166: remove async start" in this series removed
+aw88166_codec_remove() without keeping kfree(aw88166->aw_cfg).
+
+> +/*
+> + * The field contains 4 bits in units of 6dB + 6 bits in units of 0.125dB
+> + * which is too precise for TLV (!) so we have to multiply the scale by =
+2.
+> + *
+> + * The range is clamped at -90dB to prevent overflowing the 4-bit part.
+> + */
+> +static const DECLARE_TLV_DB_SCALE(volume_tlv, -9000, 25, 0);
+> +
+>  static const struct snd_kcontrol_new aw88166_controls[] =3D {
+> -	SOC_SINGLE_EXT("PCM Playback Volume", AW88166_SYSCTRL2_REG,
+> -		6, AW88166_MUTE_VOL, 0, aw88166_volume_get,
+> -		aw88166_volume_set),
+> +	SOC_SINGLE_EXT_TLV("Digital Playback Volume", AW88166_SYSCTRL2_REG,
+> +		6, AW88166_CTL_MAX_VOL, 1,
+> +		aw88166_volume_get, aw88166_volume_set, volume_tlv),
+
+[Severity: High]
+Does volume_tlv advertise a bogus -90.00 dB to +37.75 dB range, and is
+DB_TO_REG_VAL() a no-op?
+
+AW88166_MUTE_VOL is still 1023, so AW88166_CTL_MAX_VOL is 511 rather than
+360 (720 / 2).  With volume_tlv (-9000, 25, 0), ALSA reports +37.75 dB at
+max and 0 dB at control value 360 (raw attenuation 303), throwing off
+userspace mixers such as PipeWire and ALSA UCM.
+
+In aw88166.h, AW88166_VOLUME_STEP_DB is 64 and AW88166_VOL_6DB_START is 6,
+so DB_TO_REG_VAL(v) reduces to ((v / 64) << 6) + (v % 64) =3D=3D v, and the=
+ new
+REG_VAL_TO_DB() macro is also an unused no-op.
+
+If the hardware uses the split 6 dB + 0.125 dB encoding described in the
+comment, AW88166_MUTE_VOL should be 720 and AW88166_VOLUME_STEP_DB 48.  If
+it uses linear 10-bit attenuation, the TLV scale, divide-by-2 math, and
+comment need to match that instead.
 
 [ ... ]
 
-> +	switch (slot_width) {
-> +	case 16:
-> +		aw88166->tdm_bck_value =3D AW88166_I2SBCK_32FS_VALUE;
-> +		break;
-> +	case 20:
-> +	case 24:
-> +		aw88166->tdm_bck_value =3D AW88166_I2SBCK_48FS_VALUE;
-> +		break;
-> +	case 32:
-> +		aw88166->tdm_bck_value =3D AW88166_I2SBCK_64FS_VALUE;
-> +		break;
+> @@ -1824,7 +1821,7 @@ static int aw88166_init(struct aw88166 *aw88166, st=
+ruct i2c_client *i2c, struct
+>  	aw_dev->channel =3D AW88166_DEV_DEFAULT_CH;
+>  	aw_dev->fw_status =3D AW88166_DEV_FW_FAILED;
+> =20
+> -	aw_dev->volume_desc.ctl_volume =3D AW88166_VOL_DEFAULT_VALUE;
+> +	aw_dev->volume_desc.ctl_volume =3D AW88166_CTL_DEFAULT_VOL;
+> =20
+>  	aw88166_parse_channel_dt(aw88166);
 
 [Severity: Medium]
-Should slot_width =3D=3D 20 be rejected with -EINVAL instead of selecting
-AW88166_I2SBCK_48FS_VALUE?
+Does this assign a userspace-scale constant to raw attenuation ctl_volume?
 
-In snd_soc_dai_set_tdm_slot(), slot_width is the physical slot width in bit
-clock cycles, and I2SBCK only supports 16, 24, or 32 BCK cycles per slot
-(matching aw88166_hw_params()).  Programming 48FS (24 BCK/slot) when the
-host drives 20 BCK cycles per slot causes a BCK/WCK mismatch and PLL unlock
-or misaligned framing.
-
-[ ... ]
-
-> +	if (tx_mask !=3D 0) {
-> +		if ((chan =3D __ffs(tx_mask)) > 16)
-> +			return -EINVAL;
-> +
-> +		aw88166->tx_slotvld_mask =3D chan << AW88166_I2S_TX_SLOTVLD_START_BIT;
-> +	}
-
-[Severity: Medium]
-Are the > 16 checks in aw88166_set_tdm_slot() off by one, and should they
-also reject slots >=3D slots?
-
-__ffs() returns a 0-based index while the SLOTVLD fields in
-AW88166_I2SCTRL2_REG are 4 bits wide (slots 0..15).  A mask with bit 16 set
-passes > 16, overflows the 4-bit field mask in regmap_update_bits(), and
-silently programs slot 0; indices >=3D slots for smaller slot counts are al=
-so
-accepted without error.
-
-> +	if (rx_mask !=3D 0) {
-> +		if ((chan =3D __ffs(rx_mask)) > 16)
-> +			return -EINVAL;
-> +
-> +		aw88166->rxl_slotvld_mask =3D chan << AW88166_I2S_RXL_SLOTVLD_START_BI=
-T;
-> +	}
-> +
-> +	if ((rx_mask & ~BIT(chan)) !=3D 0) {
-> +		if ((chan =3D __ffs(rx_mask & ~BIT(chan))) > 16)
-> +			return -EINVAL;
-> +
-> +		aw88166->rxr_slotvld_mask =3D chan << AW88166_I2S_RXR_SLOTVLD_START_BI=
-T;
-> +	}
-
-[Severity: Low]
-Should the second rx_mask check be moved inside the if (rx_mask !=3D 0) blo=
-ck?
-
-With the closing brace above it, a TX-only call (tx_mask !=3D 0, rx_mask =
-=3D=3D 0)
-evaluates rx_mask & ~BIT(chan) using the TX channel index, and Smatch flags
-an uninitialized symbol warning on chan.  The sibling driver fixed this same
-brace placement in 015f14e42b22 ("ASoC: codecs: aw88261: small cleanup in
-aw88261_set_tdm_slot()").
-
-[Severity: Medium]
-Can rxr_slotvld_mask or the other slotvld masks retain stale slot indices?
-
-When a mono amplifier is configured with a single bit in rx_mask,
-rxr_slotvld_mask is not updated and stays at the probe default of slot 1 (or
-a previous stereo slot), so profiles using the right channel or L+R mix
-sample the wrong TDM slot.  Similarly, reconfiguring TDM with tx_mask =3D=
-=3D 0
-or rx_mask =3D=3D 0 without an intervening slots =3D=3D 0 call leaves the p=
-revious
-tx_slotvld_mask or rx slot masks intact.
+AW88166_CTL_DEFAULT_VOL is AW88166_CTL_MAX_VOL / 2 (255, one quarter of
+AW88166_MUTE_VOL), while vol_desc.ctl_volume stores raw 0..AW88166_MUTE_VOL
+attenuation.  aw88166_volume_get() therefore reports (1023 - 255) / 2 =3D 3=
+84
+out of 511 (75% of full scale) on probe instead of 50%.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-aw88166-cl=
-eanup-v2-0-b968f5d8a411@gmail.com?part=3D2
+eanup-v2-0-b968f5d8a411@gmail.com?part=3D6
