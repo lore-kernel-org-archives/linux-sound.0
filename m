@@ -1,75 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798765709;
-	b=DjEhImzmDHAeQKnAZlCJarCedc6LXH7pqTA/O/TvHnB3ebXZetzjV2gblHn25enlpZsL
-	 pEgh4UqtgX5od8wqVTZ7ruZpIxi2blLeVSm7YB6jUB/rzYsftoI+rSlnegrbpaTfjmZV/
-	 JhP37Uo23PWz8GWuBDalJ27ffEKLkizCCYEVBKnLBSy9fUxBVBMMcFN/DEb4KGLq5tLt+
-	 GTphgGryxdDm3fGy9NH4IHFy4yYdnNE9ka4yTnoDX5GXlP+of32+yf40BqQrz3AYK16dm
-	 GWFicBkKpyldO62aMFLehVqBQ52m8ZRBfCR82V1GACiRdxs/0ojUbnNKaNtMXcZCdvA==
+	t=1798766479;
+	b=Bf7R2OE6WDSIhh8rgu2uKN6119jlbRmyVFaWixu8PDdYXkMG7SxIc8TMVhuSYsN011C7
+	 SDTnT+vNv/BhZdicZ2DJY7/61kioVWWBmtWhq/3Xcawf8ZfcPib5X9XarJRyz0oMZqOLK
+	 c62hmBAbw/eshWduQ6KXRaMcX/wJx4TMptyA8qX4VxZYBi+sweJ77ZE19m9s4qy3OV0Zk
+	 W8MTFdmMeTeqI/jfz0Is59/A5LfJKsZRADPumqlfMBbGHpFVV23cjnPVrDGrbBelphbdA
+	 yM51Z4HEUnpDvmE4k81jQLsiAvHKVC1sqjEv7qKF0XszlLQiCDTk04fFu2lOC7E0a9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798765709;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=b5a5Y26J5NkOFoThl1gTQr22sT/p8oczV+7segF/W9o=;
-	b=hMSpr8XexQZDwNMtmyqhWRCmHpiaTm5ZPrxNFSo7KpDVo3Kdb+dKTsZsJvJvCrlQdGQ0
-	 tFzWda+pFYcHmveNYPvj4avkgZHtem0UyEoO1Gg1SYfTHdTB4WvavtkH3lIK+QKkArryQ
-	 SxQgOIAylVG3dgHy1ORmY+x2CroWpTH7Jh7kQjUj6jqCBFrwcG1KFep/Ab63ZtDBcnmFL
-	 GEpjd50rRX07YtHHYPS6MCpJVlOrKX8RnamRAWQilJZAUzwgfTzHRYIvTIN942N4mf5M9
-	 07uDYbZ4wpVWaX4IQ4dKBdLtfsdX+xloa6fF9AcozoxfRFt0yP4THR9ytj0m24alF7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798766479;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Hd+GX3/6597oSPjkRWLdC8ySpwGAJhDMzp58khsM1WI=;
+	b=q7vIdwUmQRw7WS9Z8AF7EEZCAIUJJhLN0zqDj0g6wfAV6vZ1F3gYsM8ZvgGzE4nfOyPr
+	 5993U4mHOVXnDykoCp0CAdffC0iT4jbmuij6U0gxT4KGxspGayF3ajuJW4rEO3CmYc/oL
+	 G23vOtqDa+j/YTvDC1dEwhAwaF3HwKmotkU+EeFRkLYuy9VXziHAKQEkzVbbzGT/DemnM
+	 JZD3QkuAhLx076ox5vDXKC8MDztFwJK4BuMmUTAxae2t6OMusR/x0qfQ5pmLL4bHns0Zr
+	 ODW7swPHAypVJlPCRgDqSKMGfXs7hWP08rOiTURrZOdbeFW8rtajkBRy3niG+pfCPKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jers.net;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fKkPZGwQ;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7A3606A31F
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 01:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E7A3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jers.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6D4606A31F
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 01:21:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E6D4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38d03109f4cso1651893eec.0
-        for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 17:08:28 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fKkPZGwQ
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3bf6c16c956so67425831fa.2
+        for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 17:21:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798766477; x=1799371277; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hd+GX3/6597oSPjkRWLdC8ySpwGAJhDMzp58khsM1WI=;
+        b=fKkPZGwQJgMFh7HLv7HBp3lLRYx12+S0sWVTDnJcSILRNnx6dhebKp3TA3KsPtRkwd
+         wtT3xNg+t44MgVqUdQk+umSt+KHsp8XsoJ+uVV39ZIL8z/kdDSVoRvWVEbl49xCXV4E9
+         6aKLXduKb3X+IT+vozYfhztzAW6ZvV5XxOB03MW8b/7pvGVIvkrxSDO1/HitFpBZtcth
+         gYnv2b517r67HBkwFWNDSGy6dDW9VbU6zKjKEQ/WTau9fGwdF/19jThcP0k7B0bouZWG
+         8mwpSitnBAzaYWzT8YYOnSpvOPJtBJZVGobm7cgo1NjkqdbftReD8Wkm3KLybi1qy44I
+         ZnyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798765708; x=1799370508;
+        d=1e100.net; s=20260707; t=1798766477; x=1799371277;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=b5a5Y26J5NkOFoThl1gTQr22sT/p8oczV+7segF/W9o=;
-        b=v6R03itQCMlsVVtRER49ABSgo+64OYJC0glppFkAsa7ppkwzPc7rI2axp+mLBdCc4p
-         BbuBUqWV0t53fMuPW3EFuFleZx5FpEkhwsacPgU2u1V/59GlvTwI3azgThU9FQ8aqWr6
-         8LahJyfgExK9SmOMrYvpNQO/w1+ewZYc5kyMhiGom198GYbsK2q5ba8Tq7r0kdUgzPFe
-         dzvdfBDiboGwaecsVA4k6cXtAEy/3uOcZyD3vpU+9UauOGGfwKfENS0hO5HdsT/MPZLf
-         zxFllnxvr3Ubosf+tIuJT2Cel36yo8x3KoKP6883bED28gS+R4eqnGZ9XZPx1vjGLrQS
-         vdcQ==
-X-Gm-Message-State: AB4q+uFOatUHmU5XIi/wiastP4TaLbEsHYuiLmkxB0auTspbc2vuaOg5
-	pProxrLq8VrK7R0IU1rtNGoWIXC1qVMSC0yVY9Kra5YoWNoEkEy1ct+YU8CWwA==
-X-Gm-Gg: AZFdTZcYNthmsHfaqkFvNGzw4Y+oYXHjMfX2t/TFWmVYLBjXa1oNSgQri2Wg64mwhh6
-	yxmswRtL9pWkLfS8qSWUG8Pb/LgEoYq2rztGw9u5aP4ORdoGN2FC+SjE5OwyxKgUwvEhMaFxcw0
-	QFDWQ/sioaJtBUzsjRA0xVPs573ULp0h7z00ZS0vMua/X2r8zMpW0QUGfP8dxUFyAQH32NEEIrh
-	szkZ4Sy4ghHtsGpMmn0nWydL1sDw8VO10+Pl6u3ZmGkcLto+u04l7GkEGWc4oAb9J552GSYZXu2
-	VZ8SzwmG7lu1ZnXkd1tmdNd4EjkamElqeH6bxpiDnff/2JvQIsdxfFs5D7Bq+wPQpbaMnEXkYBJ
-	FVn3+XEv7lSH2mpRjhFdQylVIkWdXdv3N8YKQUHbMY1M5TVBie+3bur3sEIvr0DNP3MDgrBGaOb
-	qqJmKL/9ymjhfrWbItYkLUxdRqkk6jb9eBqkcdddHafol9qQVCJdhitjf+8SVkRZCjVD6/BWsiu
-	PR0kPwpc05RZ0FHZdXIKV4tfyYIPeyBLo4TWcpfHlkHUKjRG7+4JJYbzqgcF3zuPYtDdKdG5QYx
-	n8SAGtm0dsU/11/VcXpcnINeuxw9Dh4DAyABMWxuLLes4DiB/fNiIwp3SrcuMSeMRw==
-X-Received: by 2002:a05:7300:4351:b0:389:e2ab:16e2 with SMTP id 5a478bee46e88-38b1820840emr50089625eec.11.1798765707616;
-        Thu, 31 Dec 2026 17:08:27 -0800 (PST)
-Received: from titan.jers.net ([136.38.143.113])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm74565269eec.27.2026.12.31.17.08.27
+        bh=Hd+GX3/6597oSPjkRWLdC8ySpwGAJhDMzp58khsM1WI=;
+        b=wiyRLU1aEtRAcu7yRixT0lovbIkn/g/oFiDEeNFwv4c5kyo5HlDB6l/eoMolNtDmjY
+         Jby0Rpm+em7SOILg6G3G+dpExyg+iOGC/FG+jwplzIidnXlmhccCI62lCFUy1kUscKeS
+         6lV0OaiABXiojgfsOPO0VvN8mCTnGcHJb3lyA25nI5DB16rjqfPzU92O6dx4ZZakSl/n
+         TPJfKu5TR96+9KDPmN+KlL8k0xi4DiN2blofdoT+nz/ZDs5QGhQ5gPQRfNkG5ZYi9cbS
+         +z7WfuUdC7iH4wyvFtpHf0WZ/hwA/L45dqMq7akdNjNfqOcRNFTHxYkFqskWoQ8tUjE8
+         WdnA==
+X-Gm-Message-State: AB4q+uE3RZiS0L+KOcvnf4zLSW8xfTbMDfa1G92Nqh1y2eTvFYX6Uojl
+	uHujQp0uIR26HIsc7e0MJfxC65FRlYoEqWlxHO6ZDXEwmzp5+26AQfCxt5OPglv7YiY=
+X-Gm-Gg: AZFdTZesrQVzn1uJI33d0dcEo2J9ZGXae5Os+lzL4n78WC4m2Gk8p4xzr1pkQmhFj0b
+	G9zCm8n1pk1swRo2wv0T4uY9dUiMpJO1ZwKEw5bLmUr5BjRvTh7QD7wRmdnG9Ipej+g4f9xCKCM
+	s2DHWNtsJUopnZ2iJ3kHeNORcJK4iESANls7Yr2lnJDDzJbjXGzbaLGYPuJm0AdXgx8/Ack2vlV
+	BiMuE+wFKP8LoImd9AMleOHbg31w5Hue2hG97Ld+4yVeQSEODvXbvXLerzsjBDWpGetfBiCw52+
+	QhbXf4t7+bIaoP0myNO8oN39q0z5g1mJQQXIK9Kf6RQqsQH9wHeQzSKzsP858YSDNH+K7lD1Igp
+	DO6z6JrS9VFcfGIg4qb3xoUnEPkkCwoqAxSKRAUVJpPPHHBWpdh7hqZ0JQg9rHTo7AohM0RLcSb
+	RxB4rD0BDsPFCJg3VxDAv0hp9aZFco6bDmKz3vKupuk9oEL2XlWl5Hq6BfQOiqJb9sxI43v1ukW
+	rY5n5K9MOknrHSzN1A8lAox1SCVR9zJJT3bGoxVdK6DJSIHCW49PdP3tfs5pveE7lQPGmKDvldh
+	WP/YgX798K3crpMNkN7dmuMEUGVby1htPs//IWmYI/bxwramH5dZTQozRqL47XysqpEr+10RrKY
+	/MeAL3Gog98TmzDulDcS1/zF8VBStxAriNxiNPMbG8APSYAE=
+X-Received: by 2002:a2e:be0e:0:b0:3b0:2017:411f with SMTP id 38308e7fff4ca-3c253b5d5d9mr75610931fa.9.1798766476974;
+        Thu, 31 Dec 2026 17:21:16 -0800 (PST)
+Received: from localhost.localdomain (213-67-75-141-no2330.tbcn.telia.com. [213.67.75.141])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b65e1bdsm89124471fa.22.2026.12.31.17.21.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 17:08:27 -0800 (PST)
-From: Jeremy Garff <jer@jers.net>
-To: linux-sound@vger.kernel.org
-Cc: Jeremy Garff <jer@jers.net>,
-	Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Subject: [PATCH v2] ALSA: hda/realtek: Add quirk for Alienware x17 R1
-Date: Thu, 31 Dec 2026 18:07:47 -0700
-Message-ID: <20270101010751.2787269-1-jer@jers.net>
-X-Mailer: git-send-email 2.43.0
+        Thu, 31 Dec 2026 17:21:16 -0800 (PST)
+From: David Widerberg <davidwideo@gmail.com>
+To: perex@perex.cz,
+	tiwai@suse.com
+Cc: linux-sound@vger.kernel.org
+Subject: [PATCH] ALSA: hda/realtek: Add headset mic quirk for Acer PH317-56
+Date: Fri,  1 Jan 2027 02:21:14 +0100
+Message-ID: <20270101012114.404123-1-davidwideo@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -81,44 +95,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Alienware x17 R1 (Realtek ALC289/ALC3281) has a second speaker
-pair (woofers) on pin 0x17 which the BIOS leaves unconnected, so
-Linux plays only the tweeters. Add the machine to the
-ALC289_FIXUP_DUAL_SPK quirk table (same fix as Alienware m17 R3,
-commit eb296114d5ba): pin 0x17 becomes a speaker on DAC 0x02, one
-volume control covers both pairs, and the Dell4 mic-no-presence
-fixup chains through so the microphone keeps working.
+The Acer Predator Helios 300 PH317-56 uses the Realtek ALC287
+codec. Without the ALC2XX_FIXUP_HEADSET_MIC fixup, the headset
+microphone is not properly configured.
 
-Subsystem ID 1028:0a8f confirmed via sysfs on an actual x17 R1
-(Tiger Lake-LP 8086:43c8, 2026-12-29).
+Add the Acer subsystem ID 0x1025159a to the quirk table, using
+the same fixup as other Acer models with similar hardware.
 
-Boot-tested on the same machine with a 7.3.11-arch1 based kernel
-carrying this patch: pin 0x17 now reports "Pin-ctls: 0x40: OUT" with
-an active connection to DAC 0x02 (previously Pin-ctls 0x00 with no
-connection), and a "Bass Speaker" playback control appears and is
-enabled. Bass speakers verified producing sound.  Microphone recording
-and playback verified working after boot.
+Tested on an Acer Predator Helios 300 PH317-56 with a 3.5 mm
+headset. The headset microphone works with this fixup.
 
-Target trees: v7.3.11-arch1 and current master of archlinux/linux.
-
-Signed-off-by: Jeremy Garff <jer@jers.net>
-
+Signed-off-by: David Widerberg <davidwideo@gmail.com>
+Tested-by: David Widerberg <davidwideo@gmail.com>
 ---
-v2: the v1 diff was corrupted in the mail (indentation tabs expanded
-to spaces, long lines hard-wrapped) and would not apply with git am;
-this resend carries a byte-exact diff. No code changes.
-
----
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 4c0da98..1c6e95c 100644
+index 4c0da98cfe42..e154dd60c28a 100644
 --- a/sound/hda/codecs/realtek/alc269.c
 +++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7909,6 +7909,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1028, 0x0a58, "Dell", ALC255_FIXUP_DELL_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1028, 0x0a61, "Dell XPS 15 9510", ALC289_FIXUP_DUAL_SPK),
- 	SND_PCI_QUIRK(0x1028, 0x0a62, "Dell Precision 5560", ALC289_FIXUP_DUAL_SPK),
-+	SND_PCI_QUIRK(0x1028, 0x0a8f, "Alienware x17 R1", ALC289_FIXUP_DUAL_SPK),
- 	SND_PCI_QUIRK(0x1028, 0x0a9d, "Dell Latitude 5430", ALC269_FIXUP_DELL4_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1028, 0x0a9e, "Dell Latitude 5430", ALC269_FIXUP_DELL4_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1028, 0x0b19, "Dell XPS 15 9520", ALC289_FIXUP_DUAL_SPK),
+@@ -7826,6 +7826,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1025, 0x1540, "Acer Predator PT315-53", ALC295_FIXUP_ACER_HEADSET_JACK),
+ 	SND_PCI_QUIRK(0x1025, 0x159c, "Acer Nitro 5 AN515-58", ALC287_FIXUP_ACER_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x1025, 0x1597, "Acer Nitro 5 AN517-55", ALC2XX_FIXUP_HEADSET_MIC),
++	SND_PCI_QUIRK(0x1025, 0x159a, "Acer Predator PH317-56", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1025, 0x159e, "Acer Nitro 5 AN515-46", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1025, 0x160e, "Acer PT316-51S", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1025, 0x1616, "Acer Aspire A515-57", ALC256_FIXUP_ACER_COLDBOOT),
+-- 
+2.47.3
+
