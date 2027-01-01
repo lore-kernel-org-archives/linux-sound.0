@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818474;
-	b=GnnflP3Q0HfP1bqunjCwpmS85lhzlkmCRuzRlQDWCTp7A4enEiuDR5C4Q0AYMPFQw+jB
-	 VA4BV/KUgTFyJm9gVGr+WJDdXH8e5iG11N44RRavK4MydFpP1KiwZlk0cLGaU19ooItno
-	 CwfRNBCJU8V9Z7I6ccEg0myyERnNMhQJbMq1EInxAHo4jgMXpmxC3HGVz7A0all9nyZGI
-	 7ZHvoHj4wAgUjVzQkkKQ+T7QKzh5OVHnIbPJ65uLDzMAp96GuePVb56E6dOLTDOYhOWe8
-	 Pd1FoysDuIIRIact6wm7Q/lNBkoffQKYfndiH0HqYDFC17NCwInG9Y1V1Z7b7i6SIdA==
+	t=1798818544;
+	b=KSJHSxBB5zgekFc3ulMsrJqeqY8T3HnoL0M0yhWTEzqV3F8qHXtRH1y6uNbVJPIE6jh9
+	 1Sj3aV3hAE6MAR/l+EaKy+LQJO+aRv04byt1YvI0CppdiI20XsZ57uTGFeymISgP4YhDX
+	 IARdNYCTfH6RCt8EgqkYaJ4jzgfR4n6luxR4by0zf8GHp53mWyMSrRV541W0R0HMC1seZ
+	 gY5SapXeYMcFyYUkXUiusqI7l+JViaO4S74XDoBDrWuRgAnzroCqBbwcl/+IZjRDeNWtc
+	 sVqklWe+Waofzb9UsVj3fPZAd0O1c7M6aWmLwnTD5tNhK1ZcjCpNYk5bAjG66sU8GtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818474;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZVRC5KoQ+ESkM8ZabgfoROcT5yjaL2PvXQpGQFXYCLQ=;
-	b=AWTjRg9SmPyrigncCkpDZRPNC45dDfhIxOro3H4Q6N+08YfRmafcsW2QMIlYab1r9cQh
-	 7rO1GMAfrVCMjc6tbP+peDU0DGeztEoHLyqhs3FIAHZEbvSNctmmtdQX4B7vnsJCSGmyx
-	 lvrkK36fH73vodWSvVkD86+lynHwcaX/SEZpVxHZn0brY3Bmll7Hn9J9AxJhe2VXVeRCj
-	 IRCpOfYSPg2ZWf9IaujSt8nPVKPnyELQxpxweUE8JaMLBVp+RGAwHpL2e5I6uGd/FATFa
-	 4MJkEoOQuWg0sbCps2n/Tr12iWhRXS5P/WXpV/M1SvD9m26ufDT5L2QLVf0JUJ2j52Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818544;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=46h7Dd/bvEdVyaaeBt1xGJ5TeLTiggaVjdM840rsnA4=;
+	b=2CFG48jRgqGf9GnyMvpqLuHic9j9kTXh/ET73tRX7FppvflDPKydXX7oHsBYKr4Tk+gN
+	 7dec5oB2n3iQ/LdrNBGU0e99B8XDgGQFI89Usr6dCLSF7GdIhsBjPw8/08BNdQXyNfzcs
+	 m5xVFz74N1RC7owaIKDVkXE374hZOVvqspPACz1773VrJIq4O/QFbcrIGp1KFkd1GLJt3
+	 mSBVgBdUdPMXIdQ8q982cTvuBfRSlkiORdzcY0IBEpUz2mI7cuLj6U/EDGdrfushBZMTT
+	 kPcxKAXL5Bk1kY+gqo41SDAb0X8kPqatqUKomV/5/LX2uJBOPITZTUEykgvHCv50IPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WaP/rKHf";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31140606A683
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 15:47:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31140606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NYQjWoz9;
+	arc=none smtp.remote-ip=101.6.4.71
+Received: from tsinghua.edu.cn (smtp47.tsinghua.edu.cn [101.6.4.71])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37C1E606A31F;
+	Fri,  1 Jan 2027 15:49:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C1E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WaP/rKHf
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc56e6f2bso2721055e9.2
-        for <linux-sound@vger.kernel.org>; Fri, 01 Jan 2027 07:47:54 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NYQjWoz9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798818472; x=1799423272; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZVRC5KoQ+ESkM8ZabgfoROcT5yjaL2PvXQpGQFXYCLQ=;
-        b=WaP/rKHfe79A1AqVjMRP0z8JnPLIRci+fn9/wFiv3sX1JqU+7FmQKGNHE//RSmCS1X
-         GS7MkUBxzMjM9bmUnKmviYLkuP0vSkl6I2s4/oFfuBFdEZJ/GNOtXfBoWACjIPlRcVxK
-         DE8/j2F6dSAwRaYoyO2l0mauun0Epn3ckpxHhae4t6QuEF8MQ2AndlXXwlGkKd+FoEpN
-         wBAAp9CnFDCeAjzh8d369gu1x20LzxsDt9jiswxXANFEil+gLCe+6eDd87Bw8URgPSvK
-         gEcfa4wj5/MNAn/3v4pQpBerhF1sK8M/1gWTk21XCQ8ceLYkKcQPHBzc2j1KRPUdYwTt
-         4MQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798818472; x=1799423272;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZVRC5KoQ+ESkM8ZabgfoROcT5yjaL2PvXQpGQFXYCLQ=;
-        b=dhI7XcDNpVMLiMsfpEP+DLLCTJBv24HE24RHSKpk4jJPehduPaFCRHbKX1gu6vcxbf
-         7ngOtSYRZSXFTllFNMpMnGCUtl0LifD44tR38vF69TYhVQiI91E5AGO3iBuVGZix7qwj
-         qNcGJbZ69q9ICm5Y/bpK7HNWdMqJ52dEXoEpcysolEfXE3hJz+f3gQ+ORn/uBEkEw7nZ
-         LIHl5hnGuHJu2GJjU7o4eLi78ZZoQTmInlRxOxGSdMwSnMrL6L8Wro4jTkRKp7QQ6rM4
-         TRqnrJC0E4TrMv2tskytq2oBhNbAim6zGtzWwk3NFM133dku+A+4oBkHzKI2IMCZDHys
-         ANng==
-X-Forwarded-Encrypted: i=1; AL+hErGMgdiaenPx/OVKJ512UIc4MGoBoONE5733SZnkS5up3dhJHcUU7SKHRKWvBrleyAOpmTYYoCx1a+Z6kA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIyTUzOj5nvSkjvYEg3YZHgfrTQr1P++0ploygnRIWgI/xl7YV
-	SA1TynUbbkYfjun/NZiWVKEJLPsqJcohF13RurqaE724jyn/OnC6sTta7Gvye23HCTM=
-X-Gm-Gg: AZFdTZdGh+fJpY1tREbAUpeD51PgNHQ0dxOfftYm8Xk8xRGoTQ+35BluM1ZczjFlBkW
-	KPaxqg/nFO/XHSqJHgXS4jTNfa1CEJvIjjCnhYoxmgkG/3n/9hQC5hPxLYMghNdFgd86+5sNlzg
-	jHX8xDsKGB+WjWUp5sfz1D++YugayOB8PFweUgcQ8kQZ+9o8wkrRoONF0VN/b0W0fFnsywKw0Xf
-	W9aUoNEaso6AAswn9QauPbEV4Z7LD/xuKSLUWfCibQ+vlIMJP9t9kA+GlCKuyWhYiqyGtV1qr3Q
-	iMNhov2QClPEFyaQPpbPJxCg1iXhE39JlAPj/ff8xmU+vVTu8QOY3ETrwrBqXIws6onH9pAwqjT
-	QTY/bO6GI0rh7r9QiWiHAPLETM/RAQZyTVQ1xxjIkh9OYr7Ys+fpbJktsXGmEfBqi14nO1E1PIa
-	wO8RKE3hoq6bHi/RDuqFEMPKmPauJV7cYAUkXlnd8TjyYqXlS8CbMpaIzXyhI5BilUZsQUaBP5J
-	RZR3XuVObox3HMGBaNXu9kIZsdJDC/SJwfFXNrhcMaL6RAEjlP7TlJKGCYdHhYw5tDLhc2Sj/sx
-	OOSasBqOVyS6opx+3yNHVd7IDgE8IomJkCZg5FVkcz0bFNF5DHeFdhuF+bZIPY68eV5a5otsXzz
-	3gSkd5pQ7hWvp0JYwyEyG819a+PlqJOs=
-X-Received: by 2002:a05:600d:650f:10b0:4bf:4757:759e with SMTP id 5b1f17b1804b1-4bf475776abmr52973665e9.2.1798818472384;
-        Fri, 01 Jan 2027 07:47:52 -0800 (PST)
-Received: from localhost ([159.26.101.210])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm958229755e9.8.2027.01.01.07.47.49
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 07:47:51 -0800 (PST)
-From: Faisal Mumtaz <faisalmumtaz89@gmail.com>
-To: srini@kernel.org,
-	broonie@kernel.org,
-	lgirdwood@gmail.com
-Cc: perex@perex.cz,
-	tiwai@suse.com,
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=46h7Dd/bvEdVyaaeBt1xGJ5TeLTiggaVjd
+	M840rsnA4=; b=NYQjWoz9k4fcgQrAq5QiPH470tegbrZHJ4HgPbIRxNBUDunq70
+	AvumKuqk9C4sMgID2Wy1p7L20g9ycAf8jPbBFV3U3f9k52axg8BouvTurLmWqpiz
+	6mS2+/CYz92InB4VPi4dc5knvjRNHuFz3F88U3UruQ/i/z1BAYGeq8NwE=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQD3fLjlyjdrxW1kAA--.62892S2;
+	Fri, 01 Jan 2027 23:48:53 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	John Hsu <KCHSU0@nuvoton.com>,
 	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH] ASoC: qcom: q6apm-dai: don't requeue capture buffers on close
-Date: Fri,  1 Jan 2027 18:47:33 +0300
-Message-ID: <20270101154733.60504-1-faisalmumtaz89@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [BUG] ASoC: nau8825: card->dapm_mutex deadlock between nau8825_set_bias_level() and nau8825_xtalk_work()
+Date: Fri,  1 Jan 2027 23:48:52 +0800
+Message-ID: <20270101154852.6314-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -98,84 +62,76 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yAQGZQD3fLjlyjdrxW1kAA--.62892S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7WFy5ZFWfGr48ZFW5KFWUXFb_yoW8tw1kpF
+	93W3y2ka18Jw4Fvr1qqr4xJFyDWrW8Kan8XFn8Gr93JF43Z3WIkFn0yr9YvFWUur9rAr9r
+	Xr4UXrWjkFWUAa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9mb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXw
+	Av7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW5WwCF04k20xvY0x0EwIxGrwCFx2IqxV
+	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
+	6r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
+	W8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr
+	0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07j3txhUUUUU=
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQETCWs204CAZQADsy
 
-q6apm_dai_prepare() starts the graph, queues the capture buffers and
-marks the stream as running. ALSA calls the STOP trigger only for a
-running PCM. When a capture PCM is closed after a prepare without a
-start, q6apm_dai_close() stops the graph while the driver still counts
-the stream as running. The DSP returns the queued buffers,
-event_handler() queues them again, and the graph is closed with them
-queued.
+Hi maintainers,
 
-WirePlumber opens, prepares and closes the PCMs for every new session.
-On a Glymur CRD running 7.4.0 this leaves 10 read requests without an
-answer each time. At the tenth session after boot, in 4 out of 4 runs,
-the DSP stopped answering commands:
+A static concurrency/deadlock analysis tool flagged a potential AB-BA
+deadlock in sound/soc/codecs/nau8825.c (inspected on mainline commit
+ec4bfec84a86), which we confirmed by manual inspection and reproduced in
+QEMU. Because breaking the cycle changes jack-event deferral and
+cancellation semantics across bias transitions, jack eject/re-insert,
+and suspend, we are reporting the issue first for your advice.
 
-  qcom-apm gprsvc:service:2:1: CMD timeout for [1001004] opcode
+Root Cause & Locking Cycle
+--------------------------
+ASoC DAPM holds card->dapm_mutex when invoking component
+.set_bias_level callbacks. Since commit b50455fab459 ("ASoC: nau8825:
+cross talk suppression measurement function"), transitioning to
+SND_SOC_BIAS_OFF in nau8825_set_bias_level() calls
+nau8825_xtalk_cancel(), which synchronously waits in
+cancel_work_sync(&nau8825->xtalk_work).
 
-There was no sound until a reboot. Opening, preparing and closing only
-the capture PCM in a loop ended the same way. With two periods, a trace
-of the messages to and from the DSP shows for each close:
+Concurrently, when crosstalk measurement reaches NAU8825_XTALK_DONE,
+nau8825_xtalk_work() calls snd_soc_jack_report(). When the jack has
+DAPM pins attached, snd_soc_jack_report() updates pin state and calls
+snd_soc_dapm_sync(), which attempts to acquire card->dapm_mutex:
 
-  APM_CMD_GRAPH_STOP sent
-  2 buffers returned, the same 2 queued again
-  APM_CMD_GRAPH_CLOSE sent
+  snd_soc_dapm_sync() [holds card->dapm_mutex]
+    -> nau8825_set_bias_level(SND_SOC_BIAS_OFF)
+      -> nau8825_xtalk_cancel()
+        -> cancel_work_sync(&nau8825->xtalk_work) [waits for xtalk_work]
 
-During one stop, 8 buffers were returned and queued again 32851 times in
-total within 0.49 s.
+  nau8825_xtalk_work()
+    -> snd_soc_jack_report()
+      -> snd_soc_dapm_sync()
+        -> mutex_lock(&card->dapm_mutex) [blocks]
 
-Mark the stream as stopped before the graph is stopped, as the STOP
-trigger does. Commit a81d29df131f ("ASoC: qcom: q6apm-dai: queue
-playback buffers only while the graph runs") did so for a second prepare,
-which had the same problem.
-
-A capture buffer that the DSP returns just before the stop can still be
-queued once more if event_handler() has already checked the state. The
-trace has no such case.
-
-Found and fixed with the help of an AI coding assistant (Claude Opus 5.6).
-
-Tested on a Glymur CRD with 7.4.0 and pending display, PHY, Wi-Fi and
-SoundWire patches. 7.4.0 lacks a81d29df131f, so the tested module also
-marked the stream as stopped before the stop in q6apm_dai_prepare(). In
-each of two boots the DSP answered every command during 30 sessions in a
-row and 130 open, prepare and close cycles of the capture PCM. A trace
-of each boot has 7 capture closes, with no buffer queued again. All 18
-graph stops in it were followed by a close, so the change in prepare
-played no part. In the second boot, tones played on the speakers were
-then recorded with the microphones. In a third boot this was traced until
-both PCMs were closed: 1388 messages sent, 1388 answered, no buffer left
-behind. One command timeout at boot, for 1001021, occurs with and without
-the change.
-
-On top of a81d29df131f, this patch was only built, not run. No other
+Controlled QEMU Observation
+---------------------------
+In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
+an out-of-tree module with a simulated regmap and a headset jack DAPM
+pin raced nau8825_set_bias_level(SND_SOC_BIAS_OFF) under
+card->dapm_mutex against nau8825_xtalk_work() during its native
+measurement sleep (without kprobe delays). Both tasks blocked in mutual
+wait across our 4.5s watchdog window. No physical Nuvoton NAU8825 codec
 hardware was tested.
 
-Fixes: 9b4fe0f1cd79 ("ASoC: qdsp6: audioreach: add q6apm-dai support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Faisal Mumtaz <faisalmumtaz89@gmail.com>
----
- sound/soc/qcom/qdsp6/q6apm-dai.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Design Question
+---------------
+How would the maintainers prefer to handle snd_soc_jack_report()
+deferral or cancellation when bias transitions to SND_SOC_BIAS_OFF
+concurrently with crosstalk completion, jack eject, or system suspend?
 
-diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index 3d667d7..999bc13 100644
---- a/sound/soc/qcom/qdsp6/q6apm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
-@@ -717,7 +717,11 @@ static int q6apm_dai_close(struct snd_soc_component *component,
- 	struct q6apm_dai_rtd *prtd = runtime->private_data;
- 
- 	if (prtd->state) {
--		/* only stop graph that is started */
-+		/*
-+		 * Only stop graph that is started. The stop returns the capture
-+		 * buffers; mark the stream stopped so they are not queued again.
-+		 */
-+		prtd->state = Q6APM_STREAM_STOPPED;
- 		q6apm_graph_stop(prtd->graph);
- 		q6apm_free_fragments(prtd->graph, substream->stream);
- 	}
+Best regards,
+Pei Wang
 
-base-commit: d496a20e49f7b4fe3c376e9364d70e107600b9a4
