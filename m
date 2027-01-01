@@ -1,51 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798829414;
-	b=dujP4h17CmNV44y/u4U2b+Jm6w7Z55frImczV1Sx94n+MDQ9TUNm3zPg7RO4UstiYk2R
-	 Um/zR3dgldc0ben3UmDelMuMCd990aNxnLLCL8F4+BBUvjIe1MfTAkpcQ14uSKUdc9fyf
-	 7KBXFWMhWdUIQt16tZ2qCXWm0Y0vulV6Ujo9Cgtbiju8mloNNPZAxd5/ozUA8gM5163Vo
-	 /G4IYgRxa7w6CzKxfY1gVoJpycQCeI0hSgWgePVzXFClyNfnNySpuqJa/DVgO6IeQUX0b
-	 vn9EjBJJsTXuIU0LTxzu11mSEAouzSFClEh7VJCgZuqw0MSKkTvsXJjQHEDI1kJlp7A==
+	t=1798829947;
+	b=a7ya7tj9OzsduFtEG4YNW0CqwGmApv8HsXkRD1NceLVn3rUm901NgbOdWfOJRuHKqyLh
+	 L4oPu4uKOoMlPJE4fZNqq7OlRfOqQ5nsMV35CIQiw6NvrOM3YE7gLviiojndQHYnbq6oS
+	 2Qo+84O2MCREfENHI8k8rHd/t2mpp5DvwVKCFXNoyNVVwRFMBa/3ehQmtEMUKPoQh1sEc
+	 p5iGmTcDeRKMu5LCWs0pf7QBH6TqSOje2oMXDfBDVPkYdL9vjjFxtmY6zoOhet42hCkLN
+	 kvcPlW4xn99QUIV3haYWKt3rlO+CM4+mB851Q0iFt1qihwUOpTUt0lR4cNYNj3kFkNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798829414;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=KYuYmcn7E+N3nsstFfyMn/KgaqeD/ip5iyETXJr6Jlg=;
-	b=dsHznWjMIPIXvYo4ELL33iPO2kT+ywB2kQaDQqxloQqAiHLGl+uxAtb3NYWfsSADprpw
-	 d/jBCXJDjIb9e2CovIW9KHGYWDnzvcOU6gQdIIJhrjHLTAe1AAk4wCDIwixitdBv0JLnv
-	 iRkGFW1U5KUkQTYBhBtphYw0t/O/Ttc44SXNkFAVpxfMCMRv/p7YB9hyv9sUXhejCiLXf
-	 +UxikyGlxVhJdFWg/Bga1yWSZODKlQbNxdwLAbrzHlDADHzx3FEChDcqjfFBzDhN1YYWv
-	 mmkoDzQYTaf1FuSHAHKO4yrTJBm9rXn6dhAPFTDjz+BZEk/toZj5F4sNghGUOlWUxbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798829947;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oQE4/F0oCJ/zGHwsNo7hXI2OBp44QI+DXtsO1AoMz68=;
+	b=5tR6ofw0T91OHANH8HsbRud8uxP3dSmhvVYYDMZ0S52/UaP4n1lyZvNQWLW4J8BwPMdT
+	 jUDIxh9+bBIdKuEyWJ9Epdwv42aRSx9jdADMC6iYR6lToif5M8o33TqqjqXT0vFNG7sTK
+	 WowtiFeO92nYf/Ao+7HOxqpJ500gfV04BEkRdtXU3MwpJ9kvRUyqhaSyGnG+ditXPf+SK
+	 Ze0Cvp4NbSKIOuldHRBzquSauhjThEIMbav6bT+F1eeFbeNGG5MX5LC7aECYyn8hTAnDN
+	 s6CedVqnr3Dws3rKHJq2/aGlbyCpXO5fQ2ydwWhNEtRVLlqc/RMsgimdvx+GD0nGTLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xiedada.net;
-	spf=pass smtp.mailfrom=xiedada.net;
-	dkim=pass header.d=xiedada.net header.i=@xiedada.net header.a=rsa-sha256 header.s=default header.b=P+OLWeNy;
-	arc=none smtp.remote-ip=101.71.155.68
-Received: from mail-m15568.qiye.163.com (mail-m15568.qiye.163.com [101.71.155.68])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j7BO/k6C";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B0B606A31F;
-	Fri,  1 Jan 2027 18:50:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B0B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=xiedada.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiedada.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1051E606A31F;
+	Fri,  1 Jan 2027 18:59:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiedada.net header.i=@xiedada.net header.a=rsa-sha256 header.s=default header.b=P+OLWeNy
-Received: from [10.64.198.235] (unknown [112.96.63.77])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72f75d9ec;
-	Sat, 2 Jan 2027 02:49:56 +0800 (GMT+08:00)
-From: Xie Youtian <xiedada@xiedada.net>
-To: tiwai@suse.com
-Cc: perex@perex.cz, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- christophm30@gmail.com, qbarabanov@gmail.com, karatayy61@gmail.com
-Subject: [PATCH v6] ALSA: hda/conexant: Fix speaker and headphone routing on
- Huawei MateBook 16s
-Date: Sat, 02 Jan 2027 02:47:34 +0800
-Message-Id: <20270102024734.56934-1-xiedada@xiedada.net>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7BO/k6C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1001F000C4;
+	Fri,  1 Jan 2027 18:59:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798829946;
+	bh=oQE4/F0oCJ/zGHwsNo7hXI2OBp44QI+DXtsO1AoMz68=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j7BO/k6CNE+4s6RaJWm4YDBjM1cVIly2VWBymJyxb06q2JiOu4svR6Vnvue0IY0Rg
+	 R13jICQgTWiw0uLROZ/lwdnvtMiUBd21Lqg9PZdMeA644SAZFm/XFojgF/+Hy35SRc
+	 6qZjHQCuJ4yYGOrnNWto3cAp9JXtUuptmIkbxqm4Z+2hQUdnuyEuX/zuKrxRc6XkL/
+	 OTafjbtQw7XhyXzjX6PikiO4BacWs5PFxjyG97kFiU/4a/9HgvSjqnUMMGCYMgiM5p
+	 /WCIQbXSbJAWhN5QS2PEZzZAcURlf4FbTSexhNjUC7toMdrtBaqfotIgGVR/wTGAZl
+	 ld+gMRafEMNZQ==
+Message-ID: <sashiko-outbox-294944@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] soundwire: qcom: quiesce controller IRQs before bus
+ deletion
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nicola Nicodemo" <nicola084@gmail.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20270101184239.41819-2-nicola084@gmail.com>
+References: <20270101184239.41819-1-nicola084@gmail.com>
+ <20270101184239.41819-2-nicola084@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -55,294 +61,104 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-HM-Tid: 0aa2d29650740a37kunme59140ec6184a
-X-HM-MType: 4
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOSEhLS043V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQ0wYHVYdSB1PQhhOSk
-	oZQh9WHQkeHlUCFhMWGhIXJBQOD1lXWRgSC1lBWUpKSVVCTVVNSFVMTFlXWRYaDxIVHRRZQVlPS0
-	hVSktJQkNDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=P+OLWeNyGlK3tZDMx4iRPv/milo+9e3B6yCTl0yhX1SauOw2W11oZIXqYn06diNkQFNrH99QHB8Crz1pKJJUhcIOKA6AFbpdaN/g50o0jeL/uJNYaITCZavZFojPMdBkcYRTEnUDApLvfuvoZjF/+gz78v0VXD3mBdU/nN3fB5c=; c=relaxed/relaxed; s=default; d=xiedada.net; v=1;
-	bh=KYuYmcn7E+N3nsstFfyMn/KgaqeD/ip5iyETXJr6Jlg=;
-	h=date:mime-version:subject:message-id:from;
+Date: Fri, 01 Jan 2027 18:59:06 +0000
 
-On the Huawei MateBook 16s with an SN6140 codec, the speaker amplifier
-on pin 0x17 and the headphone jack on pin 0x16 share the analog output
-line of pin 0x16.  Pin 0x17 ignores its own connection select and follows
-pin 0x16.  The headphone tap is enabled only while GPIO1 is driven low.
-The EAPD of pin 0x17 gates the speaker amplifier.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] soundwire: qcom: irqd_irq_disabled() guard skips wake_irq
+  sync on teardown
+- [Medium] soundwire: qcom: disabling ctrl IRQ early starves broadcast
+  completions
+--
 
-Set the pin configuration explicitly for both pins.  Pin 0x16 is HP out
-with presence detect and pin 0x17 is an internal speaker.  The generic
-parser registers the jack and builds the headphone and speaker paths.
-The automute hooks select the shared DAC, GPIO1 and the EAPDs:
+commit 5e81b9d3b411b9180e724bf34ae3fe46e2ff01c9
+Author: Nicola Nicodemo <nicola084@gmail.com>
 
- - 0x16 CONNECT_SEL = DAC 0x10 for the headphone, DAC 0x11 for the speaker
- - GPIO1 low for the headphone, high for the speaker
- - 0x17 EAPD off for the headphone, on for the speaker
+soundwire: qcom: quiesce controller IRQs before bus deletion
 
-dynamic_eapd prevents cx_init() from turning the speaker EAPD back on.
-The ALSA UCM profile disables Auto-Mute Mode and selects the output with
-the playback switches, so the quirk wraps the Headphone and Speaker
-Playback Switch controls and selects the output by the DAC mute states.
-Otherwise the routing would follow the jack only, and selecting the
-speaker while a headphone is plugged in would silence both outputs; this
-was reported for v5 by Fatih Karatay on a CREF-XX.  Changing the
-Auto-Mute Mode doesn't call hp_automute_hook, so select the output in
-automute_hook as well.
+This commit disables ctrl->irq and ctrl->wake_irq before calling
+sdw_bus_master_delete() in qcom_swrm_remove() and in the err_master_add
+error path of qcom_swrm_probe().
 
-The output is selected with several verbs, from the jack work as well as
-from the controls.  Serialize this with a mutex, so that two of these
-can't leave the codec in a mixed state.  Power up the codec before taking
-the mutex, like the Realtek codecs do for coef_mutex since commit
-2a845837e3d0 ("ALSA: hda/realtek: Fix deadlock by COEF mutex"), because
-resuming the codec selects the output, too.
+> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+> index e48baf0883f12..4ff7004048ed7 100644
+> --- a/drivers/soundwire/qcom.c
+> +++ b/drivers/soundwire/qcom.c
+> @@ -2130,6 +2130,11 @@ static int qcom_swrm_probe(struct platform_device =
+*pdev)
+>  	return 0;
+> =20
+>  err_master_add:
+> +	if (!irqd_irq_disabled(irq_get_irq_data(ctrl->irq)))
+> +		disable_irq(ctrl->irq);
+> +	if (ctrl->wake_irq > 0 &&
+> +	    !irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
+> +		disable_irq(ctrl->wake_irq);
+>  	sdw_bus_master_delete(&ctrl->bus);
+>  err_clk:
+>  	/* tear down cross-link + mask peer IRQs before devres frees us */
 
-Disable the inactive output first and enable the active one last, so the
-speaker amplifier is not driven from the headphone DAC while the
-connection select and GPIO1 are switched.
+[Severity: Medium]
+Can the !irqd_irq_disabled() guard skip synchronizing an in-flight
+qcom_swrm_wake_irq_handler() thread during teardown?
 
-This follows the approach Takashi asked for in the v4 thread.  Tell the
-parser the truth first and add only the GPIO1 and EAPD gating that the
-parser cannot know.  A static connection list cannot express the GPIO1
-and EAPD gating, so the small automute hook is required.  Christoph's v2
-solves the same machine and v6 adopts its playback switch and locking
-approach; this version additionally sets the pin configuration
-explicitly.
+Both qcom_swrm_wake_irq_handler() and swrm_runtime_resume() call
+disable_irq_nosync(ctrl->wake_irq), setting IRQD_IRQ_DISABLED without
+waiting for the handler thread to exit.  The new guard in err_master_add
+and qcom_swrm_remove() then skips disable_irq() and synchronize_irq():
 
-Readback on the unit verified the routing.  Without a headphone,
-0x16 CONNECT_SEL is 1, GPIO1 is high and the 0x17 EAPD is on.  With a
-headphone, 0x16 CONNECT_SEL is 0, GPIO1 is low and the 0x17 EAPD is off.
+CPU0                              CPU1
+----                              ----
+                                  qcom_swrm_wake_irq_handler()
+                                    disable_irq_nosync(wake_irq)
+qcom_swrm_remove()
+  pm_runtime_get_sync()
+  !irqd_irq_disabled(wake_irq)
+    /* false: skips disable_irq */
+  sdw_bus_master_delete()
+  pm_runtime_disable()            pm_runtime_mark_last_busy()  <-- race
+                                  pm_runtime_put_autosuspend()
 
-As reported by Christoph for his v2, the speaker can remain audible for
-about 40 ms when a headphone is plugged in because the codec reports the
-jack late.
+This leaves qcom_swrm_wake_irq_handler() running runtime PM operations on
+ctrl->dev while teardown disables runtime PM and clocks.  Reading
+irqd_irq_disabled(irq_get_irq_data(...)) also inspects internal IRQ state
+without desc->lock.
 
-The CREF-XX PCI SSID 19e5:3e5f is covered as reported by Christoph.
-Codec SSIDs 0x3292 through 0x3294 come from the vendor driver's shared
-configuration and are untested.  Only the CREFG-XX with codec SSID
-19e5:3291 was tested here.
+Calling devm_free_irq() or running disable_irq() and synchronize_irq()
+unconditionally via a helper would quiesce both IRQs regardless of prior
+disable_irq_nosync() calls.
 
-Tested on the CREFG-XX with SN6140 under the SOF driver.  Tests covered
-module load with and without a headphone, hotplug during playback in
-both directions with PipeWire and bare ALSA, suspend/resume, and
-selecting the speaker while a headphone is plugged in.  The legacy
-snd_hda_intel path was not tested because this platform selects SOF
-through snd-intel-dspcfg.
+> @@ -2160,6 +2165,11 @@ static void qcom_swrm_remove(struct platform_devic=
+e *pdev)
+>  	}
+> =20
+>  	pm_runtime_get_sync(&pdev->dev);
+> +	if (!irqd_irq_disabled(irq_get_irq_data(ctrl->irq)))
+> +		disable_irq(ctrl->irq);
+> +	if (ctrl->wake_irq > 0 &&
+> +	    !irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
+> +		disable_irq(ctrl->wake_irq);
+>  	/* delete bus before dropping peer_ctrl; in-flight ops deref it */
+>  	sdw_bus_master_delete(&ctrl->bus);
 
-The problem analysis and initial patch draft were assisted by an AI
-coding assistant.  The submitter reviewed the code, understood it,
-verified the hardware behavior above and takes responsibility for this
-submission.
+[Severity: Medium]
+Does disabling ctrl->irq before sdw_bus_master_delete() starve
+ctrl->broadcast completions when a PCM stream is open?
 
-Signed-off-by: Xie Youtian <xiedada@xiedada.net>
-Cc: Christoph Müllner <christophm30@gmail.com>
-Cc: Dmitriy Barabanov <qbarabanov@gmail.com>
-Cc: Fatih Karatay <karatayy61@gmail.com>
-Link: https://github.com/geniusinsanity/huawei-matebook16s-speaker-fix
-Link: https://lore.kernel.org/linux-sound/20261228104533.54009-0-xiedada@xiedada.net/
+ASoC binds the card to qcom_swrm_dai_component via a stateless device
+link, so the card is still bound when qcom_swrm_remove() runs.
+Unregistering codec slaves inside sdw_bus_master_delete() triggers
+snd_card_disconnect_sync(), whose PCM release runs qcom_snd_sdw_hw_free()
+-> sdw_disable_stream() and sdw_deprepare_stream().
 
-Changes in v6:
-- Follow the Headphone/Speaker Playback Switch and select the output by
-  the DAC mute states, so the speaker can be selected while a headphone
-  is plugged in (reported by Fatih Karatay)
-- Serialize the output selection with a mutex and power up the codec
-  before taking it
-- Disable the inactive output before switching the connection select and
-  GPIO1, and enable the active one last
-- Don't select the output twice when Auto-Mute Mode is enabled
----
- sound/hda/codecs/conexant.c | 142 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 142 insertions(+)
+On non-QCOM_SWRM_MM_PRIMARY controllers, those SDW_BROADCAST_DEV_NUM
+bank-switch writes wait on ctrl->broadcast in qcom_swrm_cmd_fifo_wr_cmd().
+Because qcom_swrm_irq_handler() is the only producer of ctrl->broadcast,
+each write times out for 100 ms and returns SDW_CMD_IGNORED (-ENODATA).
 
-diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
-index 5b5250043a5..487556b2be7 100644
---- a/sound/hda/codecs/conexant.c
-+++ b/sound/hda/codecs/conexant.c
-@@ -11,6 +11,7 @@
- #include <linux/delay.h>
- #include <linux/slab.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <sound/core.h>
- #include <sound/jack.h>
- 
-@@ -43,6 +44,10 @@ struct conexant_spec {
- 	unsigned int gpio_mute_led_mask;
- 	unsigned int gpio_mic_led_mask;
- 	bool is_cx11880_sn6140;
-+
-+	/* MateBook 16s specific */
-+	snd_kcontrol_put_t *output_switch_put;
-+	struct mutex output_mutex;	/* serializes the output selection */
- };
- 
- 
-@@ -315,6 +320,7 @@ enum {
- 	CXT_FIXUP_ACER_SWIFT_HP,
- 	CXT_FIXUP_HUAWEI_MATEBOOK_HP,
- 	CXT_FIXUP_MATEBOOK14_SN6140,
-+	CXT_FIXUP_MATEBOOK16S_SN6140,
- };
- 
- /* for hda_fixup_thinkpad_acpi() */
-@@ -888,6 +894,133 @@ static void cxt_fixup_matebook14_sn6140(struct hda_codec *codec,
- 	cxt_mb14_route_unmute(codec);
- }
- 
-+/* Huawei MateBook 16s (SN6140): pin 0x17 ignores its own connection select
-+ * and follows pin 0x16, so both outputs share one DAC at a time.  The
-+ * headphone tap is enabled only while GPIO1 is low.
-+ */
-+static void cxt_mb16s_select_output(struct hda_codec *codec, bool hp)
-+{
-+	/* The pin control doesn't silence the speaker, only the EAPD does */
-+	if (hp)
-+		snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x00);
-+
-+	/* DAC 0x10 for the headphone, DAC 0x11 for the speaker */
-+	snd_hda_codec_write_cache(codec, 0x16, 0, AC_VERB_SET_CONNECT_SEL,
-+				  hp ? 0 : 1);
-+	snd_hda_codec_set_gpio(codec, 0x02, 0x02, hp ? 0 : 0x02, 0);
-+
-+	/*
-+	 * The pin EAPD is turned off by cx_suspend(), and not turned on by
-+	 * cx_init(); enable the output that is used last
-+	 */
-+	snd_hda_codec_write(codec, 0x16, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x02);
-+	if (!hp)
-+		snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x02);
-+}
-+
-+static bool cxt_mb16s_dac_muted(struct hda_codec *codec, hda_nid_t nid)
-+{
-+	/* Muted only if both channels are */
-+	return snd_hda_codec_amp_read(codec, nid, 0, HDA_OUTPUT, 0) &
-+	       snd_hda_codec_amp_read(codec, nid, 1, HDA_OUTPUT, 0) &
-+	       HDA_AMP_MUTE;
-+}
-+
-+/* Select the output that is switched on, or let the jack decide */
-+static void cxt_mb16s_update_output(struct hda_codec *codec, bool follow_jack)
-+{
-+	struct conexant_spec *spec = codec->spec;
-+	bool hp_muted, spk_muted;
-+
-+	/*
-+	 * This is called from the jack work and from the controls.  Power up
-+	 * before taking the mutex, because resuming the codec ends up here
-+	 * again, see coef_mutex_lock() of the Realtek codecs.
-+	 */
-+	snd_hda_power_up_pm(codec);
-+	mutex_lock(&spec->output_mutex);
-+
-+	hp_muted = cxt_mb16s_dac_muted(codec, 0x10);
-+	spk_muted = cxt_mb16s_dac_muted(codec, 0x11);
-+
-+	if (follow_jack || hp_muted == spk_muted ||
-+	    (spec->gen.automute_speaker && spec->gen.hp_jack_present))
-+		cxt_mb16s_select_output(codec, spec->gen.hp_jack_present);
-+	else
-+		cxt_mb16s_select_output(codec, spk_muted);
-+
-+	mutex_unlock(&spec->output_mutex);
-+	snd_hda_power_down_pm(codec);
-+}
-+
-+/* Called when the auto-mute mode is changed */
-+static void cxt_mb16s_automute(struct hda_codec *codec)
-+{
-+	snd_hda_gen_update_outputs(codec);
-+	cxt_mb16s_update_output(codec, false);
-+}
-+
-+static void cxt_mb16s_hp_automute(struct hda_codec *codec,
-+				  struct hda_jack_callback *jack)
-+{
-+	struct conexant_spec *spec = codec->spec;
-+
-+	snd_hda_gen_hp_automute(codec, jack);
-+	/*
-+	 * With Auto-Mute Mode enabled the helper above already ran
-+	 * call_update_outputs() and selected the output; don't repeat the
-+	 * same verb sequence.
-+	 */
-+	if (!spec->gen.automute_speaker && !spec->gen.automute_lo)
-+		cxt_mb16s_update_output(codec, !!jack);
-+}
-+
-+static int cxt_mb16s_switch_put(struct snd_kcontrol *kcontrol,
-+				struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct hda_codec *codec = snd_kcontrol_chip(kcontrol);
-+	struct conexant_spec *spec = codec->spec;
-+	int ret = spec->output_switch_put(kcontrol, ucontrol);
-+
-+	if (ret > 0)
-+		cxt_mb16s_update_output(codec, false);
-+
-+	return ret;
-+}
-+
-+static void cxt_fixup_matebook16s_sn6140(struct hda_codec *codec,
-+					 const struct hda_fixup *fix, int action)
-+{
-+	struct conexant_spec *spec = codec->spec;
-+	struct snd_kcontrol_new *kctl;
-+	int i;
-+
-+	switch (action) {
-+	case HDA_FIXUP_ACT_PRE_PROBE:
-+		snd_hda_codec_set_pincfg(codec, 0x16, 0x03211020);
-+		snd_hda_codec_set_pincfg(codec, 0x17, 0x90170110);
-+		spec->gen.hp_automute_hook = cxt_mb16s_hp_automute;
-+		spec->gen.automute_hook = cxt_mb16s_automute;
-+		mutex_init(&spec->output_mutex);
-+		/* The hook controls the EAPDs, cx_init() must not turn them on */
-+		spec->dynamic_eapd = true;
-+		break;
-+	case HDA_FIXUP_ACT_PROBE:
-+		/*
-+		 * Follow the playback switches, so that the user can select
-+		 * the speaker while a headphone is plugged in
-+		 */
-+		snd_array_for_each(&spec->gen.kctls, i, kctl) {
-+			if (strcmp(kctl->name, "Headphone Playback Switch") &&
-+			    strcmp(kctl->name, "Speaker Playback Switch"))
-+				continue;
-+			spec->output_switch_put = kctl->put;
-+			kctl->put = cxt_mb16s_switch_put;
-+		}
-+		break;
-+	}
-+}
-+
- /* ThinkPad X200 & co with cxt5051 */
- static const struct hda_pintbl cxt_pincfg_lenovo_x200[] = {
- 	{ 0x16, 0x042140ff }, /* HP (seq# overridden) */
-@@ -1149,6 +1282,10 @@ static const struct hda_fixup cxt_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = cxt_fixup_matebook14_sn6140,
- 	},
-+	[CXT_FIXUP_MATEBOOK16S_SN6140] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = cxt_fixup_matebook16s_sn6140,
-+	},
- };
- 
- static const struct hda_quirk cxt5045_fixups[] = {
-@@ -1256,6 +1393,11 @@ static const struct hda_quirk cxt5066_fixups[] = {
- 	SND_PCI_QUIRK_VENDOR(0x17aa, "Thinkpad/Ideapad", CXT_FIXUP_LENOVO_XPAD_ACPI),
- 	SND_PCI_QUIRK(0x19e5, 0x3289, "Huawei Matebook", CXT_FIXUP_HUAWEI_MATEBOOK_HP),
- 	SND_PCI_QUIRK(0x19e5, 0x329e, "Huawei MateBook 14", CXT_FIXUP_MATEBOOK14_SN6140),
-+	SND_PCI_QUIRK(0x19e5, 0x3e5f, "Huawei MateBook 16s", CXT_FIXUP_MATEBOOK16S_SN6140),
-+	HDA_CODEC_QUIRK(0x19e5, 0x3291, "Huawei MateBook 16s", CXT_FIXUP_MATEBOOK16S_SN6140),
-+	HDA_CODEC_QUIRK(0x19e5, 0x3292, "Huawei MateBook 16s", CXT_FIXUP_MATEBOOK16S_SN6140),
-+	HDA_CODEC_QUIRK(0x19e5, 0x3293, "Huawei MateBook 16s", CXT_FIXUP_MATEBOOK16S_SN6140),
-+	HDA_CODEC_QUIRK(0x19e5, 0x3294, "Huawei MateBook 16s", CXT_FIXUP_MATEBOOK16S_SN6140),
- 	SND_PCI_QUIRK(0x1c06, 0x2011, "Lemote A1004", CXT_PINCFG_LEMOTE_A1004),
- 	SND_PCI_QUIRK(0x1c06, 0x2012, "Lemote A1205", CXT_PINCFG_LEMOTE_A1205),
- 	SND_PCI_QUIRK(0x1d05, 0x3012, "MECHREVO Wujie 15X Pro", CXT_FIXUP_HEADSET_MIC),
--- 
-2.56.1
+Unregistering the ASoC component before disabling ctrl->irq and deleting
+the bus would avoid this starvation.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101184239.4181=
+9-1-nicola084@gmail.com?part=3D1
