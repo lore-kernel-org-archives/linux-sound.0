@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763131;
-	b=e8TN/Imi/0Ij4toJdGzxdsT4MRpGmm2GjdulIRbWY9JKIrNxkXIP4oqM8LqwyQqaCZfx
-	 QW1sGI+sGdYbbd2F980yRsmRE/VXxwuXyEU51lt7ecAiMrJCU2gS/MptMTf6LSOpuMZb/
-	 /edgOcKjtVOP6w0KiMTA6Y9lAZbpVFrmJ73lM7NdLcypOvSVb+dryZMa48k0mYRAQyHhN
-	 XyIP6YXttv52E1AA9ysIfPAQ0UmYzDscVNGdE0IAgxpku6ugiEY3KLMMII93KkbhskdM/
-	 SRYeQ5MbrJOZmu0UlHn0FlaxJW+OijqZ4sGfl+bGAOjgnsuDPY/XZdVx21U+alY7MHg==
+	t=1798765709;
+	b=DjEhImzmDHAeQKnAZlCJarCedc6LXH7pqTA/O/TvHnB3ebXZetzjV2gblHn25enlpZsL
+	 pEgh4UqtgX5od8wqVTZ7ruZpIxi2blLeVSm7YB6jUB/rzYsftoI+rSlnegrbpaTfjmZV/
+	 JhP37Uo23PWz8GWuBDalJ27ffEKLkizCCYEVBKnLBSy9fUxBVBMMcFN/DEb4KGLq5tLt+
+	 GTphgGryxdDm3fGy9NH4IHFy4yYdnNE9ka4yTnoDX5GXlP+of32+yf40BqQrz3AYK16dm
+	 GWFicBkKpyldO62aMFLehVqBQ52m8ZRBfCR82V1GACiRdxs/0ojUbnNKaNtMXcZCdvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763131;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jRkE7kXN25a5C8AR1t5WtCfNiITenA7fyhIKFckOj1g=;
-	b=uZ1kT1ywWr8oNVR+qNvPmmf0rsbIHE/MDPQgpk/zn76b0UddNW/qZRL7ezo1vyiEesd6
-	 C33EiDWzUFtxeyRuW6qiKXsCCpFrGdvvFMSw5f0YOx0Kf/BH5Se1B0WoaMjpRXlhoqR0W
-	 fS8FHTE3UAoNqaYNUPCTwlox84cJih0wsrpdDMz9Zlsp+gUtKvJ85JV7uYS/FJsjLMYxz
-	 UAFjUT1FjlX82gSBiKhz8EqdbRQxWu2fGib2y66uJ9L3ozVeQdJK5NbqtGpmUMYJKHlym
-	 uZm9vlRVoKuhSv9lEjAtuFIXXe+5q61g224JpVGZUs57WZNgocbh/nFaXkIMglrAb2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798765709;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=b5a5Y26J5NkOFoThl1gTQr22sT/p8oczV+7segF/W9o=;
+	b=hMSpr8XexQZDwNMtmyqhWRCmHpiaTm5ZPrxNFSo7KpDVo3Kdb+dKTsZsJvJvCrlQdGQ0
+	 tFzWda+pFYcHmveNYPvj4avkgZHtem0UyEoO1Gg1SYfTHdTB4WvavtkH3lIK+QKkArryQ
+	 SxQgOIAylVG3dgHy1ORmY+x2CroWpTH7Jh7kQjUj6jqCBFrwcG1KFep/Ab63ZtDBcnmFL
+	 GEpjd50rRX07YtHHYPS6MCpJVlOrKX8RnamRAWQilJZAUzwgfTzHRYIvTIN942N4mf5M9
+	 07uDYbZ4wpVWaX4IQ4dKBdLtfsdX+xloa6fF9AcozoxfRFt0yP4THR9ytj0m24alF7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR2GbGz9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=jers.net;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB5A606A31F
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 00:25:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR2GbGz9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9641B1F000CA;
-	Fri,  1 Jan 2027 00:25:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798763130;
-	bh=jRkE7kXN25a5C8AR1t5WtCfNiITenA7fyhIKFckOj1g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WR2GbGz96OVVwpVZnXzOPMTZtyvSvpRKWdymonlLYoyrNfxnq3hrUDQSQBHnio/XM
-	 sBrGG1sj3aRZSk2JKPLRU6NgU7wxoWipCTkgcDU/wQGA4y1LTKx5FXtdwhvnCshD7n
-	 RAjTmAOTXVlDsZSgxLa1w/L1q82zlE3hQew2QkhPliixhXmckk1gWsz+P1S9QiAsin
-	 4QrFHVLwFmed1QI/uI0tmPPjQNlgUsGJmbGERvMoyVlS/2tfc2s2887WaTgweKTGEv
-	 SwhR7IidaorR2OZEHKT2oPevP6uKq1qToY+AJ7cEAOooeDgx56FxofxaU8XaM98MQx
-	 /gxCaDW3LxrTg==
-Message-ID: <sashiko-outbox-294376@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/6] ASoC: codecs: aw88166: make volume control
- usable
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aaron Kling" <webgeek1234@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261231-aw88166-cleanup-v2-6-b968f5d8a411@gmail.com>
-References: <20261231-aw88166-cleanup-v2-0-b968f5d8a411@gmail.com>
- <20261231-aw88166-cleanup-v2-6-b968f5d8a411@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7A3606A31F
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 01:08:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E7A3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jers.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38d03109f4cso1651893eec.0
+        for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 17:08:28 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798765708; x=1799370508;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b5a5Y26J5NkOFoThl1gTQr22sT/p8oczV+7segF/W9o=;
+        b=v6R03itQCMlsVVtRER49ABSgo+64OYJC0glppFkAsa7ppkwzPc7rI2axp+mLBdCc4p
+         BbuBUqWV0t53fMuPW3EFuFleZx5FpEkhwsacPgU2u1V/59GlvTwI3azgThU9FQ8aqWr6
+         8LahJyfgExK9SmOMrYvpNQO/w1+ewZYc5kyMhiGom198GYbsK2q5ba8Tq7r0kdUgzPFe
+         dzvdfBDiboGwaecsVA4k6cXtAEy/3uOcZyD3vpU+9UauOGGfwKfENS0hO5HdsT/MPZLf
+         zxFllnxvr3Ubosf+tIuJT2Cel36yo8x3KoKP6883bED28gS+R4eqnGZ9XZPx1vjGLrQS
+         vdcQ==
+X-Gm-Message-State: AB4q+uFOatUHmU5XIi/wiastP4TaLbEsHYuiLmkxB0auTspbc2vuaOg5
+	pProxrLq8VrK7R0IU1rtNGoWIXC1qVMSC0yVY9Kra5YoWNoEkEy1ct+YU8CWwA==
+X-Gm-Gg: AZFdTZcYNthmsHfaqkFvNGzw4Y+oYXHjMfX2t/TFWmVYLBjXa1oNSgQri2Wg64mwhh6
+	yxmswRtL9pWkLfS8qSWUG8Pb/LgEoYq2rztGw9u5aP4ORdoGN2FC+SjE5OwyxKgUwvEhMaFxcw0
+	QFDWQ/sioaJtBUzsjRA0xVPs573ULp0h7z00ZS0vMua/X2r8zMpW0QUGfP8dxUFyAQH32NEEIrh
+	szkZ4Sy4ghHtsGpMmn0nWydL1sDw8VO10+Pl6u3ZmGkcLto+u04l7GkEGWc4oAb9J552GSYZXu2
+	VZ8SzwmG7lu1ZnXkd1tmdNd4EjkamElqeH6bxpiDnff/2JvQIsdxfFs5D7Bq+wPQpbaMnEXkYBJ
+	FVn3+XEv7lSH2mpRjhFdQylVIkWdXdv3N8YKQUHbMY1M5TVBie+3bur3sEIvr0DNP3MDgrBGaOb
+	qqJmKL/9ymjhfrWbItYkLUxdRqkk6jb9eBqkcdddHafol9qQVCJdhitjf+8SVkRZCjVD6/BWsiu
+	PR0kPwpc05RZ0FHZdXIKV4tfyYIPeyBLo4TWcpfHlkHUKjRG7+4JJYbzqgcF3zuPYtDdKdG5QYx
+	n8SAGtm0dsU/11/VcXpcnINeuxw9Dh4DAyABMWxuLLes4DiB/fNiIwp3SrcuMSeMRw==
+X-Received: by 2002:a05:7300:4351:b0:389:e2ab:16e2 with SMTP id 5a478bee46e88-38b1820840emr50089625eec.11.1798765707616;
+        Thu, 31 Dec 2026 17:08:27 -0800 (PST)
+Received: from titan.jers.net ([136.38.143.113])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm74565269eec.27.2026.12.31.17.08.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 17:08:27 -0800 (PST)
+From: Jeremy Garff <jer@jers.net>
+To: linux-sound@vger.kernel.org
+Cc: Jeremy Garff <jer@jers.net>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Subject: [PATCH v2] ALSA: hda/realtek: Add quirk for Alienware x17 R1
+Date: Thu, 31 Dec 2026 18:07:47 -0700
+Message-ID: <20270101010751.2787269-1-jer@jers.net>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -61,212 +79,46 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:25:30 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] ASoC: aw88166: profile switch resets ctl_volume to 0 (0 dB max
-  volume)
-- [High] ASoC: aw88166: broken volume_tlv dB scale and no-op
-  DB_TO_REG_VAL()
-- [Medium] ASoC: aw88166: odd MUTE_VOL breaks 0 dB reachability and
-  default volume
-- [Medium] ASoC: aw88166: leak aw88166->aw_cfg on component remove and
-  re-probe
-- [Medium] ASoC: aw88166: wrong unit for default ctl_volume in
-  aw88166_init()
---
+The Alienware x17 R1 (Realtek ALC289/ALC3281) has a second speaker
+pair (woofers) on pin 0x17 which the BIOS leaves unconnected, so
+Linux plays only the tweeters. Add the machine to the
+ALC289_FIXUP_DUAL_SPK quirk table (same fix as Alienware m17 R3,
+commit eb296114d5ba): pin 0x17 becomes a speaker on DAC 0x02, one
+volume control covers both pairs, and the Dell4 mic-no-presence
+fixup chains through so the microphone keeps working.
 
-commit 8d5f42e98e4736885bdea3f75035cebe036b5070
-Author: Aaron Kling <webgeek1234@gmail.com>
+Subsystem ID 1028:0a8f confirmed via sysfs on an actual x17 R1
+(Tiger Lake-LP 8086:43c8, 2026-12-29).
 
-ASoC: codecs: aw88166: make volume control usable
+Boot-tested on the same machine with a 7.3.11-arch1 based kernel
+carrying this patch: pin 0x17 now reports "Pin-ctls: 0x40: OUT" with
+an active connection to DAC 0x02 (previously Pin-ctls 0x00 with no
+connection), and a "Bass Speaker" playback control appears and is
+enabled. Bass speakers verified producing sound.  Microphone recording
+and playback verified working after boot.
 
-This commit inverts the aw88166 playback volume control, adds TLV dB
-metadata, renames the control to Digital Playback Volume, and simplifies
-aw_dev_set_volume() to use regmap_update_bits() without adding the
-profile's initial volume.
+Target trees: v7.3.11-arch1 and current master of archlinux/linux.
 
-> diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
-> index 520ad4194b43e..13f2bdbf79ee7 100644
-> --- a/sound/soc/codecs/aw88166.c
-> +++ b/sound/soc/codecs/aw88166.c
+Signed-off-by: Jeremy Garff <jer@jers.net>
 
-[ ... ]
+---
+v2: the v1 diff was corrupted in the mail (indentation tabs expanded
+to spaces, long lines hard-wrapped) and would not apply with git am;
+this resend carries a byte-exact diff. No code changes.
 
-> @@ -648,26 +649,12 @@ static int aw_dev_dsp_check(struct aw_device *aw_de=
-v)
->  	return ret;
->  }
-> =20
-> -static int aw_dev_set_volume(struct aw_device *aw_dev, unsigned int valu=
-e)
-> +static void aw_dev_set_volume(struct aw_device *aw_dev, unsigned int val=
-ue)
->  {
-> -	struct aw_volume_desc *vol_desc =3D &aw_dev->volume_desc;
-> -	unsigned int reg_value;
-> -	u16 real_value;
-> -	int ret;
-> -
-> -	real_value =3D min((value + vol_desc->init_volume), (unsigned int)AW881=
-66_MUTE_VOL);
-> -
-> -	ret =3D regmap_read(aw_dev->regmap, AW88166_SYSCTRL2_REG, &reg_value);
-> -	if (ret)
-> -		return ret;
-> -
-> -	dev_dbg(aw_dev->dev, "value 0x%x , reg:0x%x", value, real_value);
-> +	unsigned int volume =3D min(value, (unsigned int)AW88166_MUTE_VOL);
-> =20
-> -	real_value =3D (real_value << AW88166_VOL_START_BIT) | (reg_value & AW8=
-8166_VOL_MASK);
-> -
-> -	ret =3D regmap_write(aw_dev->regmap, AW88166_SYSCTRL2_REG, real_value);
-> -
-> -	return ret;
-> +	regmap_update_bits(aw_dev->regmap, AW88166_SYSCTRL2_REG,
-> +		~AW88166_VOL_MASK, DB_TO_REG_VAL(volume));
->  }
+---
 
-[Severity: High]
-Does switching profiles still reset vol_desc->ctl_volume to 0, now blasting
-full 0 dB output?
-
-The commit message says not to reset the volume while switching profiles,
-but aw_dev_update_reg_container() was not updated:
-
-sound/soc/codecs/aw88166.c:aw_dev_update_reg_container() {
-	...
-	if (aw_dev->prof_cur !=3D aw_dev->prof_index)
-		vol_desc->ctl_volume =3D 0;
-	else
-		aw_dev_set_volume(aw_dev, vol_desc->ctl_volume);
-	...
-}
-
-Previously, aw_dev_set_volume() added vol_desc->init_volume, so 0 restored
-the profile default.  With init_volume removed, switching profiles via
-aw88166_profile_set() resets ctl_volume to 0 and the subsequent unmute in
-aw88166_dev_mute() writes 0 dB attenuation directly to the amplifier.
-
-aw_dev_update_reg_container() also still parses AW88166_SYSCTRL2_REG into
-vol_desc.init_volume even though nothing reads it anymore.
-
-[ ... ]
-
-> @@ -1553,7 +1540,8 @@ static int aw88166_volume_get(struct snd_kcontrol *=
-kcontrol,
->  	struct aw88166 *aw88166 =3D snd_soc_component_get_drvdata(codec);
->  	struct aw_volume_desc *vol_desc =3D &aw88166->aw_pa->volume_desc;
-> =20
-> -	ucontrol->value.integer.value[0] =3D vol_desc->ctl_volume;
-> +	ucontrol->value.integer.value[0] =3D
-> +		(AW88166_MUTE_VOL - vol_desc->ctl_volume) / 2;
-> =20
->  	return 0;
->  }
-> @@ -1566,12 +1554,13 @@ static int aw88166_volume_set(struct snd_kcontrol=
- *kcontrol,
->  	struct aw_volume_desc *vol_desc =3D &aw88166->aw_pa->volume_desc;
->  	struct soc_mixer_control *mc =3D
->  		(struct soc_mixer_control *)kcontrol->private_value;
-> -	int value;
-> +	int value =3D ucontrol->value.integer.value[0];
-> =20
-> -	value =3D ucontrol->value.integer.value[0];
->  	if (value < mc->min || value > mc->max)
->  		return -EINVAL;
-> =20
-> +	value =3D AW88166_MUTE_VOL - (value * 2);
-> +
->  	if (vol_desc->ctl_volume !=3D value) {
->  		vol_desc->ctl_volume =3D value;
->  		aw_dev_set_volume(aw88166->aw_pa, vol_desc->ctl_volume);
-
-[Severity: Medium]
-Can userspace ever reach 0 dB (ctl_volume =3D=3D 0) when AW88166_MUTE_VOL is
-odd?
-
-AW88166_MUTE_VOL is 1023, so AW88166_CTL_MAX_VOL (AW88166_MUTE_VOL / 2)
-truncates to 511.  At mc->max =3D=3D 511, aw88166_volume_set() computes
-1023 - (511 * 2) =3D 1 instead of 0, so ctl_volume =3D=3D 0 is unreachable.
-
-If ctl_volume is 0, aw88166_volume_get() returns (1023 - 0) / 2 =3D 511, and
-writing 511 back mutates ctl_volume to 1 and reports a spurious change.
-
-[ ... ]
-
-> @@ -1695,10 +1684,18 @@ static int aw88166_request_firmware_file(struct a=
-w88166 *aw88166)
->  	return ret;
->  }
-
-[Severity: Medium]
-Is aw88166->aw_cfg leaked on component removal or re-probe?
-
-aw88166_request_firmware_file() allocates aw88166->aw_cfg with non-devm
-kzalloc_flex(), and aw88166_codec_probe() only frees it on error.  Commit
-"ASoC: codecs: aw88166: remove async start" in this series removed
-aw88166_codec_remove() without keeping kfree(aw88166->aw_cfg).
-
-> +/*
-> + * The field contains 4 bits in units of 6dB + 6 bits in units of 0.125dB
-> + * which is too precise for TLV (!) so we have to multiply the scale by =
-2.
-> + *
-> + * The range is clamped at -90dB to prevent overflowing the 4-bit part.
-> + */
-> +static const DECLARE_TLV_DB_SCALE(volume_tlv, -9000, 25, 0);
-> +
->  static const struct snd_kcontrol_new aw88166_controls[] =3D {
-> -	SOC_SINGLE_EXT("PCM Playback Volume", AW88166_SYSCTRL2_REG,
-> -		6, AW88166_MUTE_VOL, 0, aw88166_volume_get,
-> -		aw88166_volume_set),
-> +	SOC_SINGLE_EXT_TLV("Digital Playback Volume", AW88166_SYSCTRL2_REG,
-> +		6, AW88166_CTL_MAX_VOL, 1,
-> +		aw88166_volume_get, aw88166_volume_set, volume_tlv),
-
-[Severity: High]
-Does volume_tlv advertise a bogus -90.00 dB to +37.75 dB range, and is
-DB_TO_REG_VAL() a no-op?
-
-AW88166_MUTE_VOL is still 1023, so AW88166_CTL_MAX_VOL is 511 rather than
-360 (720 / 2).  With volume_tlv (-9000, 25, 0), ALSA reports +37.75 dB at
-max and 0 dB at control value 360 (raw attenuation 303), throwing off
-userspace mixers such as PipeWire and ALSA UCM.
-
-In aw88166.h, AW88166_VOLUME_STEP_DB is 64 and AW88166_VOL_6DB_START is 6,
-so DB_TO_REG_VAL(v) reduces to ((v / 64) << 6) + (v % 64) =3D=3D v, and the=
- new
-REG_VAL_TO_DB() macro is also an unused no-op.
-
-If the hardware uses the split 6 dB + 0.125 dB encoding described in the
-comment, AW88166_MUTE_VOL should be 720 and AW88166_VOLUME_STEP_DB 48.  If
-it uses linear 10-bit attenuation, the TLV scale, divide-by-2 math, and
-comment need to match that instead.
-
-[ ... ]
-
-> @@ -1824,7 +1821,7 @@ static int aw88166_init(struct aw88166 *aw88166, st=
-ruct i2c_client *i2c, struct
->  	aw_dev->channel =3D AW88166_DEV_DEFAULT_CH;
->  	aw_dev->fw_status =3D AW88166_DEV_FW_FAILED;
-> =20
-> -	aw_dev->volume_desc.ctl_volume =3D AW88166_VOL_DEFAULT_VALUE;
-> +	aw_dev->volume_desc.ctl_volume =3D AW88166_CTL_DEFAULT_VOL;
-> =20
->  	aw88166_parse_channel_dt(aw88166);
-
-[Severity: Medium]
-Does this assign a userspace-scale constant to raw attenuation ctl_volume?
-
-AW88166_CTL_DEFAULT_VOL is AW88166_CTL_MAX_VOL / 2 (255, one quarter of
-AW88166_MUTE_VOL), while vol_desc.ctl_volume stores raw 0..AW88166_MUTE_VOL
-attenuation.  aw88166_volume_get() therefore reports (1023 - 255) / 2 =3D 3=
-84
-out of 511 (75% of full scale) on probe instead of 50%.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-aw88166-cl=
-eanup-v2-0-b968f5d8a411@gmail.com?part=3D6
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4c0da98..1c6e95c 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7909,6 +7909,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1028, 0x0a58, "Dell", ALC255_FIXUP_DELL_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1028, 0x0a61, "Dell XPS 15 9510", ALC289_FIXUP_DUAL_SPK),
+ 	SND_PCI_QUIRK(0x1028, 0x0a62, "Dell Precision 5560", ALC289_FIXUP_DUAL_SPK),
++	SND_PCI_QUIRK(0x1028, 0x0a8f, "Alienware x17 R1", ALC289_FIXUP_DUAL_SPK),
+ 	SND_PCI_QUIRK(0x1028, 0x0a9d, "Dell Latitude 5430", ALC269_FIXUP_DELL4_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1028, 0x0a9e, "Dell Latitude 5430", ALC269_FIXUP_DELL4_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1028, 0x0b19, "Dell XPS 15 9520", ALC289_FIXUP_DUAL_SPK),
