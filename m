@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798812091;
-	b=GN00K7DHtIm3BH79++EpOISeIybAuDOzCct02ev6gex8OafUHc2/G0M0hJVFWLwY1Z8r
-	 +aEs0IFuTIcOsS9eRFpg4GK59DSATblhDD9QS299Sg3OjttQryVgGVLzsuXFB055g5fPg
-	 Kw2LR0x6WaOnNRczYL82Al1tNGfzoA12oTauVbyKdzaqm17lEvleJl6RDlfpTUeMGnvFJ
-	 RAAoQAriH5zoOblVtWOaRmElvbDkiCnzhjtObRBriyA1SYJk0hSfbc5eeJ2r9wGjU4ldY
-	 4rsfbNRgUYSdHZCzVX8gPeqJK/LvOXLqgLJwU1+mz19iCPnYMAf6tLRUoDvWPH429hA==
+	t=1798812372;
+	b=4jKguo8axIpLGA7gw2qnpLcDxSpPY/wz+6w2ikz5uoFlKBL31vmzRSli9hBjksyOm5rE
+	 1q+4KC02dA1rJwJcWNmVr6lZgGl4aiDbs5kYAQrTKYedJRFHt2Xw8tncTL6LjT8NJUrlr
+	 BrrkfWzrMm5zZ6lAYrkz2UIjhhBvFXe3F7R9Uow+w3qvkWTMIPQC5QKXWzXpPoFcj2QCP
+	 vLxLqbaOllwyNGVN3mzgx4eIx43X9Fh41jlIIbN6X2ZP+Gm/KHXFD8fr3eKkmK/YSE0Tu
+	 M5tM3gwMMGNyLSJopL4+x6yrlnGxROQzWt9iD+DDAIw9OQDyQKFDR9NR3l9d2oRcdOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798812372;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XDZVWkLBJKNXKcUVGBlqsn2Mc6GCMFNaB0YFGMXVDqw=;
-	b=iBtxWWEJHvIx7i9f6WPu2O5dz7kKJ3V27sHsNp3V8fvO3n1P1PmaubDJeiT12bdal1Do
-	 IbeFelanln2/L/zBVVbW+j7rK8DgJG0XxEFqvPnjy6S5J/9YxEpW/kEfYiwQXxb3ieT84
-	 5fs1PHj/IAVTULTtH9xJD9r7bfyLAN1R8mZVDeXfzH9IKrZtbknBVrQz9cjbm0ebGZii/
-	 V3Bd0VHk7BPy0iD3vperrq0SuL3b/+4PIVQXpJOjLDVzAOL9JIXkNTd/bsPICQ0Hev7zn
-	 P+drVZpJ1BhpcIX+CtktmlQVS4d7D7MvE+cmccwsG9DG6UauolBI9XiU4HdnIhLmBlw==
+	bh=3W6XgzpL+cYNk36XXuQgp+szg8HJ4c9twliaAiMPKzg=;
+	b=TSj2uATotTR/p0PbA4BQtkkDIGcvWHUZ2mnSmPF1aqjMvuGp+AsjUDRLC8EAyuliAYWK
+	 Ug04oXimtz3RNUQiUuVVHi3Nwpox9UI+aupxqf311D+8yu9SueLQmsDC41IxQllS+XLRr
+	 EUPbJKPDqesJEpqkRHhxez9ApuH4ciwt0w2mWxmNECUVuECHXbFj6bv5FV0ZbM+MWJbS8
+	 CULJWsNWFRxRevAhUxIUc1DNI48P1zv/nn+CdTjeeEEiqJfJQESWhColgRfaUVMA14aaO
+	 ARlmhXnaczl1JVKe+R+VhDOC65OpMqOAa+zsQ8+s7tds4Z2Ooj30QjEiMmFtOfU0Jgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcpD7LDE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6DAD0ez;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9567606A31F;
-	Fri,  1 Jan 2027 14:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EC5606A31F;
+	Fri,  1 Jan 2027 14:06:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcpD7LDE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BF941F000C4;
-	Fri,  1 Jan 2027 14:01:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6DAD0ez
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67EE1F000C4;
+	Fri,  1 Jan 2027 14:06:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798812091;
-	bh=XDZVWkLBJKNXKcUVGBlqsn2Mc6GCMFNaB0YFGMXVDqw=;
+	s=k20260515; t=1798812372;
+	bh=3W6XgzpL+cYNk36XXuQgp+szg8HJ4c9twliaAiMPKzg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TcpD7LDEtKhHhCL8xPPtkYjLvfi3RG+/cz8Zw97NTGOw5DY1vQELMWYN37/2oCBTt
-	 xzONuhSl5bPlvXLB6M+E3ejZ3z9i1w3Xg5Tg4AciFG6ulTCKo4o9VF67N74UWrUd4Q
-	 u88zvlH03wSBZOYso6GrzLoFpSsmkQf2HDQJ/+8I0GhZULssAGyTwXfmMN6Px1WRd3
-	 09c/r2nTe2S0nSUNxnFPHAckyjsh0e4pvRCLWOwra8sIntMhNaxTGHV+PpmM/brT+P
-	 iBbG7PExK0Nj65pKg3jTykQq8IvM3M07C5V/KiOXT0a+0gC6UcmnS1CMc0c/04f5pj
-	 r7pcMTaTPfkeQ==
-Message-ID: <sashiko-outbox-294748@kernel.org>
+	b=Y6DAD0ezwloHtW/aYoDWRA1xszY2d8InxnRctUjk5dkb9qhpicG82lDTi8gn2CTHv
+	 A05fCc5mEJMNM3luh0vilW9UAV0bSg9mhfOVrzFQ6Gm5cOycNeCpMIFteQOYf9mk77
+	 5ZunYDk250lOrHSz8Je6mX12mDeJ1brJQWMFbRfOfWqB5OZmMxH2Gw9uYHW3Pyov1B
+	 FIoK5pPzX8/hqEDt3gq4q525rZOD5iYTKQPmmSVcck5T/WR+aN/+5h/qkrOzGxKvWv
+	 uF6AFxQLldWLMGDyif9zo84AgI7OXapxeoMK9KuC5AYSD48kEBW7n6/NvjoU6tJy2S
+	 KrMB4s/WAxxxA==
+Message-ID: <sashiko-outbox-294757@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] ASoC: max98927: add the DRE switch on the MAX98927
- only
+Subject: Re: [PATCH 3/5] ASoC: max98927: add the MAX98937 register layout
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Miguel Sobral Teixeira" <mest2011mest@gmail.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20270101134048.59477-5-mest2011mest@gmail.com>
+In-Reply-To: <20270101134048.59477-4-mest2011mest@gmail.com>
 References: <20270101134048.59477-1-mest2011mest@gmail.com>
- <20270101134048.59477-5-mest2011mest@gmail.com>
+ <20270101134048.59477-4-mest2011mest@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,33 +60,99 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 14:01:30 +0000
+Date: Fri, 01 Jan 2027 14:06:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ASoC: max98927: commit message misstates DRE Switch registration
-  order
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] ASoC: max98927: unnamed dual regmaps collide in debugfs on
+  MAX98937 probe
+- [Low] ASoC: max98927: max98937_raw_regmap debugfs collision and
+  unguarded reads
 --
 
-commit 0faccb1a10dcf890ec7d91d2569e9c0bb29f9184
-Author: Miguel Sobral Teixeira <mest2011mest@gmail.com>
+commit 3ba066b7974a1c5c558cc407e91984d6f0ebc0f0
+Author: Franco Ortiz <franqitto@gmail.com>
 
-ASoC: max98927: add the DRE switch on the MAX98927 only
+ASoC: max98927: add the MAX98937 register layout
 
-This commit moves the DRE Switch control out of max98927_snd_controls and
-registers it in max98927_probe() only for MAX98927 devices.
+This commit adds support for the MAX98937 amplifier by introducing a
+translating regmap backed by a raw I2C regmap, along with the corresponding
+I2C and OF device ID entries.
 
-> On a MAX98927 the switch is now added after the other controls.
+> diff --git a/sound/soc/codecs/max98927.c b/sound/soc/codecs/max98927.c
+> index e3a841a433ed1..03a7c50034286 100644
+> --- a/sound/soc/codecs/max98927.c
+> +++ b/sound/soc/codecs/max98927.c
+> @@ -811,6 +811,91 @@ static void max98927_slot_config(struct i2c_client *=
+i2c,
+
+[ ... ]
+
+> +static const struct regmap_config max98937_raw_regmap =3D {
+> +	.reg_bits         =3D 16,
+> +	.val_bits         =3D 8,
+> +	.max_register     =3D MAX98937_REV_ID_REG,
+> +	.cache_type       =3D REGCACHE_NONE,
+> +};
 
 [Severity: Low]
-Isn't the DRE Switch actually added before the other controls?
+Can dumping max98937_raw_regmap via debugfs issue unguarded I2C reads to
+unmapped, reserved, or clear-on-read registers?
 
-In snd_soc_component_probe(), component->driver->probe() runs before
-snd_soc_component_add_controls() registers component->driver->controls.
-Since max98927_probe() adds max98927_dre_controls while the remaining
-controls stay in soc_component_dev_max98927.controls, the switch is
-registered first on a MAX98927.
+Because max98937_raw_regmap sets .max_register to 0x0600 with REGCACHE_NONE
+and omits .readable_reg and .rd_table, regmap_readable() returns true for
+every address in 0x0000..0x0600.  Reading its debugfs registers file issues
+raw I2C reads across all 1537 addresses.
+
+Providing a .readable_reg callback or .rd_table would restrict debugfs reads
+to valid registers.
+
+> +/* No register defaults: the reset values are read from the chip. */
+> +static const struct regmap_config max98937_regmap =3D {
+> +	.reg_bits         =3D 16,
+> +	.val_bits         =3D 8,
+> +	.max_register     =3D MAX98927_R01FF_REV_ID,
+> +	.readable_reg	  =3D max98927_readable_register,
+> +	.volatile_reg	  =3D max98927_volatile_reg,
+> +	.reg_read	  =3D max98937_reg_read,
+> +	.reg_write	  =3D max98937_reg_write,
+> +	.cache_type       =3D REGCACHE_RBTREE,
+> +};
+
+[ ... ]
+
+> @@ -841,8 +926,19 @@ static int max98927_i2c_probe(struct i2c_client *i2c)
+>  	}
+> =20
+>  	/* regmap initialization */
+> -	max98927->regmap
+> -		=3D devm_regmap_init_i2c(i2c, &max98927_regmap);
+> +	if (max98927->type =3D=3D MAX98937) {
+> +		max98927->raw_regmap =3D
+> +			devm_regmap_init_i2c(i2c, &max98937_raw_regmap);
+> +		if (IS_ERR(max98927->raw_regmap))
+> +			return dev_err_probe(&i2c->dev,
+> +					     PTR_ERR(max98927->raw_regmap),
+> +					     "Failed to allocate raw regmap\n");
+> +		max98927->regmap =3D devm_regmap_init(&i2c->dev, NULL, max98927,
+> +						    &max98937_regmap);
+> +	} else {
+> +		max98927->regmap
+> +			=3D devm_regmap_init_i2c(i2c, &max98927_regmap);
+> +	}
+
+[Severity: Low]
+Do these two regmap registrations collide in debugfs on MAX98937 probe?
+
+Neither max98937_raw_regmap nor max98937_regmap sets .name, so
+regmap_debugfs_init() uses dev_name(&i2c->dev) for both.  The raw regmap
+claims the directory first, so registering max98927->regmap fails
+debugfs_create_dir() with -EEXIST.
+
+This logs a kernel error on probe and leaves the primary regmap without
+debugfs entries.  Setting a distinct .name (for example, "raw") on
+max98937_raw_regmap would avoid the collision.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101134048.5947=
-7-1-mest2011mest@gmail.com?part=3D4
+7-1-mest2011mest@gmail.com?part=3D3
