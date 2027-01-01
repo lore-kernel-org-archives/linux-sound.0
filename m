@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798812372;
-	b=4jKguo8axIpLGA7gw2qnpLcDxSpPY/wz+6w2ikz5uoFlKBL31vmzRSli9hBjksyOm5rE
-	 1q+4KC02dA1rJwJcWNmVr6lZgGl4aiDbs5kYAQrTKYedJRFHt2Xw8tncTL6LjT8NJUrlr
-	 BrrkfWzrMm5zZ6lAYrkz2UIjhhBvFXe3F7R9Uow+w3qvkWTMIPQC5QKXWzXpPoFcj2QCP
-	 vLxLqbaOllwyNGVN3mzgx4eIx43X9Fh41jlIIbN6X2ZP+Gm/KHXFD8fr3eKkmK/YSE0Tu
-	 M5tM3gwMMGNyLSJopL4+x6yrlnGxROQzWt9iD+DDAIw9OQDyQKFDR9NR3l9d2oRcdOg==
+	t=1798818474;
+	b=GnnflP3Q0HfP1bqunjCwpmS85lhzlkmCRuzRlQDWCTp7A4enEiuDR5C4Q0AYMPFQw+jB
+	 VA4BV/KUgTFyJm9gVGr+WJDdXH8e5iG11N44RRavK4MydFpP1KiwZlk0cLGaU19ooItno
+	 CwfRNBCJU8V9Z7I6ccEg0myyERnNMhQJbMq1EInxAHo4jgMXpmxC3HGVz7A0all9nyZGI
+	 7ZHvoHj4wAgUjVzQkkKQ+T7QKzh5OVHnIbPJ65uLDzMAp96GuePVb56E6dOLTDOYhOWe8
+	 Pd1FoysDuIIRIact6wm7Q/lNBkoffQKYfndiH0HqYDFC17NCwInG9Y1V1Z7b7i6SIdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812372;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3W6XgzpL+cYNk36XXuQgp+szg8HJ4c9twliaAiMPKzg=;
-	b=TSj2uATotTR/p0PbA4BQtkkDIGcvWHUZ2mnSmPF1aqjMvuGp+AsjUDRLC8EAyuliAYWK
-	 Ug04oXimtz3RNUQiUuVVHi3Nwpox9UI+aupxqf311D+8yu9SueLQmsDC41IxQllS+XLRr
-	 EUPbJKPDqesJEpqkRHhxez9ApuH4ciwt0w2mWxmNECUVuECHXbFj6bv5FV0ZbM+MWJbS8
-	 CULJWsNWFRxRevAhUxIUc1DNI48P1zv/nn+CdTjeeEEiqJfJQESWhColgRfaUVMA14aaO
-	 ARlmhXnaczl1JVKe+R+VhDOC65OpMqOAa+zsQ8+s7tds4Z2Ooj30QjEiMmFtOfU0Jgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818474;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZVRC5KoQ+ESkM8ZabgfoROcT5yjaL2PvXQpGQFXYCLQ=;
+	b=AWTjRg9SmPyrigncCkpDZRPNC45dDfhIxOro3H4Q6N+08YfRmafcsW2QMIlYab1r9cQh
+	 7rO1GMAfrVCMjc6tbP+peDU0DGeztEoHLyqhs3FIAHZEbvSNctmmtdQX4B7vnsJCSGmyx
+	 lvrkK36fH73vodWSvVkD86+lynHwcaX/SEZpVxHZn0brY3Bmll7Hn9J9AxJhe2VXVeRCj
+	 IRCpOfYSPg2ZWf9IaujSt8nPVKPnyELQxpxweUE8JaMLBVp+RGAwHpL2e5I6uGd/FATFa
+	 4MJkEoOQuWg0sbCps2n/Tr12iWhRXS5P/WXpV/M1SvD9m26ufDT5L2QLVf0JUJ2j52Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6DAD0ez;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WaP/rKHf";
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EC5606A31F;
-	Fri,  1 Jan 2027 14:06:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31140606A683
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 15:47:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31140606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6DAD0ez
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67EE1F000C4;
-	Fri,  1 Jan 2027 14:06:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798812372;
-	bh=3W6XgzpL+cYNk36XXuQgp+szg8HJ4c9twliaAiMPKzg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y6DAD0ezwloHtW/aYoDWRA1xszY2d8InxnRctUjk5dkb9qhpicG82lDTi8gn2CTHv
-	 A05fCc5mEJMNM3luh0vilW9UAV0bSg9mhfOVrzFQ6Gm5cOycNeCpMIFteQOYf9mk77
-	 5ZunYDk250lOrHSz8Je6mX12mDeJ1brJQWMFbRfOfWqB5OZmMxH2Gw9uYHW3Pyov1B
-	 FIoK5pPzX8/hqEDt3gq4q525rZOD5iYTKQPmmSVcck5T/WR+aN/+5h/qkrOzGxKvWv
-	 uF6AFxQLldWLMGDyif9zo84AgI7OXapxeoMK9KuC5AYSD48kEBW7n6/NvjoU6tJy2S
-	 KrMB4s/WAxxxA==
-Message-ID: <sashiko-outbox-294757@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] ASoC: max98927: add the MAX98937 register layout
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Miguel Sobral Teixeira" <mest2011mest@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20270101134048.59477-4-mest2011mest@gmail.com>
-References: <20270101134048.59477-1-mest2011mest@gmail.com>
- <20270101134048.59477-4-mest2011mest@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WaP/rKHf
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc56e6f2bso2721055e9.2
+        for <linux-sound@vger.kernel.org>; Fri, 01 Jan 2027 07:47:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798818472; x=1799423272; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZVRC5KoQ+ESkM8ZabgfoROcT5yjaL2PvXQpGQFXYCLQ=;
+        b=WaP/rKHfe79A1AqVjMRP0z8JnPLIRci+fn9/wFiv3sX1JqU+7FmQKGNHE//RSmCS1X
+         GS7MkUBxzMjM9bmUnKmviYLkuP0vSkl6I2s4/oFfuBFdEZJ/GNOtXfBoWACjIPlRcVxK
+         DE8/j2F6dSAwRaYoyO2l0mauun0Epn3ckpxHhae4t6QuEF8MQ2AndlXXwlGkKd+FoEpN
+         wBAAp9CnFDCeAjzh8d369gu1x20LzxsDt9jiswxXANFEil+gLCe+6eDd87Bw8URgPSvK
+         gEcfa4wj5/MNAn/3v4pQpBerhF1sK8M/1gWTk21XCQ8ceLYkKcQPHBzc2j1KRPUdYwTt
+         4MQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798818472; x=1799423272;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZVRC5KoQ+ESkM8ZabgfoROcT5yjaL2PvXQpGQFXYCLQ=;
+        b=dhI7XcDNpVMLiMsfpEP+DLLCTJBv24HE24RHSKpk4jJPehduPaFCRHbKX1gu6vcxbf
+         7ngOtSYRZSXFTllFNMpMnGCUtl0LifD44tR38vF69TYhVQiI91E5AGO3iBuVGZix7qwj
+         qNcGJbZ69q9ICm5Y/bpK7HNWdMqJ52dEXoEpcysolEfXE3hJz+f3gQ+ORn/uBEkEw7nZ
+         LIHl5hnGuHJu2GJjU7o4eLi78ZZoQTmInlRxOxGSdMwSnMrL6L8Wro4jTkRKp7QQ6rM4
+         TRqnrJC0E4TrMv2tskytq2oBhNbAim6zGtzWwk3NFM133dku+A+4oBkHzKI2IMCZDHys
+         ANng==
+X-Forwarded-Encrypted: i=1; AL+hErGMgdiaenPx/OVKJ512UIc4MGoBoONE5733SZnkS5up3dhJHcUU7SKHRKWvBrleyAOpmTYYoCx1a+Z6kA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIyTUzOj5nvSkjvYEg3YZHgfrTQr1P++0ploygnRIWgI/xl7YV
+	SA1TynUbbkYfjun/NZiWVKEJLPsqJcohF13RurqaE724jyn/OnC6sTta7Gvye23HCTM=
+X-Gm-Gg: AZFdTZdGh+fJpY1tREbAUpeD51PgNHQ0dxOfftYm8Xk8xRGoTQ+35BluM1ZczjFlBkW
+	KPaxqg/nFO/XHSqJHgXS4jTNfa1CEJvIjjCnhYoxmgkG/3n/9hQC5hPxLYMghNdFgd86+5sNlzg
+	jHX8xDsKGB+WjWUp5sfz1D++YugayOB8PFweUgcQ8kQZ+9o8wkrRoONF0VN/b0W0fFnsywKw0Xf
+	W9aUoNEaso6AAswn9QauPbEV4Z7LD/xuKSLUWfCibQ+vlIMJP9t9kA+GlCKuyWhYiqyGtV1qr3Q
+	iMNhov2QClPEFyaQPpbPJxCg1iXhE39JlAPj/ff8xmU+vVTu8QOY3ETrwrBqXIws6onH9pAwqjT
+	QTY/bO6GI0rh7r9QiWiHAPLETM/RAQZyTVQ1xxjIkh9OYr7Ys+fpbJktsXGmEfBqi14nO1E1PIa
+	wO8RKE3hoq6bHi/RDuqFEMPKmPauJV7cYAUkXlnd8TjyYqXlS8CbMpaIzXyhI5BilUZsQUaBP5J
+	RZR3XuVObox3HMGBaNXu9kIZsdJDC/SJwfFXNrhcMaL6RAEjlP7TlJKGCYdHhYw5tDLhc2Sj/sx
+	OOSasBqOVyS6opx+3yNHVd7IDgE8IomJkCZg5FVkcz0bFNF5DHeFdhuF+bZIPY68eV5a5otsXzz
+	3gSkd5pQ7hWvp0JYwyEyG819a+PlqJOs=
+X-Received: by 2002:a05:600d:650f:10b0:4bf:4757:759e with SMTP id 5b1f17b1804b1-4bf475776abmr52973665e9.2.1798818472384;
+        Fri, 01 Jan 2027 07:47:52 -0800 (PST)
+Received: from localhost ([159.26.101.210])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm958229755e9.8.2027.01.01.07.47.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 01 Jan 2027 07:47:51 -0800 (PST)
+From: Faisal Mumtaz <faisalmumtaz89@gmail.com>
+To: srini@kernel.org,
+	broonie@kernel.org,
+	lgirdwood@gmail.com
+Cc: perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: [PATCH] ASoC: qcom: q6apm-dai: don't requeue capture buffers on close
+Date: Fri,  1 Jan 2027 18:47:33 +0300
+Message-ID: <20270101154733.60504-1-faisalmumtaz89@gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,99 +98,84 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 14:06:11 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] ASoC: max98927: unnamed dual regmaps collide in debugfs on
-  MAX98937 probe
-- [Low] ASoC: max98927: max98937_raw_regmap debugfs collision and
-  unguarded reads
---
+q6apm_dai_prepare() starts the graph, queues the capture buffers and
+marks the stream as running. ALSA calls the STOP trigger only for a
+running PCM. When a capture PCM is closed after a prepare without a
+start, q6apm_dai_close() stops the graph while the driver still counts
+the stream as running. The DSP returns the queued buffers,
+event_handler() queues them again, and the graph is closed with them
+queued.
 
-commit 3ba066b7974a1c5c558cc407e91984d6f0ebc0f0
-Author: Franco Ortiz <franqitto@gmail.com>
+WirePlumber opens, prepares and closes the PCMs for every new session.
+On a Glymur CRD running 7.4.0 this leaves 10 read requests without an
+answer each time. At the tenth session after boot, in 4 out of 4 runs,
+the DSP stopped answering commands:
 
-ASoC: max98927: add the MAX98937 register layout
+  qcom-apm gprsvc:service:2:1: CMD timeout for [1001004] opcode
 
-This commit adds support for the MAX98937 amplifier by introducing a
-translating regmap backed by a raw I2C regmap, along with the corresponding
-I2C and OF device ID entries.
+There was no sound until a reboot. Opening, preparing and closing only
+the capture PCM in a loop ended the same way. With two periods, a trace
+of the messages to and from the DSP shows for each close:
 
-> diff --git a/sound/soc/codecs/max98927.c b/sound/soc/codecs/max98927.c
-> index e3a841a433ed1..03a7c50034286 100644
-> --- a/sound/soc/codecs/max98927.c
-> +++ b/sound/soc/codecs/max98927.c
-> @@ -811,6 +811,91 @@ static void max98927_slot_config(struct i2c_client *=
-i2c,
+  APM_CMD_GRAPH_STOP sent
+  2 buffers returned, the same 2 queued again
+  APM_CMD_GRAPH_CLOSE sent
 
-[ ... ]
+During one stop, 8 buffers were returned and queued again 32851 times in
+total within 0.49 s.
 
-> +static const struct regmap_config max98937_raw_regmap =3D {
-> +	.reg_bits         =3D 16,
-> +	.val_bits         =3D 8,
-> +	.max_register     =3D MAX98937_REV_ID_REG,
-> +	.cache_type       =3D REGCACHE_NONE,
-> +};
+Mark the stream as stopped before the graph is stopped, as the STOP
+trigger does. Commit a81d29df131f ("ASoC: qcom: q6apm-dai: queue
+playback buffers only while the graph runs") did so for a second prepare,
+which had the same problem.
 
-[Severity: Low]
-Can dumping max98937_raw_regmap via debugfs issue unguarded I2C reads to
-unmapped, reserved, or clear-on-read registers?
+A capture buffer that the DSP returns just before the stop can still be
+queued once more if event_handler() has already checked the state. The
+trace has no such case.
 
-Because max98937_raw_regmap sets .max_register to 0x0600 with REGCACHE_NONE
-and omits .readable_reg and .rd_table, regmap_readable() returns true for
-every address in 0x0000..0x0600.  Reading its debugfs registers file issues
-raw I2C reads across all 1537 addresses.
+Found and fixed with the help of an AI coding assistant (Claude Opus 5.6).
 
-Providing a .readable_reg callback or .rd_table would restrict debugfs reads
-to valid registers.
+Tested on a Glymur CRD with 7.4.0 and pending display, PHY, Wi-Fi and
+SoundWire patches. 7.4.0 lacks a81d29df131f, so the tested module also
+marked the stream as stopped before the stop in q6apm_dai_prepare(). In
+each of two boots the DSP answered every command during 30 sessions in a
+row and 130 open, prepare and close cycles of the capture PCM. A trace
+of each boot has 7 capture closes, with no buffer queued again. All 18
+graph stops in it were followed by a close, so the change in prepare
+played no part. In the second boot, tones played on the speakers were
+then recorded with the microphones. In a third boot this was traced until
+both PCMs were closed: 1388 messages sent, 1388 answered, no buffer left
+behind. One command timeout at boot, for 1001021, occurs with and without
+the change.
 
-> +/* No register defaults: the reset values are read from the chip. */
-> +static const struct regmap_config max98937_regmap =3D {
-> +	.reg_bits         =3D 16,
-> +	.val_bits         =3D 8,
-> +	.max_register     =3D MAX98927_R01FF_REV_ID,
-> +	.readable_reg	  =3D max98927_readable_register,
-> +	.volatile_reg	  =3D max98927_volatile_reg,
-> +	.reg_read	  =3D max98937_reg_read,
-> +	.reg_write	  =3D max98937_reg_write,
-> +	.cache_type       =3D REGCACHE_RBTREE,
-> +};
+On top of a81d29df131f, this patch was only built, not run. No other
+hardware was tested.
 
-[ ... ]
+Fixes: 9b4fe0f1cd79 ("ASoC: qdsp6: audioreach: add q6apm-dai support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Faisal Mumtaz <faisalmumtaz89@gmail.com>
+---
+ sound/soc/qcom/qdsp6/q6apm-dai.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-> @@ -841,8 +926,19 @@ static int max98927_i2c_probe(struct i2c_client *i2c)
->  	}
-> =20
->  	/* regmap initialization */
-> -	max98927->regmap
-> -		=3D devm_regmap_init_i2c(i2c, &max98927_regmap);
-> +	if (max98927->type =3D=3D MAX98937) {
-> +		max98927->raw_regmap =3D
-> +			devm_regmap_init_i2c(i2c, &max98937_raw_regmap);
-> +		if (IS_ERR(max98927->raw_regmap))
-> +			return dev_err_probe(&i2c->dev,
-> +					     PTR_ERR(max98927->raw_regmap),
-> +					     "Failed to allocate raw regmap\n");
-> +		max98927->regmap =3D devm_regmap_init(&i2c->dev, NULL, max98927,
-> +						    &max98937_regmap);
-> +	} else {
-> +		max98927->regmap
-> +			=3D devm_regmap_init_i2c(i2c, &max98927_regmap);
-> +	}
+diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
+index 3d667d7..999bc13 100644
+--- a/sound/soc/qcom/qdsp6/q6apm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
+@@ -717,7 +717,11 @@ static int q6apm_dai_close(struct snd_soc_component *component,
+ 	struct q6apm_dai_rtd *prtd = runtime->private_data;
+ 
+ 	if (prtd->state) {
+-		/* only stop graph that is started */
++		/*
++		 * Only stop graph that is started. The stop returns the capture
++		 * buffers; mark the stream stopped so they are not queued again.
++		 */
++		prtd->state = Q6APM_STREAM_STOPPED;
+ 		q6apm_graph_stop(prtd->graph);
+ 		q6apm_free_fragments(prtd->graph, substream->stream);
+ 	}
 
-[Severity: Low]
-Do these two regmap registrations collide in debugfs on MAX98937 probe?
-
-Neither max98937_raw_regmap nor max98937_regmap sets .name, so
-regmap_debugfs_init() uses dev_name(&i2c->dev) for both.  The raw regmap
-claims the directory first, so registering max98927->regmap fails
-debugfs_create_dir() with -EEXIST.
-
-This logs a kernel error on probe and leaves the primary regmap without
-debugfs entries.  Setting a distinct .name (for example, "raw") on
-max98937_raw_regmap would avoid the collision.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101134048.5947=
-7-1-mest2011mest@gmail.com?part=3D3
+base-commit: d496a20e49f7b4fe3c376e9364d70e107600b9a4
