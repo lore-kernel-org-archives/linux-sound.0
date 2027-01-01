@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762959;
-	b=0zAiSkWQF9jj0qIZPmxRBnt/YPQEzIHt+fCfS/Q3OieDpYZQ47VKEKCo7hi9Z45dXhut
-	 KdKlmc+UXAqq7AMigLNQ+vb4EtrKXWZ2fNiuL3C6NCWDQgvmwXvTgBAHLBwoyCqB7kmdp
-	 2/7TAIxggs1L8xl2KW3IXQ4JA1tExEooUdRn+1OYZyuAfhmU53GcSNIZkqT5k0AM1F7/c
-	 plVWRLP/QuQyfXZSN7sCqXOxxzyCGEv5BEu1vl6Zi9DziBWSbvfhqiFxGu62pmh+SHmMy
-	 1RrSIrV5W2X81ZBd8fBOwuGQZ7482H7sGM5qcxsWMCqKMZrkNj1c+ybbPeXsOTFk6Hw==
+	t=1798763073;
+	b=GXwoa1XXd0/eH4+Sn2WHwVRYjhTJdwgK6UkSM9Ze/ZqObwUh0kt3HtD6e5vfZpIyXAsl
+	 meJuXM2F+Q607ZSYMdJ6ijAT4KbQTKn8fEagKV5QgvXlqULLjO2HIIfuO90yJIrZdpLOR
+	 97GI2kOJ+QHmzZOqjbEFSvv5v0wJivKGoLGMDWJOFtgGFJggyEuu8w4gihcHmYVm5hpPn
+	 Z19PQH5IhTQge+h69itHdw0ljUHniAjMNw6YZtgjcH9stUcr7mNd6rwMv72iRxzgqa72z
+	 NkBdn2bTXm0RksFj+PsiL7q16UcYjqmm79GrdWWbMYCReSWtqLWGF97tzh0YC7S9mEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763073;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=X8ZDJ30RYcAPFzSUbo76PLGMO9Pw8E2Ju4VpSk+fG8Q=;
-	b=lrkADFhzRdY/5Ai8ibES8zJeKjO011uOXzbqvGr4ZSv1My55c68oAyqtwN1dn3rapLOP
-	 wt/VkWxPkIUuj7DhA6I72Yml+w4EVtZ531a8PU+K9/PGChT30/HOTsji7j18fPqM97V1S
-	 +vGzHK/Yfg3r1iKymibiscJX9ofa1QpgJe8Q1PVrEReFpY5CiX0jc7x+02NinAPh8vNBW
-	 XeZv8p/xsiW8aeBmjuaRTthnH9zXJBrDDUyxZo380XH/tRNlxmgf8WmRTd5KNCyekEwEe
-	 +NvXzRVaYA8b2V3UDjctdIYK6daWDOlz1TiBSSRqEBTezdJ1eb0gPYZ3v/zeM3/WKFw==
+	bh=Ijvjkn22dQCP8FKZT0XSkEVExjPkjFOc5Xli+UtTxMo=;
+	b=KrsWmuJRp4z6uAIBlPjldrqzy0vlOvdrowkk4Wc6Dc1P1zbc6PD4tdyWyGEDn7+hb7iA
+	 dJ+XIVrObWv4eLJMvHtFamKzI8aueat8Nskg7D0WXvWueFsrn3wmECXQbtVwN+XB6QBlk
+	 eJiWeI8/SRTC3dATAusKXiK6xlmCbqnVTGavmbCUvkLROVVw6ZNbF33lCGGcK0LamxkX3
+	 f/rjcQ1yE9itUPP3mN1tdWBCt1gGrf6DXhj4VtVfvxZzKwOb3wdeP4r6szKC3TfDbWP0r
+	 QSMfwky4Nk/WSm/6zC+JeWGAYTmY2SEacK+2IvHHM7eJNY585r31eduXoNyOHarDK2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnoR6bjw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYdTkZ9K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F14606A31F
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 00:22:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B4FA606A31F
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 00:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnoR6bjw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DAA81F000C4;
-	Fri,  1 Jan 2027 00:22:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYdTkZ9K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 043751F000C4;
+	Fri,  1 Jan 2027 00:24:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798762959;
-	bh=X8ZDJ30RYcAPFzSUbo76PLGMO9Pw8E2Ju4VpSk+fG8Q=;
+	s=k20260515; t=1798763073;
+	bh=Ijvjkn22dQCP8FKZT0XSkEVExjPkjFOc5Xli+UtTxMo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hnoR6bjwz9EIInHB6SHbLKEBBQvIvdWOoWVmnfbsMfPg08a1rwtvQY7YO4re8I64K
-	 cFYVnJkpWK/6QFXmhTsRrG+WMjfbubwRTU8pWQl+A9p/outv09SrYfNZQon6KEbsZC
-	 t9gaP15mYtCfWc+oDxPzTloJwLbpraaXspb4Ivz1wDK6E5q2rS6ovXSAfcrvg3AfeL
-	 5+3rNZLxeVLWOjib865I+tOhl0KHqQwIOLnjso9DvX23ORp40SeE5txkWrv+2b7F/2
-	 7qKKlF3c+44wqW0guSIhoj14xbojGrk75IslSe3lZb3XHUs9h4zdmsHjmhzDZ7Pc8G
-	 2nzkLQsBQXyGw==
-Message-ID: <sashiko-outbox-294368@kernel.org>
+	b=OYdTkZ9KYz7WS7XrEm1GzayQHrYoRq1rn3Tg+LDZ7cYAssDt1guNv4PHwXRb7mzl6
+	 5scRcxlJx8s6YtoLKYdV3ZDu3M32Rc6lRlWl4k4ykfFHQOsFA32eaFoddsQq52v+uq
+	 KKK4314ZBv/bMW/zkFqHtgCFed6aqHYdjqDNjD7XoRLHQbdHyIQanaJDGtCUiyGLPs
+	 ov+P3kvC4Oso/LKJc13foNR8LmzQK5Mp3Ln+mCtlngxKmK7spvmlKePOxgdFkkD/i9
+	 0fM5q+gqqTaF2XrbjP3Ia59rxwT8aSS2ZzsjhPLIQTPP2KVuuJhumX+mBxilHaBQsl
+	 3He/Ti2qcZtEQ==
+Message-ID: <sashiko-outbox-294374@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/6] ASoC: codecs: aw88166: support changing sample
- rate and bit width
+Subject: Re: [PATCH v2 2/6] ASoC: codecs: aw88166: add TDM support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Aaron Kling" <webgeek1234@gmail.com>
 Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20261231-aw88166-cleanup-v2-1-b968f5d8a411@gmail.com>
+In-Reply-To: <20261231-aw88166-cleanup-v2-2-b968f5d8a411@gmail.com>
 References: <20261231-aw88166-cleanup-v2-0-b968f5d8a411@gmail.com>
- <20261231-aw88166-cleanup-v2-1-b968f5d8a411@gmail.com>
+ <20261231-aw88166-cleanup-v2-2-b968f5d8a411@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -61,222 +60,280 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:22:38 +0000
+Date: Fri, 01 Jan 2027 00:24:32 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [High] ASoC: aw88166: build failure in aw88166_dev_configure_syspll()
-  param name
-- [Medium] ASoC: aw88166: unexplained CCO_MUX move to PLLCTRL1_REG bit 8
-- [Medium] ASoC: aw88166: aw88166_hw_params() ignored when amplifier is
-  already PW_ON
-- [Medium] ASoC: aw88166: unlocked config race with
-  aw88166_dev_configure_syspll()
-- [Medium] ASoC: aw88166: missing symmetric_rate and
-  symmetric_sample_bits on aw88166_dai
-- [Low] ASoC: aw88166: aw88166_set_fmt() does not validate clock
-  provider mask
-- [Low] ASoC: aw88166: partial state mutation on -EINVAL in hw_params()
-  and set_fmt()
-- [Low] ASoC: aw88166: %d format specifier used for unsigned
-  params_rate()
+- [Medium] ASoC: aw88166: silent parent compile fix breaks series
+  bisectability
+- [Medium] ASoC: aw88166: aw88166_dev_configure_syspll() clobbers ACF
+  I2SCTRL2 settings
+- [Medium] ASoC: aw88166: off-by-one slot index check in
+  aw88166_set_tdm_slot()
+- [Medium] ASoC: aw88166: partial state update on error in
+  aw88166_set_tdm_slot()
+- [Medium] ASoC: aw88166: stale slotvld masks in aw88166_set_tdm_slot()
+- [Medium] ASoC: aw88166: 20-bit slot_width mapped to 48FS in
+  aw88166_set_tdm_slot()
+- [Medium] ASoC: aw88166: missing lock in aw88166_set_tdm_slot() races
+  with start
+- [Medium] ASoC: aw88166: missing lock in aw88166_set_fmt() and
+  aw88166_hw_params()
+- [Low] ASoC: aw88166: misplaced rx_mask closing brace in
+  aw88166_set_tdm_slot()
 --
 
-commit 7e7638ffb4aa773ac0764da35c712a01ab468202
+commit 7d55e62cbb2226cbc9a4060731e7a58b708ad837
 Author: Aaron Kling <webgeek1234@gmail.com>
 
-ASoC: codecs: aw88166: support changing sample rate and bit width
+ASoC: codecs: aw88166: add TDM support
 
-This commit adds set_fmt and hw_params DAI operations to configure the
-AW88166 PLL and I2S parameters dynamically instead of relying on fixed
-defaults and the mode1/mode2 PLL retry loop.
+This commit adds TDM mode support to the aw88166 codec driver by
+implementing the set_tdm_slot DAI callback and programming the TDM slot
+and bit clock settings in aw88166_dev_configure_syspll().
 
 > diff --git a/sound/soc/codecs/aw88166.c b/sound/soc/codecs/aw88166.c
-> index 22c59553c97fb..cc745007e0768 100644
+> index cc745007e0768..2747f69cdcd79 100644
 > --- a/sound/soc/codecs/aw88166.c
 > +++ b/sound/soc/codecs/aw88166.c
 
 [ ... ]
 
-> @@ -117,71 +126,48 @@ static int aw_dev_check_mode1_pll(struct aw_device =
-*aw_dev)
+> @@ -126,11 +133,35 @@ static int aw88166_dev_check_pll(struct aw_device *=
+aw_dev)
 >  	return -EPERM;
 >  }
 > =20
-> -static int aw_dev_check_mode2_pll(struct aw_device *aw_dev)
-> +static int aw88166_dev_configure_syspll(struct aw88166 *aw88261)
+> -static int aw88166_dev_configure_syspll(struct aw88166 *aw88261)
+> +static int aw88166_dev_configure_syspll(struct aw88166 *aw88166)
 >  {
-> -	unsigned int reg_val;
-> -	int ret, i;
-> +	struct aw_device *aw_dev =3D aw88166->aw_pa;
-> +	int ret;
-
-[Severity: High]
-Does this fail to compile because the parameter is named aw88261 while the
-function body dereferences aw88166?
-
-This breaks builds and git bisect whenever CONFIG_SND_SOC_AW88166 is enable=
-d.
-The typo is fixed later in commit "ASoC: codecs: aw88166: add TDM support",
-but it should be folded into this patch.
-
-> +	/* PLL divider must be used for 8/16/32 kHz modes */
-> +	ret =3D regmap_update_bits(aw_dev->regmap, AW88166_PLLCTRL1_REG,
-> +			~AW88166_CCO_MUX_MASK, aw88166->cco_mux_value);
->  	if (ret)
->  		return ret;
+>  	struct aw_device *aw_dev =3D aw88166->aw_pa;
+>  	int ret;
 
 [Severity: Medium]
-As reported by Mark Brown on v1 [1], is switching CCO_MUX from
-AW88166_PLLCTRL2_REG bit 14 to AW88166_PLLCTRL1_REG bit 8 (along with
-changing AW88166_CCO_MUX_START_BIT in aw88166.h) intentional for AW88166?
+Should this parameter rename be folded into commit "ASoC: codecs: aw88166:
+support changing sample rate and bit width"?
 
-The vendor-authored driver and sibling aw88399 driver both place CCO_MUX in
-PLLCTRL2_REG at bit 14, whereas PLLCTRL1_REG is where aw88261 places it.  If
-AW88166 actually keeps CCO_MUX in PLLCTRL2_REG, every startup will corrupt
-bit 8 of PLLCTRL1_REG and fail to configure the divider for 8/16/32 kHz
-streams.  If the hardware really uses PLLCTRL1_REG bit 8, the commit message
-should explain why the existing definition was wrong.
+That earlier patch in this series names the parameter aw88261 while its body
+dereferences aw88166, so it fails to build on its own and breaks git bisect
+across the series.
 
-[ ... ]
-
-> @@ -1259,6 +1245,140 @@ static int aw88166_stop(struct aw_device *aw_dev)
->  	return 0;
->  }
-> =20
-> +static int aw88166_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
-> +{
-> +	struct snd_soc_component *component =3D dai->component;
-> +	struct aw88166 *aw88166 =3D snd_soc_component_get_drvdata(component);
+> +	/* Configure TDM slots (I2S is represented as no slots) */
+> +	ret =3D regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL2_REG,
+> +			~AW88166_SLOT_NUM_MASK, aw88166->slot_num_value);
+> +	if (ret)
+> +		return ret;
 > +
-> +	switch (fmt & SND_SOC_DAIFMT_INV_MASK) {
-
-[Severity: Low]
-Should aw88166_set_fmt() also check fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK
-and reject non-consumer modes with -EINVAL?
-
-AW88166 only operates as a clock consumer, so returning 0 for provider modes
-masks a misconfigured machine driver or DT DAI link until PLL lock fails at
-playback time.
-
-[ ... ]
-
-> +static int aw88166_hw_params(struct snd_pcm_substream *substream,
-> +	struct snd_pcm_hw_params *params,
-> +	struct snd_soc_dai *dai)
-> +{
-> +	struct snd_soc_component *component =3D dai->component;
-> +	struct aw88166 *aw88166 =3D snd_soc_component_get_drvdata(component);
+> +	ret =3D regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL2_REG,
+> +			~AW88166_I2S_TX_SLOTVLD_MASK,
+> +			aw88166->tx_slotvld_mask);
+> +	if (ret)
+> +		return ret;
 > +
-> +	if (substream->stream =3D=3D SNDRV_PCM_STREAM_CAPTURE)
-> +		return 0;
+> +	ret =3D regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL2_REG,
+> +			~AW88166_I2S_RXL_SLOTVLD_MASK,
+> +			aw88166->rxl_slotvld_mask);
+> +	if (ret)
+> +		return ret;
 > +
-> +	aw88166->cco_mux_value =3D AW88166_CCO_MUX_BYPASS_VALUE;
-> +	switch (params_rate(params)) {
-> +	case 8000:
-> +		aw88166->sr_value =3D AW88166_I2SSR_8KHZ_VALUE;
-> +		aw88166->cco_mux_value =3D AW88166_CCO_MUX_DIVIDED_VALUE;
-> +		break;
+> +	ret =3D regmap_update_bits(aw_dev->regmap, AW88166_I2SCTRL2_REG,
+> +			~AW88166_I2S_RXR_SLOTVLD_MASK,
+> +			aw88166->rxr_slotvld_mask);
+> +	if (ret)
+> +		return ret;
 
 [Severity: Medium]
-As reported by Mark Brown on v1 [1], will new rate, width, or format settin=
-gs
-be ignored if aw88166_hw_params() runs while the amplifier is already power=
-ed
-on?
+Will these unconditional writes to AW88166_I2SCTRL2_REG overwrite slot
+assignments loaded from the ACF firmware when set_tdm_slot() is never
+called?
 
-aw88166_hw_params() and aw88166_set_fmt() only cache values in struct
-aw88166, while aw88166_start() and aw88166_dev_start() return early whenever
-aw_dev->status is AW88166_DEV_PW_ON.  If userspace calls HW_PARAMS again in
-SNDRV_PCM_STATE_PREPARED, or starts a new stream before DAPM pmdown_time
-powers down AIF_RX, aw88166_dev_configure_syspll() never runs and the
-hardware stays on the previous settings.
-
-[Severity: Medium]
-Can aw88166_hw_params() and aw88166_set_fmt() race with
-aw88166_dev_configure_syspll() because they update the cached fields without
-holding aw88166->lock?
-
-hw_params() can run in SNDRV_PCM_STATE_PREPARED while the PA is active,
-concurrently with the AW88166 Profile Set mixer control (and with
-aw88166_startup_work() until commit "ASoC: codecs: aw88166: remove async
-start"):
-
-CPU0                            CPU1
-aw88166_hw_params()             aw88166_profile_set()
-  cco_mux_value =3D BYPASS          guard(mutex)(&aw88166->lock)
-                                  aw88166_stop()
-                                  aw88166_start()
-                                    aw88166_dev_configure_syspll()
-                                      regmap_update_bits(..., cco_mux_value)
-  sr_value =3D 8KHZ                     regmap_update_bits(..., sr_value)
-  cco_mux_value =3D DIVIDED             <-- programs BYPASS with 8KHZ
-
-That can program inconsistent PLL/I2S register combinations across sleeping
-I2C transfers and break PLL lock.  Computing into local variables and
-committing them under aw88166->lock would avoid the race.
-
-[ ... ]
-
-> +	default:
-> +		dev_err(aw88166->aw_pa->dev, "unsupported sample rate %d\n",
-> +			params_rate(params));
-> +		return -EINVAL;
-> +	}
-
-[Severity: Low]
-params_rate() returns unsigned int, so this format specifier should be %u
-rather than %d.
-
-[ ... ]
-
-> +	default:
-> +		dev_err(aw88166->aw_pa->dev, "unsupported physical bit width %d\n",
-> +			params_physical_width(params));
-> +		return -EINVAL;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-If aw88166_hw_params() or aw88166_set_fmt() returns -EINVAL on a later
-switch, do earlier fields on struct aw88166 remain overwritten?
-
-aw88166_hw_params() overwrites cco_mux_value, sr_value, and fs_value before
-validating bit width and physical width, and aw88166_set_fmt() overwrites
-bck_inv_value before validating SND_SOC_DAIFMT_FORMAT_MASK.  Assigning to
-struct aw88166 only after all checks succeed avoids leaving a mixed old/new
+aw_dev_update_reg_container() writes per-channel firmware register tables
+right before aw88166_dev_start(), while aw88166_i2c_probe() initializes
+identical slot-0 defaults for every amplifier instance.  On multi-amp I2S
+boards without DT TDM properties (such as qcs8550-ayntec-common.dtsi), both
+amplifiers are forced onto TX slot 0 instead of keeping their ACF firmware
 configuration.
 
 [ ... ]
 
->  static struct snd_soc_dai_driver aw88166_dai[] =3D {
->  	{
->  		.name =3D "aw88166-aif",
+> @@ -1265,9 +1298,11 @@ static int aw88166_set_fmt(struct snd_soc_dai *dai=
+, unsigned int fmt)
+> =20
+>  	switch (fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
+>  	case SND_SOC_DAIFMT_I2S:
+> +	case SND_SOC_DAIFMT_DSP_A:
+>  		aw88166->md_value =3D AW88166_I2SMD_PHILIPS_STANDARD_VALUE;
+>  		break;
+>  	case SND_SOC_DAIFMT_MSB:
+> +	case SND_SOC_DAIFMT_DSP_B:
+>  		aw88166->md_value =3D AW88166_I2SMD_MSB_JUSTIFIED_VALUE;
+>  		break;
+>  	case SND_SOC_DAIFMT_LSB:
+
+[Severity: Medium]
+Is there a data race between aw88166_set_fmt() / aw88166_hw_params() and
+aw88166_dev_configure_syspll()?
+
+Neither DAI callback acquires aw88166->lock, while aw88166_profile_set()
+restarts the amplifier under aw88166->lock without card->pcm_mutex:
+
+CPU0                              CPU1
+soc_pcm_hw_params()
+  aw88166_hw_params()
+    aw88166->cco_mux_value =3D BYPASS
+                                  aw88166_profile_set()
+                                    guard(mutex)(&aw88166->lock)
+                                    aw88166_start()
+                                      aw88166_dev_configure_syspll()
+                                        read cco_mux_value  <-- data race
+    /* 8/16/32 kHz */
+    aw88166->cco_mux_value =3D DIVIDED
+
+Because HW_PARAMS is allowed in SNDRV_PCM_STATE_PREPARED while the
+amplifier is already powered on, concurrent profile switches can program
+torn clock or format values (or a transiently bypassed CCO mux for
+8/16/32 kHz streams) and fail PLL lock.  Acquiring aw88166->lock in
+aw88166_set_fmt() and aw88166_hw_params() would serialize these updates.
 
 [ ... ]
 
->  			.rates =3D AW88166_RATES,
->  			.formats =3D AW88166_FORMATS,
->  		},
-> +		.ops =3D &aw88166_dai_ops,
->  	},
->  };
+> +static int aw88166_set_tdm_slot(struct snd_soc_dai *dai,
+> +	unsigned int tx_mask, unsigned int rx_mask, int slots, int slot_width)
+> +{
+> +	struct snd_soc_component *component =3D dai->component;
+> +	struct aw88166 *aw88166 =3D snd_soc_component_get_drvdata(component);
+> +	int chan;
+> +
+> +	switch (slots) {
+> +	case 0:
+> +		/* Just reset everything TDM related to I2S values */
+> +		aw88166->slot_num_value =3D AW88166_SLOT_NUM_I2S_MODE_VALUE;
+> +		aw88166->tdm_bck_value =3D AW88166_TDM_BCK_UNSET;
 
 [Severity: Medium]
-Should aw88166_dai set .symmetric_rate =3D 1 and .symmetric_sample_bits =3D=
- 1?
+Does aw88166_set_tdm_slot() also need aw88166->lock to prevent a data race
+with aw88166_dev_configure_syspll()?
 
-aw88166_hw_params() returns 0 immediately for capture streams, relying on
-playback to program the shared I2S and PLL registers.  Without those
-constraints, concurrent playback and capture streams can be opened with
-different rates or sample widths, silently running capture with the wrong
-clock and slot format.
+Callers such as simple_set_tdm_slot() invoke set_tdm_slot() from hw_params
+without aw88166->lock, which can race with aw88166_profile_set() restarting
+the amplifier:
 
-[1] https://lore.kernel.org/r/93d91d10-3d3c-4dae-bd5a-62a2f71458a0@sirena.o=
-rg.uk
+CPU0                              CPU1
+soc_pcm_hw_params()
+  ...
+    aw88166_set_tdm_slot(..., 0, 0)
+                                  aw88166_profile_set()
+                                    guard(mutex)(&aw88166->lock)
+                                    aw88166_dev_configure_syspll()
+                                      if (tdm_bck_value !=3D UNSET)
+      tdm_bck_value =3D UINT_MAX
+                                        write tdm_bck_value  <-- writes 0x3
+
+Because aw88166_dev_configure_syspll() reads tdm_bck_value twice, a
+concurrent slots =3D=3D 0 reset can write the reserved value 0x3 into the 2=
+-bit
+I2SBCK field or leave AW88166_I2SCTRL2_REG and AW88166_I2SCTRL1_REG with a
+torn mix of TDM settings.
+
+[ ... ]
+
+> +	case 1:
+> +		aw88166->slot_num_value =3D AW88166_SLOT_NUM_TDM1S_VALUE;
+> +		break;
+
+[Severity: Medium]
+Can aw88166_set_tdm_slot() leave struct aw88166 partially overwritten when
+it returns -EINVAL?
+
+slot_num_value, tdm_bck_value, tx_slotvld_mask, and rxl_slotvld_mask are
+each written in place before subsequent slot_width or mask checks run.  If a
+later check fails, the next aw88166_dev_configure_syspll() programs a mix of
+old and rejected TDM settings; computing the values in local variables and
+committing them at the end would avoid partial updates.
+
+[ ... ]
+
+> +	switch (slot_width) {
+> +	case 16:
+> +		aw88166->tdm_bck_value =3D AW88166_I2SBCK_32FS_VALUE;
+> +		break;
+> +	case 20:
+> +	case 24:
+> +		aw88166->tdm_bck_value =3D AW88166_I2SBCK_48FS_VALUE;
+> +		break;
+> +	case 32:
+> +		aw88166->tdm_bck_value =3D AW88166_I2SBCK_64FS_VALUE;
+> +		break;
+
+[Severity: Medium]
+Should slot_width =3D=3D 20 be rejected with -EINVAL instead of selecting
+AW88166_I2SBCK_48FS_VALUE?
+
+In snd_soc_dai_set_tdm_slot(), slot_width is the physical slot width in bit
+clock cycles, and I2SBCK only supports 16, 24, or 32 BCK cycles per slot
+(matching aw88166_hw_params()).  Programming 48FS (24 BCK/slot) when the
+host drives 20 BCK cycles per slot causes a BCK/WCK mismatch and PLL unlock
+or misaligned framing.
+
+[ ... ]
+
+> +	if (tx_mask !=3D 0) {
+> +		if ((chan =3D __ffs(tx_mask)) > 16)
+> +			return -EINVAL;
+> +
+> +		aw88166->tx_slotvld_mask =3D chan << AW88166_I2S_TX_SLOTVLD_START_BIT;
+> +	}
+
+[Severity: Medium]
+Are the > 16 checks in aw88166_set_tdm_slot() off by one, and should they
+also reject slots >=3D slots?
+
+__ffs() returns a 0-based index while the SLOTVLD fields in
+AW88166_I2SCTRL2_REG are 4 bits wide (slots 0..15).  A mask with bit 16 set
+passes > 16, overflows the 4-bit field mask in regmap_update_bits(), and
+silently programs slot 0; indices >=3D slots for smaller slot counts are al=
+so
+accepted without error.
+
+> +	if (rx_mask !=3D 0) {
+> +		if ((chan =3D __ffs(rx_mask)) > 16)
+> +			return -EINVAL;
+> +
+> +		aw88166->rxl_slotvld_mask =3D chan << AW88166_I2S_RXL_SLOTVLD_START_BI=
+T;
+> +	}
+> +
+> +	if ((rx_mask & ~BIT(chan)) !=3D 0) {
+> +		if ((chan =3D __ffs(rx_mask & ~BIT(chan))) > 16)
+> +			return -EINVAL;
+> +
+> +		aw88166->rxr_slotvld_mask =3D chan << AW88166_I2S_RXR_SLOTVLD_START_BI=
+T;
+> +	}
+
+[Severity: Low]
+Should the second rx_mask check be moved inside the if (rx_mask !=3D 0) blo=
+ck?
+
+With the closing brace above it, a TX-only call (tx_mask !=3D 0, rx_mask =
+=3D=3D 0)
+evaluates rx_mask & ~BIT(chan) using the TX channel index, and Smatch flags
+an uninitialized symbol warning on chan.  The sibling driver fixed this same
+brace placement in 015f14e42b22 ("ASoC: codecs: aw88261: small cleanup in
+aw88261_set_tdm_slot()").
+
+[Severity: Medium]
+Can rxr_slotvld_mask or the other slotvld masks retain stale slot indices?
+
+When a mono amplifier is configured with a single bit in rx_mask,
+rxr_slotvld_mask is not updated and stays at the probe default of slot 1 (or
+a previous stereo slot), so profiles using the right channel or L+R mix
+sample the wrong TDM slot.  Similarly, reconfiguring TDM with tx_mask =3D=
+=3D 0
+or rx_mask =3D=3D 0 without an intervening slots =3D=3D 0 call leaves the p=
+revious
+tx_slotvld_mask or rx slot masks intact.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-aw88166-cl=
-eanup-v2-0-b968f5d8a411@gmail.com?part=3D1
+eanup-v2-0-b968f5d8a411@gmail.com?part=3D2
