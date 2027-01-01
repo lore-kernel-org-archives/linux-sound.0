@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798769578;
-	b=RgAK7BzwxveaqPQ8d3rrITH0uOou09ah86XO7qBvGzsJav/P1Uz/y0iSyYIGz6aKzS24
-	 hnQUjYYCc5zFP2SsCu6sHm5NunjIyrtPPkwsswLvkQQjT5jM6ioHSw0ygJFqdKHaiJ1Ll
-	 HukKZ0sm6dd3QvilSghI6S7Fqj6qewVpn9OxaZLOHRvdMzvotOqdSYhwhzo08AVN+GssI
-	 f+FBWBBsAuBWnpuSdVH1lTYjKyOzPktpgzAB9YZOw6nVfSAilGEfU58Jm8KcXKDXhNQV8
-	 9cREFu1Bo3xs7Nvp87xjeWQIwGIt+5doCrieW3PedlwAODfsPiH5Nch/GlCsJ+qhYcw==
+	t=1798772769;
+	b=0GYgEKzXBJkhl42v1q6OylZ7YKVcdSqBhWusAkEJG8S0F0ExVQWsudfOQhBUmf1fYvNe
+	 eBcUk17EZ+DX4+COe8sT0fMHvgRw/g3POUUZPEP4zdQmfQkhomEcmc3eOzxcrkZY4cj5K
+	 N+XU6OKeenB273d4DCbpxbVFQFYn2zMeYZQICmCQgvFT95T1Tb7uPzAFMRAonGQny+7GW
+	 62OL0rV7pCx5lFW2FtJe/2tATxBgjFxfM6pmKYuQPc9bDjtS6th2APegS57m+fdakfblZ
+	 4EjBsTAnmCf6nKQra6+JxMj4Al0c2lptopw8wJq7QOq+bOKAmXRnQiq21DvlcxQe+xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798769578;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XHn4Eedrr3f5SmfgBr4WCtGIxolR4FhnpQYQ5iHuQ0w=;
-	b=bMwZBCYI0Liyqx01rVpsDk42YsdK5Fqo7zpJueVRtn+sIkMpuV4jTrr5Nji8fiF1G2kQ
-	 PYV01SLPCHFmk2c3dmR1oVkZ7Q40LK2r6wdNDoxcNPd3ZCh5INbTXebf/HUpI0THXzQUE
-	 usXs+4cOZSyyFFD7xDPSSq9urZvgZtyE5nuo690eUia7lxjHwxtXNBjHsn7VnRfdlf1lD
-	 0m26DaU1fBVJv8PJeU9J0HGQYnWOzu+URmKQj78U+lPUv42wYHBAIf2Qrihrc6lo/1LJJ
-	 bCzTz2/GRUlVzdHXBzSQ5wP8uUFVoc9XFY3mvDNC+6scszR0zV+EdYau5YB1F/vtvhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798772769;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0Ks5Hpcdqd+yIysUabecoDu0fbRHHKsVWS7No6VGzHM=;
+	b=5F6QiJGSCzxdLUhRgMDsLc+sqcLaTbg/DrLnITQCQKX2d99fPwL+i6QSpcDTh/STHUnY
+	 WDpsgn/sVHV1CQ4WTysLSq3EZItz48/KbJt/6PCtVKSBzcbSO+JUi55V0nIDBoGSjOWmJ
+	 uMKo5MtA29l1BHwUx4sjKtXXvTX2Ps4UZ6/iNrbjsZ54VYo6LgYkXOfb7/IfxW2D11Xjm
+	 uOp6xcYtYRYeIjPbVFHhjQr/QAjTXcf6AcH8LOHL2lLz6m+uQcY+wyyxEq9vojRe94pAM
+	 h+OjeE76EOUJpBwR27yXjGnqgKVN93uZy6K8otj4DaFcTe3czS3bb4I7F09scRIfZtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2KtCccn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+rGT2qE;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C61606A31F
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 02:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC713606A31F
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 03:06:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC713606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2KtCccn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63D301F000C4;
-	Fri,  1 Jan 2027 02:12:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798769577;
-	bh=XHn4Eedrr3f5SmfgBr4WCtGIxolR4FhnpQYQ5iHuQ0w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S2KtCccnJFlqPUYHyU0h0PXe26outKCClo72+xT+4cUvI4BfxW6PYj74Rx7WGywes
-	 HvifBZs1NOF6LqrLYqOCzHFzOifPH5Slw/EpXOvnrTWaf/enNXR1ZCCPWajy87mxJ8
-	 VZPitO8wE3FRAiczAxwyMA54ONbcC9pN49jhv/vZi2l27DdJx/nReXcgf85rCsEJeX
-	 J/3/Vwb6yhIm4smr2QAi0apHcp374776If/ISrFXZaPUYKwjNoShee+I8NO+MVHxAL
-	 RX7Yhl+FRtNiFKOzi5Wn7e3LRPzENbudFu9gCNmnD8GbLFtmMJz1j627Yv8C9hL3Gh
-	 0mwlqczvVfnSQ==
-Message-ID: <sashiko-outbox-294459@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: hda/realtek: Enable mute LED on HP Pavilion
- Gaming Laptop 15-ec2xxx
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jonathan Zwierlein" <jonathanzwierlein@gmail.com>
-Cc: linux-sound@vger.kernel.org
-In-Reply-To: <20270101020735.35066-2-jonathanzwierlein@gmail.com>
-References: <20270101020735.35066-2-jonathanzwierlein@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+rGT2qE
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so3102775e9.3
+        for <linux-sound@vger.kernel.org>; Thu, 31 Dec 2026 19:06:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798772767; x=1799377567; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0Ks5Hpcdqd+yIysUabecoDu0fbRHHKsVWS7No6VGzHM=;
+        b=e+rGT2qE9HEELdjLoL1kcb3+3kACbKPkTkb46Eu7uLX98vYtQRejjABPgmvOZ7SBzb
+         xCzMxQg7NKVh+ZW1HKG38dB4kXyXl9r2m6L90Khy0FtLmWzKy4rh0rlUyGj/usT9/d7q
+         asUjO0dAJHzsu7LK6YYmPbCiwtlH+S6Ggvjemw99STKpkqH5sHiCLzhl/HC9epmVqhqx
+         tvhKZaJzaXbdG4k2vx/CUd8eh+IXM53StnkEvOlZI0MqA96p42kcrfT2x22DJJMwOyQ5
+         3JkWKONr0RJmUTrp5h7wrv8dpD5Y3PFxDv1pJm7iVlE+gaMLaXx42qOVEIDpyDZPiZvC
+         Ra1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798772767; x=1799377567;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0Ks5Hpcdqd+yIysUabecoDu0fbRHHKsVWS7No6VGzHM=;
+        b=Mav6orIP58T3VkNhZi6GhT7MxkfJW6mB3hTKfzilMmMRoUDduGzGbL5OlkiENc54WJ
+         ITJkKWB+9US3NTt+8DTeC6tW/501c3D0XMS8V0Kdr0/jKE85bZr95M9eF2nCmwaT8p8o
+         V8Q/0GdhMZbK/MD5Ji/Oh1xKlzACU5ymyxFY1F0DcrjLHFr/RqGqJfJhhg0khKl3zOs0
+         cUYaJyvPQskwXD/KJHNAQt5eksum6Cjh0W5uPNWn8LEhtO9wN0gulSyyCvlY2zap+I8z
+         Wjx/WQIMUPPcAgHbIg2QHLUDfzRYgVAbAqqwx5QDVankEBsl46fVkKX4T5+bFkksY27y
+         ylpg==
+X-Gm-Message-State: AB4q+uE6Ev3bbqY2uc0CSqYjcj4zqp+hwqUKItoKIUw1ZuzSh1YW17zl
+	uBe+0XecbeYjA9I8BA9nxI379tb+erITh8xkQwrdhNl5rwqAaFljfklu
+X-Gm-Gg: AZFdTZcLqH8tduWCJJyFA4atODIZzvgujXukeg7Rl8Tnrj1VWVQWhah/Kgm5kkD+nF7
+	zDEIjWwkq2VTjy1UhbBh1aiXm+3zf8GVeovsi6hDqu5EwSXRwlxpaUapcTdHOfLrUphFYBjKHL7
+	etORIfn2WksY8KBEfRzbwB1R7O8DGXrYVHIw+64iRooESQ0BLTSi7RIy+QFeRfVBi/PLEgZT72S
+	ruxDtGGgdhzkGdr9AFRnSQzSjsorkhjMuaCJ1z/sP2gQdRPMi0XVOoYmgwq4FpMZq+3kMRVR7Lv
+	zxr9B1JmIQMiQgqFitR1scTMVL07ZhnPmb6s+27q62dsM0QjrHyj0IeKk6gNXD3cGmq/JMJOTBI
+	FKdeiQn2VTfapNTc766GAqxkhE3BZ4myEUUCq6vO2H7k2MtlEAeJtlUXDqAmk+i7K0zy5qL/18w
+	SjZpkeEob7805n28uYLKdpk1iOgQ0QAIGVAWBoxCMNTu14wndR/5c9AYDZ/dNFG4RlvQZXpaAky
+	9YVVvLN/pTfF8FoDZcZXBxtPThzlY+3rf4l2IC4glouQH33SNmLItBNvtmtT+q8WX/ZY2Zn1EMJ
+	6rVzQ5uLoPMn4CtREneHjkMm8PztYm7PAu4zPQXtcgcrfSLo0esIa30JfjG0zo6TIgmwxUELtDf
+	HMRmUzR7b+bSgId7j1G0F
+X-Received: by 2002:a05:600c:4e54:b0:4bd:c354:387f with SMTP id 5b1f17b1804b1-4bdcf8be555mr471704015e9.27.1798772767035;
+        Thu, 31 Dec 2026 19:06:07 -0800 (PST)
+Received: from fedora.customer.ask4.lan ([31.205.24.31])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm1008959635e9.6.2026.12.31.19.06.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 19:06:06 -0800 (PST)
+From: Jonathan Zwierlein <jonathanzwierlein@gmail.com>
+To: perex@perex.cz,
+	tiwai@suse.com
+Cc: linux-sound@vger.kernel.org,
+	Jonathan Zwierlein <jonathanzwierlein@gmail.com>
+Subject: [PATCH v2] ALSA: hda/realtek: Enable mute LED on HP Pavilion Gaming Laptop 15-ec2xxx
+Date: Fri,  1 Jan 2027 03:04:56 +0000
+Message-ID: <20270101030455.15592-2-jonathanzwierlein@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -60,53 +94,39 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 02:12:57 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ALSA: hda/realtek: duplicate mute LED fixup
-  ALC285_FIXUP_HP_MUTE_LED_COEFBIT
---
+The speaker mute LED on the HP Pavilion Gaming Laptop 15-ec2xxx
+(Subsystem Id 0x103c88de) is nonfunctional.
 
-commit 80604545294a57d936d860328c6de400cc7f51ed
-Author: Jonathan Zwierlein <jonathanzwierlein@gmail.com>
+Enable the speaker mute LED on this model by setting the
+ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT quirk.
 
-ALSA: hda/realtek: Enable mute LED on HP Pavilion Gaming Laptop 15-ec2xxx
+Tested on an HP Pavilion Gaming Laptop 15-ec2xxx.
 
-This commit adds a new ALC285_FIXUP_HP_MUTE_LED_COEFBIT fixup entry for the
-speaker mute LED and applies it to the HP Pavilion Gaming Laptop 15-ec2xxx
-(0x103c:0x88de).
+Signed-off-by: Jonathan Zwierlein <jonathanzwierlein@gmail.com>
+---
 
-> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
-/alc269.c
-> index 4c0da98cfe426..3fe62a7f85c3c 100644
-> --- a/sound/hda/codecs/realtek/alc269.c
-> +++ b/sound/hda/codecs/realtek/alc269.c
+Changes since v1:
+* reuse ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT instead of creating
+ALC285_FIXUP_HP_MUTE_LED_COEFBIT in order to not introduce
+redundant code as recommended by Sashiko
+---
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-[ ... ]
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4c0da98cfe42..d8012dd842fe 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8129,6 +8129,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x88d0, "HP Pavilion 15-eh1xxx (mainboard 88D0)", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x88d1, "HP Pavilion 15-eh1xxx (mainboard 88D1)", ALC245_FIXUP_HP_MUTE_LED_V1_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x88dd, "HP Pavilion 15z-ec200", ALC285_FIXUP_HP_MUTE_LED),
++	SND_PCI_QUIRK(0x103c, 0x88de, "HP Pavilion Gaming Laptop 15-ec2xxx", ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x88e5, "HP Pavilion Gaming 15 dk-2xxx",
+ 		      ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x88eb, "HP Victus 16-e0xxx", ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
+-- 
+2.98.0
 
-> @@ -7773,6 +7774,10 @@ static const struct hda_fixup alc269_fixups[] =3D {
->  		.chained =3D true,
->  		.chain_id =3D ALC287_FIXUP_CS35L41_I2C_2,
->  	},
-> +	[ALC285_FIXUP_HP_MUTE_LED_COEFBIT] =3D {
-> +		.type =3D HDA_FIXUP_FUNC,
-> +		.v.func =3D alc285_fixup_hp_mute_led_coefbit,
-> +	},
->  };
-
-[Severity: Low]
-Does ALC285_FIXUP_HP_MUTE_LED_COEFBIT duplicate the existing
-ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT fixup?
-
-alc285_fixup_hp_mute_led_coefbit() and alc245_fixup_hp_mute_led_v2_coefbit()
-are identical: both configure COEF 0x0b bit 3 with polarity 0 on
-HDA_FIXUP_ACT_PRE_PROBE and register coef_mute_led_set, without depending on
-the codec variant.
-
-The 0x103c:0x88de quirk could reuse ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT
-directly instead of adding a redundant fixup enum and table entry.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101020735.3506=
-6-2-jonathanzwierlein@gmail.com?part=3D1
