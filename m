@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.70.160.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798833515;
-	b=lOG6DrbLWTEhxi+RlpuKwO/2xWxpZnKe1f01E5TDlOAC59MzZuCBEbR1FvVt0ts8QzGM
-	 dCX0EZpt6uwII09m6/snROW4hgrWU9Bib3KLVvd8K9bDNGPclLihIUIta7trFSLt10YvZ
-	 1e8lfO0QQ5+2W5FSGXm/Lj1T+jDJFyUr2/aNhxCnTNyjbAotVL8zuAJeKdtdeX9pYuCWN
-	 j7JPwzIBVRMcm79cVB8qDQeuXGKT7X0KG4cFQJBZjT6sPERkKGPSjjdc9wjj2ykLFPhK1
-	 2nCcEdTa9JWl1BrAYRUr0cJ+hOViJ6n9JHbiEbilL1mRlfcII1bVjrO7xwV+b5roHNw==
+	t=1798835869;
+	b=c1gfcdf7euxuChkytQcjCenBdR69qmnyutLMP+YBI4gXpf22hGzExWFqYr6484bZzcHL
+	 iA3Qxfs5oIbMHFwcfS8PWj5t4hod79K2KV+hQYPsnJcnmc8fy25T9J5w/D5G2butLou39
+	 TkauzSYeg6UCjQH4NtfWdaWaY1RU1nYE8ubSUb3sAiaeyJVL1GPJavnUAQ0ig0EnMVru8
+	 lmJVDJS5L33tKVcpY2Bpa8/bsKegggxRItK6j29nslqzmvv9kfek9ER0EGP6YoldBAXXu
+	 koRc1rvZgrsrF4shedz9ZMdkX9ckWIHZxho6Vi7Xu/VmfZr9NgMfvDw6na93MofcS5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798833515;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=BYaE4EDZ221l4H6iimPAY198Nu3m84Ccz5v8/g5Wofc=;
-	b=JwENknPkqNFIOCTveYMLScQuDQvm6CUnebPiAGXwWBV1dtdiZnxU/Zw8ueUTLKgSZZz0
-	 GYilXuARlN/xtAts9XkM8DYe0DbRDrikuInMCZs8SYmFAPd06TIbD4RILTBLyhKEhSRWJ
-	 G6GyDae+Q6O7yh2+Zyu2XGdruS2b2zOx/Ey261I1mMK3d7L/smybE2buy02PgaVyJtFru
-	 j61kO8BwPB3Ip5R939V4fnrK1dRhH4c31qucO5F3o7cdNzXuNiM6dyAIhefc3BiG48GCt
-	 qdH5mOhnIUHCJVvWn0+u775/LTJyQ8c3ggyD1PpmSaW5XjBsQ2lNjcMVK7940XqbTcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835869;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=voM9h1YYpwowt0zP1a5U2AUSZIcwnlKgJMXpyJ4wFMQ=;
+	b=gWqY7wZtVnHeEzb5Zn8mI76Yk7ZYCP8vlJvdB9jh+4cDrF2wd1IG5shue9b/pXVJ2k3E
+	 Jbxa2irw8YloTG3ZZO1EGm8ydHPi/xKShwknA52SZ6duPx2U8ocCuukp0g7uGdXuJl/9o
+	 VGoTgjSPA/jsu+Fff/Je2mAU2uG3EX5IVwWWNqM3O83fVoHNWfqJdhdllqruCESC9YwKY
+	 LwLk3j6N31RFJvQhPLubq0rfAQK1NDcGRHO1p32i/AKxgmXGyN/EqD/yoqy+zgiPhokUK
+	 /teIcZXoF1hy1dYxAHrcn9Vx0F5K+Buj/1nlqPfejcrCBhqZ5SI/ZHuYC3uQ5xD315g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=shawnmetheny.ca;
-	spf=pass smtp.mailfrom=shawnmetheny.ca;
-	dkim=pass header.d=shawnmetheny.ca header.i=@shawnmetheny.ca header.a=rsa-sha256 header.s=default header.b=WdLoJF56;
-	arc=none smtp.remote-ip=66.70.160.225
-Received: from sohsu2.dns77.com (sohsu2.dns77.com [66.70.160.225])
+	dmarc=none header.from=minlexx.ru;
+	spf=none smtp.mailfrom=minlexx.ru;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=GwydghNa;
+	arc=none smtp.remote-ip=31.31.198.150
+Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0DC9606A31F
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 19:58:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0DC9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=shawnmetheny.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shawnmetheny.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B181A606A31F;
+	Fri,  1 Jan 2027 20:37:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B181A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=shawnmetheny.ca header.i=@shawnmetheny.ca header.a=rsa-sha256 header.s=default header.b=WdLoJF56
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=shawnmetheny.ca; s=default; h=Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-ID:
+	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=GwydghNa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
+	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
+	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=BYaE4EDZ221l4H6iimPAY198Nu3m84Ccz5v8/g5Wofc=; b=WdLoJF56DCa2ohHmriamQPmfQg
-	IFSGQCjdj04x6oFgToCMvNlDIZQONGC5LPUkbqJvYl3IqTHZm+iOR8g0qbR91jYkX6O+OWIymKUl1
-	JYwg9rwOcJVSLnkpGbwGBH9cjIEuQDYgNT8TpmlwHtBaIAx+/jEyW89KIfYeFdfqxdX3zTQQLmuoF
-	wAUyRqiyFZSe/rtsR3CT3tJ+kB4aFk2sLqQmVQg6envfZtUOnHN0EN2TWpS3VT/p58mXM4inZqzwJ
-	ceElJqUge1XUfZrt0wQHR9Bf3yhrDbwW427LfwSj1hr/Ev5hugvhoMF5snFb647hJ8O5xeYaUtfI+
-	n0BB8JTQ==;
-Received: from [172.219.89.177] (port=38657 helo=mike.hideout.internal)
-	by su10.dns77.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <shawn@shawnmetheny.ca>)
-	id 1xjilm-00000005UVB-3gzQ;
-	Fri, 01 Jan 2027 19:58:32 +0000
-From: Shawn Metheny <shawn@shawnmetheny.ca>
-To: linux-sound@vger.kernel.org
-Cc: piotr@golonka.fr, tiwai@suse.de
-Subject: Re: [PATCH] ALSA: usb-audio: Fix MIDI ports for Roland FANTOM-6/7/8
-Date: Fri, 01 Jan 2027 13:58:30 -0600
-Message-ID: <AFfg6UDTTGK_wyV4u7ueQQ@shawnmetheny.ca>
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=voM9h1YYpwowt0zP1a5U2AUSZIcwnlKgJMXpyJ4wFMQ=; b=GwydghNakpvPKsujWewBCtnYJQ
+	jVqbgbXfM/n4T6TXaYLn1q7wh3nBm2SpKau+r+jrR+04BpMChDsMvZalKdld4pJH0AuUXu8r7X0uc
+	pkBeEyg+67lu9bcgUfRvkXC8ZG9qgy+2PZTcbOCWhnyzIUPkHV1kvcuCZcqJrUy1FQbs=;
+Received: 
+	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(envelope-from <alexeymin@minlexx.ru>)
+	id 1xjjNd-00000008ano-2sB6;
+	Fri, 01 Jan 2027 23:37:42 +0300
+Message-ID: <40db3be0-7a91-4a94-b102-009877742cac@minlexx.ru>
+Date: Fri, 1 Jan 2027 23:37:41 +0300
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -68,128 +58,54 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nextPartqyzSnx-KRKi0II5L4hiiiQ"
-Content-Transfer-Encoding: 7Bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - su10.dns77.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - shawnmetheny.ca
-X-Get-Message-Sender-Via: su10.dns77.com: authenticated_id: shawn@shawnmetheny.ca
-X-Authenticated-Sender: su10.dns77.com: shawn@shawnmetheny.ca
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/5] ASoC: max98927: add the MAX98937 register layout
+To: Miguel Sobral Teixeira <mest2011mest@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>
+Cc: Ryan Lee <ryans.lee@maximintegrated.com>,
+ Franco Ortiz <franqitto@gmail.com>, linux-sound@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20270101134048.59477-1-mest2011mest@gmail.com>
+ <20270101134048.59477-4-mest2011mest@gmail.com>
+Content-Language: en-US
+From: Alexey Minnekhanov <alexeymin@minlexx.ru>
+In-Reply-To: <20270101134048.59477-4-mest2011mest@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-This is a multi-part message in MIME format.
+On 1/1/27 16:40, Miguel Sobral Teixeira wrote:
+> From: Franco Ortiz <franqitto@gmail.com>
+> 
+> The Redmi Note 7 unit this was written on carries a MAX98937
+> (revision 0x43) at 0x3a on blsp_i2c6 as its speaker amplifier. It has
+> the MAX98927's register contents at different addresses: three status
+> word registers are inserted at 0x20, the DRE control register is
+> gone, and global enable, soft reset and revision moved to 0x0500,
+> 0x0501 and 0x0600.
+> 
+> Add a "maxim,max98937" compatible whose regmap translates the
+> MAX98927 addresses the driver uses. The address map comes from the
+> GPL-2.0 max98937 driver in Xiaomi's kernel source for this phone.
+> 
+> Tested on a Redmi Note 7: playback through Primary MI2S. Current and
+> voltage feedback (speaker protection) is not wired up yet.
+> 
+Thanks!
 
---nextPartqyzSnx-KRKi0II5L4hiiiQ
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+As sashiko noted, I can confirm there is an error about debugfs
+entries conflict:
 
-Hi Piotr, Takashi,
+   debugfs: '1-003a' already exists in 'regmap'
+   max98927 1-003a: MAX98937 revisionID: 0x43
 
-The FANTOM MIDI port fix (168de6151ffa) is gated on 0582:0220, but the
-FANTOM-06/07/08 enumerates as 0582:0283 with the identical broken vendor
-descriptor (06 24 F1 02 01 01) and the identical 4-out/3-in cable tree,
-so it still only gets cable 0 and DAW CTRL (cable 1) is dropped.
+so it's probably worth fixing.
+But it does not affect actual sound playback, and my phone can now
+play sounds on its speaker!
+Tested-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 
-This small follow-up extends both the cable-mask override and the
-port_info entries to 0582:0283. Applies cleanly on top of master.
-
-Tested-by: Shawn Metheny <shawn@shawnmetheny.ca>
-Tested on a FANTOM-06 (0582:0283, VENDOR USB Driver mode) with the
-patched snd-usb-audio/snd-usbmidi-lib modules loaded: the device now
-exposes all 4 USB-MIDI ports (Synth, DAW CTRL, MIDI 1, MIDI 2), clock
-sync and controller transmissions verified over the DAW CTRL port.
-Per the device's own product string ("FANTOM-06 07 08") this ID covers
-the FANTOM-06/07/08 family, but only the 06 has been tested by the
-sender.
-
-Full descriptor capture (lsusb -v, VENDOR mode) available on request.
-
-Thanks,
-Shawn Metheny
-
---nextPartqyzSnx-KRKi0II5L4hiiiQ
-Content-Disposition: attachment;
- filename="0001-ALSA-usb-audio-Extend-Roland-FANTOM-MIDI-port-fix-to-FANTOM-06-07-08.patch"
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/x-patch; charset="UTF-8";
- name="0001-ALSA-usb-audio-Extend-Roland-FANTOM-MIDI-port-fix-to-FANTOM-06-07-08.patch"
-
-=46rom: [YOUR NAME] <[YOUR EMAIL]>
-Date: Mon, 28 Dec 2026 00:00:00 +0000
-Subject: [PATCH] ALSA: usb-audio: Extend Roland FANTOM MIDI port fix to
- FANTOM-06/07/08
-To: alsa-devel@alsa-project.org
-Cc: Piotr Golonka <piotr@golonka.fr>, takashi.iwai@suse.de,
- linux-usb@vger.kernel.org
-
-The Roland FANTOM-06/07/08 (USB ID 0582:0283, VENDOR mode) reports the
-same broken vendor-specific class descriptor (06 24 F1 02 01 01) as the
-=46ANTOM-6/7/8 (0582:0220) fixed by commit 168de6151ffa ("ALSA: usb-audio:
-=46ix MIDI ports for Roland FANTOM-6/7/8"), but that fix gates the cable
-bitmask override on 0582:0220 only.
-
-On 0582:0283 only cable 0 (Synth) is created; the DAW CTRL cable (cable
-1) and the DIN MIDI cables (2, 3) are silently dropped, so DAW-control
-traffic never reaches the host. The device tree is identical to the
-=46ANTOM-6/7/8: four output / three input MIDI cables over Roland
-framing (verified from a full lsusb -v descriptor capture).
-
-Extend the cable-mask override and the snd_usbmidi_port_info[] entries
-to 0582:0283.
-
-=2D--
-Notes for the sender (delete before sending):
-=2D Do NOT send until tested on real hardware (see README.md =C2=A73).
-  Upstream expects "Tested-by" evidence for quirks.
-=2D Set your real name/email in the From: line.
-=2D--
-
- sound/usb/midi.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
-
-diff --git a/sound/usb/midi.c b/sound/usb/midi.c
-=2D-- a/sound/usb/midi.c
-+++ b/sound/usb/midi.c
-@@ -1768,6 +1768,15 @@ static struct port_info {
- 	CONTROL_PORT(0x0582, 0x0220, 1, "%s DAW CTRL"),
- 	EXTERNAL_PORT(0x0582, 0x0220, 2, "%s MIDI 1"),
- 	EXTERNAL_PORT(0x0582, 0x0220, 3, "%s MIDI 2"),
-+	/* Roland FANTOM-06/07/08 */
-+	PORT_INFO(0x0582, 0x0283, 0, "%s Synth", 0,
-+		  SNDRV_SEQ_PORT_TYPE_MIDI_GENERIC |
-+		  SNDRV_SEQ_PORT_TYPE_MIDI_GM2 |
-+		  SNDRV_SEQ_PORT_TYPE_HARDWARE |
-+		  SNDRV_SEQ_PORT_TYPE_SYNTHESIZER),
-+	CONTROL_PORT(0x0582, 0x0283, 1, "%s DAW CTRL"),
-+	EXTERNAL_PORT(0x0582, 0x0283, 2, "%s MIDI 1"),
-+	EXTERNAL_PORT(0x0582, 0x0283, 3, "%s MIDI 2"),
- 	/* M-Audio MidiSport 8x8 */
- 	CONTROL_PORT(0x0763, 0x1031, 8, "%s Control"),
- 	CONTROL_PORT(0x0763, 0x1033, 8, "%s Control"),
-@@ -2293,11 +2302,12 @@ static int snd_usbmidi_detect_roland(struct snd_usb=
-_midi *umidi,
- 			if (cs_desc[4] > 0x10 || cs_desc[5] > 0x10)
- 				continue;
- 			/*
-=2D			 * Roland FANTOM-6/7/8 reports only 1 in / 1 out in its
-=2D			 * vendor descriptor, while actually providing 3 in and
-=2D			 * 4 out MIDI cables.
-+			 * Roland FANTOM-6/7/8 and FANTOM-06/07/08 report only
-+			 * 1 in / 1 out in their vendor descriptors, while
-+			 * actually providing 3 in and 4 out MIDI cables.
- 			 */
-=2D			if (umidi->usb_id =3D=3D USB_ID(0x0582, 0x0220) &&
-+			if ((umidi->usb_id =3D=3D USB_ID(0x0582, 0x0220) ||
-+			     umidi->usb_id =3D=3D USB_ID(0x0582, 0x0283)) &&
- 			    cs_desc[4] =3D=3D 1 && cs_desc[5] =3D=3D 1) {
- 				endpoint->in_cables  =3D 0x0007;
- 				endpoint->out_cables =3D 0x000f;
-
---nextPartqyzSnx-KRKi0II5L4hiiiQ--
-
-
-
+--
+Regards,
+Alexey Minnekhanov
