@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810870;
-	b=3/M+pF5/pfSy0+9nNdE1g1TWWtuEL5QdTg79/Ov1FI6/ytQwl7xus18SBVr+6bOPLDbY
-	 MrZ0eM/5SRmIgbT+IHUTX6rmpPUEPfgcY0Pe2+3OmbZNAK5U+ldB/vFc8TUprSO8aZar8
-	 +5q2n17vMV+AUP0IlvVQHCD+c79O+DvkvwYHgR6P/svGW+KYzLtQNnTrrUsG/Rr92GF7m
-	 +OmgYNXaySobdk2Jcpp8S3L6FrJa52ggudjJlPNPA8Zvgc6mCkn8uln4dqGhKj0rswfcp
-	 CjqpQeRQjWDLh8W7hJ45Ick9Ulh6GUMGH2lIG1nreti+rwsSNhEhsgmElI30QHKjsUw==
+	t=1798810873;
+	b=uyoC25QcERPMm5Hx/ta0C1E81e4DcHx7xmJcBoltbBH3ZJ1WtDpY1ntv+R7zmKMyzR16
+	 OGozE29hxAzHYOOhTGRu0MailMMXnusYec6BI9SdcA6cUbiwTaZaTycd4mI9CNoS1HaHp
+	 sEB1hbIeiFDweQW3CkphkZPnEgCdk6f2agPxZhmDJ05OyfZfy7EKS4JNRCnWDtBQguk1N
+	 lnfylvFkN9albapWggHpZEZLPujFp/T4JwB2ZZPMd//9/6QTB41+FzW9GQzKwFHURQh8p
+	 d4hLPZi1TL/9+Ge5nCZShohlo7FV9l3YJz7e7U1tq7zlRT3wfsOXyVwvcmU+a7AxhrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810873;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2g5IorcIH31zMrtW9tjWROxw0PKEGFzq2nFai+LQ+/4=;
-	b=uv5i3WHlJe7ozD3uWRoUTXPo7wYVSwcDdaVqCZ3eVTBhjT4KXsoEEY8THd1IaDY639oN
-	 olEg/ifqPMTG1bFJOeiw/ylMN238LKe3o0uESPptRwr05ma0sRsqdmADROwGlLlwef48V
-	 cCbEJdcfUvpBRcHSHySsWajDQ0HTzhv238mrufdCuzLYQJmc+Znx6TCFfxOEFaHDoAMcO
-	 lEyAzokvMgszPBnzXtDAYgfs8G+jPlR7tm/D/FIb0lE3KyYHUwwAjnDLflihOrZTkVDpn
-	 tSJmZW7gNccsRPQqm1X/9OvN6m5PE7HgHqgSXCfOeyTaigrBnCXpied2zNtVTHLVuVA==
+	bh=ksVJAS5KBPgmW3MQTae+AWHioa+SruFqgxKIR0tRbD8=;
+	b=DjRPvfo2KjkIu/2qIToMBNFnC+jyZlH1VzzbhTa8Mh3bLMfQI+LrSm6gZ9x6YrXzMKoD
+	 IZGorqHuoPh02JI5KZKW1DlOhn7eRMXIxYIc92yTdDptnOaZoxlrTBtIBiil5hpV5P9rb
+	 Ghr/p+ldkaod216a+LPUy9tI0tSKv4reIon3IFDSSRIjal7r3qq49Jm1tfCFIpb5yTDk3
+	 ckH0tLms4G1GwwI6iGK0RJiHbBqPq2GdDVEvmdSgW/cUt0qJ3ahP9z9jxI2UPtfJF8SS8
+	 zL1+t4JQCTKmC3xjIaBlGaxv6BwrRepKX/n5a1uJe8wfL56X2jh3srF9GcQ07s9zTdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iT1Jnv/L";
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gwAfdoI/";
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B649606A683
-	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 13:41:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B649606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B790606A683
+	for <linux-sound@vger.kernel.org>; Fri,  1 Jan 2027 13:41:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B790606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iT1Jnv/L
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-15ea896ddc8so10525400c88.0
-        for <linux-sound@vger.kernel.org>; Fri, 01 Jan 2027 05:41:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gwAfdoI/
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1e1a25c75d3so2218820c88.1
+        for <linux-sound@vger.kernel.org>; Fri, 01 Jan 2027 05:41:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798810869; x=1799415669; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798810872; x=1799415672; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2g5IorcIH31zMrtW9tjWROxw0PKEGFzq2nFai+LQ+/4=;
-        b=iT1Jnv/Lq7LJeFneDZilBK1vgvyO8bNkXbfSEBQ0pbj4bZ7VSIpVnuoFiYwP9zkjD1
-         3kyv5IteETQEJ8sP87Jtx6DOTf4yVUG7Oom0c9fBfOp0KV4zkpL2FkKAtLRTV3p+Utky
-         Cx0gjtZ+Fa2fRsqI2ozoSFs5LNmVNi6D6c0UgGhIF1872FlRmfXdjYl/GApCxLHsL+wO
-         YZ5UM3I67Z2H2N1lnidx0U5lm8paYMIfRIygRozadiGa0dBhzHtsahzu5KLy4jCt8E4U
-         gtxcpA0W1w6lhf3mD6yTV7jHzcf9sB42pgAQcEcLEGV+OVMRjkbDnESmsIvL4reLfPg2
-         nu/g==
+        bh=ksVJAS5KBPgmW3MQTae+AWHioa+SruFqgxKIR0tRbD8=;
+        b=gwAfdoI/Tuk469Fh2L21nj+anfTimV4CF/lUs1twQnSqCd/oyX0vUw1HjHyGaxmXLE
+         l8NJqAa2isDH21EE2K0Z8l+TtreP8Cbp101QMPFe/VfwrtRQHP28cPesjfilmh68jeTB
+         AcbcWzJmHqXlO512i/wCkO/OCBmgVx9FhfFKi9C+oeY3XGGnS+uRcegO/14jI/rFDaHE
+         oBrbtS0lzkjOAuwJ1EhyktVFDARCbNgHa/6XW0ClEzbBguV/+Iz1lgT2TGI+yDollDPg
+         Uf0uvQTmoaL5I4Vf+thRrfUCYSQFCDUAojMIKTwxYgoJZAiDDdbFqwyYwUhvIfN6EvJJ
+         4myw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798810869; x=1799415669;
+        d=1e100.net; s=20260707; t=1798810872; x=1799415672;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2g5IorcIH31zMrtW9tjWROxw0PKEGFzq2nFai+LQ+/4=;
-        b=veLq/Tr3L5veXY3Nkkb7vEVsyWxuxFol1BXdxjmPkzLzPBXhgpzGOrh6OomaB8sntz
-         5PuFQxkSP8POHY2tfpzzyAZ128AfRromQqPAOJlKHprBm+cML7/38xNTmc4xWNwJizsq
-         jrXzwPWuI03Ex/sT2ylYfOULb5BKUOb3msvu0adew8YVmU5uXMvL2bx/caDtW4TaMp/J
-         0KigV3QZoZL/Vpf0t9QVMWz1DxGxDxsMDy9YmKVYjwvVNiqJAjIg4zVdXxvD1oBWI/PE
-         L16cWR7SKZ795qGIFcAxSUjyOreMSjwvEIdQEUvx26VfARiGb8UB+PXB6mOxWMgLRnns
-         DHlQ==
-X-Forwarded-Encrypted: i=1; AL+hErEALu9ZKcTcAU16MXw6VVQes1RBZEYKfU+4IanOO/giqO8LI6kAOKl8YttvRmrZVuJXIMnGQwhcL+rgKA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIjKSDXWVLM+vdzYW+Vw/P+xUoHb1xlRdzjnrMMz7douY2lldD
-	ikwflLsqyhz+fXlUtLuSNV1+TMyfly9cI7txh8rumRk7hUCHWkdQqXPW
-X-Gm-Gg: AZFdTZcKHqQq+pzfMbNGDuAKg5+194PrujwcUc41vdAJqyqhWVvMbEwHhRPsdFZc3hW
-	VFZuBC/jiqMh6LxjJIfzyyAOrf2vddok6BUZs8GQmcumtKT6Gxe1K7j0mErEG+GZ8q8evYzkzDL
-	5j4ro3S2duHW/RIh6RuhAdcq+afBHJ7x4gO4T1pvC0PH+emsLj5HeTz0hNi0i973yv4bZXRNOjK
-	J4kaPJ1+1Z+pFHUrnMy9u4j8J565+oZzg4NS7bXeeaBvRXZJBB6NAN/sKCO3J5KggM1rmk0DbNi
-	6Unt7I3w1AQrx/nOdS9PcZvPuILCzo4U2aOJAU6TZ1l27yRh26UMByJvwicXjGsZW7q/Tt6nu9R
-	BbxwB7Q4zmQD9OiJP5T7ySdMsjvgyfxpl8arb9FfQJYJx+ikOaayAC5vZAhzg93LLd68stCit0N
-	SxRg/gvdioQBgwWjDj1vorrpMcBrOJrF9ngSP62QZ1vZSRPtudI2LoFVGvo7BqcFT8ZmYgqC1J3
-	UoqZe+mXWvx6/DltYdBtBmwGQr98Ick0Dr/rAa6/7Lzp4FbK3IBB+l7I/LUuavZHJv2fwRir67j
-	EOmPvEHDu9EsUuGtBYAVeEcmQlr/PLkZj5Ix1S+9XEPAwKzuOqE4Ubm9rQ588YH4OcmzyDUey/b
-	5+9YizYafut3rgOnXkYBV8PV5hsGMY6bSus5lxfh1Q3/2AwXY56lJhckCjeDa95g=
-X-Received: by 2002:a05:7023:e47:20b0:1c4:35ab:565 with SMTP id a92af1059eb24-1c9b731b829mr28913036c88.16.1798810869043;
-        Fri, 01 Jan 2027 05:41:09 -0800 (PST)
+        bh=ksVJAS5KBPgmW3MQTae+AWHioa+SruFqgxKIR0tRbD8=;
+        b=wfEJmqBCny0+CMhsUBaXNAvhyJGaotftF8eoSE+kWRdBbvhoNfXtIKSGMtHQ7DnAyx
+         Zg7QhIO3OA1tJkno++GPuAk+8/wHy/ZnwzbJReGhFH+ZRNbjzF0Wu4zLch7TB2xvCm4g
+         cXcbH3Rt0zHD6QHqmTtgy9WPBubTIhbPB8lNCiYrGY3nGkvKdKZHUZOxXHeAE7TsLamK
+         uSfcYnJfoIqs+aB/62GRW2cgB9ElI/uKC7ecTJ6ykBOx4GySnd6YGuKhW2hul1hOsgFA
+         webdW3z321iwKtusBBoSn2kth4FEbV/36bc6oGOf1Yf0Y7cC/Jvj6/9cs2YMRiuikX/j
+         9eFQ==
+X-Forwarded-Encrypted: i=1; AL+hErFMhmbb82N7DnZASxPUOl+1h3/wxUichLxzkM7nWmzfP1jWNJ3EtwDzFuwhXBvOMFiJIzC8+MxSfpckaw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbjmEBje3Cx5L5TktgvnKK56xl+4/IAOYSL99C53HxbYrwCEHp
+	y7A38EEa5dtjgp+KCO2m5HN4Tk5dPPqpOWss8ffv6teBibcJuAniA5CB
+X-Gm-Gg: AZFdTZeROV4iJqhxWSi2Acyjh3FYIKV/yvaWIgrzI7ju/iLrVWITTOYz771/k8s1SwU
+	nvDRyI6UuEh+yTszbO0L+bvb3YQ8JnrauNrTT4xUnrz9dr2lVNNUO7zhQz4mk+B6/9JeYvJeNz0
+	o6zH7LrRj2XY2fTAJsZFVzWF2KjywKQZKeEHX3/EESCk+DkqyryS7lKakKZkHmqHEZd/ZQMuCbw
+	lJS3xkUdUlOn5zC47CEUb3V1OiGk9DVAMB2j6tBZXX64N2PjrI1lV4AUIJDcHlrH4GGXlLDEHzm
+	MEpv7f5TTjv21V9YCeQn/GljHkgyjTQPc665BB55mDmBXbTmZsHEhL3Qco83x4p7xGXV20d5G4q
+	xnchCEGApPvkSKrYJ1iEqiyQwAKxfVsDgV+KeQAT7SDhc6/X54j1YcuXloG5SJC3krYX+jnFWHb
+	RHPTuMeBbX1H6o4UhZ7xjMQfcLS10OBLoIW4GQ7s4bz9kOvDbwSGO8c7W5qB8nQcpKj3wjyp3VQ
+	gCfJIEL+PUETVzdae5ZHFbMlkJc8csbIYhw8GV7tJo6H+vpHYsqnXlZLCtZ0ZVamVH0pY/308JK
+	WG7PQMGwiVJi5gEmRXYv11nrI4qb5MdGn7ItQinqbL48azTwe31c6nHrkp4GESIdoz+c3WXqnAN
+	Jchj2U3Uv3N4KIzrH72nmhomW4dYc6aA6IzVzj8z9v97T26uY3EjEsldrUcFH/YXRkK/UmMprsD
+	EllZnfHZV2
+X-Received: by 2002:a05:7023:a5c:10b0:1b3:ac53:da84 with SMTP id a92af1059eb24-1c9b90fc70dmr31235290c88.32.1798810872480;
+        Fri, 01 Jan 2027 05:41:12 -0800 (PST)
 Received: from localhost.localdomain ([168.181.48.136])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm121986684c88.0.2027.01.01.05.41.05
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm121986684c88.0.2027.01.01.05.41.09
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 05:41:08 -0800 (PST)
+        Fri, 01 Jan 2027 05:41:12 -0800 (PST)
 From: Miguel Sobral Teixeira <mest2011mest@gmail.com>
 To: Mark Brown <broonie@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -93,9 +94,9 @@ Cc: Ryan Lee <ryans.lee@maximintegrated.com>,
 	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Miguel Sobral Teixeira <mest2011mest@gmail.com>
-Subject: [PATCH 1/5] ASoC: dt-bindings: maxim,max98925: add MAX98937
-Date: Fri,  1 Jan 2027 10:40:44 -0300
-Message-ID: <20270101134048.59477-2-mest2011mest@gmail.com>
+Subject: [PATCH 2/5] ASoC: max98927: add the chip type to the match data
+Date: Fri,  1 Jan 2027 10:40:45 -0300
+Message-ID: <20270101134048.59477-3-mest2011mest@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20270101134048.59477-1-mest2011mest@gmail.com>
 References: <20270101134048.59477-1-mest2011mest@gmail.com>
@@ -110,52 +111,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Franco Ortiz <franqitto@gmail.com>
+Put a chip type in the OF, I2C and ACPI match tables and read it with
+i2c_get_match_data(), so that the driver can tell variants apart. The
+enum starts at 1, so a missing match is not mistaken for a valid type.
 
-The MAX98937 is a close relative of the MAX98927. It has the same
-register contents, but many of them are at different addresses, so it
-is not compatible with the MAX98927.
+No functional change.
 
-It takes the same properties. Its PCM slot registers are at the same
-addresses as on the MAX98927, so the 0-15 slot limits apply to it too.
-
-Signed-off-by: Franco Ortiz <franqitto@gmail.com>
-[Miguel: reworded the commit message, dropped the Assisted-by tag,
- added the MAX98937 to the title and to the 0-15 slot limits]
 Signed-off-by: Miguel Sobral Teixeira <mest2011mest@gmail.com>
 ---
- Documentation/devicetree/bindings/sound/maxim,max98925.yaml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ sound/soc/codecs/max98927.c | 11 ++++++++---
+ sound/soc/codecs/max98927.h |  5 +++++
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/maxim,max98925.yaml b/Documentation/devicetree/bindings/sound/maxim,max98925.yaml
-index 121e8d2d4..e5afd611b 100644
---- a/Documentation/devicetree/bindings/sound/maxim,max98925.yaml
-+++ b/Documentation/devicetree/bindings/sound/maxim,max98925.yaml
-@@ -4,7 +4,7 @@
- $id: http://devicetree.org/schemas/sound/maxim,max98925.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/sound/soc/codecs/max98927.c b/sound/soc/codecs/max98927.c
+index 5a753500c..e3a841a43 100644
+--- a/sound/soc/codecs/max98927.c
++++ b/sound/soc/codecs/max98927.c
+@@ -825,6 +825,11 @@ static int max98927_i2c_probe(struct i2c_client *i2c)
+ 	}
+ 	i2c_set_clientdata(i2c, max98927);
  
--title: Maxim Integrated MAX98925/MAX98926/MAX98927 speaker amplifier
-+title: Maxim Integrated MAX98925/MAX98926/MAX98927/MAX98937 speaker amplifier
++	max98927->type = (uintptr_t)i2c_get_match_data(i2c);
++	if (!max98927->type)
++		return dev_err_probe(&i2c->dev, -EINVAL,
++				     "Unknown device type\n");
++
+ 	/* update interleave mode info */
+ 	if (of_property_read_bool(i2c->dev.of_node, "maxim,interleave-mode")) {
+ 		max98927->interleave_mode = true;
+@@ -889,7 +894,7 @@ static void max98927_i2c_remove(struct i2c_client *i2c)
+ }
  
- maintainers:
-   - Ryan Lee <ryans.lee@maximintegrated.com>
-@@ -15,6 +15,7 @@ properties:
-       - maxim,max98925
-       - maxim,max98926
-       - maxim,max98927
-+      - maxim,max98937
+ static const struct i2c_device_id max98927_i2c_id[] = {
+-	{ .name = "max98927" },
++	{ .name = "max98927", .driver_data = MAX98927 },
+ 	{ }
+ };
  
-   reg:
-     maxItems: 1
-@@ -63,6 +64,7 @@ allOf:
-           contains:
-             enum:
-               - maxim,max98927
-+              - maxim,max98937
-     then:
-       properties:
-         vmon-slot-no:
+@@ -897,7 +902,7 @@ MODULE_DEVICE_TABLE(i2c, max98927_i2c_id);
+ 
+ #if defined(CONFIG_OF)
+ static const struct of_device_id max98927_of_match[] = {
+-	{ .compatible = "maxim,max98927", },
++	{ .compatible = "maxim,max98927", .data = (void *)MAX98927 },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, max98927_of_match);
+@@ -905,7 +910,7 @@ MODULE_DEVICE_TABLE(of, max98927_of_match);
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id max98927_acpi_match[] = {
+-	{ "MX98927", 0 },
++	{ "MX98927", MAX98927 },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(acpi, max98927_acpi_match);
+diff --git a/sound/soc/codecs/max98927.h b/sound/soc/codecs/max98927.h
+index 2353910f5..ca0f9d9f0 100644
+--- a/sound/soc/codecs/max98927.h
++++ b/sound/soc/codecs/max98927.h
+@@ -251,8 +251,13 @@
+ /* MAX98927_R00FF_GLOBAL_SHDN */
+ #define MAX98927_GLOBAL_EN_MASK (0x1 << 0)
+ 
++enum max98927_type {
++	MAX98927 = 1,
++};
++
+ struct max98927_priv {
+ 	struct regmap *regmap;
++	enum max98927_type type;
+ 	struct snd_soc_component *component;
+ 	struct max98927_pdata *pdata;
+ 	struct gpio_desc *reset_gpio; 
 -- 
 2.43.0
 
