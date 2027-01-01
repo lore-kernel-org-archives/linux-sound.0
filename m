@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798829034;
-	b=3ldLKpnopTJU8qm5V4x7Y2zR6sVGIZYcxCPXVPBNvCsMhZWHkrj5WWYBnEagSjtVoner
-	 XfEUItRYLC1IRseNM6XE9l1dSo2OV3RJ338jC8uD1IiUubHGqG/SOxmWxM2LMH1tg+ThP
-	 0hotfHd1uD2QWuB0zo2rHRASIVD2QN0l/cKJRWG08W4jarARX4cQrYKh342bO8DTlyTbz
-	 9Suxj1264y7GM3b1vygRFA62AlD8aUxF754Wa71ZPNB+trQJZthNlLuv7zXSTt7UJyA76
-	 vieNwJ8flDp/f3O9Sg4c1kbAXNP93HE5eqN/Xctw0eOyukFCUco9BxP2tP9Gv7yisqA==
+	b=njzI6rUgk411NxzpSmCDEwJhSZiYaEX7jm8vps68TyFj1ZEL6or6F/YxSn0/Ad2QUSDq
+	 WSHaen9pYH643jKDINo7jxC/dOk7i2vfvVdxweL/FsO/mjtGeOlQIRnQHJ857bUTGoGNO
+	 Z4LK6SOPJBvMJ9prwhcUsiRKp5vfJdashX8OH0pvbsUJFmz84VuazPx9viXb66YDAY9NI
+	 m+h99hIPPaXS9oR4qm3mVhBO0RCnxTxVWfhFI7SxuoBm359FDAoVkrBi/Guww8pQdJFKT
+	 0mD1E7RduGsGzFUIOWY6Yiz5ekz925hntddF9bRDwx8MhyeSL4K0co6VLGYpWOsKefg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798829034;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=cBbdFBR4veIgT3+Sq1Ipbvv3gF4dbUYDA0s27SaAIfw=;
-	b=5YwmL05Uc6NlLq4pcdVn+sObH3fcQ2STByJITcfSi8oSZpuoiBgyvEst2Gvqs8e4dMST
-	 o+DQpKTneIgabjfML4FmmOHtdEG2/yytkimlqUkapFgaxCCpLTXlkg9HSfbOoT1HXv59E
-	 f3FqukruX7la5eoTYCHP6ssuP1p3X6Izg5IJwFgJoAolNNJwzc1U8iGBWl9dFnLJ9yiCF
-	 h8GpKrYdblzPXraDN9kFstOP9Bxgh7t3aTjds69Nb+jtNfk4FmTKcfhvNbAQZrqBOuH7r
-	 hAYKxv9SYU9JPi7kyhqxCSXtstJhUky4+C2mgu5skWez3bZp5nn8sqAkvZ2abbw1Eig==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wsAG9keB2CApjtFGkZvCW98KAwQb4/O3X3Q0e0AQJjE=;
+	b=goy8VI7r3RYh0d3bEYKAZp77Qye9xIrI5WktMT/dfI9oPXmOhPnkT0TzFDoLo/GSryUe
+	 Fm7QQHX2FkQ9dswBbrWyKsDymP1V53RlI1EMCKb4mQQn2fjyYv59cY1vMyj5J4q78JT60
+	 DwRQOz/puUigiunyoxSWURSoOB3ZIgMl5JW7LOAzMyzE3c51QJ0M5I2LYBH5AtmH6RQGN
+	 UAX9H5pXwSVUiFAAkKvfxkqZHCmz4mlFbpwi28Ouq3q2/iUlpiphMmrotuJBjh/vpTQGs
+	 3BRO8XK1hUBy+HmHVfHMnAjkdXe8aZcjMmcnBBvBE7JmW0XXGREM+yC11xqEY3ZVGQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DXGva3oP;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUujEQnb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71613606A68D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB03606A68C;
 	Fri,  1 Jan 2027 18:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DXGva3oP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUujEQnb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798829034;
-	b=Sx4QCgIjhpQnHpYuUI8VYCf3HeDEMU7I7BuddYoQ27bNOkBIqbl9KWZ9kFE0lt28k5Ie
-	 QrpABa8jkmJ5nofUhyyl3b3/aXWPmtfylY7lXnAq9O2hkL43IKiPql8rwVyuLbJ0SwJco
-	 Aj7gXfRMTSNsqSZKIBpSjoJCVP0ZheXKrVovPle3kxKWuNADszHPdIiRKSpvdUdHSARA5
-	 75x0aSLaV+txa2dSp0f54CcHE7jrD/FyuLw6lk0b7U6VoQ2zPegZZLedwlhIrnPYz7U8I
-	 IYzbde3E1Q0dlxvfevptVKme6QsAVmNkNHGojmh6GnumShiksNpUahzreJaPXZq58wA==
+	b=PxICRPH70vUIBthDI6ZU4PTgsdHtvhJ5gwW/X5oX85o1bPoaqFGsKv1JQyC8jFM3Fx5M
+	 iuJ9UdpUenjVD7Q0ys7/00mah6X2hT88lSWX20LkdAbGu4aBeSMkuIO4I2mOJ37BTa30w
+	 u4Mp3HaC1PJmoGJ7oECQuPCDueNoXSubGp19lcycmm+nWY7vfe0M5MZW4Fu3aHLesti4i
+	 gy55QcscUR8aKwLJ9v6lmmRm0fsYryNA+0/rjb1aBaYamoj8Y4opa+TYzlfL63NKZhMIj
+	 RchYTC9N1TH4+p3xGkET1YwNxs+N9SDMI1Ovf0a7KIYgGGSh3XFDy7Af9ySNymmUNew==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798829034;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=cBbdFBR4veIgT3+Sq1Ipbvv3gF4dbUYDA0s27SaAIfw=;
-	b=MiJj9k3cBIld2jIBvygLQC3Htk1SMKq/MgLnT8bid2M/ThEE7gvOtM4qJNoDXjbA1V4i
-	 iEnFpqjMcEM9DIZ1dmSOkLs8RxrAx1ezPXvnGk0nowhomJL+GONEeELNjIy+qPMVyR0qt
-	 GFMBQPDqKovxlAMCfjGRFIZuhfdEX6PV0x3FtR6u+iAVZR1QzkanImyRgcmqZO61dp6Aj
-	 ytO76mJxofONVNtRu3Fz4WK/6wQiANKNdmUrnYM1sl9vX2QAZyZgVAAWtOgnqzdJqw1JR
-	 9NdKyZrTskJS5mQ8E2fKxHXcvBRMAWGstmJGTyac/gFe8mivHMtrA4n7lIQdr7MK6CQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wsAG9keB2CApjtFGkZvCW98KAwQb4/O3X3Q0e0AQJjE=;
+	b=IKlPGCDFGcMs+vSfmFAdtkNNpAh28WeiRdDpgr5gYoq26t4HbjrB2vhbIlJOehXD1Xsg
+	 beF6piXFybG395e1Pb4M0SSKBOeWADflcftnoYBy0iB8QhaoKvWvIINy3HS6rtIdzQOCs
+	 CTUoM6AliPUjgDQ9ofeRo5Y6YayCo84fPcEqJgG7d8Eoai3SbhOEMQ31/5XqC+g2aBMfU
+	 2VQdd6EtGwdbDo0okBcaal/g/7xPfOCgY4H153qJEodDxwh0aEFc/H+23NwpbA2JTfcsR
+	 CF8cXnjXd3iMFU5xbsNG6JnTaJ72hjxPdspgP9osImYk3gqW3wsHyI0KAQ3ZURu0Vag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 679231F000C4;
+	by smtp.kernel.org (Postfix) with ESMTPS id DAC531F000D0;
 	Fri,  1 Jan 2027 18:43:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798829034;
-	bh=cBbdFBR4veIgT3+Sq1Ipbvv3gF4dbUYDA0s27SaAIfw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=DXGva3oPGxJid/e98Ce1SDRa5wbseaF4/f5/IR68vnFO4FglE5KeOWP0qDFWaplCm
-	 MuRVo6arrUVdGWKqBaAMxcXB++xzl0npu0cmHJNDI/Bi3s3BtVd7fllKJma92lVRW0
-	 oJemmdfiLjtakmcy1HwoahdtI2KpSUUufrA0p+Xc2jcdVdTpXG/EZpw8bmq6J3TNA1
-	 9xwNlHJYQRov2ciyu/D6e+4bTRDFbKhgbmH7GgvDev+RYYLCINIr9b2Z83ySZB+FE/
-	 QJnedqQvD5Sw6LMc0qhVRbjaDh3oRbyyRVaYrCVS4e41rLv+H/hURi7s5uyemnevPz
-	 W42SgOHCxQKhg==
+	bh=wsAG9keB2CApjtFGkZvCW98KAwQb4/O3X3Q0e0AQJjE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lUujEQnbBXidGSdLXj40T7Rc8Hl3GWEXuI8ppVcVxrS/d7Nz5kwHWGtEfqqGZRIM4
+	 m7HgleFzsLGf905Z+S2IHmiR5h52h+t35wCsA35aH8eLlehIfou7Um9z8MLVTCnQix
+	 VMe7VGT2YfhEeI5fhZFFgGDBw4yJruuAJKHwXbnTIOaQCKqflHWENJZ7vo9dA7dojt
+	 znPsfbQOAVXvhVeIcO8tTsH7sNTidOxt2WR5Jv3ZaTy6Xf3miMXmC+tA2sR+W7RRfF
+	 HdVXnTxp8rdNyuXza58v+FQbcKTxu+DBwa4XyX7eNwo1W9CQqy18lhRTa4POprT5SR
+	 fCwoS8Na0nj2A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BBC0E55175;
-	Fri,  1 Jan 2027 18:43:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 667C355181;
+	Fri,  1 Jan 2027 18:43:53 +0000 (UTC)
 From: Vitaly Babiy via B4 Relay <devnull+vbabiy86.gmail.com@kernel.org>
-Subject: [PATCH v2 0/3] ALSA: usb-audio: fix clicks from bogus feedback on
- the Topping D90 III
-Date: Fri, 01 Jan 2027 13:43:50 -0500
-Message-Id: <20270101-d90-feedback-v2-0-72a424a36c8a@gmail.com>
+Date: Fri, 01 Jan 2027 13:43:52 -0500
+Subject: [PATCH v2 2/3] ALSA: usb-audio: check the feedback range before
+ snap_fb_quirk
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -85,101 +84,99 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBBFf4XM2pq2WBBW/odh0ccAo0JNi0RD+
- u8Crl2e5NxzF4gYCCPU2QIBZ4rkxxXkIQPb67FDRm5lkFwWQsqKuYqzFtEZbe9MqNNZVdqhkgb
- WyTNgS+89d21+HF/mhnbaGpvRU5x8+Ox/s9i8P+lZMM5UmeeWF7oUprh0g6bH0foBmpTSFxu4K
- Ca6AAAA
-X-Change-ID: 20261229-d90-feedback-154859ade52b
+Message-Id: <20270101-d90-feedback-v2-2-72a424a36c8a@gmail.com>
+References: <20270101-d90-feedback-v2-0-72a424a36c8a@gmail.com>
+In-Reply-To: <20270101-d90-feedback-v2-0-72a424a36c8a@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, Dimitri Wegner <d@zerovolt.org>, 
  linux-kernel@vger.kernel.org, Vitaly Babiy <vbabiy86@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798829032; l=3706;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798829032; l=2536;
  i=vbabiy86@gmail.com; s=d90; h=from:subject:message-id;
- bh=fSiSOc7BIrGyNyB+iej5JvzvRaB5EK5oUAGq3805acM=;
- b=yyo20qFHseGdNwvkg/7+z2A/NB69NI1hzprWOH4UdGMtpu6F2xNS1m8Kg5pCo5Yl37AvWfqHr
- Yds1poekkiyC9CriYYS8QXdziHQLMsrF5swBPbyrCqMb2Zm5s86YxvH
+ bh=71RqALNbK/tAwehrRPmGOEcpfeRylMg31Xbr/63UJtM=;
+ b=aEICltATrgqOLkA+Zl6OhCeW8rKHt6D2W30jlTTJu46+LIhBq4xWLxmQVn9brEEcKJFVZrS//
+ FhCDX0HR04yAhw9FQyQxFeiZ3tgv+r72ooFiIvos4hmEEVm9CNDY8kV
 X-Developer-Key: i=vbabiy86@gmail.com; a=ed25519;
  pk=C5vwS2dqUOSYoYcu+sm5CIMKNJCGxzm+SJ9z8Y/Ecno=
 X-Endpoint-Received: by B4 Relay for vbabiy86@gmail.com/d90 with
  auth_id=2050
 X-Original-From: Vitaly Babiy <vbabiy86@gmail.com>
 Reply-To: vbabiy86@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The Topping D90 III Discrete returns bogus explicit-feedback values for
-about 12 ms after every HID output report (its PEQ control).  Linux
-follows them and plays up to ~9% fast for a moment, so every EQ change
-clicks; Windows and macOS ignore them.
+From: Vitaly Babiy <vbabiy86@gmail.com>
 
-v7.4 already has snap_fb_quirk (from the Mayflower ARC AMP), which
-catches these values.  Patch 3 enables it for the D90 III.  Patches 1
-and 2 make the quirk itself more robust; both came out of testing it
-with this DAC:
+The feedback format (ep->freqshift) is guessed from the first feedback
+value of a stream.  If that value is bogus, the guessed shift is wrong,
+and the "out of range, re-detect" check is what normally corrects it on
+the next value.
 
-1. Keep the last accepted rate, not nominal.  Snapping to nominal still
-   left the odd click during long bursts of EQ writes (dragging a
-   band), because the DAC's real clock is not exactly nominal.
+With snap_fb_quirk that check is never reached for a wrong shift: valid
+values shifted the wrong way are far from nominal, so the quirk catches
+them first and replaces them with an in-range rate.  If the bogus first
+value itself lands within 1/128 of nominal once shifted (for example
+0x0.c100 << 3 = 0x6.0800 at 48 kHz), it is accepted, and the stream then
+runs at that rate until it is restarted.
 
-2. Check the feedback range before the quirk.  Otherwise a bogus first
-   value can leave a wrong format shift in place for the whole stream,
-   because the quirk catches every later value before the existing
-   re-detect check can run.
+Do the range check first.  A power-of-two error in the shift always puts
+a valid value outside [7/8, 3/2] of nominal, so the next valid value now
+resets freqshift and the one after it is decoded correctly; the quirk
+then only sees values in the right format.
 
-Patches 1 and 2 also change behaviour for the Mayflower ARC AMP:
-implausible values there now keep its last accepted rate rather than
-nominal, and the range check runs first.
-Dimitri, I have no way to test that device; does it look right to you?
-
-Tested on 7.4 (CachyOS, clang build) with the D90 III on fw 0.57.
-v1 at 48 kHz: a tone with 20 EQ writes went from 3-5 audible clicks
-(up to 20/20 on some ports) to none, and continuous band drags are
-clean.  v2 has been in use at 48 and 192 kHz: a usbmon capture of band
-drags at 192 kHz had 3453 bogus feedback values (3179 within 25 ms of
-a HID write), all ignored, and the OUT packets stayed at 24 frames
-apart from normal +/-1 clock tracking.  At 192 kHz the DAC still makes
-a faint static while a band is being dragged; the USB stream is steady
-then, so I believe that comes from the DAC applying new filter
-coefficients, not from the driver.
-Patch 2 was checked against a model of snd_usb_handle_sync_urb() fed
-the case from the v1 review and 4000 random bursts of bogus values;
-the case it fixes (a bogus first value) has not been reproduced on the
-device itself.  I can share the model and the usbmon captures (Linux, and Windows in a VM).
-
-Tool use: I worked on this with an AI coding assistant (Claude Code,
-Claude Opus 5.5).  It analysed the usbmon captures, traced the clicks to
-snd_usb_handle_sync_urb(), and wrote the three patches and their
-changelogs.  I ran the listening and capture tests (Linux, macOS, and
-Windows in a VM), have reviewed the changes, and can answer questions
-about them.
-
+Fixes: 0572664718e2 ("ALSA: usb-audio: Add feedback snap quirk for Mayflower ARC AMP")
 Signed-off-by: Vitaly Babiy <vbabiy86@gmail.com>
 ---
-Changes in v2:
-- Patch 1: return early on implausible feedback instead of writing
-  ep->freqm back to itself (Sashiko review).
-- Patch 2: replaced.  v1 reset freqshift only when the rejected value was
-  the one the shift was just guessed from, which missed a bogus first
-  value that lands inside the snap window once shifted (Sashiko review).
-  v2 runs the existing out-of-range/re-detect check before the quirk.
-- Patch 3: unchanged apart from the comment wording.
-- Link to v1: https://patch.msgid.link/20261229-d90-feedback-v1-0-5733c06a71b6@gmail.com
+ sound/usb/endpoint.c | 29 +++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
----
-Vitaly Babiy (3):
-      ALSA: usb-audio: keep the last accepted rate on implausible feedback
-      ALSA: usb-audio: check the feedback range before snap_fb_quirk
-      ALSA: usb-audio: add snap_fb_quirk for the Topping D90 III Discrete
+diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
+index db052dcf5..5c57b0a75 100644
+--- a/sound/usb/endpoint.c
++++ b/sound/usb/endpoint.c
+@@ -1911,6 +1911,15 @@ static void snd_usb_handle_sync_urb(struct snd_usb_endpoint *ep,
+ 	else
+ 		f >>= -ep->freqshift;
+ 
++	if (unlikely(f < ep->freqn - ep->freqn / 8 || f > ep->freqmax)) {
++		/*
++		 * Out of range; maybe the shift value is wrong.
++		 * Reset it so that we autodetect again the next time.
++		 */
++		ep->freqshift = INT_MIN;
++		return;
++	}
++
+ 	if (unlikely(sender->snap_fb_quirk) &&
+ 	    (f < ep->freqn - ep->freqn / 128 ||
+ 	     f > ep->freqn + ep->freqn / 128)) {
+@@ -1928,19 +1937,11 @@ static void snd_usb_handle_sync_urb(struct snd_usb_endpoint *ep,
+ 		return;
+ 	}
+ 
+-	if (likely(f >= ep->freqn - ep->freqn / 8 && f <= ep->freqmax)) {
+-		/*
+-		 * If the frequency looks valid, set it.
+-		 * This value is referred to in prepare_playback_urb().
+-		 */
+-		guard(spinlock_irqsave)(&ep->lock);
+-		ep->freqm = f;
+-	} else {
+-		/*
+-		 * Out of range; maybe the shift value is wrong.
+-		 * Reset it so that we autodetect again the next time.
+-		 */
+-		ep->freqshift = INT_MIN;
+-	}
++	/*
++	 * The frequency looks valid: set it.
++	 * This value is referred to in prepare_playback_urb().
++	 */
++	guard(spinlock_irqsave)(&ep->lock);
++	ep->freqm = f;
+ }
+ 
 
- sound/usb/endpoint.c | 34 ++++++++++++++++++----------------
- sound/usb/quirks.c   | 11 ++++++++---
- 2 files changed, 26 insertions(+), 19 deletions(-)
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261229-d90-feedback-154859ade52b
-
-Best regards,
---  
-Vitaly Babiy <vbabiy86@gmail.com>
+-- 
+2.98.0
 
 
