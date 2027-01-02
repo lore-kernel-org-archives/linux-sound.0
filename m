@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798875248;
-	b=f6vwzDJsLePtNc3XJWjVK8JKoL4yXvIdXx3e5qQLnpe33VDgtY6fRaAVRjVdQt7vRJmA
-	 LGKaureALqFggXU3cOJ5O3WmTgpoRIWgwqU1vAdKbj1OfR2eq+3Fl0TwFn2PFoOfHO1b/
-	 Mh1ZagvTjLja3vHo31MjwiEUSnR1WDZ5o0qGU77h24gQ/IzHdTtH1TczZXN80FxER5hN9
-	 e5cig+dWXVotl29g78d6Ux35o9EbYod7YZ43fWfB/t1SLnBFQ/t9l1zv/1vP8UtTZqT94
-	 6Jkbl4vtHVeaw/KVxUKKnHBaYaUexeHmDLQc+RPEpfEUZX3UkuJGbvOEnsW+ZJiOshA==
+	t=1798878139;
+	b=vBFr1crlVmZrm2TuEG1bpCZseeXHBEdxPYlqBiqdTwi/6GwwV4B3mM1afRUKKpz3IbRs
+	 nXiWvxrZ3yOvUqndrGlzo2vJ27lA2snx4vOOqdjA1KdwfMWRd0Pya80aUImgOjfvPHrCy
+	 NsRdxf7J6fEgCSloHnGgJtu+XFzulerLydgnbMle+BS0F6wbczz8e1n3wu2DrClWRjmgp
+	 uxezGKQnWyRwfiQtWMt9bDjnj/MKlTMFVIaG+kjzzTkoJkq8Pqq2O+B/7XrOSLmQK2grN
+	 68BcNvAXdeIrCPdJAfflKNc4J57MhBVJ8t5QfyN1aykOuMVNp74RJsVOghXi2yl1U/g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798875248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798878139;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rHdoQsOZwNqxZhvSWae9iF7bItziP4s9l6c9cTFTRJA=;
-	b=psroxOHYR5By97evFp+QL7FpaMtGxUFnJJAtlJrEddJvor8bJWAxypA7AnrXdPQq5Bw8
-	 qhPKHk5Lc5OT6VR1ZkvwaMEBjkxrsDVnn+OfhHJoZyiJzzJnq5dVi6DsChN0hxKQgCjIt
-	 kOWOuhSk8k/Sj9jv5XrAQqEG3wFSVcvEPJgJxIj0izaaiXOzx/Kl6IksVo8sKGxenJXTf
-	 Sas7IaSDudZhv50rxbUqtlVMeVAJ4laKzkS6Sv1ls1RL710hETfgAuw6ENhafBiruwibP
-	 ebN/MBMzS8eCOuziWOntT23t4/vcWfkzRNBDB65SFCstYvVA0JapcQQYZcVmUpw4C1g==
+	bh=zCkLHNCSs6KTh/7NZpunu+N5MLu+g8I++N2F9Eeghu8=;
+	b=goPTq/Wp4+A4+wRw2B2EoblCgc+8fSGlvSrvwpCZ/2qleyMVep6JlbJ4KMy/GuezIg5C
+	 02V/RoIGdo9p/4xzzjcdUhB66J7tWMLyd+bb9x0AqnE8g59I1xEz4WClStxJHif8z2ZjN
+	 BlbdVPLVnItwaGbFOhctLcTeJcKyRoKoa91upj8oR+01kbohyIuL2KeusHdI9bKKaxl/1
+	 etPuCddC/ODycOdPPBR4H+HjH4BYXNRDd519p93rTxnvDxmgbL8opTaV5J4/d9jbmrYza
+	 oXwArrq0Rid0bBtwNurJf0OGOvKqODPK1zWtxANEB7V2/itIG2CXPe2BwR7O+oiPk4w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXFPcv7w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPFONaFP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B90606A31F;
-	Sat,  2 Jan 2027 07:34:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54EE606A31F;
+	Sat,  2 Jan 2027 08:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXFPcv7w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPFONaFP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798875247;
-	b=rZ/+Kkh+P/atjP599FsxcbLJrB4O+wyAiD5l1WqEFVcecOjWaXrxFjOx4LIDZvliKxC9
-	 TAyJgsSqD1Hpk8gr9L48YHhOKSOUP/8x8hu4BR4HnpBHW3D+CnBkNVvJH3bRXjscXRXY+
-	 +zeTQC6bZ3J8w4LLFUYTJbNOJDLrE15p2n40+DMCFco5k7zJUyt1V1Y3k+C3SL8HHROyF
-	 WUdStyrVvJ2Jwf7yJqI/XQt+UKztXtg4pgaRNN2FNcA7utPEmWhlMl74muBIq19aHOnhN
-	 L8y4OUpBkMxD2Ro57wmBOZj29jO3C7JkRmld6Gjz2uuBZSIYiIF/mN6DTgwDn2kBqfA==
+	t=1798878139;
+	b=AZA0lgzxa9UaH5EVfvOBGgkQzw02j8P+jD7LeTqR0x3Uk0wltfu982iAlc/Fje6v2HQG
+	 QEc1PucRt4Ao0Bctm7Xtkp+qL96Eu69GIBkEGy1U5azDAPZfYzk6Dbli2k1vz8lXwI7pF
+	 HwhNK3nPyu4dMSk1uQKP5/JjnK36fjRp8P+1NKp6Ax6bXSHMqfP06ZAJ1DRfDi+C43Uh7
+	 vPhUjoiVfLUwhSJhFdroiMnXUy+aQqVCS5NvP5N1gHy/83xfqv9bXw80uy3ctIDEs8TDd
+	 bqukj3DonOfPKpImtyJQldfybEjqlE5FN6L+r+DogjCXNtQi7TbCyWKAslo0bcHH1CA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798875247;
+	c=relaxed/relaxed; t=1798878139;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rHdoQsOZwNqxZhvSWae9iF7bItziP4s9l6c9cTFTRJA=;
-	b=OnpUZeAogVWWRZYp/O4xDBcHF6nQjRi/Dwm9AZ1MSOdUZPEoc4/NzyCnTDjwRVGB7WZZ
-	 bGmxsnLHmu4RY7DI48LS0BSwCclYROVGrplBTugE1kV5M4/iPZIlsR+Su7Wmg4+VjUeF/
-	 mUUkBjidAJUk0/CxYLPOMvApFDPAHIZjyOTeqJTBW7RWule7w8RZfRcDIYP9nCSKDw/+b
-	 aRJIxzfYZjIdAJG1cZpnXICftuDzBwFfsWUkq/StIbs+iD4HhmrbjrCoKgJmqY1XP2mNT
-	 zrv+mTTnnG7TY1DYAvxE/u5lqfJs3ZgWlkxbWyULKtun3+WUWgv4fpNUK9ew+1j/aGw==
+	bh=zCkLHNCSs6KTh/7NZpunu+N5MLu+g8I++N2F9Eeghu8=;
+	b=PuUiXTxZG+vIOi4GaJQ2e4PjDq+enmb99Ty1d8xIsWCJ9+kXJW3EaXh2DgrASQnc+XlL
+	 7ikWxvMU5g9gwH4LpAc2Uc4r/8CL8oh0AnYFVcVLaj5tpQ/gZd5t9V3mYglsRUFPM46ps
+	 y0RSpD+Ft793n9gFFDV4NpvCKPrxF+RA7GRE4iQvAg/v+U1KdEN8l6+4IrPmh8UHFVtS6
+	 LaktUxWqdviO322O2UEfSZ5laoHmr4x88daJwOKJobtktq2d9FEB4CRQO/h4MFZp+c9PO
+	 ugydrb/1qbLFwL9zI7qnUHTb2RcMDIh6SwNMx4jrlnn/etHHeumNVEVcunNaKkIR0SQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2F6331F000C4;
-	Sat,  2 Jan 2027 07:34:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C5CA91F000CA;
+	Sat,  2 Jan 2027 08:22:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798875247;
-	bh=rHdoQsOZwNqxZhvSWae9iF7bItziP4s9l6c9cTFTRJA=;
+	s=k20260515; t=1798878139;
+	bh=zCkLHNCSs6KTh/7NZpunu+N5MLu+g8I++N2F9Eeghu8=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ZXFPcv7wekKC88dPpi6rqsA/ItIJ4fWPou6MhN/bK7xgIIXeiIh6gemxROB52X8oa
-	 VGk275W457tYZ10JcdIKVZ6melfTTqWXia98iARgk6O5a96K6rMCqTaJRsbCwJmEBd
-	 cHow97GMGSLCGay/WXAq6WjjeGBNumOxFQ2toVvMzU5pUztxSzSUiTYffqBHs/mO1n
-	 iVDSaHZlcXB5OjfeVZglmKsDwEpk7im9MBhiw6RX35k69HvuMPWDD03+bBUB3MMnAO
-	 dx4wHbHneN9NQdUntetHE8/aPZXebwwzgWZpxia58aBVPl+qxcYUzjS8V7yviTgZB2
-	 jGZboxXYMj+vQ==
+	b=SPFONaFP6MsSP68q3nZ+M3jvyZ1iX4EPbI3ba7+Vv33TnhRWRtXk93dM+p0hTW4ZR
+	 Ql1f4vu9OfzZ3jgodeQJcyVS7DmEOb/ZcehItAoU7vRzcKdquV5UU8yx4W1iCzypne
+	 KhE91qhtkwawX4sTJkxpoEvQZt8Npm8aDCvK6jsPRcch+UO78K4R8sTzGoRGNj1gS3
+	 Mo5E9t6yfRloiBBK6Zi9kFHtsHe5mYF5GAnZxV+hXJxLvZWu+2Ya3cReTQPSD8b67f
+	 TjPZKhQCZrPuNZFmbbSQZZy8QrM0/QD/p4hJVNXmcbWebKpO1bGFRO6EaLI1etMLxS
+	 gab7AhRDTPXiA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B1277594CA;
-	Sat,  2 Jan 2027 07:34:06 +0000 (UTC)
-From: Jiatao Shen via B4 Relay <devnull+qq2524715857.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 15:34:06 +0800
-Subject: [PATCH] ALSA: usb-audio: Add QUIRK_FLAG_GET_SAMPLE_RATE for Razer
- Kraken V4
+	by lkml.kernel.org (Postfix) with ESMTP id 21A52594DE;
+	Sat,  2 Jan 2027 08:22:18 +0000 (UTC)
+From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
+Date: Sat, 02 Jan 2027 03:21:30 -0500
+Subject: [PATCH] ASoC: dt-bindings: nxp,uda1334: convert to DT schema
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -84,77 +83,128 @@ List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-kraken-v4-quirk-v1-1-fae39333a64d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB1IUsXSqxQXOo46DaR1olIQ7
- 27U5Vv8v0FkFY7wyjZQXiXKNyTYPAMamzAwSpcMzrjKWOPQa+M54FrgtIh6JCq5KB/PlixBqn7
- Kvfyv47u+HZf2wzSfG9j3A2WJnLVzAAAA
-X-Change-ID: 20270102-kraken-v4-quirk-cc5e4538bc1c
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798875245; l=2043;
- i=qq2524715857@gmail.com; s=20270102; h=from:subject:message-id;
- bh=SLWm0YwQXIzSKMZLoLYyDh8uiNaB7ZRq9gsl/LxeDYg=;
- b=ZO1321YuHNFah8eQ9IHIDE/jLHiz2bKUhlulUS5hMfWAeNgnSR5V55nGLKBo2VTvV9GNH3F5K
- V1DNKe7QXQZCvEV6xugESuvq6jSZ3jUoIV9XrA6eaDH4JiJTogw2h/A
-X-Developer-Key: i=qq2524715857@gmail.com; a=ed25519;
- pk=/7ob3RBfoU53LRk1SjKeSwtO2sYiPZOTAmyWx6i+rWg=
-X-Endpoint-Received: by B4 Relay for qq2524715857@gmail.com/20270102 with
- auth_id=2090
-X-Original-From: Jiatao Shen <qq2524715857@gmail.com>
-Reply-To: qq2524715857@gmail.com
+Message-Id: <20270102-dt-yaml-uda1334-v1-1-95de11ec182c@mailum.com>
+X-B4-Tracking: v=1; b=H4sIAImzOGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDI3MDQwMj3ZQS3crE3Bzd0pREQ2NjE91kQ2Mz02TTNPNUy0QloK6CotS0zAq
+ widGxtbUAHB/pfGEAAAA=
+X-Change-ID: 20270102-dt-yaml-uda1334-c1365c5f7e9a
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Andra Danciu <andradanciu1997@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Joseph Morse <still_@mailum.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798878137; l=2821;
+ i=still_@mailum.com; h=from:subject:message-id;
+ bh=bEVpR6Sxhr30NTO44AFwMekFLhugripzJnNPIgv+N2U=;
+ b=Cp1/1YtIdd9s+aZbwR98+HEHSzIOE2A6IgJ+f1GDejyKcixttC466Ar+78BZcA5ZDduQF7Kc0
+ suf7xPn6MaHAtJc1FoCfc4rZHEfDfS+keieE2mteg1GCivM3ZZygmpG
+X-Developer-Key: i=still_@mailum.com; a=ed25519;
+ pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
+X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
+ auth_id=2077
+X-Original-From: Joseph Morse <still_@mailum.com>
+Reply-To: still_@mailum.com
 Content-Transfer-Encoding: 7bit
 
-From: Jiatao Shen <qq2524715857@gmail.com>
+From: Joseph Morse <still_@mailum.com>
 
-The Razer Kraken V4 headset in both wired USB mode (1532:056b, "Razer
-Kraken V4 USB") and 2.4GHz wireless dongle mode (1532:056c, "Razer
-Kraken V4") exposes two UAC1 playback interfaces: Chat (interface 1,
-ep 0x01) and Game (interface 4, ep 0x02), plus a mono capture
-interface (interface 2, ep 0x81), all with a single fixed 48000 Hz
-rate.
+Rewrite the UDA1334 audio CODEC binding from plain text to YAML schema
+so dt_binding_check can validate it automatically instead of relying on
+manual reading.
 
-On both PIDs, the Game playback endpoint (ep 0x02) advertises the
-Sampling Frequency control (bmAttributes = 0x01), accepts SET_CUR for
-48000 Hz, but STALLs (-EPIPE) every GET_CUR readback request (bmRequestType
-0xa2, bRequest 0x81, wValue 0x0100, wIndex 0x0002), logging:
-
-  usb 1-10.3: 4:1: cannot get freq at ep 0x2
-  usb 1-3.3: 4:1: cannot get freq at ep 0x2
-
-Add both PIDs to quirk_flags_table with QUIRK_FLAG_GET_SAMPLE_RATE so
-the unsupported sample rate readback is skipped. Verified on both
-1532:056b and 1532:056c with usbmon and snd_usb_audio.quirk_flags that
-the errors disappear and playback/capture work normally.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiatao Shen <qq2524715857@gmail.com>
+Signed-off-by: Joseph Morse <still_@mailum.com>
 ---
- sound/usb/quirks.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../devicetree/bindings/sound/nxp,uda1334.yaml     | 49 ++++++++++++++++++++++
+ .../devicetree/bindings/sound/uda1334.txt          | 17 --------
+ 2 files changed, 49 insertions(+), 17 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c6dbe5457..33aa207e6 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2741,6 +2741,10 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   0), /* Doesn't have the vendor quirk which would otherwise apply */
- 	DEVICE_FLG(0x1532, 0x055e, /* Razer Nommo V2 X */
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
-+	DEVICE_FLG(0x1532, 0x056b, /* Razer Kraken V4 USB */
-+		   QUIRK_FLAG_GET_SAMPLE_RATE),
-+	DEVICE_FLG(0x1532, 0x056c, /* Razer Kraken V4 */
-+		   QUIRK_FLAG_GET_SAMPLE_RATE),
- 	DEVICE_FLG(0x1532, 0x0e06, /* Razer Kiyo X */
- 		   QUIRK_FLAG_GET_SAMPLE_RATE),
- 	DEVICE_FLG(0x154e, 0x1002, /* Denon DCD-1500RE */
+diff --git a/Documentation/devicetree/bindings/sound/nxp,uda1334.yaml b/Documentation/devicetree/bindings/sound/nxp,uda1334.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..25daa8ca6124b3bb725c203ee9f315e02b473ac6
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/nxp,uda1334.yaml
+@@ -0,0 +1,49 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/nxp,uda1334.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: NXP UDA1334 Audio CODEC
++
++maintainers:
++  - Andra Danciu <andradanciu1997@gmail.com>
++
++description:
++  The NXP UDA1334 is a low-power audio DAC controlled via simple GPIO pins
++  for mute and de-emphasis settings.
++
++properties:
++  compatible:
++    const: nxp,uda1334
++
++  nxp,mute-gpios:
++    description: GPIO specifier for the MUTE pin.
++    maxItems: 1
++
++  nxp,deemph-gpios:
++    description: GPIO specifier for the De-emphasis pin.
++    maxItems: 1
++
++  "#sound-dai-cells":
++    const: 0
++
++required:
++  - compatible
++  - nxp,mute-gpios
++  - nxp,deemph-gpios
++
++allOf:
++  - $ref: dai-common.yaml#
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    audio-codec {
++        compatible = "nxp,uda1334";
++        nxp,mute-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
++        nxp,deemph-gpios = <&gpio3 3 GPIO_ACTIVE_LOW>;
++    };
+diff --git a/Documentation/devicetree/bindings/sound/uda1334.txt b/Documentation/devicetree/bindings/sound/uda1334.txt
+deleted file mode 100644
+index f64071b25e8d271f764cd6c419bc21085ea3766c..0000000000000000000000000000000000000000
+--- a/Documentation/devicetree/bindings/sound/uda1334.txt
++++ /dev/null
+@@ -1,17 +0,0 @@
+-UDA1334 audio CODEC
+-
+-This device uses simple GPIO pins for controlling codec settings.
+-
+-Required properties:
+-
+-  - compatible : "nxp,uda1334"
+-  - nxp,mute-gpios: a GPIO spec for the MUTE pin.
+-  - nxp,deemph-gpios: a GPIO spec for the De-emphasis pin
+-
+-Example:
+-
+-uda1334: audio-codec {
+-	compatible = "nxp,uda1334";
+-	nxp,mute-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
+-	nxp,deemph-gpios = <&gpio3 3 GPIO_ACTIVE_LOW>;
+-};
 
 ---
-base-commit: e98de5351ed1f153c653cd434b09554201607764
-change-id: 20270102-kraken-v4-quirk-cc5e4538bc1c
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20270102-dt-yaml-uda1334-c1365c5f7e9a
 
-Best regards,
---  
-Jiatao Shen <qq2524715857@gmail.com>
+Abra cadabra,
+-- 
+Joseph Morse <still_@mailum.com>
 
 
