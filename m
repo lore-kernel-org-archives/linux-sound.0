@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798889716;
-	b=D77NVO305slyrHXV3C50JgNkbXZ8FRfyz1xEgKbfm0f4tN7g5JfCdOrhVvQtmXjWzc3g
-	 dg9Roh39+sRGtCgAlGsTHrftfQysh4Cunt5S2DPEnlKq4YHl7tfCL/rQUNmdDw43hpcNj
-	 ThtmzzaMwcA7Dtw7g1P4Zz1WacgDYGtq0itpd3Sn4C/k8L3c2UheEKgz1pdPyHB6Zv+uP
-	 j/gG7Lw9itjKaT6+YXiK8K0rxRVOaze6K0M+xQq15h4rCgx1ypqTto/TvyAni8KU/Fggg
-	 9lRXtvFMwjV/PkMMtW07b6f5sDpLcCGGII6mxvO1EaaHt8XRUwp33YlQ3S0fz1hyagw==
+	t=1798889719;
+	b=r8f+gjy+2dWNNmc1T/60kAii+XXPhmVa96Tj/Lnz8/SLCow2hSFm/d+TDBWr37io0Ukh
+	 j93dyezixQ1y6CWgIvCGFYVaXlXYCoF6gHU0+5mKTTjRISrLo3x1n8+pjN+CGW+uhACjW
+	 t2A5Q7YCUJ9yWjxG4O8PbSKIliYvxWPxLQ58vX0We0aNwQ3LjRDVcyXv4I4W5u4CsRwhU
+	 h0TSIUCE9rLZ3fcdUY0S3VB2WTionxNB1hBNli6KIiZ0lnQkKvDkbHcKuOHyb1kvumgB+
+	 mTXYOwydBjw+sTnNskzP+DglsePiuzAw2gs8Yprf733JDZyoMxi8PeKBai+D3lJugjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798889716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798889719;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bv8PlTy70IQCbxhJOQ4WY053P8o0oRVroKtZ4aNhnqs=;
-	b=0zNmO5qDSEkXcJdstBQbxfYuZhAFZorgGj43kEppFQ1FGJPIjfhRIdFcpKGK5a232xrU
-	 bM5Hk3XfIvddg8ih1mJbMD5C3t3+d1rTgu3zuGSDbcpIYaEzk9OI3AJ4sj2cNUGaSq2Bw
-	 IbvlOm310/yO55b4WSEKXzm8IlINaG6jVoLxs5bHb37RUO2VulpudNZDhvuCygK40zwUp
-	 6qy/5QjUsmVQZUszYABXg1OSlMZq1yxw6JFF4mO5mJ3dFhLHGxKycy3XHRJ9OLRJNfMUO
-	 XqDmmr5R+VAO0OaLQ7y4xLoMQzc0s54u8CC/pkbc4WO4TXqdW3nVjYIcrk2rr/41IOg==
+	bh=nywB/MwznJb8ViMXTGsSvw39V1dszHWNKfgnfYPUYQU=;
+	b=Ho07ON4LdIkqautTxtfZ8usrezYnHbSmE5QzuSnUFrN0aFX9x1aTw9IewHO4vxVshLFz
+	 1Mh99DqfR+jnOq2QuZl3vReSEIu91hzyvrFBTM5Crn/d8V4AQPS4Z1fydWgve2p4IYkvV
+	 hrpJr0Oy7VlWrTlHTZPhlO2TYJCvnGYtexTdc3zBtA8ea0DpIF1ag1E4K7SygkbyUN4hp
+	 KgPcoRHTREcK+Xiuap22ueKSqgES7qJHvLaJQxrEpGt0/XOHqwrn4HJwG8A78pgRhdSve
+	 iMYMpzSFhTG+2I6E11ptkBD8kFjHNf2YdabhWwtQB/lhCxOYCggnO5VS+p7NNy85Hzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yl8U3TKR;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rYn1hK7F;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9EE606A684
-	for <linux-sound@vger.kernel.org>; Sat,  2 Jan 2027 11:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF9EE606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A5F606A684
+	for <linux-sound@vger.kernel.org>; Sat,  2 Jan 2027 11:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A5F606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yl8U3TKR
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33fb4680717so700642eec.1
-        for <linux-sound@vger.kernel.org>; Sat, 02 Jan 2027 03:35:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rYn1hK7F
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38aa699ce1cso16003908eec.1
+        for <linux-sound@vger.kernel.org>; Sat, 02 Jan 2027 03:35:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798889715; x=1799494515; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798889718; x=1799494518; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bv8PlTy70IQCbxhJOQ4WY053P8o0oRVroKtZ4aNhnqs=;
-        b=yl8U3TKRtWESMYSRa+783o/z+O00GDi3OHdYB230WAIDuEfXT+rdVsU1RsP+0aHxrm
-         4q8wIS861nztCqMp03l10jEQ4bgTKj4Xo7tv2xQ6lGm2L+fS3uy4PQ7YGMpTDei40v88
-         uzP697ulTH+CKJg27b8nFveK2Rh4HlI/EF28h2B3vD+JO+3W8oHeg6o+UyjtFyZ5TP5d
-         FreM0GyxtEWkVI4zPRH1k0DpjyOGyXW/84wAB01m3lhUhJqyruAYoCwZyYzKRtgPHzW4
-         EbLRBnHQrmpVYlqBBg07u5uipMIBIqXZEYUKnP0h3pwwwA7omFAtej4etJ5dZ6Zkfbs0
-         keEw==
+        bh=nywB/MwznJb8ViMXTGsSvw39V1dszHWNKfgnfYPUYQU=;
+        b=rYn1hK7FHtb6TyG+BgAQgmV9AuSVjGuCJA8zyLnwNt8QLjj5D0WxbGrJ7ohek7hlTA
+         LG8t3ad8BXllRiIK7DryCy7lcKB6RZEhvLOEoergaGIiBUExAz8LGLu0UbVXacwWzlKN
+         mgqDq2kdb/n98l7HprXh+Nzs1pEAAJxVjTlW3w+CQjPYgKUKVkPsq2dDDFkCoRRRNmSz
+         pqEOQdqvSUrFf5+A0Q3QPwyvxyfEmikyY7WA9nCcONVAjA++WHd5V1luRfWiqw55RgFU
+         0534wxWXzAbQWm9OEBrCQo1IGWxQHG453IvxDZAEdNZfLP1gvFQJ1hjLYgFIO9V+Wiyn
+         t3Vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798889715; x=1799494515;
+        d=1e100.net; s=20260707; t=1798889719; x=1799494519;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bv8PlTy70IQCbxhJOQ4WY053P8o0oRVroKtZ4aNhnqs=;
-        b=rW9nWBwS+42lFA/2Jum6xIIBfoxm61u0BSGYYA5w+LYVWv5Ov/oitrTh/Lp3WeGcYH
-         sq0ldhlymdGHkl0FArGfEWrRjjhHWISfGDhb/iUWkSKTvpRHzi8peLHWMSGVcqlXQG2b
-         P3rS0H2WizgcXqN3eEqGPPxyqYmSkwh1YKWccafDy6Cmqq3JVKFgSnCAAzSFUILmpRd1
-         xSbmEa534Hv9u5smM2JPF16pe+peii49NeEol/5IHDAKUrNGjmmNiTcRMl6aPkJhL4DD
-         EJWFO5ZBV5woc1bBvMHpMnQmAfSWrk/XsshICxNvxNKhrBHEe0c+3GVjR/GkZg7uJ5fb
-         Emxg==
-X-Forwarded-Encrypted: i=1; AL+hErFs8fd/Rb1RdiVvgmYQZ6JII8IVKhEXqOGnG0WBRHvXHF4zQZGYEvVAeXYTCUHCcybnwCOVSgtu6+sDhQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRrBbzbZJmYsluPuIUcqcs+2rDDxrOsOs7qdbxCw5tOAZZSTcx
-	+67zbJO6LZ9qujFd60MR1VNfetnpSQwzEBPMZL/IQ5raSjqNRG5SvKh7
-X-Gm-Gg: AZFdTZfNxidt2iXHnhUmwJJ7LhpLGL2vTr3mg8ZE9+LRtaVGn6836mLT7OxxgiTnWmQ
-	CcUdasWDqPGvDg0FR/ll3QH2B+9cwHyVdRmDf7NyOJLwi4/bjY/rrzG2E+8ViVBlIvFQU3CGL4e
-	UaQlo//Ypnx/j3Iq/Xe7taPnMTmmXUDS/IVLkItlsRpQu+CnZ6YKgod8gOof565E2ei11PMMoCk
-	dKndASr34NO/WAqxyDO1Vf9ki9BPwg8Cmzxwdey7tqsgoduyUD0Tnftq1jXTy04UFfx+zKdsRZc
-	qe6+DGOqrZrqL7nxz4GePoPV7KJb9A4IqjqR0p97tl6mOeAqvT2Z7lNlxQRBSaw830NfgUFx3WG
-	tZvqZ5W8o3cYEqi1R/MVdnA33X8aFk3jVj1oLxoYKc+Fm+Pn8tqDumkXIRj8MtsdE+E5xML91Zq
-	h1InlcHLYSAk+6xPHPGj9LrPzJNzlWGvIrnTdr2B8H2SQg5ahbS+XYaocKyytwQX1iVKDRdyiAu
-	8nnu7Cf+VhkWw77jbg5InpDoc3M5jt2/Q8VyiMHbVlO/vXxLe3I4RzsXMVcvVAsEx0d4u6jELW9
-	TmoV/b0nkjfWSJkYDHLKWf/qpeYuC8vQ6HClUNres9gsYwjMJufWhzr3PzeQcj5Ng7bd2qI+FQe
-	MvzAl7VIiSWrjRVL5yu+Qhzndtioz8XZD0UjbEYaWAmlU1Ca2jZQ6l9qSF4+TJP4=
-X-Received: by 2002:a05:7300:8196:b0:386:9a67:3be with SMTP id 5a478bee46e88-38b27a88b26mr51414679eec.23.1798889715050;
-        Sat, 02 Jan 2027 03:35:15 -0800 (PST)
+        bh=nywB/MwznJb8ViMXTGsSvw39V1dszHWNKfgnfYPUYQU=;
+        b=gUOB7sDbTqXRDySJTExlZ3e/BfR6NvGs0hUZEozHgOrhKX4AmaoPe94+bfElzpLtm5
+         Pokg84kLJuP0NPj46N3v8LdBt777ObS0Z/qXhzXfb7fG2eF0sNmk4etJhb+rqx/Q4PX4
+         M3AUA8PB7WCF+Yt6ptKi0skF+kHGog4YwEmqnnqfQGuCHMF3ReqY4CVanRkYp4qKagxA
+         PJ9fRM379nFcdtAB9WGjQi4QvZH988MeTlIEH1CSEQ/RSRKwt2n3nwj0lt3Dhok7wAYU
+         NOsmQhgqi/EtW14Nc9Oz6CsaeH8zZxQd96/+tIfmM4bVKmK39+jTmvwxAgsMSgZ/mWn9
+         KxxA==
+X-Forwarded-Encrypted: i=1; AL+hErFAdaWn9xao+Ne3oZbQsgw6WNDMh7aW4PDN+zJQogGQbnuRDTt63thGT7oWZ65DN3KZViORbcxrVJVbLA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHij/4sJX7YyuFdkhOQMtk8g17WMVXl9kI3wjs2Zu5peL/Merz+
+	ZV2K8Lqri8sGGRTnkoje1/9ZUPwnWiDUOfB4XDEfe3WpUJtioLodeAtf
+X-Gm-Gg: AZFdTZfTnOtNjBBNa69LKbqElrHS0HpyOogNMTZdSxvsj6vh1ZJHbMDXaKD3yJu/2oe
+	dX5jKdPssl/EyQ37E2h4kqhouxdTkAaFGTgE6DIkuKWjvr/mAJ/nXfa0QtMLgqkJ7PJpAXmn6d3
+	6RpTnW8Y8AKdKqFRmNxkNF1FZst9bCqQ5H6ocht4I0IW0PxGucZmXf/rMV146HYhwVAioPcw5FY
+	Bi+kYpEB2CcSaxWUbEArS9Nt+bxWt5P8Ez1edLl1/na50/DmmhmQWsAWUxTpD691Qia9KzMC862
+	EUCRvs75XmxSBz6y7Q+YP9Du3bMrVnTQHQTQsmP/dbweCEUnHvPBNTPZ9ICyBSHqNt7x+HX0NPC
+	qoavHtXveVvt/zX4uWzsVgG1kXQxf1dG77n8BrCH7y4TypPWNXrNVuiVI3xO/eswrsUsvP9eSUo
+	Fc7X/qLYLgL0vHuMD+CasI8CVFECgUCyn4dSFrrAORdh0+oY9+bQT0un+MzbgPE66g7XnpaTruG
+	kXn0Gvd7uolIvvnYR+Gt0z7bKPQKXpdoJm2UbZ8RI/PCM0Pxqxtmkhrut800dj+trgJkCaob2Ft
+	W+oF7t3YcnL1qWY/II3IITPgFju9zfrdmhnsyFNr3mafGn9PWvBs41GBW7FJc0jfKAQxidu4+Bz
+	/4TYPNVukeGRG+Hdv8gIqc/mhwDgJyb3QlvYdakwA2ePvuAlo222ktrF9hvV8/Xk=
+X-Received: by 2002:a05:7300:5b83:b0:38a:43f3:f05a with SMTP id 5a478bee46e88-38b278826acmr47458326eec.13.1798889718471;
+        Sat, 02 Jan 2027 03:35:18 -0800 (PST)
 Received: from localhost.localdomain ([168.181.48.136])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm87926368eec.20.2027.01.02.03.35.11
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm87926368eec.20.2027.01.02.03.35.15
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 02 Jan 2027 03:35:14 -0800 (PST)
+        Sat, 02 Jan 2027 03:35:18 -0800 (PST)
 From: Miguel Sobral Teixeira <mest2011mest@gmail.com>
 To: Mark Brown <broonie@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -93,9 +93,9 @@ Cc: Ryan Lee <ryans.lee@maximintegrated.com>,
 	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Miguel Sobral Teixeira <mest2011mest@gmail.com>
-Subject: [PATCH v2 4/5] ASoC: max98927: add the DRE switch on the MAX98927 only
-Date: Sat,  2 Jan 2027 08:34:53 -0300
-Message-ID: <20270102113454.56170-5-mest2011mest@gmail.com>
+Subject: [PATCH v2 5/5] ASoC: max98927: hold the reset line for 1 ms
+Date: Sat,  2 Jan 2027 08:34:54 -0300
+Message-ID: <20270102113454.56170-6-mest2011mest@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20270102113454.56170-1-mest2011mest@gmail.com>
 References: <20270102113454.56170-1-mest2011mest@gmail.com>
@@ -110,68 +110,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MAX98937 has no DRE control register. Its translated regmap reads
-0 from MAX98927_R0039_DRE_CTRL and drops writes to it, so on a MAX98937
-the "DRE Switch" control was listed but did nothing.
+The driver requests the reset GPIO asserted and releases it right
+away, so the pulse only lasts as long as the two GPIO calls. Xiaomi's
+GPL driver for the MAX98927 and MAX98937 keeps the line asserted for
+1 ms before releasing it. Do the same.
 
-Move the switch out of the common controls and add it from the
-component probe only on a MAX98927, as max98090 does for the controls
-that only the MAX98091 has.
+Tested on a MAX98937: the amplifier probes and plays with and without
+the delay.
 
-On a MAX98927 the switch is now added before the other controls. ALSA
-restores saved controls by name, so the new order does not affect
-saved mixer state.
-
-Tested-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 Signed-off-by: Miguel Sobral Teixeira <mest2011mest@gmail.com>
 ---
- sound/soc/codecs/max98927.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ sound/soc/codecs/max98927.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/sound/soc/codecs/max98927.c b/sound/soc/codecs/max98927.c
-index 52241161a..cc9e87f03 100644
+index cc9e87f03..9259d857f 100644
 --- a/sound/soc/codecs/max98927.c
 +++ b/sound/soc/codecs/max98927.c
-@@ -613,14 +613,18 @@ static const struct snd_kcontrol_new max98927_snd_controls[] = {
- 		   MAX98927_BROWNOUT_DSP_SHIFT, 1, 0),
- 	SOC_SINGLE("Ramp Switch", MAX98927_R0037_AMP_DSP_CFG,
- 		   MAX98927_AMP_DSP_CFG_RMP_SHIFT, 1, 0),
--	SOC_SINGLE("DRE Switch", MAX98927_R0039_DRE_CTRL, MAX98927_DRE_EN_SHIFT,
--		   1, 0),
- 	SOC_SINGLE("Volume Location Switch", MAX98927_R0036_AMP_VOL_CTRL,
- 		   MAX98927_AMP_VOL_SEL_SHIFT, 1, 0),
- 	SOC_ENUM("Boost Output Voltage", max98927_boost_voltage),
- 	SOC_ENUM("Current Limit", max98927_current_limit),
- };
+@@ -7,6 +7,7 @@
+  */
  
-+/* The MAX98937 has no DRE control register */
-+static const struct snd_kcontrol_new max98927_dre_controls[] = {
-+	SOC_SINGLE("DRE Switch", MAX98927_R0039_DRE_CTRL, MAX98927_DRE_EN_SHIFT,
-+		   1, 0),
-+};
-+
- static const struct snd_soc_dapm_route max98927_audio_map[] = {
- 	/* Plabyack */
- 	{"DAI Sel Mux", "Left", "Amp Enable"},
-@@ -658,9 +662,18 @@ static struct snd_soc_dai_driver max98927_dai[] = {
- static int max98927_probe(struct snd_soc_component *component)
- {
- 	struct max98927_priv *max98927 = snd_soc_component_get_drvdata(component);
-+	int ret;
+ #include <linux/acpi.h>
++#include <linux/delay.h>
+ #include <linux/i2c.h>
+ #include <linux/module.h>
+ #include <linux/regmap.h>
+@@ -985,6 +986,8 @@ static int max98927_i2c_probe(struct i2c_client *i2c)
+ 	}
  
- 	max98927->component = component;
- 
-+	if (max98927->type == MAX98927) {
-+		ret = snd_soc_add_component_controls(component,
-+						     max98927_dre_controls,
-+						     ARRAY_SIZE(max98927_dre_controls));
-+		if (ret)
-+			return ret;
-+	}
-+
- 	/* Software Reset */
- 	regmap_write(max98927->regmap, MAX98927_R0100_SOFT_RESET,
- 		     MAX98927_SOFT_RESET);
+ 	if (max98927->reset_gpio) {
++		/* Hold the part in reset for 1 ms, as the vendor driver does */
++		usleep_range(1000, 2000);
+ 		gpiod_set_value_cansleep(max98927->reset_gpio, 0);
+ 		/* Wait for i2c port to be ready */
+ 		usleep_range(5000, 6000);
 -- 
 2.43.0
 
