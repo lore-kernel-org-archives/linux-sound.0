@@ -1,71 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798850422;
-	b=udUK21tBAt3ZZ6w5t15Ga+sUB4V95i78ulP1u61Hl27NAE24nbRJgNkWRhW73K8ImQFz
-	 9XVlUZZNs3HzHRyI8pmzh/29gBephW8SvJ/7gptHlRcG7MYeNKFue6u106J/M70KjLO4c
-	 ctuNS8GYul+tdDRLWjh/mFR3x/Ke62hiEAfJt0zcSp15cRKaN5uyPOidfMjluJGh+EaJ7
-	 lmp9XXcyI6FzeDQzBmeUEBV3CGcccozDvfOQbwiHR1iI1x7UMKqvyVsLOloA4e7B224eW
-	 4diT1O9vVuYsSwy1a4nm/jVzbUmug8k3VjT7s3DMTsFEzNK5GfOdnVxW28CybJxCDeQ==
+	t=1798855065;
+	b=Nz0nYVl5Jsq5jtRy9qG36PLvUtmwdJ5SjpGI9aAJFPXP+30HCLK6fUFngm8EexS+v/iJ
+	 lFO+Mm1uyPx/16KYt/Bp+MLQgc526sj+B7rcetwzIuR9QsHHPMIkVLjCdDHKfze8sakOy
+	 eF+cmCHd6yPjgl1bYZ/COBKPNFT4QWmJEBm8oPMEsRW80w7BF4oJzZPXeioR1OBN4wmOM
+	 FEBfTBw9+UN8tXEqgKhiNhbeLA9sUmQkea1LH3rJDi7k42w02qlR6GYjJ6KlkikbG5NTe
+	 UG/OwfkAiFK4JrWhcy3mptPe/Dd58ID4dSlYuXEvZ0mc6PKXmSvEHzvm+QqN1ny3GJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798850422;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pgEpupvG2JzMklJnVb4n9ZCfqFdyO2SJu8F/M3p2aNA=;
-	b=Q3Pyd5Kd7wWdrLlsbqa1S3vK4RlTko0ExRNONTemBusJPu8njR2KGOf12E8OdFjz12Hi
-	 NP+wrrpa2OU6Pdr24Zgwn/9u7l4N/IdFzL3fIpBJo6p3F0Lh8L3waqsTY0sfcxcf7hIbZ
-	 vulkaCUjgkThrlTw+cRnqLEHVYN5M79DdUuTeqDD5d7w9/NbJbbSVBwls2SJclKrFsy5N
-	 WoEdifVgVNJ0yBXuRuDM95SE6gMZtgXjO2pT3duBxxN63fFCgpJnYq//0wXeCkce+X8Xc
-	 KPFLWwzouL2vMW8VQq7XLH1PRrhVY2DCQxr54T2/HADt+WfaOvrilXJlbYeppgWtq9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798855065;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Subject;
+	bh=8WZQtttJnBgr5V8V4LQ4P9zL+ugtCU4/ztMRshYIWgA=;
+	b=eoIomOPAVwZxjjn0e8b4iHTv6VVywf5W+g9vEF6E3Kpczlfa8XoLDylL4wMVltcER2a6
+	 FVwomiQbiXdj1lQqj5RYXdqBtB+W81WaYE/NA4yODkusOwwNdWpYA8vq7CfRj5M0sj6fg
+	 DFWTNGFko/WnCpym++0Mwr5qvpe8pLBtkhzLHa1q4LvHSaUSaHUxUE3VXHwqef+NumDtL
+	 15f4RYN3ua4jWd+DUIMGuf401KsBJIvE8pLV3G31rj04x7FNc0S/u6cwa3Azvw6z67ebW
+	 nPqQ3YSR0kFP3vbc1zurdcR88fCSkcCgdUZ3TLPiBmAaO6hjumUHhIen61yl/IqirlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CweaeQve;
-	arc=none smtp.remote-ip=95.215.58.69
-Received: from out-69.mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HgHcGZbV;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B25606A31F
-	for <linux-sound@vger.kernel.org>; Sat,  2 Jan 2027 00:40:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2B25606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52440606A683
+	for <linux-sound@vger.kernel.org>; Sat,  2 Jan 2027 01:57:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52440606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CweaeQve
-X-Envelope-To: linux-sound@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Pc91A7TYTfbNsth+fOJ5rO+Vc5xw+3F92m23P2zLKyg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798850419; v=1; x=1799455219;
- b=CweaeQveLa5IkuMuMHl762vC6xCoVOr4zsDPZFdt4YUIbBn0GkTLhe5iJcmBWWvlUO49+xD9
- 3aJq1fCHfcOx74tTN2OhU7evPHCT/p+QOOmtCBHcqgDVXy6cP4pfQqQM54Fs57jEA9OEJ2x7qEW
- VjrAX92s+SvZVhxthmxcqIqY=
-X-Envelope-To: linux-sound@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 89a766a74c755c26;
-	Sat, 02 Jan 2027 00:40:18 +0000
-X-Mizu-Trace-ID: 89a766a74c755c26
-X-Migadu-Flow: FLOW_OUT
-From: Marco Giunta <marco.giunta@linux.dev>
-To: devnull+webgeek1234.gmail.com@kernel.org
-Cc: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Val Packett <val@packett.cool>,
-	Weidong Wang <wangweidong.a@awinic.com>,
-	Aaron Kling <webgeek1234@gmail.com>,
-	Teguh Sobirin <teguh@sobir.in>,
-	Marco Giunta <marco.giunta@linux.dev>
-Subject: Re: [PATCH v2 0/6] ASoC: codecs: aw88166: fixes and cleanup
-Date: Sat,  2 Jan 2027 01:39:45 +0100
-Message-ID: <20270102003945.37986-1-marco.giunta@linux.dev>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231-aw88166-cleanup-v2-0-b968f5d8a411@gmail.com>
-References: <20261231-aw88166-cleanup-v2-0-b968f5d8a411@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HgHcGZbV
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-56078cd1033so138420981cf.3
+        for <linux-sound@vger.kernel.org>; Fri, 01 Jan 2027 17:57:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798855064; x=1799459864; darn=vger.kernel.org;
+        h=subject:content-transfer-encoding:content-type:mime-version
+         :message-id:cc:to:from:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8WZQtttJnBgr5V8V4LQ4P9zL+ugtCU4/ztMRshYIWgA=;
+        b=HgHcGZbVwTbAAFeju+PCKf19Rx5+jeGRKZI4gewl8jRG+REYn2Il+sWszpyt6Eu5+L
+         jGVwlbYG/a8G+NllBlo8e8Pl8gKPM5nh9hedgxZSo0SMoDt5q/st5K8dqJiW08KEkOEa
+         4B0CVnA0TumPPNJXkXmmDLfhxcZEbOM2hKial9iq/QwBITopemQyBgP4Js7Ayerq7Hp1
+         fiuEwbQVlXdhj2ufKP+6Sut+woVtKO3Tdbxt8Q4tcUz9n1ehT2NljYgoyqH2ku9UDz0I
+         oikHfbwN1ZeauAeLCMz4EN2qV+stLqE9JyeLpAoe2V1pBvbgZvko2gvdycw/ZzEqSy7i
+         ydXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798855064; x=1799459864;
+        h=subject:content-transfer-encoding:content-type:mime-version
+         :message-id:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8WZQtttJnBgr5V8V4LQ4P9zL+ugtCU4/ztMRshYIWgA=;
+        b=QuV2Y9xhpESWD55fDE+47s4ZJFcWOLpC6FpkaYhgCci/dk5hZgmx8qtxe906evSoMy
+         d6ZYPwyd+SJCxRL5MYpDAcP+dIlczpIAzjUUX4bo+FnR6t/kmJl4aOLAj2bmWmBHcCE3
+         RcmSrOz104KEF24rxqOhd3mjCjfEAYlLxlWl/X/Ty/czaWlkCm2CXJJ2ZIGo4u87453T
+         o1Cr4VDrmFSeetQUjct7Slm4Z2gg3HeeC5gutug01Zx9CCBmOsfee2nPGpxL3Vw6bjFM
+         SBOQw5E0147lIvCijb1OlwM0m5vPRGyxtuxtYVX6oOoVQubEjEkj6Wa/9DFha/jft8+c
+         W6Mg==
+X-Gm-Message-State: AB4q+uGSNdxZDPwbuSUOJAujelAvS1dyCv9N0u0Dn3T7dV+bHj0NowoT
+	a5DAs3Ygzt0FpSxeFhcwPaeXpGkqjAy9SjuuJaSdF2hW4yB6o/SYAWZH
+X-Gm-Gg: AZFdTZfCIcfMQBH+7fbD/QuyHZH8w8pLXEw8Zjifqy6KYNL7jOKHUEcSh9FA8KtaKQD
+	fnzjRcTpP77IYAoUlAvhlTi+9vASZjo81I6lU8V8wVCOBhC1nLX/awb8ZhPU1maNsEUmTLHl8G2
+	qwovaN2I99RESoI1PQ7dSqyQisbb1qwMKvUDOEwJ3XN0ELnqmgyUR3dsCXP9+8CKcb4JZaHVLMC
+	uJHpLwsagp2HkCBdC6uV+baZMdRK1Vn8JsOZZOQPruXt7UUMNP3koLn3oe9ZPnozWH9cf1irchq
+	8Kk6KtjEsJO4YDYKVXzjmzr+DIFzGlNkWPuvN+zirH4lxLHUiyvpK4c9PUenPBOkgABThdsLOZ7
+	i3PZqlNPL0cQLmnwOoeVSwiJq3N3jLTSbAMkwdnNhGxNwBZafowRtL1LeddG9ngjdgUcPYNZVl4
+	JJJXkMlDhilCLp6v5892mSFs8uLp+w3eEUCL38NVHf7tNm5ftU8Fl72IbAWglk38JoFXcpZoAlK
+	Fbes+FPgq5p/vKQ+oZZ3w7VZL2TURMMynEVkreyvMondX++gvfvN7+I5JlyTgWhzzfZ8Re0PD04
+	8z1ICkasA/lqIAXBQC985AP/IjiGCG5GiaaT4sAxtQ==
+X-Received: by 2002:ac8:5fc5:0:b0:562:2990:1408 with SMTP id d75a77b69052e-5622990179cmr380338961cf.31.1798855064153;
+        Fri, 01 Jan 2027 17:57:44 -0800 (PST)
+Received: from fedora ([74.72.148.79])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5621e9a9b39sm189423731cf.12.2027.01.01.17.57.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 17:57:43 -0800 (PST)
+Date: Fri, 01 Jan 2027 20:57:32 -0500
+From: Chase Fiore <chasefiore@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-ID: <20270101205639-aloop-period-9a6685ce811f-0@mail.gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -75,196 +91,71 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Subject: [PATCH 0/2] ALSA: aloop: Offer only the period a global timer can run
 
-Hi Aaron,
+snd-aloop can take its clock from a sound timer, and since 6.12 that can be
+a userspace-driven one. I want to use that for network audio, where the
+loopback has to run at the rate of a PTP clock. Two things get in the way.
 
-Thank you for your work on this. I'd like to remark on some things I
-noticed while going through v2. A bunch of these overlap with Mark's and
-Sashiko's findings, but I still think they are worth addressing before v3.
+Each tick of the timer moves one period, so the period time has to be
+exactly the resolution of the timer. The driver checks that at the first
+tick and stops the stream with an xrun if it is not so, but hw_params
+offers any period. With a 1 ms timer at 48000 Hz, aplay and arecord choose
+6000 frames where only 48 can work, and get xruns until they are stopped.
+Patch 2 constrains the period when the cable is opened.
 
-* Several comments on v1 weren't addressed in v2: Mark's question about
-  the switch from PLLCTRL2 to PLLCTRL1 in patch 1 and his point that
-  aw88166_hw_params() only stores state (see below for both), his request
-  to explain why the fade in/out and the async start can be removed in
-  patches 4 and 5, and Cezary's request for patch 5 to describe what the
-  current code does and why removing it helps. It would be good to see
-  these addressed in v3, or to get a reply on why not.
+The formula for the resolution in utimers.rst also truncates before it
+multiplies, so following it gives 999984 ns instead of 1000000 ns and the
+same xruns. Patch 1 corrects it.
 
-* Patch 1 doesn't build on its own: aw88166_dev_configure_syspll() names
-  its parameter aw88261 but uses aw88166 in the body. Patch 2 fixes
-  this, so the series as a whole builds, but bisection would hit the
-  broken state.
+Behaviour that changes with patch 2, for global timers only: a program that
+insists on a period that does not match now gets -EINVAL from hw_params
+instead of xruns. PCM timers are left alone, because their resolution
+follows a stream that may still be reconfigured. If you would like them
+constrained too, I can look into that.
 
-* Patch 1 moves CCO_MUX from PLLCTRL2 (0x52) bit 14 to PLLCTRL1 (0x51)
-  bit 8, which is the aw88261 layout. Mark's suspicion on v1 was right,
-  I'd argue: the public datasheet doesn't document the PLLCTRL registers,
-  but e.g. the Qualcomm release of the vendor Android aw883xx driver
-  (v2.0.5) configures CCO_MUX for PID 0x2066 (i.e. the aw88166) in 0x52 at
-  bit 14, which is what the upstream driver already does as well.
-  With this patch, an unrelated bit of PLLCTRL1 is written and the divider
-  is never selected for 8/16/32 kHz.
-  (In case it's useful: the vendor driver has been a good source of
-  information for me on undocumented registers, e.g. for commit
-  664824782df6 ("ASoC: aw88399: skip BSTS check when boost converter is
-  bypassed").)
-  In v1 you mentioned that with this series the stock Android firmware
-  works, while before it needed binary patches. But patch 1 does two
-  things at once: it moves CCO_MUX, and it makes the driver set the I2S
-  format (sample rate, bit width, BCK ratio in I2SCTRL1) from hw_params.
-  The current driver never sets the I2S format, even though it advertises
-  several rates and formats: it keeps whatever the firmware configures, so
-  it only works if your platform sends exactly the format the firmware
-  expects. Programming I2SCTRL1 from hw_params fixes that mismatch on its
-  own, and could explain your result: for example, the sc8280xp machine
-  driver in mainline forces its backends to 16-bit at 48 kHz, while the
-  firmware may expect 32-bit slots.
-  CCO_MUX is a separate matter: it only depends on the sample rate, and
-  the divider is only needed at 8/16/32 kHz. A mismatch in bit width or
-  BCK ratio at 48 kHz doesn't involve it, so unless your testing
-  included streams at those lower rates, it can't tell whether the move
-  is correct.
-  Was there a specific reason to move CCO_MUX, other than following
-  aw88261, and does the series still work for you without that change?
-  Since you patched the firmware binary before, you probably know what
-  it sets in I2SCTRL1 (and PLLCTRL2): if it expects a different format
-  than the one your platform sends, that would confirm the above.
+Testing, on 7.4 (x86_64, KVM), patched against unpatched:
+- aplay into arecord with numbered frames, timers of 1, 10 and 21.3 ms, 6
+  setups: unpatched only the one with --period-size=48 works, patched all
+  6 deliver every frame in order without an xrun.
+- 18 rates from 8 to 768 kHz by 31 period sizes, each with its matching
+  timer, on both ends: all 1116 are accepted before and after. Of the
+  periods one frame off, 2196 were accepted before and none after.
+- With pcm_notify=1 and a 10 ms timer, playback going from 44.1 to 96 kHz
+  under a running capture: xruns before, none after, and the capture is
+  stopped as intended.
+- A PCM timer of snd-dummy as the source behaves as before.
+- aloop-test and utimer-test pass.
+- 40 seconds of opening, starting and closing both ends while the timer is
+  replaced under them, with KASAN, lockdep and DEBUG_ATOMIC_SLEEP: no
+  reports.
+Not tested: real hardware, PipeWire. 32-bit x86 is only compiled.
 
-* As Mark pointed out on v1, aw88166_hw_params() in patch 1 only stores
-  the new rate, width and BCK values; they only reach the hardware in
-  aw88166_dev_start(). In the common case that's fine, because a new
-  stream goes through PRE_PMU and the start, but if hw_params() is
-  called while the amplifier is already powered, e.g. when a stream
-  with a different rate is opened within DAPM's power-down delay after
-  the previous one, nothing reprograms the registers and the amplifier
-  keeps running with the old format. Writing the I2S configuration from
-  hw_params() itself (or at least reapplying it there when the
-  amplifier is already powered, stopping and restarting it if the chip
-  needs that to relock its PLL) would close that gap. As you noted in
-  your v1 reply, aw88261 has the same issue, so the same fix would apply
-  there.
+Known limits: a resolution that is off by less than 1 us, as from the old
+formula, still passes hw_params and is caught at the first tick. With the
+period fixed and the rate left open, hw_params can still pick a rate just
+below the matching one.
 
-* Patch 2 accepts 16 TDM slots and writes SLOT_NUM = 0b110, but the
-  AW88166 datasheet only supports frames of up to 8 slots (I2S and
-  TDM1/2/4/6/8), with other SLOT_NUM codes reserved. Likewise, the TX/RX
-  slot fields only accept slots 0-7, but aw88166_set_tdm_slot() only
-  rejects slot indices from tx_mask/rx_mask above 16, so indices 8-15
-  are written as reserved values, and 16 doesn't fit in the field at all.
-  The checks should reject indices above 7 (and ideally >= slots). As far
-  as I can see, the AYN boards use plain I2S for the amplifiers, so this
-  path may not be exercised by your testing.
+The series applies to for-next as of 2027-01-01. It touches the same file
+as "ALSA: aloop: Fix format mismatch bypass via paused/suspended capture"
+by Bin Luo. I have not tried the two together, and can rebase if needed.
 
-* Patch 5 drops the async start, but doesn't carry over the follow-up
-  that aw88261 needed for the same change, commit 8b9cb258abf6 ("ASoC:
-  codecs: aw88261: complete the start at trigger time"). Without it,
-  on platforms that only enable BCLK at trigger time, the start in
-  PRE_PMU runs before the clock is there, the PLL never locks and the
-  amplifier stays off. This affects aw88166 devices too; based on my
-  research for this review, I'm aware of three different ways people have
-  dealt with it:
-    * ROCKNIX and Armada work around it on the host side, by starting
-      the q6apm MI2S playback port already at prepare, which partially
-      reverts b54a38af7138 ("ASoC: qcom: q6apm-lpass-dai: move graph
-      start to trigger") and changes the ordering for every codec on
-      those ports. This works for them, but I doubt it could go
-      upstream;
-    * AYN's own kernel tree (github.com/AYNTechnologies/linux, commit
-      9504cb8 "ASoC: aw88166: start the amplifier at trigger time")
-      moves the whole start into the trigger-time unmute. This is
-      closer, but it is the approach Mark asked to avoid for aw88261,
-      and it has no fallback for atomic PCMs;
-    * 8b9cb258abf6 keeps everything that doesn't need BCLK in PRE_PMU
-      and only does the PLL check and the actual power-up at trigger
-      time, falling back to the full start in PRE_PMU on atomic PCMs.
-      This is what upstream accepted, so it's the one I'd port.
-  It would be useful to know whether your kernel carries something like
-  the first two (see also below); that might explain why the
-  synchronous start works on your devices.
+I have a reproducer in C that needs no alsa-lib, and can post it or turn it
+into a test for aloop-test.c.
 
-* Patch 5 removes aw88166_codec_remove() entirely, including the kfree()
-  of aw_cfg added by Arina's recent fix in commit b5902511f561 ("ASoC:
-  codecs: aw88166: Free firmware copy on component remove"), so aw_cfg
-  now leaks again on re-probe. Only the cancel_delayed_work_sync() line
-  should go in this patch.
+AI disclosure: I used Claude Code (Claude Opus 5.6) for this. It found the
+cause from the driver source, wrote the reproducer, both patches and their
+changelogs, ran the tests, and drafted this letter. I reviewed the patches,
+and both carry an Assisted-by tag.
 
-* Patch 6 assumes the aw88261 volume encoding (6 dB + 0.125 dB fields),
-  but on aw88166 the VOL field is linear: the datasheet describes it as
-  "from 0 to -96dB, in unit of -6.02/64 dB" (i.e. ~0.094 dB per step over
-  1023 steps), and the Android driver keeps the identity conversion for
-  PID 0x2066 between the register and dB values (only adding nontrivial
-  math for aw88395). With DECLARE_TLV_DB_SCALE(-9000, 25, 0) and a max of
-  511, the control advertises -90 dB to +37.75 dB, while the hardware goes
-  from about -96 dB to -0.09 dB. Also notice that DB_TO_REG_VAL() is an
-  identity function as written, which is consistent with the above, but
-  it includes some redundant maths, so it could be removed or simplified.
-  Since the step isn't a whole number of 0.01 dB, I'd suggest exposing the
-  full 0..1023 range, inverted, with
-  DECLARE_TLV_DB_MINMAX(volume_tlv, -9623, 0) (1023 * 6.02/64 dB), which
-  describes the field almost exactly, or DECLARE_TLV_DB_MINMAX_MUTE if
-  you'd rather report the minimum as mute, since the driver already
-  treats 1023 as such (AW88166_MUTE_VOL).
+Chase Fiore (2):
+  ALSA: docs: Fix the resolution formula for snd-aloop utimers
+  ALSA: aloop: Constrain the period to the tick of a global timer
 
-* Patch 6's commit message says it no longer resets the volume when
-  switching profiles, but the diff doesn't touch the ctl_volume = 0
-  reset in the register update path, so a profile switch still jumps
-  to 0 dB.
+ Documentation/sound/utimers.rst |  4 +++-
+ sound/drivers/aloop.c           | 36 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 39 insertions(+), 1 deletion(-)
 
-* The commit messages, carried over from Val's aw88261 series, don't
-  really explain the changes on their own. Each one should describe the
-  problem in aw88166 and how the patch solves it, so that it makes
-  sense without reading the subject line or the aw88261 thread. For
-  example:
-    * patch 1 calls the existing code "the strange downstream routine
-      that tries two divider modes in sequence", rather than explaining
-      why trying both modes is wrong and what the new sequence does
-      instead;
-    * patch 4 says 'This "feature" was copied from downstream, but it
-      does not belong in the kernel at all', without saying what the
-      fade in/out does, what is wrong with it, or why removing it is
-      the right fix;
-    * patch 5 says 'Codec drivers are not supposed to do anything like
-      this' and 'Let's not do this', without saying what "this" is.
-  Dismissive wording such as "feature" in quotes or "strange" doesn't
-  help reviewers either; a plain description of the behavior and its
-  consequences does. The second paragraph of patch 5, describing the
-  delayed audio start on the AYN Thor, is a good example of what the
-  rest should look like.
-  I know it may seem unfair of reviewers to ask you to drop wording that
-  was already merged in the kernel. I don't really have context regarding
-  Val's series' review; if it helps, I would have raised the same concerns
-  had I been involved with that review back then. But in general, my point
-  above still stands: good commit messages describe clearly, plainly, and
-  succinctly why something is a problem and how it's fixed.
-  (To be clear, this is only about the wording: the aw88261 fixes
-  themselves clearly improved that driver. Val's series was excellent work
-  and it's good to see it being ported to other Awinic drivers.)
-
-It would also help to know more about your testing setup overall: which
-kernel tree you test on (mainline, or a fork such as AYN's or ROCKNIX's,
-and with which extra patches), whether you use the mainline device trees,
-which firmware file, and which sample rates and formats actually reach
-the amplifiers. Several of the points above depend on it, so it could
-be worth describing in the cover letter of v3.
-
-Also, since you've worked with Teguh (+CC) on the AYN device trees (I see
-you co-developed several commits for DTs in arch/arm64/boot/dts/qcom):
-Teguh's recent commits in AYN's kernel tree, which you may already be
-aware of, touch the same areas as this series, e.g. the trigger-time start
-mentioned above and an OF match table for aw88166 that mainline still
-lacks, so it may be worth aligning before v3 (and the Armada/ROCKNIX
-people may be interested in getting their patches upstream too, so it
-could be worth involving them as well).
-
-The direction of the series makes sense to me, and it's good to see
-aw88166 get the same fixes as aw88261. I myself would like to do the same
-for aw88399, but unfortunately I only own hardware using that chip on
-HDA/ACPI (no ASoC/DT devices for me to test on).
-
-Lastly: please CC me in future revisions. I have a long list of patches
-planned for all Awinic drivers (mostly code QOL fixes/reworks) which I
-will be sending slowly over time in order not to spam the list, so I'm
-interested in following these developments and helping out myself with
-reviews.
-
-Best regards,
-Marco
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
