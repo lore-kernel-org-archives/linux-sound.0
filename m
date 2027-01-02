@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798855069;
-	b=PYkU7YTEqKzwmFyYhHWJQDrys70pCJt1xRvD4uSNv7llDkCcp7qRWk7Yi98NZai5eP/L
-	 4rIu6zP8uM00bwAQhpfaPMJLN7CnVwK3ipNTVP1c/q9WFhzi6S8GXwBhycpembfQ3J2a2
-	 kXhRcoJIvstzfWkBtjKGVaqXSS9XSV22duETqkHTW3QL/OUzFgFET4m2y8NBepu3/nedS
-	 xA9PNw9qj1eSHUVrcc09Tnw/Megv/I+AKQRX40ZlcHGZBXv8GrzSEDLXScr0kHLI2SoSZ
-	 lVBhhlqlbYCBGNSI7LL6dibeROo81zmVnyEO/LIkSBbkCjtp19MbiS2FLf3QWZg1DLA==
+	t=1798855074;
+	b=yOFIm1AEmMHv6TNu/t4Z/6JaTqKQrplJlPQ1ydtMJjCzKjmql+MGIZpI3ryQFnZ7uIpx
+	 bjSJ+FidK5TnlYC3Ot8JpYWTAnK9+TtWWg5byjEtKRb0LXU38nOXcDqqscREZNGvVn6Ke
+	 Bhyg5+cd+JeCrDoHifH3dfIrHnGCxVqSrz2/PJTaACpy4oHeFnBt9jLI/sR4BpqSGfDhL
+	 rkoAfolCCk80H8CWPlEn2wlznWxHcYxtJbrsUsXEsIJQe01jrXMvs7MWuXzZ78+Jwlc/8
+	 h7JOlxOrLwoaRYGsKS8BterlB0ZaaexftDcluro46g7R7/m/qBkFBrnfb5Pk6ibyZ/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798855069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798855074;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject;
-	bh=EthmNFO+YW8Q46GtTk6YmVR21JbbL8nmfvNz7lObSck=;
-	b=VmFOubm+tB55onC1kA7OZnlsnLxR26G4ezorUvRIRY69sf4UdBpaenMiXvLDjLgkk791
-	 mHF2XHuKLw6WlFM3sruseQfweYNlB9hfYCtWYCgWVjiSgVl4V6z+7ML3utUjOBBWQG/pJ
-	 4N0oF4PvrDhANpCUJUtBHlxixvkfXd0q9QvNuxhbVjzG5p/JaFIr9Md+i+lGLHV2I2TsG
-	 hjOkzxRo9UuNq8I2iBBJtJ89FrdrzL/MdvY3Ai4BYzV9XC3rlMPJZBEOdzmARvBuGaCqy
-	 SMWRNWgrpFBqZts4+7Bok3az5I/dJ/VfMl+OT34GW+mBt0HWXOS3MuHTFBSNEmIZvTw==
+	bh=IFioQnlC4O/ld8QK10aNH2/J3rZlbFqDJ3o1gmeJ7Xs=;
+	b=FRZyjSgCpM1U2IRCKUc/fMn95yaCiSFmzzv3Zr6DnFnxL8i4R1e4cOPpNF96WZcG5Nu+
+	 pyO683Hp/xJkUxB09IJaCqW15Dq2agoHgcmnY3c7UqFyN+csyJLGAVn+Q+Fg4Hr8A62Ad
+	 EnUydn1OEdeUY5dbFQ1fEaSFhWPHVQa2grezhfAXg0q4kHhVqxxQuQH/5p119a1QRlCE7
+	 OA2jcMVzAv2AcSQeC7dYzbL8Ao5AkZ8RISfenn+XZlH+EwZtdHH26k5KCeohg7axPAknM
+	 GDGewsyBB7u5sXl5vdmyfdOxAezuRFMA/UHgWqnvxDFbtfaSoqkFWtoIAMRxAIsTSeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axCnBnJq;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X+H/O99u";
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D94606A31F
-	for <linux-sound@vger.kernel.org>; Sat,  2 Jan 2027 01:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26D94606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33372606A31F
+	for <linux-sound@vger.kernel.org>; Sat,  2 Jan 2027 01:57:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33372606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axCnBnJq
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-952e8420bdbso959490885a.2
-        for <linux-sound@vger.kernel.org>; Fri, 01 Jan 2027 17:57:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+H/O99u
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5624bc0023fso46425241cf.2
+        for <linux-sound@vger.kernel.org>; Fri, 01 Jan 2027 17:57:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798855068; x=1799459868; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798855073; x=1799459873; darn=vger.kernel.org;
         h=subject:content-transfer-encoding:content-type:mime-version
          :references:in-reply-to:message-id:cc:to:from:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=EthmNFO+YW8Q46GtTk6YmVR21JbbL8nmfvNz7lObSck=;
-        b=axCnBnJqlB3bLbhDxZStavgeGo6z+ZjalM6VTCpoajbr4hJgTmRn/05tgEj72T2Lq1
-         IuimjGOTf3ZMQxEsVNaOKY7aPCjWdeyQ8gGV0nNLkKbRswnZxfklJ6IZAVyCLKGPAmhE
-         uUyia0CDK46fyMR+0G5A8fN5r8FZ46br61neRC9vQZuM0vCwElxHKjonMYXVUkrhxYQG
-         u8PgHUvv0cTRNNJX54mBvGrRaSXYOS7VTEvgZv90EFlatjZ4iw+iXYQWJUthnGh08tgN
-         ERvH2u+uV7fg7a8J21ea2jg9PCY2N7OkLX2Yx0OmMVsqfximCfPxCGiidQg+9s5fxF/V
-         qbVg==
+        bh=IFioQnlC4O/ld8QK10aNH2/J3rZlbFqDJ3o1gmeJ7Xs=;
+        b=X+H/O99uuHGQF1dD/oXckgehec8u20fgUW/18ueh5MJ1X5Xmtpnbcjw9O8DrzBSnnf
+         GD5NsAFG6029mRKB9WDcbVcy4NW2y8L4VHWx9VfPtZCx7ry95TEqSl7ZEA2dyLsMCVPu
+         IvW9pm/gCU7eKjhGnrs1aNlSFPJJRyztmW0MDXkwzyUTUWi7RxGalfB926d7ZiQcDR65
+         QfYBEcwFubwML5mF7TqdFi1w9dowO1QNf+QbTM2AUsYtYy4642sL0SqFadaFrB0Q1n0W
+         xJVmoWKAVPYrJrOXKEvirUqv6+nuO9WQC8od5iA+g3UT8AsKfeDzK/R4Qwxkaqfa+uRI
+         LudA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798855068; x=1799459868;
+        d=1e100.net; s=20260707; t=1798855073; x=1799459873;
         h=subject:content-transfer-encoding:content-type:mime-version
          :references:in-reply-to:message-id:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EthmNFO+YW8Q46GtTk6YmVR21JbbL8nmfvNz7lObSck=;
-        b=MGfm8rEj/yhVqnYYEmKrClsKtm6CHvLLN5ZbTQGVLnSKzX4P+Lhxhr3I5jqq/Q2nQP
-         nGkGPGoX5DQtT4dp6lJ9azWd7NP3uNfrkZM0BnfmCc6Kk+QUKc2oUKYHpVxHCks6ASIA
-         zvTsT5UrpHdbmQwj9KbPKPwdBHs2x/Tfjx9UH8vH85byeUkHvPPao/dC2jMbPLzWCsLJ
-         kihb4yuO5HD367+hsFDItlHmb55zA/za2DDWqcj+V/YqNwKWeADepmclHckaia+z0vp+
-         MxF/F7Q42DoItjoWXMgCWdtgraBAU1MzmCPcLQ34LIIPSzYIzl0cxC4HZ7r0e1MPTpAD
-         Iy0Q==
-X-Gm-Message-State: AB4q+uERGGGGlUbl+wBCyI2nQxEOwIFKqyqcQFMfuk0jFSLRBj8HP0NT
-	pwjrribmSftGaQ8qZHim+krfzF8VWKpEj0a5rWGA3DA7Kso4Ty3/QjJt
-X-Gm-Gg: AZFdTZfTCnXcatthat7BOUtxImwpk8T14e1lBDwQEanNdeAb8NtxUbdUOV9AfUfH23e
-	xne4CJg2x9H2dWfGXE5ICcSsSk2ymh2b48SCApwTGpgEG785dIbd0zkBoZ6waMTd3s1UWnQsaRl
-	/lNin4fQAt5kbHDGm5RD1SzEWYbM032Whm8607pHEDZNUy1BriEyfvKXxGAu3r/bvOBPOpZOjlF
-	HCBofJ1NiN0g0k+sHZ9vaP57FNXLahbb0iJDzRVGn96yMY17XI2gEzbwoI5qdxrxcTCcu2XQAeD
-	Tk4K4YWbftQUUP4/W54rUV85d5Y25do3FomR3O17hudbdw1eYIVZldVvOOBAeQhB4lo13oIJ7Cr
-	spkYs126vMrR4ODbQXrD1d/QR8x2QeuyirJ2rway5nBME9JujZgKoBtrKl8LsI2NTBZwpM/a47o
-	Kck78WxN6+eveFeKYDiYUmaZtd0Q1XLOCTe9XPkJ7VeRmeMDphGX/7bDQKKyLGdO+DRN/UulIVB
-	hjaxP/4+1Dc3hadNXy9yy1P7NEa1zXG5kqkiOpeNuEpzLVb2VYW1ad+qhtk1FqSM/OG14RDgplj
-	4z1XzgJKObcHQtmlFUupET1yDsFOp3M/m+Mg4SxWBA==
-X-Received: by 2002:a05:620a:2556:b0:93c:2c15:e510 with SMTP id af79cd13be357-9562c5d1a30mr6295111285a.37.1798855068043;
-        Fri, 01 Jan 2027 17:57:48 -0800 (PST)
+        bh=IFioQnlC4O/ld8QK10aNH2/J3rZlbFqDJ3o1gmeJ7Xs=;
+        b=ikhLfnKwGVOLl3tt4weBqbmiUWO7wziWaQjK+Y5geImEZ+btqy6YHlrcQFo32izop3
+         Q8wM15rIrlv/NYzioNkEQuaakiCU1PO1i+D97IUnQv47kLekFE3kR90st8/qaFwnhQ0M
+         CapXCjJ/uhVHrgF7n0601IvGGN5ZZh8V9bcRY9Dr03yZiA5VfvAp4gdX9uZBVcTknShe
+         SL5Qu3ciVrhlapPLqzmPD9az+R8fd7J0ja2h7krcvWcF6AFW3y0jv+P5es6sggruyod1
+         dYhaLUM+Slk316Nub9H8VIO88Gko6wbUzflM+NoQIrhTPNJ1IGCgtE1y+Su0NEET+zrR
+         sLFg==
+X-Gm-Message-State: AB4q+uEAWvQPq9mGOHbySn82/t6RhVW0NyBVBwOTvotoTJ29KpfE+HPp
+	iW3nUnRSOEr2lUG+LQmNuZu1HwiSBDnYbG9yDmDIMSI4hpIRRQSeI3ep
+X-Gm-Gg: AZFdTZfjUI+Fr4T+f9OQm6LWK9gJY79eejlv8J97mBe3lZg1jkYf8hhZW1bWR6yca70
+	wfK4NLxW3UISsW63l4Y+u7RdfkEPB6mbCpypvQa+EjZnzmPCyccibE6+BSfvLiv86Umu8nO8rb0
+	vG79EtsK4qtIp/LjNLoIYVrOjbQHf1rN4x2BFeYzM/KmphtXFmClv+n8AeP+XQBAqtkZAABEbm2
+	NmDld7utCbj4JYTLR0nf2Lo7Zj/uWyQ+S5ufDnh98jPIWil8fJi14/TOm9N4+Mb9dEQnp0a59eg
+	3N8+x1uF0Do/Tz51G2t9utXIj/vXJPAYrxUn8mpulH19Kt3QeT34YordH8z2pIKlmR3Nqi0+sUV
+	ONlK8rIqEnsR1JMXMkZpLGR6CL/d8mTf0JL9tpzWiuW1tzdP91GJzPpR1vWWHmVQgEvQkTPAhg6
+	C7ZyFIMfAj+N2Ql4w1HNYwO5wccJ7kRTEGAi12sHM62FmRKQOtBr0IynRuUzMVo6p0M11L9DXh8
+	KuwZ0fk23/ZoB0L7NmBWTCgIFvCXLua6+o/KXvnUlUXDo7bwgdjlSHHva73vKIUj/6IQwW22G7a
+	JWNhom55TxGvwQ59YVPVOklfev0YtWdV3lINc7MLzuv3ON0DGtHStSfpmkf15g+1
+X-Received: by 2002:ac8:5984:0:b0:560:288f:bac9 with SMTP id d75a77b69052e-5608f4c3902mr503815761cf.20.1798855072991;
+        Fri, 01 Jan 2027 17:57:52 -0800 (PST)
 Received: from fedora ([74.72.148.79])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4ca31sm3116844485a.15.2027.01.01.17.57.47
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56077113824sm315570991cf.15.2027.01.01.17.57.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 17:57:47 -0800 (PST)
-Date: Fri, 01 Jan 2027 20:57:45 -0500
+        Fri, 01 Jan 2027 17:57:51 -0800 (PST)
+Date: Fri, 01 Jan 2027 20:57:49 -0500
 From: Chase Fiore <chasefiore@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-ID: <20270101205639-aloop-period-9a6685ce811f-1@mail.gmail.com>
+Message-ID: <20270101205639-aloop-period-9a6685ce811f-2@mail.gmail.com>
 In-Reply-To: <20270101205639-aloop-period-9a6685ce811f-0@mail.gmail.com>
 References: <20270101205639-aloop-period-9a6685ce811f-0@mail.gmail.com>
 X-Mailing-List: linux-sound@vger.kernel.org
@@ -96,48 +96,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: [PATCH 1/2] ALSA: docs: Fix the resolution formula for snd-aloop
- utimers
+Subject: [PATCH 2/2] ALSA: aloop: Constrain the period to the tick of a global
+ timer
 
-The document tells to calculate the resolution of a userspace-driven timer
-for snd-aloop as 1000000000ULL / frame_rate * period_size. In C that
-truncates before multiplying: 48 frames at 48000 Hz give 999984 ns and not
-1000000 ns. snd-aloop compares the resolution with the period time of the
-PCM for equality, so it stops the stream with an xrun at every tick, and
-logs:
+With a sound timer as timer_source, each tick of the timer moves one
+period, and loopback_snd_timer_check_resolution() stops the stream with an
+xrun if the period time is not the resolution of the timer. Nothing tells
+user space so beforehand: rule_period_bytes() only makes the second end of
+the cable follow the first one, and the first one is offered any period.
 
-  Period size (48 frames) of loopback device is not corresponding to timer
-  resolution (999984 nsec = 48 frames) of card timer -1,4,0. Use period
-  size of 48 frames for loopback device.
+With a userspace-driven timer of 1 ms at 48000 Hz, hw_params offers 16 to
+262144 frames where only 48 can work. aplay and arecord choose 6000, get an
+xrun at every tick and fill the log with "Period size ... is not
+corresponding to timer resolution".
 
-Multiply first, and say that the value has to be exact.
+Constrain the period time to the resolution when the cable is opened, and
+the period size to whole frames. Applications that leave the period open,
+or ask for the nearest one, then get the right one. Those that insist on
+another one get an error from hw_params instead of endless xruns, and so do
+rates at which the timer's period is not a whole number of frames.
 
-Tested on 7.4 under KVM: with the old formula 48 and 480 frames at 48000 Hz
-and 441 frames at 44100 Hz get nothing but xruns, with the new one none.
+Do this for global timers only. The resolution of a PCM timer is the period
+time of its stream, which may not be set up yet or may still change before
+the loopback is started.
 
-Fixes: 8fad71b6771a ("Docs/sound: Add documentation for userspace-driven ALSA timers")
+The period time is in microseconds, so a range of one microsecond is
+allowed. At up to 768 kHz that is less than one frame, so at a given rate
+only one period size fits. A resolution that is wrong by less than that is
+still only caught at the first tick.
+
+Tested on 7.4 under KVM, also with KASAN and lockdep: aplay into arecord
+with timers of 1 ms, 10 ms and 21.3 ms loses no frame and has no xrun; all
+558 combinations of rate and period tried, each with its matching timer,
+are still accepted at both ends; a PCM timer of snd-dummy behaves as
+before; the aloop and utimer selftests pass. Not tested on real hardware.
+
+Fixes: e949df0b021c ("ALSA: aloop: Allow using global timers")
 Assisted-by: Claude:claude-opus-5-6
 Signed-off-by: Chase Fiore <chasefiore@gmail.com>
 ---
- Documentation/sound/utimers.rst | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ sound/drivers/aloop.c | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/Documentation/sound/utimers.rst b/Documentation/sound/utimers.rst
-index ec21567d3..a11d44064 100644
---- a/Documentation/sound/utimers.rst
-+++ b/Documentation/sound/utimers.rst
-@@ -118,8 +118,10 @@ Where ``utimer_id`` is the id of the timer you created with
- userspace-driven timers device (``SNDRV_TIMER_GLOBAL_UDRIVEN``).
+diff --git a/sound/drivers/aloop.c b/sound/drivers/aloop.c
+index 824d320b6..1ef1222e3 100644
+--- a/sound/drivers/aloop.c
++++ b/sound/drivers/aloop.c
+@@ -1372,6 +1372,39 @@ static int loopback_snd_timer_open(struct loopback_pcm *dpcm)
+ 	return err;
+ }
  
- ``resolution`` for the userspace-driven ALSA timer used with snd-aloop
--should be calculated as ``1000000000ULL / frame_rate * period_size`` as
-+should be calculated as ``1000000000ULL * period_size / frame_rate`` as
- the timer is going to tick every time a new period of frames is ready.
-+Multiply before dividing: snd-aloop stops the stream if the resolution is
-+not exactly the period time in nanoseconds, rounded down.
++/* One tick of the sound timer is one period, see
++ * loopback_snd_timer_check_resolution(). Let hw_params know that.
++ * call in loopback->cable_lock
++ */
++static int loopback_snd_timer_constrain_period(struct loopback_pcm *dpcm)
++{
++	struct snd_pcm_runtime *runtime = dpcm->substream->runtime;
++	struct loopback_cable *cable = dpcm->cable;
++	unsigned long usecs;
++	int err;
++
++	/* The resolution of a PCM timer is the period time of its stream,
++	 * which may still change before this one is started.
++	 */
++	if (cable->snd_timer.id.dev_class != SNDRV_TIMER_CLASS_GLOBAL)
++		return 0;
++
++	usecs = snd_timer_resolution(cable->snd_timer.instance) / 1000;
++	if (!usecs || usecs >= UINT_MAX)
++		return 0;
++
++	/* The resolution is rounded down to nsecs. The range of one usec holds
++	 * the exact period time and is shorter than one frame.
++	 */
++	err = snd_pcm_hw_constraint_minmax(runtime,
++					   SNDRV_PCM_HW_PARAM_PERIOD_TIME,
++					   usecs, usecs + 1);
++	if (err < 0)
++		return err;
++	return snd_pcm_hw_constraint_integer(runtime,
++					     SNDRV_PCM_HW_PARAM_PERIOD_SIZE);
++}
++
+ /* stop_sync() is not required for sound timer because it does not need to be
+  * restarted in loopback_prepare() on Xrun recovery
+  */
+@@ -1463,6 +1496,9 @@ static int __loopback_open(struct snd_pcm_substream *substream)
+ 					  SNDRV_PCM_HW_PARAM_PERIOD_BYTES, -1);
+ 		if (err < 0)
+ 			goto unlock;
++		err = loopback_snd_timer_constrain_period(dpcm);
++		if (err < 0)
++			goto unlock;
+ 	}
  
- After that, each time you trigger the timer with
- ``SNDRV_TIMER_IOCTL_TRIGGER`` the new period of data will be transferred
+ 	/* loopback_runtime_free() has not to be called if kfree(dpcm) was
 -- 
 2.56.1
 
