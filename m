@@ -1,95 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894865;
-	b=R17yf+ZqFAoS7yG18/+YB66s4rTfRUpYqJFMrPCWHsXcyxi5XxTD3NGnY3heCzOEzw1r
-	 2fRatIzJIWmN97ggLO9rJkPtBmkLBpFCQKns4JPLXAoMZ28eAYkdYboisx6wNhfjw0yWe
-	 s7soG0EWEd/HGiSFkIobjV4UJ0dww5dNaUjcXK/hhbAz+p6PydVvkqm61B1gGbjjjqZPP
-	 aDXZzM8m2HzI2EJlvV+E8AZS5uV7jUz2LzeCU4NV1MXtSOaLO0VB1lEuvLJBk6nmr1vxu
-	 NbRTkYB6c1OXqboNCIXx42WQt8IlIdGWoh8+WjqholihF6iq3t3rGhxKU/UPcVIRQ0w==
+	t=1798896708;
+	b=1EpyxXbAFx3RqFVyqFoNJdf0K5GLMl+kVMITyHDjw0mjToCXP8xVpmu1IFFxf7GZJqsI
+	 JmOVuIFnFDE4m64ZMO8LNAr8rzU5X72upKcAyhvVGsNGjmyEfcn+1kEv0GHq5sox8fOv3
+	 nzugygpZ9azL/uixAgVG5YTkGnKFApLFg/KTDOrhbVdWzm3DEuaks9y3QOkyf3fKOn2+B
+	 H7Hu2PZD5jKZI6rMSCb4Mwrtx35jmhE2AOYrv5UjCYHUCNLbus/9yYo76qZhZCrX8bVol
+	 /m0w2RSA+wIy+Zy7nABb9eDjQvOzZlJR7Wsl/K2xfe+8OYCHO04xgh3w12VQ5djEe+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894865;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1Fbtf/JnmZpS6C/bCa7KqpVRvEFd/eFqYsO89Q1gwVQ=;
-	b=LZk32pwBQU3zk3aJP44XoIi5CeuMN2RuKZYAgFrF10egl4T41u2HE0LShdjD47OMmThk
-	 xmnptzHTRM6QueSmtfFZio3BFAE83l9uG4Fvsf471KYoD6Y0e3p40xTm/gqrMahoQbtzF
-	 2hpx13PAuilxee7C219E2qxxrXQBC9ii51QlvhbwY4lT1vtGJDJTFTcJ5KtpWNB5w4z1v
-	 Y3sh0WBX3N/OA9nJyuNEKf+25V/V/PthPQ7fjYIDfuoJcCh8t1d38KO56rsJM8NkLDFTv
-	 t93AxD0j3piiGyRLKKqVyJblos23WAGjOIDZ9R783KTYC323YIXL/PAdmjjDgMf6StA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798896708;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=vCdZ6lhCmUuq2Xbj9+YrAcDR7LC4iS33WuTgoCi/q30=;
+	b=YVSS5S9G2cVCv+5SLOzDEDSYTEtpLtTUiyTk2kIM6rda9nmnA51skOOXXULpowVlekIR
+	 42LX7jOfwtfhVdXkZ7keQcCz54ZfC69okk3RFvdMqO5OTZXgZre/ixxffMcJu6TOKtxh/
+	 Vul52zUY9SR8YY6yT9kFfzAPdvixZ/qjnzG/OmI/i+Yl3/i4sOLUTkkZTSiaScdEupSsc
+	 8u3W+ZrFP4Ew6rpFlKvWHmIMiOlA2Vz/F2kesIjgDSMqetVh3/8Cjg8yFWopO7a/edKGn
+	 GKqAwsc2KC53GWjD4rZfGmWKgUduAaIlOdM5khXYIaFndamFJ7ckCi5z7NNaZhq+zVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cj6vs4ex;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dmarc=pass header.from=fqwqf.xyz;
+	spf=pass smtp.mailfrom=send.fqwqf.xyz;
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=HahleuCL;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Fbay4JQv;
+	arc=none smtp.remote-ip=23.251.234.61
+Received: from e234-61.smtp-out.ap-northeast-1.amazonses.com (e234-61.smtp-out.ap-northeast-1.amazonses.com [23.251.234.61])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1E2606A31F
-	for <linux-sound@vger.kernel.org>; Sat,  2 Jan 2027 13:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD1E2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F47606A31F;
+	Sat,  2 Jan 2027 13:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F47606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cj6vs4ex
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa699ce1cso16072858eec.1
-        for <linux-sound@vger.kernel.org>; Sat, 02 Jan 2027 05:01:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798894864; x=1799499664; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1Fbtf/JnmZpS6C/bCa7KqpVRvEFd/eFqYsO89Q1gwVQ=;
-        b=cj6vs4exrlvblHYvBVObNaOM8T6KnKeElZtjgQkqBh+GDOZb2UzZmQQUI4v8tM2AIJ
-         0ww5PvAXSfmybpkzSM0shnebYHpbL2ENakYs+4vr1xaIEx5x6T6iPdaa669sTkMv7a/C
-         Cd6TVsV0llXhyy8nvGsw10XHP4cilHIkEAMRgtwHYcFp83ARJjnJiR6nlbU/HEm0WUgq
-         2UzQqmBiP8r5xwHAruB+GfdVsHMX73pPsp3TGgv/siWha4UBCnxv6d5BT+T3QpIu0aBU
-         TUqEq6gZyYQiJYGXQc2mPqauCHvGy5DBE5/AR8AZCrtBdWzoHzcBbGH+0DNU0porOkM/
-         GRvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798894864; x=1799499664;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1Fbtf/JnmZpS6C/bCa7KqpVRvEFd/eFqYsO89Q1gwVQ=;
-        b=euF3ZMw2Vz75Dz/ygTNRNubyqEgM0vKuw6S2O6rFdRFf3aJ0MyMH/JKi8JWBaXZap5
-         rXl9Z8JJi6WV/Ek+n+JUiESg7eKGjvL0dWT3ur/VLsXgKYaO1soak0lnqHOKzH6/xMk5
-         4Yj0Gj6TEO7R4ljy/6HZrkNDzOg8Exx8hAiB+RRUsPxWT5gSa3aH/sm35Cw7BC76mBAw
-         3Aq4R6moOjzS2t67zIq5UayO9izGmLju3DBZYyXoZIwzEjf5Jik++HGzD6Fd+ZUbLJZZ
-         FwEQY/SvMJ1+6DtNLSDAYlMNkV+fWYqrxpGPpfxRG4Ra0austbG+7vSQzahVxTJd4seL
-         EJ3g==
-X-Forwarded-Encrypted: i=1; AL+hErErRn3B1Gr30lXZ7/+PDgup4BU87OfqVqH9l2mJq0+CAwz33D9xstHYBH+ZH+LPPIdt9eNVcM1vsQpyRA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEnqhxmIW+biOHn6e4VznQ79FaiKhrwtC8A8FxgSWwmnWQdU2D
-	7CKj7xAZ8LdGqMMf81ULavKSqTdHVnUI6yTZwfuuxRsgsepRSkzyKAQZ
-X-Gm-Gg: AZFdTZfbmAVT7wYT3jPMXg+qE4p36mwnF76RoI7vgpyMYrPovEfrZfNh23jxj5Q2SAW
-	AlTkTSzQEWlLRLfyvpRYqLiF9dy8fBjqitZHDOITzCNaMSnTD+msIM4ECOxvVDDZ4OijnlNEh6J
-	THA+/ALNpAVLnOttpT9PIpnLfYoZos0oIq/gCLEyhmu9vZuBRytH32O28xEOqYt3BU5gOUeTmhg
-	EMXtHgi3T1UMKJQ3lCSCtTNG+7quUKJ2NF7/+F0qyKAgbIgjmUBVjI4W37/JRpNK2/bmYApdiki
-	uCitT6vn37SocoDXfqs8iCjzw2Kbug3YsO9tp+JFxZ0rdeglyCyFwZx63ZA6OFEZHPHBh+WXYRJ
-	6YvrtOR2KMSVuSyLI5iXcOfjOyW6Vmm3XOuhbIyV/zdFw3I4WICmw2Iya/+V+tpDYi1Uf5AX/6D
-	VZ0fGywOYA193ZYm6WipRwhPJfN9urdelCq8s8Pmq/SEd+oDeRyY6jJhgGA1Zxq3Yo9otIizSuY
-	B7BjFTr9V4D+yDTq2EBWJA24k0rNTDPEecavYlYOJsYkOiiuDiYTDj7kpcXtXLUugFcPBkjFdsk
-	RcPSE2bKsnuv16JkKnrkLckZfcREnC+fi97ZfqiP19MoVf7mN8MuEJNUjwrO+dHEj1vDyyfHHhY
-	X9YL8/8Yg3yKzLl0j
-X-Received: by 2002:a05:693c:23c9:b0:38d:74:dba3 with SMTP id 5a478bee46e88-38d0074dde9mr52102551eec.14.1798894863755;
-        Sat, 02 Jan 2027 05:01:03 -0800 (PST)
-Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm92602035eec.8.2027.01.02.05.01.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 05:01:03 -0800 (PST)
-From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Matthias Kaehlcke <mka@chromium.org>
-Cc: Javier Carrasco <javier.carrasco.cruz@gmail.com>,
-	James Clark <jjc@jclark.com>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-usb@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] usb: misc: onboard_usb_dev: Do not use the driver data of the USB device
-Date: Sat,  2 Jan 2027 18:30:57 +0530
-Message-ID: <20270102130049.1fdac24fed350561@lapis-mainline>
+	dkim=pass (1024-bit key, unprotected) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=HahleuCL;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Fbay4JQv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=fqwqf.xyz; t=1798896706;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=fNyZTWkrnozCl2JbLAWMxTEeRtmbNs6m/nH209Sialc=;
+	b=HahleuCLLpJ33owzxTVaPVP5HJRGwNbd139Paw8tDI7qvjxfBIGhV6vf4tzmTIG8
+	fvr5NVKaFahVBboHitTb9Ax4/8KEHE+N5W66vYJy2KRlYeKVIGjJZcyMU28/jpzAk5W
+	MY1Sg8jjzAZyS+/wQ9hNkF5m2M8hqwWiDSK9Bc84=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798896706;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=fNyZTWkrnozCl2JbLAWMxTEeRtmbNs6m/nH209Sialc=;
+	b=Fbay4JQv+sft1NMh0T/h6saef3MErdsGz26b7qcgJXOFVOJnDo+zKWVpuf/63Tf4
+	jebs4xC5CA4xNi9MCyePjrm0527stP4ODxjmxITxZOD1D+nnSub8eeY/BQt0XuVtA9A
+	80Zh0CW2u+vy8ceTQ9YUtFl206CeUVaFGKN7+WfE=
+X-Mailer: git-send-email 2.53.0
+From: Jizhou Tong <fqwqf@fqwqf.xyz>
+To: vkoul@kernel.org, yung-chuan.liao@linux.intel.com
+Cc: pierre-louis.bossart@linux.dev, rf@opensource.cirrus.com, 
+	1298662399@qq.com, ckeepax@opensource.cirrus.com, srini@kernel.org, 
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] soundwire: protect the slave IRQ mapping during alert
+ dispatch
+Message-ID: <010601a2d69963ca-89969192-325d-4e17-939d-8db62fe2f3ec-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 2 Jan 2027 13:31:46 +0000
 X-Mailing-List: linux-sound@vger.kernel.org
 List-Id: <linux-sound.vger.kernel.org>
 List-Post: <mailto:linux-sound@vger.kernel.org>
@@ -99,187 +69,225 @@ List-Unsubscribe: <mailto:linux-sound+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sound+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2027.01.02-23.251.234.61
 
-onboard_usb_dev binds to the XMOS XVF3500 voice processor as a USB device
-and stores its struct onboard_dev as the driver data of the usb_device.
-snd-usb-audio binds to the audio interfaces of the same chip, and
-usb_audio_probe() stores its struct snd_usb_audio in the driver data of
-the usb_device as well. Whoever probes last overwrites the pointer of the
-other driver, which then uses it as its own type.
+sdw_handle_slave_alerts() dispatches domain IRQs outside sdw_dev_lock.
+An alert thread can read slave->irq, be preempted, and resume after
+unbind has disposed of the mapping. If the number has been reused,
+handle_nested_irq() can then dispatch to an unrelated device.
 
-At boot, snd-usb-audio is usually loaded after the chip was found, so it
-probes last. When the chip disconnects, snd-usb-audio frees its structure,
-then onboard_dev_usbdev_disconnect() reads the freed memory and crashes:
+Masking the peripheral stops new alerts, but the manager may already
+have sampled the status. free_irq() waits for running handlers and
+cannot cover the gap before handle_nested_irq() looks up the IRQ.
 
-  BUG: KASAN: slab-use-after-free in onboard_dev_usbdev_disconnect+0x2ec/0x3a0 [onboard_usb_dev]
-  Unable to handle kernel paging request at virtual address dfff800000000006
-  pc : sysfs_remove_link+0x30/0xb8
-  lr : onboard_dev_usbdev_disconnect+0x104/0x3a0 [onboard_usb_dev]
+Use a per-slave rwsem to keep the mapping valid across the lookup and
+the nested handler, which can sleep. Publish the IRQ under the write
+lock. On release, drain readers and clear the number before disposing
+of the mapping. This keeps sdw_dev_lock out of the nested handler.
 
-If snd-usb-audio is already loaded when the chip connects, its interfaces
-are probed first, because usb_probe_device() calls the generic driver
-before onboard_dev_usbdev_probe(). Then snd_usb_ctl_msg_quirk() takes the
-mutex in struct onboard_dev for the quirk_flags of the sound device. With
-lock debugging, the offset is behind the end of struct onboard_dev, and
-KASAN reports that too.
-
-snd-usb-audio uses this pointer for every USB audio device, so change
-onboard_usb_dev. Keep the struct onboard_dev in the usbdev_node that the
-driver allocates for each USB device, and remove that node with a devm
-action instead of the disconnect callback. The action runs before
-device_release_driver() returns, which onboard_dev_remove() depends on.
-
-Fixes: ef83531c8e4a ("usb: misc: onboard_dev: add support for XMOS XVF3500")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+Fixes: ccb7bb13c00b ("soundwire: Move handle_nested_irq outside of =
+sdw_dev_lock")
+Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
 ---
-Tested on a PamirAI Lapis One (RK3576) with next-20261229 and KASAN. The
-board has an XMOS XU316, which is another audio device from XMOS. I added
-its ID to the table of this driver for the test. No board in the tree uses
-the XVF3500.
+This applies on top of Jiawen Liu's probe error handling patch:
+https://lore.kernel.org/all/tencent_768BC420EF74999D8200877ECD2A1BEB0B09@qq=
+.com/
 
-The report above is from there, the first disconnect crashed the kernel
-in two of two tries. With this patch the device came back 20 of 20 times
-with working sound, ten times in each order, and unbinding and binding the
-driver ten times gave no report.
+Changes since the RFC:
+- Leave probe failure handling to Jiawen's =
+patch. This change only
+  synchronizes mapping publication, dispatch and =
+teardown.
+- Point Fixes at the change that moved dispatch outside =
+sdw_dev_lock.
+- Charles reviewed and tested the combined RFC. Given the =
+split and
+  new prerequisite, I have left those tags off pending =
+confirmation.
 
-The report for the second order comes from QEMU with lock debugging, a
-gadget that has the ID of the XVF3500 and the same kernel version. There,
-too, ten disconnects in each order are clean with this patch.
+RFC: https://lore.kernel.org/all/010601a20218c3b5-523b454f-b=
+8b0-4259-9b20-524c1d435465-000000@ap-northeast-1.amazonses.com/
 
-This conflicts with James Clark's "don't defer probing after the device
-is configured" (v5) in onboard_dev_usbdev_probe(). I can rebase if that
-goes in first.
+A userspace test paused dispatch after evaluating the IRQ argument.
+With the prerequisite alone, teardown disposed of the mapping before
+lookup. With this patch, teardown waited for dispatch to finish.
 
- drivers/usb/misc/onboard_usb_dev.c | 67 ++++++++++++------------------
- 1 file changed, 26 insertions(+), 41 deletions(-)
+Built soundwire-bus.o with ARCH=3Darm64 W=3D1. In a four-vCPU arm64 KVM
+guest with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP, a simulated peripheral
+ran three rounds of 200 bind/unbind cycles under concurrent alerts.
+The nested handler took sdw_dev_lock and slept. Lockdep stayed enabled
+and reported no warnings. I haven't reproduced this on a physical codec.
 
-diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
-index e264dd2c184b..9cb44ae66596 100644
---- a/drivers/usb/misc/onboard_usb_dev.c
-+++ b/drivers/usb/misc/onboard_usb_dev.c
-@@ -51,6 +51,7 @@ static DECLARE_WORK(attach_usb_driver_work, onboard_dev_attach_usb_driver);
- 
- struct usbdev_node {
- 	struct usb_device *udev;
-+	struct onboard_dev *onboard_dev;
- 	struct list_head list;
- };
- 
-@@ -188,6 +189,22 @@ static inline void get_udev_link_name(const struct usb_device *udev, char *buf,
- 	snprintf(buf, size, "usb_dev.%s", dev_name(&udev->dev));
+I used OpenAI Codex to split the RFC, draft the message and run the tests.
+
+ drivers/soundwire/bus.c       |  4 ++--
+ drivers/soundwire/irq.c       | =
+22 ++++++++++++++++++++--
+ drivers/soundwire/irq.h       |  5 +++++
+ drivers/soundwire/slave.c     |  1 +
+ include/linux/soundwire/sdw.h |  3 =
++++
+ 5 files changed, 31 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+index 15c66effbf4f448f77903da29780d7f036eb4750..7ad57800689fb720aee65c05464=
+94ef76318024f 100644
+--- a/drivers/soundwire/bus.c
++++ =
+b/drivers/soundwire/bus.c
+@@ -1781,8 +1781,8 @@ static int =
+sdw_handle_slave_alerts(struct sdw_slave *slave)
+=20
+ 		/* Update the Slave driver */
+ 		if (slave_notify) {
+-			if (slave->prop.use_domain_irq && slave->irq)
+-				=
+handle_nested_irq(slave->irq);
++			if (slave->prop.use_domain_irq)
++				sdw_irq_handle(slave);
+=20
+ 			mutex_lock(&slave->sdw_dev_lock);
+=20
+diff --git a/drivers/soundwire/irq.c b/drivers/soundwire/irq.c
+index 9618c10ddaccade0bbc25fd459183eb8b6f150b8..9214c544887b00c6ff95c922953=
+20357d9b7b340 100644
+--- a/drivers/soundwire/irq.c
++++ =
+b/drivers/soundwire/irq.c
+@@ -2,10 +2,13 @@
+ // Copyright (C) 2023 Cirrus =
+Logic, Inc. and
+ //                    Cirrus Logic International =
+Semiconductor Ltd.
+=20
++#include <linux/cleanup.h>
+ #include <linux/device.=
+h>
+ #include <linux/fwnode.h>
++#include <linux/interrupt.h>
+ #include <linux/irq.h>
+ #include <linux/irqdomain.h>
++#include <linux/rwsem.h>
+ #include <linux/soundwire/sdw.h>
+ #include "irq.h"
+=20
+@@ -49,9 +52,15 @@ void sdw_irq_delete(struct sdw_bus=
+ *bus)
+ static void sdw_irq_dispose_mapping(void *data)
+ {
+ 	struct sdw_slave *slave =3D data;
++	unsigned int irq;
++
++	/* Drain nested handlers and prevent new dispatches before disposal. */
++	scoped_guard(rwsem_write, &slave->irq_lock) {
++		irq =3D slave->irq;
++		slave->irq =3D 0;
++	}
+=20
+-	irq_dispose_mapping(slave->irq);
+-	slave->irq =3D 0;
++	irq_dispose_mapping(irq);
  }
- 
-+static void onboard_dev_remove_usbdev(void *data)
+=20
+ int sdw_irq_create_mapping(struct sdw_slave *slave)
+@@ -71,7 +80,16 @@ int sdw_irq_create_mapping(struct sdw_slave *slave)
+ 		return ret;
+ 	}
+=20
++	guard(rwsem_write)(&slave->irq_lock);
+ 	slave->irq =3D irq;
+=20
+ 	return 0;
+ }
++
++void sdw_irq_handle(struct =
+sdw_slave *slave)
 +{
-+	struct usbdev_node *node = data;
-+	struct onboard_dev *onboard_dev = node->onboard_dev;
-+	char link_name[64];
++	guard(rwsem_read)(&slave->irq_lock);
 +
-+	get_udev_link_name(node->udev, link_name, sizeof(link_name));
-+	sysfs_remove_link(&onboard_dev->dev->kobj, link_name);
-+
-+	mutex_lock(&onboard_dev->lock);
-+	list_del(&node->list);
-+	mutex_unlock(&onboard_dev->lock);
-+
-+	kfree(node);
++	if (slave->irq)
++		handle_nested_irq(slave->irq);
++}
+diff --git a/drivers/soundwire/irq.h b/drivers/soundwire/irq.h
+index 224c5aad22817a69adfec3d56ff30d49995d8a23..4af8258438f6e1e34548a8fd875=
+99e2ae6076c1e 100644
+--- a/drivers/soundwire/irq.h
++++ =
+b/drivers/soundwire/irq.h
+@@ -16,6 +16,7 @@ int sdw_irq_create(struct =
+sdw_bus *bus,
+ 		   struct fwnode_handle *fwnode);
+ void =
+sdw_irq_delete(struct sdw_bus *bus);
+ int sdw_irq_create_mapping(struct =
+sdw_slave *slave);
++void sdw_irq_handle(struct sdw_slave *slave);
+=20
+ #else /* CONFIG_IRQ_DOMAIN */
+=20
+@@ -34,6 +35,10 @@ static inline int =
+sdw_irq_create_mapping(struct sdw_slave *slave)
+ 	return 0;
+ }
+=20
++static inline void sdw_irq_handle(struct sdw_slave *slave)
++{
 +}
 +
- static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
- 				  struct usb_device *udev)
- {
-@@ -209,6 +226,7 @@ static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
- 	}
- 
- 	node->udev = udev;
-+	node->onboard_dev = onboard_dev;
- 
- 	list_add(&node->list, &onboard_dev->udev_list);
- 
-@@ -218,7 +236,12 @@ static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
- 	WARN_ON(sysfs_create_link(&onboard_dev->dev->kobj, &udev->dev.kobj,
- 				  link_name));
- 
--	return 0;
-+	/*
-+	 * Do not keep the pointer in the driver data of the USB device:
-+	 * snd-usb-audio, which binds to the interfaces, stores its own there.
-+	 */
-+	return devm_add_action_or_reset(&udev->dev, onboard_dev_remove_usbdev,
-+					node);
- 
- error:
- 	mutex_unlock(&onboard_dev->lock);
-@@ -226,28 +249,6 @@ static int onboard_dev_add_usbdev(struct onboard_dev *onboard_dev,
- 	return err;
- }
- 
--static void onboard_dev_remove_usbdev(struct onboard_dev *onboard_dev,
--				      const struct usb_device *udev)
--{
--	struct usbdev_node *node;
--	char link_name[64];
--
--	get_udev_link_name(udev, link_name, sizeof(link_name));
--	sysfs_remove_link(&onboard_dev->dev->kobj, link_name);
--
--	mutex_lock(&onboard_dev->lock);
--
--	list_for_each_entry(node, &onboard_dev->udev_list, list) {
--		if (node->udev == udev) {
--			list_del(&node->list);
--			kfree(node);
--			break;
--		}
--	}
--
--	mutex_unlock(&onboard_dev->lock);
--}
--
- static ssize_t always_powered_in_suspend_show(struct device *dev,
- 					      struct device_attribute *attr,
- 					      char *buf)
-@@ -644,28 +645,13 @@ static bool onboard_dev_usbdev_match(struct usb_device *udev)
- 
- static int onboard_dev_usbdev_probe(struct usb_device *udev)
- {
--	struct device *dev = &udev->dev;
- 	struct onboard_dev *onboard_dev;
--	int err;
- 
--	onboard_dev = _find_onboard_dev(dev);
-+	onboard_dev = _find_onboard_dev(&udev->dev);
- 	if (IS_ERR(onboard_dev))
- 		return PTR_ERR(onboard_dev);
- 
--	dev_set_drvdata(dev, onboard_dev);
--
--	err = onboard_dev_add_usbdev(onboard_dev, udev);
--	if (err)
--		return err;
--
--	return 0;
--}
--
--static void onboard_dev_usbdev_disconnect(struct usb_device *udev)
--{
--	struct onboard_dev *onboard_dev = dev_get_drvdata(&udev->dev);
--
--	onboard_dev_remove_usbdev(onboard_dev, udev);
-+	return onboard_dev_add_usbdev(onboard_dev, udev);
- }
- 
- static const struct usb_device_id onboard_dev_id_table[] = {
-@@ -730,7 +716,6 @@ static struct usb_device_driver onboard_dev_usbdev_driver = {
- 	.name = "onboard-usb-dev",
- 	.match = onboard_dev_usbdev_match,
- 	.probe = onboard_dev_usbdev_probe,
--	.disconnect = onboard_dev_usbdev_disconnect,
- 	.generic_subclass = 1,
- 	.supports_autosuspend =	1,
- 	.id_table = onboard_dev_id_table,
--- 
-2.98.0
+ #endif /* CONFIG_IRQ_DOMAIN */
+=20
+ #endif /* __SDW_IRQ_H */
+diff --git a/drivers/soundwire/slave.c b/drivers/soundwire/slave.c
+index a7d2938b031d0f2d32986e93ffb2bd85e7d73520..ffe21bb04ff70e71af681b26cc4=
+75ea65c188c68 100644
+--- a/drivers/soundwire/slave.c
++++ b/drivers/soundwire/slave.c
+@@ -65,6 +65,7 @@ int sdw_slave_add(struct =
+sdw_bus *bus,
+ 	slave->probed =3D false;
+ 	slave->first_interrupt_done =3D =
+false;
+ 	mutex_init(&slave->sdw_dev_lock);
++	init_rwsem(&slave->irq_lock);
+=20
+ 	for (i =3D 0; i < SDW_MAX_PORTS; i++)
+ 		init_completion(&slave->port=
+_ready[i]);
+diff --git a/include/linux/soundwire/sdw.h =
+b/include/linux/soundwire/sdw.h
+index 77abd98ea92b82b4aa98d59b4180a6eae61d6=
+9f9..1c8e6e0b8fb90d09e99857c2ce76d426183bbfd9 100644
+--- a/include/linux/soundwire/sdw.h
++++ b/include/linux/soundwire/sdw.h
+@@ -15,6 +15,7 @@
+ #include <linux/lockdep_types.h>
+ #include <linux/device-id/sdw.h>
+ #include <linux/mutex.h>
++#include <linux/rwsem.h>
+ #include <linux/types.h>
+ #include <sound/sdca.h>
+=20
+@@ -645,6 +646,7 @@ struct sdw_slave_ops {
+  * @id: MIPI device ID
+  * @dev: Linux device
+  * @index: internal ID for =
+this slave
++ * @irq_lock: protects the IRQ mapping during nested interrupt =
+handling
+  * @irq: IRQ number
+  * @status: Status reported by the Slave
+  * @bus: Bus handle
+@@ -678,6 +680,7 @@ struct sdw_slave {
+ 	struct sdw_slave_id id;
+ 	struct device dev;
+ 	int index;
++	struct rw_semaphore irq_lock;
+ 	int irq;
+ 	enum sdw_slave_status status;
+ 	struct sdw_bus *bus;
 
+base-commit: 98540d5e5c12be07ea1ea735db8e9f76a9eb5b=
+51
+prerequisite-patch-id: b8f387d62e1bfb0f61f54049ed867fb5611e9616
